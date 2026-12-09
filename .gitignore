@@ -1,0 +1,5 @@
+vault/Sources/PDFs/*.pdf
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+node_modules/
+.DS_Store

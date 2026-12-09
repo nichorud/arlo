@@ -208,6 +208,42 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 .lc{border-radius:14px}.lc:hover{border-color:var(--red);box-shadow:var(--glow)}
 .lc svg path{fill:var(--lot);stroke:var(--red)}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.nav a{display:none}}
+
+/* ---- planner ---- */
+.planner{position:fixed;inset:0;z-index:3100;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.planner[hidden]{display:none}
+.pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(2vw,14px);border-bottom:1px solid var(--line)}
+.pbar .seg{margin:0}.pbar .seg button{padding:0 14px;font-size:13px;white-space:nowrap}
+.ptl{font-weight:600}.pgrow{flex:1}
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.pboard{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:10px}
+#psvg{width:100%;height:100%;min-height:360px;touch-action:none;user-select:none;background:var(--pan);border-radius:16px}
+#psvg text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);pointer-events:none}
+#psvg .bt{font-size:11px;fill:var(--mute)}
+.pside{border-left:1px solid var(--line);padding:16px;overflow:auto}
+.pside h2{font-size:24px;margin:0 0 8px}
+.pmeter .k{font-size:13px;color:var(--mute)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.prow.sel{box-shadow:inset 3px 0 0 var(--red)}
+.prow input{font:14px "IBM Plex Sans",sans-serif;border:0;background:transparent;color:var(--ink);padding:6px 4px 6px 8px;min-width:0;width:100%}
+.prow output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:56px;text-align:right}
+.ib{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:500 15px "IBM Plex Sans",sans-serif;padding:0}
+.ib:hover{border-color:var(--ink)}
+.padd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}
+.padd select{min-height:40px;padding:6px 10px}
+#pout{margin-top:14px;font-size:14px}
+#pout table{font-size:13px}
+.bub{cursor:grab}.bub:active{cursor:grabbing}
+.bub circle.c{stroke:var(--ink);stroke-width:1.2}
+.bub.sel circle.c{stroke:var(--red);stroke-width:2;filter:drop-shadow(0 0 7px rgba(255,106,26,.65))}
+.k-pub{fill:light-dark(#ececee,#2c2c30)}.k-pri{fill:var(--bg)}.k-svc{fill:light-dark(#d9d9dc,#3a3a3e)}.k-cir{fill:light-dark(#c4c4c8,#46464b)}
+.hdl{fill:var(--red);stroke:var(--bg);stroke-width:2;cursor:nwse-resize;filter:drop-shadow(0 0 5px rgba(255,106,26,.8))}
+.adj{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 4;opacity:.7}
+.fp{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5}
+.grd{stroke:var(--line);stroke-width:.6}
+.rm1{stroke:var(--ink);stroke-width:1.4}.ext{fill:none;stroke:var(--ink);stroke-width:5}
+.sthatch{stroke:var(--ink);stroke-width:.8;opacity:.6}
+@media(max-width:860px){.pwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(380px,60vh) auto;overflow:auto}.pside{border-left:0;border-top:1px solid var(--line)}.planner{overflow:auto}}
 </style>
 </head>
 <body>
@@ -312,7 +348,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 <div id="mul" style="font-size:14px;color:var(--mute);margin-bottom:10px">units</div>
 <div id="rows"></div>
 <ul class="warn" id="warn"></ul>
-<div class="btns"><button class="btn dark" id="copy">Copy as Obsidian note</button><button class="btn" id="obj">Download OBJ for Rhino</button><button class="btn" id="save">Save to shortlist</button></div>
+<div class="btns"><button class="btn dark" id="copy">Copy as Obsidian note</button><button class="btn" id="obj">Download OBJ for Rhino</button><button class="btn" id="save">Save to shortlist</button><button class="pill go" id="openplan" hidden>Plan the house</button></div>
 <p class="note" id="cst" aria-live="polite"></p>
 </div>
 </div>
@@ -321,6 +357,20 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 </div>
 </section>
 
+<section id="planner" class="planner" hidden aria-label="Plan the house">
+<div class="pbar"><span class="logo"><i></i>ARLO</span><b class="ptl">Plan the house</b><div class="seg" id="pfloors"></div><div class="seg" id="pmode"><button data-v="b" type="button">Bubbles</button><button data-v="p" type="button">Floor plan</button></div><span class="pgrow"></span><button class="btn" id="pback" type="button">Back to site</button><button class="pill go" id="pgen" type="button">Generate plan</button></div>
+<div class="pwrap">
+<div class="pboard"><svg id="psvg" role="img" aria-label="Bubble diagram of the floor"></svg><p class="note" id="phint">Drag rooms to arrange them. Drag a room's orange dot, scroll on it, or pinch it to resize. Arrow keys move the selected room; + and − resize; Delete removes.</p></div>
+<aside class="pside">
+<h2 id="ptitle">Floor 1</h2>
+<div class="pmeter"><div class="k" id="psumk"></div><div class="bar"><b id="psumb"></b></div></div>
+<div id="prooms"></div>
+<div class="padd"><select id="ptype" aria-label="Room type"></select><button class="btn dark" id="padd" type="button">Add room</button></div>
+<div class="btns"><button class="btn" id="pfadd" type="button">Add floor</button><button class="btn" id="pfdel" type="button">Remove top floor</button><button class="btn" id="preset" type="button">Reset to suggested</button></div>
+<div id="pout"></div>
+</aside>
+</div>
+</section>
 <section class="band rm" id="roadmap">
 <div class="wrap">
 <h2>Roadmap: growing ARLO into a real site-capacity tool</h2>
@@ -668,7 +718,7 @@ const render=()=>{const o=calc(S),s=S,c=o.c,pl=place(o,1);
  $('rows').innerHTML=RW.map(([k,v,b,bad])=>`<div class="mrow${bad?' bad':''}"><div class="k">${k}</div><div class="v">${v}</div>${b!=null?`<div class="bar"><b style="width:${b.toFixed(1)}%"></b></div>`:''}</div>`).join('');
  $('warn').innerHTML=o.warn.length?o.warn.map(w=>`<li>${esc(w)}</li>`).join(''):'<li style="color:var(--mute);list-style:none;margin-left:-14px">Meets the zoning entered above.</li>';
  const iv=[1,2,5,10,20,50].find(v=>T&&T.range/v<=14)||100;$('ctl').textContent=T&&T.ok&&T.range>0.5?`Contours every ${iv} ft`:'Contours (none on a flat site)';
- last=o;o.pl=pl;draw(o);renderSite();save()};
+ last=o;o.pl=pl;draw(o);renderSite();$('openplan').hidden=S.prog!=='sf';save()};
 const rebuild=()=>{if(site&&site.kind==='sample')sampleSite();frontage();buildT();render();mapLot()};
 const ro=new ResizeObserver(()=>last&&draw(last));ro.observe(svg);
 
@@ -705,7 +755,7 @@ $('bFlat').addEventListener('click',()=>{reqId++;S.mode='flat';S.off=[0,0];S.par
 $('bReload').addEventListener('click',()=>{if(S.lat==null){msg('Place the lot on the map first.');return}loadLive(true)});
 $('copy').addEventListener('click',()=>{const o=last,s=S,c=o.c;
  const sl=T&&T.ok?`\n- Grade: ${(T.lotHi-T.lotLo).toFixed(1)} ft fall across the lot, about ${(Math.hypot(T.gx,T.gy)*100).toFixed(1)}% slope`:'';
- const md=`---\ntags: [arlo]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# ARLO test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- Zoning entered: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
+ const md=`---\ntags: [arlo]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# ARLO test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- Zoning entered: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}${s.prog==='sf'&&s.plan&&s.plan.gen?`- Rooms: ${s.plan.gen.map((g,i)=>'Floor '+(i+1)+': '+g.map(r=>r.name+' '+Math.round(r.w*r.h)+' sf').join(', ')).join('; ')}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
  const done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',3000)};
  try{navigator.clipboard.writeText(md).then(()=>done('Copied. Paste into a new note in Obsidian.'),()=>done('Copy was blocked by the browser.'))}catch(e){done('Copy was blocked by the browser.')}});
 
@@ -720,6 +770,7 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# ARLO export, units: 
  F2.push('g context_buildings');neighbors().filter(b=>!b.inside).forEach(b=>{const zs=b.p.map(q=>T.z(...q));prism(b.p,Math.min(...zs),zs.reduce((a,x)=>a+x,0)/zs.length+b.h)});
  if(site&&site.rd){F2.push('g roads');site.rd.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]),Math.abs(b[0]),Math.abs(b[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.1));F2.push('f '+q.join(' '))}})}
  if(site&&site.sw&&site.sw.length){F2.push('g sidewalks');site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.5));F2.push('f '+q.join(' '))}})}
+ if(S.prog==='sf'&&S.plan&&S.plan.gen){const hb=last.b.find(q=>!q.g);if(hb){S.plan.gen.forEach((g,fi)=>{F2.push('g plan_floor_'+(fi+1));g.forEach(r=>{const z=pl.zb+fi*10+0.05,q=[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]].map(p=>v(hb.x+p[0],hb.y+p[1],z));F2.push('l '+q.join(' ')+' '+q[0])})})}}
  F2.push('g lot_line');const lp=[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>v(q[0],q[1],T.z(...q)));F2.push('l '+lp.join(' ')+' '+lp[0]);
  return out.concat(V,F2).join('\n')};
 $('obj').addEventListener('click',async()=>{const txt=buildOBJ(),name='arlo-'+(S.prog==='sf'?'single-family':'multifamily')+'.obj',done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',4000)};
@@ -757,7 +808,7 @@ const outline=r=>{const xs=r.map(q=>q[0]),ys=r.map(q=>q[1]),x0=Math.min(...xs),y
 const sugCard=(g,i)=>`<button class="lc" data-i="${i}" type="button">${outline(g.r)}<div><b id="sa-${i}">${esc(g.addr||'Lot '+g.pin)}</b><span>${fmt(g.area)} sf, about ${g.w} × ${g.d} ft</span><span>${g.prog==='sf'?'Room for a '+g.st+'-story house':'About '+g.units+' units'}. ${esc(CLS[g.cls]||'')}</span></div></button>`;
 const drawSug=()=>{const html=SUG.length?`<div class="sl2">${SUG.map(sugCard).join('')}</div>`:'';$('sres').innerHTML=SUG.length?`<p class="gh">Suggested lots</p>${html}`:'';$('sugg').innerHTML=SUG.length?`<p class="gh" style="margin-top:12px">Suggested lots</p>${html}`:'';
  if(map){if(sugLayer){sugLayer.remove();sugLayer=null}if(SUG.length)sugLayer=L.geoJSON({type:'FeatureCollection',features:SUG.map(g=>g.f)},{interactive:false,style:{color:'#ff6a1a',weight:2.5,fillOpacity:.25,fillColor:'#ff6a1a'}}).addTo(map)}};
-const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
+const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);if(g.prog==='sf'){S.plan=null;setTimeout(openPlanner,400)}try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
 $('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and state.');return}SUG=[];drawSug();sm('Finding '+q+'…');
@@ -824,6 +875,94 @@ $('navroad').addEventListener('click',()=>showStart(false));
 
 $('sform').addEventListener('submit',e=>{e.preventDefault();findLots()});
 $('sskip').addEventListener('click',()=>{if(sProg!==S.prog){S=defs(S.city,sProg,Object.assign({},S));sync();rebuild()}showStart(false)});
+/* ---------- single-family planner: bubbles to floor plan ---------- */
+const RT={'Living room':[280,'pub'],'Kitchen':[180,'pub'],'Dining':[140,'pub'],'Family room':[240,'pub'],'Office':[110,'pub'],'Flex room':[150,'pub'],'Entry':[55,'svc'],'Mudroom':[50,'svc'],'Powder room':[35,'svc'],'Primary bedroom':[210,'pri'],'Primary bath':[85,'svc'],'Walk-in closet':[45,'svc'],'Bedroom':[130,'pri'],'Bathroom':[55,'svc'],'Laundry':[45,'svc'],'Pantry':[25,'svc'],'Closet':[20,'svc'],'Stair':[45,'cir'],'Hall':[60,'cir']};
+const ADJ=[['Kitchen','Dining'],['Living room','Dining'],['Entry','Living room'],['Entry','Stair'],['Mudroom','Kitchen'],['Kitchen','Pantry'],['Primary bedroom','Primary bath'],['Primary bedroom','Walk-in closet'],['Stair','Hall'],['Hall','Bathroom'],['Hall','Bedroom'],['Family room','Kitchen']];
+const PROG={1:[[['Entry',.5,.9],['Living room',.3,.75],['Kitchen',.7,.45],['Dining',.35,.45],['Primary bedroom',.3,.15],['Primary bath',.62,.13],['Bedroom',.82,.2],['Bathroom',.82,.45],['Laundry',.85,.72],['Hall',.55,.3]]],
+ 2:[[['Entry',.5,.9],['Living room',.28,.75],['Office',.78,.8],['Stair',.62,.6],['Powder room',.82,.55],['Dining',.3,.4],['Kitchen',.68,.32],['Mudroom',.85,.1],['Pantry',.5,.12]],
+    [['Stair',.62,.6],['Hall',.45,.5],['Primary bedroom',.3,.2],['Primary bath',.62,.15],['Walk-in closet',.85,.16],['Bedroom',.3,.8],['Bedroom',.75,.82],['Bathroom',.82,.5],['Laundry',.2,.5]]],
+ 3:[[['Entry',.5,.9],['Living room',.28,.75],['Office',.78,.8],['Stair',.62,.6],['Powder room',.82,.55],['Dining',.3,.4],['Kitchen',.68,.32],['Mudroom',.85,.1]],
+    [['Stair',.62,.6],['Hall',.45,.5],['Primary bedroom',.3,.2],['Primary bath',.62,.15],['Walk-in closet',.85,.16],['Bedroom',.3,.8],['Bathroom',.82,.5],['Laundry',.2,.5]],
+    [['Stair',.62,.6],['Family room',.35,.7],['Bedroom',.3,.2],['Bedroom',.75,.2],['Bathroom',.8,.5],['Closet',.2,.45]]]};
+let PL=null,pFloor=0,pMode='b',pSel=null,pid=1;
+const house=()=>{const o=calc(S),b=o.b.find(q=>!q.g)||{x:0,y:0,w:30,d:50};return b};
+const suggest=()=>{const b=house(),st=Math.max(1,Math.min(3,S.sfst||2)),tpl=PROG[st],A=b.w*b.d;
+ const floors=tpl.map(f=>{const rs=f.map(([n,x,y])=>({id:pid++,name:n==='Bedroom'?'Bedroom':n,type:n,sf:RT[n][0],x:x*b.w,y:y*b.d}));const sum=rs.reduce((a,r)=>a+r.sf,0),k=Math.min(1,A*0.9/sum);rs.forEach(r=>r.sf=Math.round(r.sf*k/5)*5);return rs});
+ let bn=2;floors.forEach(f=>f.forEach(r=>{if(r.type==='Bedroom')r.name='Bedroom '+(bn++)}));return {w:b.w,d:b.d,floors,gen:null}};
+const ensurePlan=()=>{const b=house();if(!S.plan||!S.plan.floors||!S.plan.floors.length)S.plan=suggest();PL=S.plan;
+ if(Math.abs(PL.w-b.w)>0.5||Math.abs(PL.d-b.d)>0.5){const kx=b.w/PL.w,ky=b.d/PL.d;PL.floors.forEach(f=>f.forEach(r=>{r.x*=kx;r.y*=ky}));PL.w=b.w;PL.d=b.d;PL.gen=null}
+ PL.floors.forEach(f=>f.forEach(r=>{if(r.id>=pid)pid=r.id+1}));pFloor=Math.min(pFloor,PL.floors.length-1)};
+const openPlanner=()=>{if(S.prog!=='sf')return;ensurePlan();$('planner').hidden=false;pSel=null;pMode=PL.gen?'p':'b';pDraw();pSide()};
+const closePlanner=()=>{$('planner').hidden=true;save()};
+$('ptype').innerHTML=Object.keys(RT).map(n=>`<option>${n}</option>`).join('');
+const fl=()=>PL.floors[pFloor];
+const rr=r=>Math.sqrt(r.sf/Math.PI);
+let pv={sc:1,ox:0,oy:0};
+const pDraw=()=>{const sv=$('psvg'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const w=PL.w,d=PL.d,m=46,sc=Math.min((W-2*m)/w,(H-2*m)/d),ox=(W-w*sc)/2,oy=(H-d*sc)/2;pv={sc,ox,oy};
+ const X=x=>ox+x*sc,Y=y=>oy+y*sc;let h='';
+ for(let gx=5;gx<w;gx+=5)h+=`<line class="grd" x1="${X(gx)}" y1="${Y(0)}" x2="${X(gx)}" y2="${Y(d)}"/>`;for(let gy=5;gy<d;gy+=5)h+=`<line class="grd" x1="${X(0)}" y1="${Y(gy)}" x2="${X(w)}" y2="${Y(gy)}"/>`;
+ h=`<rect class="fp" x="${X(0)}" y="${Y(0)}" width="${w*sc}" height="${d*sc}"/>`+h;
+ h+=`<text x="${X(w/2)}" y="${Y(d)+30}" text-anchor="middle">Street (front)</text><text x="${X(w/2)}" y="${Y(0)-16}" text-anchor="middle" class="bt">Rear yard</text><text x="${X(w)+10}" y="${Y(d/2)}" class="bt">${Math.round(d)} ft</text><text x="${X(w/2)}" y="${Y(d)+14}" text-anchor="middle" class="bt">${Math.round(w)} ft</text>`;
+ if(pMode==='p'){const g=PL.gen&&PL.gen[pFloor];if(!g){h+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Press "Generate plan" to turn the bubbles into rooms.</text>`}else{
+   g.forEach(r=>{h+=`<rect class="rm1 k-${RT[r.type]?RT[r.type][1]:'pri'}" x="${X(r.x)}" y="${Y(r.y)}" width="${r.w*sc}" height="${r.h*sc}"/>`;if(r.type==='Stair'){for(let t=1.5;t<r.h;t+=1.5)h+=`<line class="sthatch" x1="${X(r.x)}" y1="${Y(r.y+t)}" x2="${X(r.x+r.w)}" y2="${Y(r.y+t)}"/>`}
+    const big=r.w*sc>70&&r.h*sc>34;h+=`<text x="${X(r.x+r.w/2)}" y="${Y(r.y+r.h/2)-(big?4:0)}" text-anchor="middle">${esc(r.name)}</text>`+(big?`<text class="bt" x="${X(r.x+r.w/2)}" y="${Y(r.y+r.h/2)+11}" text-anchor="middle">${Math.round(r.w)}′ × ${Math.round(r.h)}′, ${fmt(r.w*r.h)} sf</text>`:'')});
+   h+=`<rect class="ext" x="${X(0)}" y="${Y(0)}" width="${w*sc}" height="${d*sc}"/>`;const en=g.find(r=>r.type==='Entry');if(en&&pFloor===0)h+=`<path d="M${X(en.x+en.w/2)} ${Y(d)+2}l-6 10h12z" fill="var(--red)"/>`}
+  $('psvg').innerHTML=h;return}
+ const rs=fl(),byName=t=>rs.filter(r=>r.type===t);
+ ADJ.forEach(([a,b2])=>byName(a).forEach(A=>byName(b2).forEach(B=>{h+=`<line class="adj" x1="${X(A.x)}" y1="${Y(A.y)}" x2="${X(B.x)}" y2="${Y(B.y)}"/>`})));
+ rs.slice().sort((a,b)=>(a.id===pSel)-(b.id===pSel)||b.sf-a.sf).forEach(r=>{const R=rr(r)*sc,cls=RT[r.type]?RT[r.type][1]:'pri',sel=r.id===pSel;
+  h+=`<g class="bub${sel?' sel':''}" data-id="${r.id}"><circle class="c k-${cls}" cx="${X(r.x)}" cy="${Y(r.y)}" r="${R}"/><text x="${X(r.x)}" y="${Y(r.y)-2}" text-anchor="middle">${esc(r.name)}</text><text class="bt" x="${X(r.x)}" y="${Y(r.y)+12}" text-anchor="middle">${fmt(r.sf)} sf</text>${sel?`<circle class="hdl" data-h="${r.id}" cx="${X(r.x)+R*0.7071}" cy="${Y(r.y)+R*0.7071}" r="7"/>`:''}</g>`});
+ $('psvg').innerHTML=h};
+const pSide=()=>{const rs=fl(),A=PL.w*PL.d,sum=rs.reduce((a,r)=>a+r.sf,0),pct=sum/A;
+ $('pfloors').innerHTML=PL.floors.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===pFloor}">Floor ${i+1}</button>`).join('');setSeg('pmode',pMode);
+ $('ptitle').textContent=`Floor ${pFloor+1}`;$('psumk').textContent=`${fmt(sum)} sf of rooms in a ${fmt(A)} sf floor (${Math.round(pct*100)}%)`+(pct>1?'. Over: Generate will deepen the house.':'');
+ $('psumb').style.width=Math.min(100,pct*100)+'%';$('psumb').parentElement.parentElement.classList.toggle('bad',pct>1);
+ $('prooms').innerHTML=rs.map(r=>`<div class="prow${r.id===pSel?' sel':''}" data-id="${r.id}"><input value="${esc(r.name)}" aria-label="Room name" data-n="${r.id}"><button class="ib" data-d="-10" data-id="${r.id}" aria-label="Smaller">−</button><output>${fmt(r.sf)} sf</output><button class="ib" data-d="10" data-id="${r.id}" aria-label="Larger">+</button><button class="ib" data-x="${r.id}" aria-label="Remove">×</button></div>`).join('');
+ $('pfdel').disabled=PL.floors.length<=1;$('pfadd').disabled=PL.floors.length>=3};
+const findR=id=>{for(const f of PL.floors)for(const r of f)if(r.id===+id)return r;return null};
+const setSf=(r,v)=>{r.sf=Math.max(15,Math.min(800,Math.round(v)));PL.gen=null};
+const moveR=(r,x,y)=>{const R=rr(r)*0.5;r.x=Math.max(-R,Math.min(PL.w+R,x));r.y=Math.max(-R,Math.min(PL.d+R,y));if(r.type==='Stair')PL.floors.forEach(f=>f.forEach(q=>{if(q.type==='Stair'&&q!==r){q.x=r.x;q.y=r.y}}));PL.gen=null};
+{const sv=$('psvg'),pts=new Map();let drag=null;
+ const toFt=e=>{const b=sv.getBoundingClientRect();return [(e.clientX-b.left-pv.ox)/pv.sc,(e.clientY-b.top-pv.oy)/pv.sc]};
+ sv.addEventListener('pointerdown',e=>{if(pMode!=='b')return;pts.set(e.pointerId,[e.clientX,e.clientY]);const hd=e.target.closest('[data-h]'),g=e.target.closest('.bub');
+  if(pts.size===2&&pSel){const [a,b]=[...pts.values()];drag={pinch:true,r:findR(pSel),d0:Math.hypot(a[0]-b[0],a[1]-b[1]),sf0:findR(pSel).sf};return}
+  if(hd){drag={resize:true,r:findR(hd.dataset.h)};sv.setPointerCapture(e.pointerId);e.preventDefault();return}
+  if(g){const r=findR(g.dataset.id),[fx,fy]=toFt(e);pSel=r.id;drag={r,dx:r.x-fx,dy:r.y-fy};sv.setPointerCapture(e.pointerId);pDraw();pSide();e.preventDefault()}else{pSel=null;pDraw();pSide()}});
+ sv.addEventListener('pointermove',e=>{if(!drag)return;if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag.pinch){if(pts.size<2)return;const [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);setSf(drag.r,drag.sf0*(dd/drag.d0)**2)}
+  else if(drag.resize){const [fx,fy]=toFt(e);setSf(drag.r,Math.PI*((fx-drag.r.x)**2+(fy-drag.r.y)**2))}
+  else{const [fx,fy]=toFt(e);moveR(drag.r,fx+drag.dx,fy+drag.dy)}pDraw();if(!drag.resize&&!drag.pinch)return;pSide()});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size===0){if(drag){drag=null;pSide();save()}}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+ sv.addEventListener('wheel',e=>{if(pMode!=='b')return;const g=e.target.closest('.bub');if(!g)return;e.preventDefault();const r=findR(g.dataset.id);pSel=r.id;setSf(r,r.sf*(e.deltaY<0?1.06:0.94));pDraw();pSide()},{passive:false});
+ const roP=new ResizeObserver(()=>{if(!$('planner').hidden)pDraw()});roP.observe(sv)}
+document.addEventListener('keydown',e=>{if($('planner').hidden||!pSel||pMode!=='b'||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;const r=findR(pSel);if(!r)return;
+ const st=e.shiftKey?5:1,mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+ if(mv){e.preventDefault();moveR(r,r.x+mv[0],r.y+mv[1])}else if(e.key==='+'||e.key==='='){setSf(r,r.sf+10)}else if(e.key==='-'){setSf(r,r.sf-10)}else if(e.key==='Delete'||e.key==='Backspace'){PL.floors[pFloor]=fl().filter(q=>q!==r);pSel=null;PL.gen=null}else return;pDraw();pSide();save()});
+$('prooms').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.x){PL.floors[pFloor]=fl().filter(q=>q.id!==+b.dataset.x);if(pSel===+b.dataset.x)pSel=null;PL.gen=null}else{const r=findR(b.dataset.id);setSf(r,r.sf+(+b.dataset.d));pSel=r.id}pDraw();pSide();save();return}
+ const row=e.target.closest('.prow');if(row&&e.target.tagName!=='INPUT'){pSel=+row.dataset.id;pDraw();pSide()}});
+$('prooms').addEventListener('input',e=>{const r=findR(e.target.dataset.n);if(r){r.name=e.target.value.slice(0,40);pDraw();save()}});
+$('padd').addEventListener('click',()=>{const t=$('ptype').value,n=t==='Bedroom'?'Bedroom '+(PL.floors.flat().filter(r=>r.type==='Bedroom').length+2):t;const r={id:pid++,name:n,type:t,sf:RT[t][0],x:PL.w/2+(Math.random()-.5)*4,y:PL.d/2+(Math.random()-.5)*4};
+ const st=fl().find(q=>q.type==='Stair');if(t==='Stair'&&st){r.x=st.x;r.y=st.y}fl().push(r);pSel=r.id;PL.gen=null;pMode='b';pDraw();pSide();save()});
+$('pfloors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pFloor=+b.dataset.f;pSel=null;pDraw();pSide()});
+$('pmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pMode=b.dataset.v;pDraw();pSide()});
+$('pfadd').addEventListener('click',()=>{if(PL.floors.length>=3)return;const st=PL.floors[0].find(r=>r.type==='Stair')||{x:PL.w*.62,y:PL.d*.6};PL.floors.forEach(f=>{if(!f.some(r=>r.type==='Stair'))f.push({id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y})});
+ PL.floors.push([{id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y},{id:pid++,name:'Bedroom',type:'Bedroom',sf:130,x:PL.w*.3,y:PL.d*.25},{id:pid++,name:'Bathroom',type:'Bathroom',sf:55,x:PL.w*.8,y:PL.d*.4}]);pFloor=PL.floors.length-1;PL.gen=null;pDraw();pSide();save()});
+$('pfdel').addEventListener('click',()=>{if(PL.floors.length<=1)return;PL.floors.pop();pFloor=Math.min(pFloor,PL.floors.length-1);PL.gen=null;pDraw();pSide();save()});
+$('preset').addEventListener('click',()=>{S.plan=suggest();PL=S.plan;pFloor=0;pSel=null;pMode='b';pDraw();pSide();save()});
+$('pback').addEventListener('click',closePlanner);
+$('openplan').addEventListener('click',openPlanner);
+/* slicing layout: split the floor rectangle by bubble order, alternating along the longer side */
+const sliceFloor=(rooms,rect)=>{if(!rooms.length)return [];if(rooms.length===1)return [Object.assign({},rect,{name:rooms[0].name,type:rooms[0].type})];
+ const horiz=rect.w>=rect.h,sorted=rooms.slice().sort((a,b)=>horiz?a.x-b.x:a.y-b.y),tot=sorted.reduce((a,r)=>a+r.a,0);let best=1,bc=1e9,acc=0;
+ for(let k=1;k<sorted.length;k++){acc+=sorted[k-1].a;const c=Math.abs(acc/tot-0.5);if(c<bc){bc=c;best=k}}const A=sorted.slice(0,best),B=sorted.slice(best),fa=A.reduce((a,r)=>a+r.a,0)/tot;
+ const r1=horiz?{x:rect.x,y:rect.y,w:rect.w*fa,h:rect.h}:{x:rect.x,y:rect.y,w:rect.w,h:rect.h*fa},r2=horiz?{x:rect.x+rect.w*fa,y:rect.y,w:rect.w*(1-fa),h:rect.h}:{x:rect.x,y:rect.y+rect.h*fa,w:rect.w,h:rect.h*(1-fa)};
+ return sliceFloor(A,r1).concat(sliceFloor(B,r2))};
+$('pgen').addEventListener('click',()=>{const b=house(),c0=calc(S),ed=S.D-S.fs-S.rs,maxSum=Math.max(...PL.floors.map(f=>f.reduce((a,r)=>a+r.sf,0))),need=maxSum/0.97,depth=Math.max(20,Math.min(ed,Math.round(need/b.w))),capped=need/b.w>ed+0.5;
+ S.hd=depth;S.sfst=PL.floors.length;sync();rebuild();const nb=house();const kx=nb.w/PL.w,ky=nb.d/PL.d;PL.floors.forEach(f=>f.forEach(r=>{r.x*=kx;r.y*=ky}));PL.w=nb.w;PL.d=nb.d;
+ PL.gen=PL.floors.map(f=>{const tot=f.reduce((a,r)=>a+r.sf,0)||1,k=PL.w*PL.d/tot;return sliceFloor(f.map(r=>Object.assign({},r,{a:r.sf*k})),{x:0,y:0,w:PL.w,h:PL.d})});
+ const o=last,gfa=PL.w*PL.d*PL.floors.length;pMode='p';pDraw();pSide();
+ $('pout').innerHTML=`<p><b>House set to ${Math.round(PL.w)} × ${Math.round(PL.d)} ft, ${PL.floors.length} ${PL.floors.length>1?'stories':'story'}, ${fmt(gfa)} sf.</b> ${capped?'The setbacks stop the house from getting deeper, so rooms were scaled down to fit.':'Rooms grew or shrank a little to fill the floor exactly.'} ${o.warn.length?esc(o.warn[0]):'It meets the zoning entered.'}</p><button class="pill" id="p3d" type="button">See it in 3D</button>`;
+ $('p3d').addEventListener('click',()=>{closePlanner();try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}});save()});
 $('newsearch').addEventListener('click',()=>{$('land').hidden=true;$('build').hidden=false;showStart(true);window.scrollTo(0,0)});
 
 /* ---------- start ---------- */

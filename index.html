@@ -916,7 +916,7 @@ const pDraw=()=>{const sv=$('psvg'),W=sv.clientWidth,H=sv.clientHeight;if(!W)ret
 const pSide=()=>{const rs=fl(),A=PL.w*PL.d,sum=rs.reduce((a,r)=>a+r.sf,0),pct=sum/A;
  $('pfloors').innerHTML=PL.floors.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===pFloor}">Floor ${i+1}</button>`).join('');setSeg('pmode',pMode);
  $('ptitle').textContent=`Floor ${pFloor+1}`;$('psumk').textContent=`${fmt(sum)} sf of rooms in a ${fmt(A)} sf floor (${Math.round(pct*100)}%)`+(pct>1?'. Over: Generate will deepen the house.':'');
- $('psumb').style.width=Math.min(100,pct*100)+'%';$('psumb').parentElement.parentElement.classList.toggle('bad',pct>1);
+ $('psumb').style.width=Math.min(100,pct*100)+'%';if(PL.d<24||PL.w<16)$('psumk').textContent+=` The setbacks leave a house only ${Math.round(PL.w)} × ${Math.round(PL.d)} ft on this lot; go back and loosen the zoning or pick a deeper lot.`;$('psumb').parentElement.parentElement.classList.toggle('bad',pct>1);
  $('prooms').innerHTML=rs.map(r=>`<div class="prow${r.id===pSel?' sel':''}" data-id="${r.id}"><input value="${esc(r.name)}" aria-label="Room name" data-n="${r.id}"><button class="ib" data-d="-10" data-id="${r.id}" aria-label="Smaller">−</button><output>${fmt(r.sf)} sf</output><button class="ib" data-d="10" data-id="${r.id}" aria-label="Larger">+</button><button class="ib" data-x="${r.id}" aria-label="Remove">×</button></div>`).join('');
  $('pfdel').disabled=PL.floors.length<=1;$('pfadd').disabled=PL.floors.length>=3};
 const findR=id=>{for(const f of PL.floors)for(const r of f)if(r.id===+id)return r;return null};

@@ -1,0 +1,59 @@
+---
+type: style
+id: prairie
+order: 6
+name: Prairie
+state: IL
+era: 1900–1920
+region: Oak Park, River Forest, Evanston, Hyde Park, Kankakee
+program: sf
+stories: 2
+width_ft: [32, 44]
+depth_ft: [30, 40]
+lot_width_ft: [50, 100]
+first_floor_raise_ft: 1.5
+floor_to_floor_ft: 10
+roof: hip
+roof_pitch_in_12: 4
+ridge: side
+eave_ft: 3.5
+parapet_ft: 0
+cornice: false
+wall: stucco
+wall_sides: stucco
+front_bays: 4
+window_w_ft: 2.5
+window_h_ft: 4.5
+sill_ft: 3
+door: side
+stoop: false
+porch: none
+porch_depth_ft: 0
+porch_piers: none
+front_bay: none
+dormer: none
+confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values."
+sources: "[[Your House Has a History]], [[A Field Guide to American Houses]]"
+tags: [style, illinois]
+---
+# Prairie
+
+**Era:** 1900–1920 · **Where:** Oak Park, River Forest, Evanston, Hyde Park, Kankakee
+
+The Chicago-born style of Wright and his circle: low, wide and horizontal.
+
+## Signature parts
+- Low-pitched hipped roof with wide overhanging eaves (sourced: Your House Has a History).
+- Horizontal detailing: bands at the sill line, ribbon windows (sourced: same).
+- Entry often tucked to the side rather than on the front.
+
+## Composition rules
+- Windows grouped in horizontal ribbons sharing one sill and head line.
+- A continuous band at the second-floor sill.
+
+## Typical plan
+See [[Open four-square and cross plans]].
+
+## Sources
+- [[Your House Has a History]]
+- [[A Field Guide to American Houses]]

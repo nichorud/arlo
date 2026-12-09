@@ -28,6 +28,25 @@ h3{font-size:19px;margin:0 0 6px}
 .wrap{max-width:1320px;margin:0 auto}
 .top{border-bottom:1px solid var(--line);padding-bottom:18px}
 .brand{margin:0 0 10px;font-size:14px;color:var(--mute)}.brand b{font:700 18px "IBM Plex Sans",sans-serif;letter-spacing:.02em;color:var(--red);margin-right:8px}
+.start{position:fixed;inset:0;z-index:3000;background:var(--bg);overflow-y:auto;padding:clamp(24px,5vw,64px) max(4vw,16px)}
+.start[hidden]{display:none}
+.sw{max-width:980px;margin:0 auto}
+.sh{font-size:clamp(34px,5vw,56px)}
+.sq input{width:100%;font:500 clamp(20px,2.4vw,26px) "IBM Plex Sans",sans-serif;padding:14px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 10px}
+.pc{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:15px "IBM Plex Sans",sans-serif;min-height:44px}
+.pc svg{width:100%;max-width:200px;height:auto;margin-bottom:6px}
+.pc b{font-size:19px}.pc span{color:var(--mute)}
+.pc[aria-pressed=true]{border:2px solid var(--red);padding:15px}
+.i1{fill:var(--ff);stroke:var(--ink);stroke-width:1.2}.i2{fill:var(--rl);stroke:var(--ink);stroke-width:1.2}.i3{fill:var(--fr);stroke:var(--ink);stroke-width:1.2}.i4{fill:var(--bg);stroke:var(--ink);stroke-width:1}.i5{stroke:var(--ink);stroke-width:1.4}
+#sres{margin-top:20px}
+.sl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:14px "IBM Plex Sans",sans-serif}
+.lc:hover{border-color:var(--ink)}
+.lc svg{width:64px;height:64px}.lc svg path{fill:var(--lot);stroke:var(--ink);stroke-width:1.5}
+.lc b{display:block;font-size:15px}.lc span{display:block;color:var(--mute)}
+#sugg .sl2{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.pc svg{max-width:120px}}
 .sub{color:var(--mute);margin:8px 0 0;max-width:75ch}
 .site{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:22px}
 .srch{display:flex;gap:8px;margin-bottom:8px}
@@ -119,9 +138,27 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 </style>
 </head>
 <body>
+<section id="start" class="start" aria-label="Start a search">
+<div class="sw">
+<p class="brand"><b>ARLO</b> Automated Residential Lot Optimizer</p>
+<h1 class="sh">Where do you want to build?</h1>
+<p class="sub">Search a city and state, choose what to build, and ARLO suggests lots that fit.</p>
+<form id="sform" class="sq"><input id="sq" type="search" value="Chicago, IL" aria-label="City and state" autocomplete="off"></form>
+<p class="gh" style="margin-top:22px">What do you want to build?</p>
+<div class="cards" id="pcards">
+<button class="pc" data-v="sf" type="button"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 70V38L50 14l32 24v32z" class="i1"/><path d="M50 14l32 24h18L68 14z" class="i2"/><path d="M82 38h18v32H82z" class="i3"/><rect x="42" y="50" width="14" height="20" class="i4"/><rect x="26" y="42" width="10" height="10" class="i4"/><rect x="64" y="42" width="10" height="10" class="i4"/><path d="M4 70h112" class="i5"/></svg><b>Single family</b><span>One house, with room for a garage at the back</span></button>
+<button class="pc" data-v="mf" type="button"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M22 70V14h52v56z" class="i1"/><path d="M74 14l22-8v56l-22 8z" class="i3"/><path d="M22 14l22-8h52l-22 8z" class="i2"/><g class="i4"><rect x="30" y="22" width="10" height="9"/><rect x="56" y="22" width="10" height="9"/><rect x="30" y="38" width="10" height="9"/><rect x="56" y="38" width="10" height="9"/><rect x="30" y="54" width="10" height="9"/><rect x="43" y="56" width="10" height="14"/><rect x="56" y="54" width="10" height="9"/></g><path d="M4 70h112" class="i5"/></svg><b>Multifamily</b><span>Flats or a small apartment building</span></button>
+</div>
+<label class="chk"><input type="checkbox" id="tear"> Also suggest teardown candidates (small one-story houses)</label>
+<div class="btns"><button class="btn dark" id="sgo" type="button">Find lots</button><button class="btn" id="sskip" type="button">Skip to the tool</button></div>
+<p class="note" id="smsg" aria-live="polite"></p>
+<div id="sres"></div>
+</div>
+</section>
 <section class="band">
 <div class="wrap">
 <div class="top">
+<button class="btn" id="newsearch" style="float:right;margin-left:12px">New search</button>
 <p class="brand"><b>ARLO</b> Automated Residential Lot Optimizer</p>
 <h1 id="hd">ARLO</h1>
 <p class="sub" id="hs">Place a lot anywhere in the US, load its real terrain and surroundings, and test single family or multifamily housing on it.</p>
@@ -132,6 +169,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 <form class="srch" id="srch"><input id="q" type="search" placeholder="Search an address or place" aria-label="Search an address or place"><button class="btn dark" type="submit">Find</button></form>
 <div id="map"><div class="mapmsg" id="mapmsg" hidden></div></div>
 <p class="note" id="pnote" aria-live="polite"></p>
+<div id="sugg"></div>
 <form id="lst" class="lst">
 <p class="gh" style="margin-top:6px">From a listing</p>
 <input id="lurl" type="text" placeholder="Paste a Zillow link or listing address" aria-label="Zillow link or listing address">
@@ -622,6 +660,42 @@ $('save').addEventListener('click',()=>{const o=last;SL.push({name:site?site.add
 $('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!=null){SL.splice(+b.dataset.r,1);saveSL();drawSL();return}
  const c=SL[+b.dataset.o];if(!c)return;reqId++;S=JSON.parse(JSON.stringify(c.S));sync();if(S.mode==='live'&&S.lat!=null){if(map)map.setView([S.lat,S.lon],18);loadLive(true)}else{site=S.mode==='sample'?{kind:'sample'}:null;rebuild()}window.scrollTo({top:0,behavior:'smooth'})});
 if(!SL.length)SL=[];drawSL();
+
+/* ---------- start screen: town search and suggested lots ---------- */
+const CLS={'100':'Vacant land','190':'Vacant land with a minor improvement','241':'Vacant lot beside a house','202':'Small one-story house (teardown candidate)'};
+let SUG=[],sugLayer=null;
+const startEl=$('start'),showStart=v=>{startEl.hidden=!v;if(!v&&map)setTimeout(()=>map.invalidateSize(),50)};
+let sProg=S.prog||'mf';const setP=v=>{sProg=v;for(const b of $('pcards').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v)};setP(sProg);
+$('pcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(b.dataset.v)});
+const sm=t=>{$('smsg').textContent=t};
+const outline=r=>{const xs=r.map(q=>q[0]),ys=r.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),sc=56/Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0,1);return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M${r.map(q=>((q[0]-x0)*sc+4).toFixed(1)+' '+(60-(q[1]-y0)*sc).toFixed(1)).join('L')}Z"/></svg>`};
+const sugCard=(g,i)=>`<button class="lc" data-i="${i}" type="button">${outline(g.r)}<div><b id="sa-${i}">${esc(g.addr||'Lot '+g.pin)}</b><span>${fmt(g.area)} sf, about ${g.w} × ${g.d} ft</span><span>${g.prog==='sf'?'Room for a '+g.st+'-story house':'About '+g.units+' units'}. ${esc(CLS[g.cls]||'')}</span></div></button>`;
+const drawSug=()=>{const html=SUG.length?`<div class="sl2">${SUG.map(sugCard).join('')}</div>`:'';$('sres').innerHTML=SUG.length?`<p class="gh">Suggested lots</p>${html}`:'';$('sugg').innerHTML=SUG.length?`<p class="gh" style="margin-top:12px">Suggested lots</p>${html}`:'';
+ if(map){if(sugLayer){sugLayer.remove();sugLayer=null}if(SUG.length)sugLayer=L.geoJSON({type:'FeatureCollection',features:SUG.map(g=>g.f)},{interactive:false,style:{color:'#e8862a',weight:2.5,fillOpacity:.25,fillColor:'#e8862a'}}).addTo(map)}};
+const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
+$('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
+const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and state.');return}SUG=[];drawSug();sm('Finding '+q+'…');
+ let geo;try{geo=(await getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q)))[0]}catch(e){sm('Could not reach the place search. Open ARLO from nichorud.github.io/arlo to search; Claude\'s preview blocks outside data.');return}
+ if(!geo){sm('No US place matched. Try "City, ST".');return}const la=+geo.lat,lo=+geo.lon,bb=geo.boundingbox.map(Number),src=pSrc(la,lo),nr=nearest(la,lo);
+ S.city=nr.c.id;S=defs(S.city,sProg,Object.assign({},S,{parcel:null}));sync();
+ if(map)map.fitBounds([[bb[0],bb[2]],[bb[1],bb[3]]]);
+ if(!src){sm(`Lot suggestions work in Cook County, IL for now. You can still test any lot in ${geo.display_name.split(',')[0]}: click "Skip to the tool" and click the map.`);return}
+ sm('Searching vacant lots…');const cls=["'100'","'190'","'241'"].concat($('tear').checked?["'202'"]:[]).join(',');
+ let j;try{j=await getJSON(src.url+'?'+encodeURI(`$select=pin10,assessorbldgclass,the_geom&$where=assessorbldgclass in(${cls}) AND within_box(the_geom,${bb[1]},${bb[2]},${bb[0]},${bb[3]})&$limit=1500`),30000)}catch(e){sm('The county lot data did not respond. Try again in a moment.');return}
+ const ideal=sProg==='sf'?[3000,9000]:[6000,20000],out=[];
+ (j.features||[]).forEach(f=>{const r=ringOf(f.geometry);if(!r)return;const cla=r.reduce((a,q)=>a+q[1],0)/r.length,clo=r.reduce((a,q)=>a+q[0],0)/r.length,F=r.map(q=>llToF(q[1],q[0],cla,clo)),area=areaOf(F);if(area<ideal[0]*0.6||area>ideal[1]*2.5)return;
+  const m=mbr(F),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.round(Math.min(a,b)),d=Math.round(Math.max(a,b)),rect=area/(a*b);if(w<24||rect<0.82||d/w>8)return;
+  const mid=Math.sqrt(ideal[0]*ideal[1]),fit=1-Math.min(1,Math.abs(Math.log(area/mid))/1.2);out.push({f,src,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),lat:cla,lon:clo,area,w,d,r:F,score:fit+rect*0.6+(f.properties.assessorbldgclass==='202'?-0.15:0),prog:sProg})});
+ out.sort((a,b)=>b.score-a.score);const keep=[];for(const g of out){if(keep.every(k=>Math.hypot((k.lat-g.lat)*364000,(k.lon-g.lon)*364000*Math.cos(g.lat*R))>400))keep.push(g);if(keep.length>=8)break}
+ const sv=FR;keep.forEach(g=>{FR={};const o=calc(Object.assign({},S,{prog:sProg,W:g.w,D:g.d,parcel:{area:g.area}}));g.units=sProg==='sf'?1:Math.max(1,Math.min(o.units,Math.floor(S.far*g.area*S.eff/S.us)));g.st=S.sfst});FR=sv;
+ SUG=keep;drawSug();sm(keep.length?`${keep.length} lots that suit ${sProg==='sf'?'a single-family house':'multifamily'} in ${geo.display_name.split(',')[0]}, from ${out.length} candidates. Vacant land from the county assessor (2021); check a lot is still for sale before relying on it.`:'No vacant lots matched here. Try another town, include teardown candidates, or switch building type.');
+ for(let i=0;i<keep.length;i++){await new Promise(r=>setTimeout(r,1100));const g=keep[i];if(SUG!==keep)return;try{const a=(await getJSON(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${g.lat}&lon=${g.lon}`)).address||{};g.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.neighbourhood||a.suburb||a.city||a.town||a.village].filter(Boolean).join(', ');
+  document.querySelectorAll('#sa-'+i).forEach(el=>{el.textContent=g.addr||('Lot '+g.pin)})}catch(e){}}};
+$('sgo').addEventListener('click',findLots);
+$('sform').addEventListener('submit',e=>{e.preventDefault();findLots()});
+$('sskip').addEventListener('click',()=>{if(sProg!==S.prog){S=defs(S.city,sProg,Object.assign({},S));sync();rebuild()}showStart(false)});
+$('newsearch').addEventListener('click',()=>{showStart(true);window.scrollTo(0,0)});
 
 /* ---------- start ---------- */
 sync();

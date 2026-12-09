@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Site Test Housing</title>
-<meta name="claude:search" content="An interactive zoning and massing tool for testing housing on a lot anywhere in the US. Click a map to place a lot, load real terrain, neighboring buildings and flood zones, set setbacks, height and FAR, then choose single family or multifamily and see an axonometric massing on the topography with units, floor area, parking and cost. Paste a listing link such as a Zillow URL with asking price and lot size, and save candidate lots to a shortlist. Exports an OBJ model for Rhino. Like CADMapper combined with an architect's site-capacity study, followed by a development roadmap.">
+<title>ARLO</title>
+<meta name="claude:search" content="ARLO, the Automated Residential Lot Optimizer: an interactive zoning and massing tool for testing housing on a lot anywhere in the US. Click a map to place a lot, load real terrain, neighboring buildings and flood zones, set setbacks, height and FAR, then choose single family or multifamily and see an axonometric massing on the topography with units, floor area, parking and cost. Paste a listing link such as a Zillow URL with asking price and lot size, and save candidate lots to a shortlist. Exports an OBJ model for Rhino. Like CADMapper combined with an architect's site-capacity study, followed by a development roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -27,6 +27,7 @@ h3{font-size:19px;margin:0 0 6px}
 .band{padding:clamp(22px,3vw,44px) max(4vw,16px)}
 .wrap{max-width:1320px;margin:0 auto}
 .top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{margin:0 0 10px;font-size:14px;color:var(--mute)}.brand b{font:800 18px Archivo,sans-serif;letter-spacing:.02em;color:var(--red);margin-right:8px}
 .sub{color:var(--mute);margin:8px 0 0;max-width:75ch}
 .site{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:22px}
 .srch{display:flex;gap:8px;margin-bottom:8px}
@@ -121,7 +122,8 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 <section class="band">
 <div class="wrap">
 <div class="top">
-<h1 id="hd">Site test</h1>
+<p class="brand"><b>ARLO</b> Automated Residential Lot Optimizer</p>
+<h1 id="hd">ARLO</h1>
 <p class="sub" id="hs">Place a lot anywhere in the US, load its real terrain and surroundings, and test single family or multifamily housing on it.</p>
 </div>
 
@@ -204,7 +206,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 
 <section class="band rm" id="roadmap">
 <div class="wrap">
-<h2>Roadmap: from this page to a real site-capacity tool</h2>
+<h2>Roadmap: growing ARLO into a real site-capacity tool</h2>
 <p class="lead">Use each tool for the job it does best: Obsidian is where you think, GitHub is where the code lives and gets published, Claude Code builds and changes the code, and Claude in this app does research, writing and quick prototypes like this one.</p>
 <div class="tw">
 <table class="stack">
@@ -220,8 +222,8 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 <div class="route">
 <div class="st now"><p class="when">Now through winter break</p><h3>1. Capture and publish</h3>
 <ul>
-<li><span class="tool">Obsidian:</span> make a vault folder <code>Site Test/</code> with <code>Cities/</code>, <code>Precedents/</code>, <code>Tests/</code> and a <code>Decisions.md</code> log. Paste site tests from the Copy button into <code>Tests/</code>; their front matter works with the Dataview plugin.</li>
-<li><span class="tool">GitHub:</span> create a repo <code>site-test</code>, add this file as <code>index.html</code>, turn on GitHub Pages. Live terrain, buildings and flood data work there.</li>
+<li><span class="tool">Obsidian:</span> make a vault folder <code>ARLO/</code> with <code>Cities/</code>, <code>Precedents/</code>, <code>Tests/</code> and a <code>Decisions.md</code> log. Paste site tests from the Copy button into <code>Tests/</code>; their front matter works with the Dataview plugin.</li>
+<li><span class="tool">GitHub:</span> create a repo <code>arlo</code>, add this file as <code>index.html</code>, turn on GitHub Pages. Live terrain, buildings and flood data work there.</li>
 <li>Write a one-page spec in Obsidian: who it's for, what a good test answers, what's out of scope.</li>
 </ul></div>
 <div class="st"><p class="when">Spring semester</p><h3>2. Real parcels, real codes</h3>
@@ -580,12 +582,12 @@ $('bFlat').addEventListener('click',()=>{reqId++;S.mode='flat';S.off=[0,0];S.par
 $('bReload').addEventListener('click',()=>{if(S.lat==null){msg('Place the lot on the map first.');return}loadLive(true)});
 $('copy').addEventListener('click',()=>{const o=last,s=S,c=o.c;
  const sl=T&&T.ok?`\n- Grade: ${(T.lotHi-T.lotLo).toFixed(1)} ft fall across the lot, about ${(Math.hypot(T.gx,T.gy)*100).toFixed(1)}% slope`:'';
- const md=`---\ntags: [site-test]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# Site test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- Zoning entered: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
+ const md=`---\ntags: [arlo]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# ARLO test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- Zoning entered: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
  const done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',3000)};
  try{navigator.clipboard.writeText(md).then(()=>done('Copied. Paste into a new note in Obsidian.'),()=>done('Copy was blocked by the browser.'))}catch(e){done('Copy was blocked by the browser.')}});
 
 /* ---------- OBJ export (feet, z up, real scale) ---------- */
-const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# Site Test export, units: feet, z up','# Lot origin at rear-left corner; front (street side) at +y'];
+const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# ARLO export, units: feet, z up','# Lot origin at rear-left corner; front (street side) at +y'];
  const v=(x,y,z)=>{V.push(`v ${x.toFixed(2)} ${y.toFixed(2)} ${z.toFixed(2)}`);return V.length};const F2=[];
  const {X0,Y0,cs,nx,ny,G}=T;F2.push('g terrain');const id=[];for(let j=0;j<=ny;j++){id.push([]);for(let i=0;i<=nx;i++)id[j].push(v(X0+i*cs,Y0+j*cs,G[j][i]))}
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)F2.push(`f ${id[j][i]} ${id[j][i+1]} ${id[j+1][i+1]} ${id[j+1][i]}`);
@@ -597,7 +599,7 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# Site Test export, un
  if(site&&site.sw&&site.sw.length){F2.push('g sidewalks');site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.5));F2.push('f '+q.join(' '))}})}
  F2.push('g lot_line');const lp=[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>v(q[0],q[1],T.z(...q)));F2.push('l '+lp.join(' ')+' '+lp[0]);
  return out.concat(V,F2).join('\n')};
-$('obj').addEventListener('click',async()=>{const txt=buildOBJ(),name='site-test-'+(S.prog==='sf'?'single-family':'multifamily')+'.obj',done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',4000)};
+$('obj').addEventListener('click',async()=>{const txt=buildOBJ(),name='arlo-'+(S.prog==='sf'?'single-family':'multifamily')+'.obj',done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',4000)};
  try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(!dl){done('Downloads are not available in this view.');return}await dl.save({filename:name,data:new Blob([txt],{type:'text/plain'})});done('Saved. In Rhino, use Import and choose feet.');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();done('Downloaded. In Rhino, use Import and choose feet.')}catch(e){done('The download was declined or blocked.')}});
 

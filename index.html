@@ -326,8 +326,8 @@ const loadTerrain=async(lat,lon,Rm)=>{const dLa=Rm/111320,dLo=Rm/(111320*Math.co
   return FT*((pix(x0,y0)*(1-fx)+pix(x0+1,y0)*fx)*(1-fy)+(pix(x0,y0+1)*(1-fx)+pix(x0+1,y0+1)*fx)*fy)}};
 const getJSON=(u,ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(t))};
 const retry=async(fn,n=2)=>{let e;for(let i=0;i<n;i++){try{return await fn()}catch(x){e=x}}throw e};
-const OVP=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-const overpass=async q=>{let e;for(const h of OVP){try{const j=await getJSON(h+'?data='+encodeURIComponent(q),25000);if(j&&Array.isArray(j.elements))return j}catch(x){e=x}}throw e||new Error('overpass')};
+const OVP=['https://overpass.openstreetmap.fr/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const overpass=async q=>{let e;for(const h of OVP){try{const j=await getJSON(h+'?data='+encodeURIComponent(q),18000);if(j&&Array.isArray(j.elements))return j}catch(x){e=x}}throw e||new Error('overpass')};
 const nearest=(lat,lon)=>C.reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1]-lon)*Math.cos(lat*R))*69;return d<b.d?{c,d}:b},{c:null,d:1e9});
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+220)/FT;

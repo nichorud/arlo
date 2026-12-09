@@ -46,7 +46,7 @@ h3{font-size:19px;margin:0 0 6px}
 .fig{position:relative;height:clamp(380px,62vh,640px);border:1px solid var(--line);background:var(--bg)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.rdp{fill:var(--road);stroke:none}.swk{fill:light-dark(#f4f2ec,#3a4047);stroke:var(--mute);stroke-width:.5}.pkw{fill:light-dark(#c9dfb3,#24392a);stroke:none}.pl{fill:none;stroke:var(--mute);stroke-width:.6;opacity:.7}.rda{fill:var(--walk);stroke:none}
+.rdp{fill:var(--road);stroke:none}.swk{fill:light-dark(#f4f2ec,#3a4047);stroke:var(--mute);stroke-width:.5}.swr{fill:light-dark(#f4f2ec,#3a4047);stroke:light-dark(#f4f2ec,#3a4047);stroke-width:.8}.swc{fill:light-dark(#ffffff,#4a525b);stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2}.pkw{fill:light-dark(#c9dfb3,#24392a);stroke:none}.pl{fill:none;stroke:var(--mute);stroke-width:.6;opacity:.7}.rda{fill:var(--walk);stroke:none}
 .lotl{fill:none;stroke:var(--ink);stroke-width:1.4}
 .env{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
 .exi{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
@@ -186,7 +186,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 </div>
 <div class="figw">
 <div class="fig"><svg id="svg" role="img" aria-label="Axonometric massing of the lot on its terrain"></svg></div>
-<div class="cap"><span><i style="background:var(--lot)"></i>Lot</span><span><i style="border:1.5px dashed var(--red)"></i>Setback envelope</span><span><i style="background:var(--ff);outline:1px solid var(--ink)"></i>Proposed</span><span><i style="background:var(--nf);outline:1px solid var(--mute)"></i>Neighbors</span><span><i style="background:light-dark(#f4f2ec,#3a4047);outline:1px solid var(--mute)"></i>Sidewalk</span><span><i style="border-top:1.5px solid var(--con);height:0"></i><span id="ctl">Contours</span></span></div>
+<div class="cap"><span><i style="background:var(--lot)"></i>Lot</span><span><i style="border:1.5px dashed var(--red)"></i>Setback envelope</span><span><i style="background:var(--ff);outline:1px solid var(--ink)"></i>Proposed</span><span><i style="background:var(--nf);outline:1px solid var(--mute)"></i>Neighbors</span><span><i style="background:light-dark(#f4f2ec,#3a4047);outline:1px solid var(--mute)"></i>Sidewalk</span><span><i style="background:light-dark(#c9dfb3,#24392a)"></i>Parkway</span><span><i style="border-top:1.5px solid var(--con);height:0"></i><span id="ctl">Contours</span></span></div>
 </div>
 <div class="met">
 <div class="big num" id="mu">0</div>
@@ -339,7 +339,7 @@ const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat
  overpass(`[out:json][timeout:25];(way["building"](around:${Math.round(Rm)},${lat},${lon});way["highway"](around:${Math.round(Rm)},${lat},${lon}););out geom;`).then(j=>{if(id!==reqId)return;
   const toF=g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT];
   site.rd=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.highway&&e.geometry&&e.geometry.length>1).map(e=>{const t=e.tags,hw=t.highway,alley=hw==='service'&&t.service==='alley';if(!(RW[hw]||alley))return null;const wd=parseFloat(t.width),ln=parseFloat(t.lanes);
-   return {p:e.geometry.map(toF),name:t.name||t.ref||'',cls:alley?'alley':hw,alley,w:wd>0?wd*FT:ln>0?ln*11+(hw==='residential'?8:0):alley?16:RW[hw]}}).filter(Boolean);site.rdOk=1;if(S.auto&&!S.parcel)autoAlign();
+   return {p:e.geometry.map(toF),name:t.name||t.ref||'',cls:alley?'alley':hw,alley,w:wd>0?wd*FT:ln>0?ln*11+(hw==='residential'?8:0):alley?16:RW[hw]}}).filter(Boolean);site.sw=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.geometry&&e.geometry.length>1&&(e.tags.highway==='footway'||e.tags.highway==='pedestrian'||(e.tags.highway==='path'&&e.tags.footway))).map(e=>{const t=e.tags,wd=parseFloat(t.width);return {p:e.geometry.map(toF),cross:t.footway==='crossing',w:wd>0?wd*FT:t.footway==='crossing'?10:6}});site.rdOk=1;if(S.auto&&!S.parcel)autoAlign();
   site.bl=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.building).filter(e=>e.geometry&&e.geometry.length>3).map(e=>{const p=e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]);p.pop();const t=e.tags||{},ht=parseFloat(t.height),lv=parseFloat(t['building:levels']);
    const h=ht>0?ht:lv>0?lv*3.2:(['garage','garages','shed','carport'].includes(t.building)?3.2:7);return {p,h:h*FT,est:!(ht>0||lv>0)}});site.blOk=1;rebuild()}).catch(()=>{fail();if(id===reqId){site.blFail=1;rebuild()}});
  retry(()=>getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`)).then(j=>{if(id!==reqId)return;
@@ -473,7 +473,7 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
  const realRd=site&&site.rdOk&&site.rd&&site.rd.length,band=(side,a,b,cls)=>{let q;if(side==='front')q=[[X0,D+a],[X1,D+a],[X1,D+b],[X0,D+b]];else if(side==='right')q=[[W+a,Y0],[W+a,Y1],[W+b,Y1],[W+b,Y0]];else if(side==='left')q=[[-a,Y0],[-a,Y1],[-b,Y1],[-b,Y0]];else q=[[X0,-a],[X1,-a],[X1,-b],[X0,-b]];
   q=q.map(p=>[Math.max(X0,Math.min(X1,p[0])),Math.max(Y0,Math.min(Y1,p[1]))]);return pg(drape(q),cls)};
  const sts=['front','left','right'].filter(k=>k==='front'?(FR.front||!realRd):FR[k]);
- sts.forEach(k=>{const cd=FR[k]?FR[k].d:27,curb=Math.max(8,cd-15);if(!realRd)h+=band(k,curb,curb+30,'rdp');h+=band(k,6,curb,'pkw')});
+ const realSw=site&&site.sw&&site.sw.length;sts.forEach(k=>{const cd=FR[k]?FR[k].d:27,curb=Math.max(8,cd-15);if(!realRd)h+=band(k,curb,curb+30,'rdp');h+=band(k,realSw?0:6,curb,'pkw')});
  if(S.parcel&&FR.rear&&!realRd)h+=band('rear',1,FR.rear.d*2-1,'rda');
  if(S.parcel&&S.parcel.nb)S.parcel.nb.forEach(r=>{const L=r.map(q=>toLocal(...q));if(L.some(q=>q[0]>X0&&q[0]<X1&&q[1]>Y0&&q[1]<Y1))h+=ln(drape(L.map(q=>[Math.max(X0,Math.min(X1,q[0])),Math.max(Y0,Math.min(Y1,q[1]))])),'pl')});
  if(site&&site.rdOk&&site.rd){const qs=[];site.rd.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L)continue;
@@ -481,7 +481,11 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
     if(mx<X0||mx>X1||my<Y0||my>Y1)continue;const quad=[[A[0]+nx,A[1]+ny],[B[0]+nx,B[1]+ny],[B[0]-nx,B[1]-ny],[A[0]-nx,A[1]-ny]];
     qs.push({k:mx+my,s:pg(quad.map(q=>[q[0],q[1],zA(Math.max(X0,Math.min(X1,q[0])),Math.max(Y0,Math.min(Y1,q[1])))+0.12]),r.alley?'rda':'rdp')})}}});
   qs.sort((a,c)=>a.k-c.k).forEach(q=>h+=q.s)}
- sts.forEach(k=>{h+=band(k,0,6,'swk')});
+ if(realSw){const qs=[];site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L)continue;
+   const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw,n=Math.ceil(L/12);for(let t=0;t<n;t++){const A=[a[0]+(b[0]-a[0])*t/n,a[1]+(b[1]-a[1])*t/n],B=[a[0]+(b[0]-a[0])*(t+1)/n,a[1]+(b[1]-a[1])*(t+1)/n],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+    if(mx<X0||mx>X1||my<Y0||my>Y1)continue;qs.push({k:mx+my,s:pg([[A[0]+nx,A[1]+ny],[B[0]+nx,B[1]+ny],[B[0]-nx,B[1]-ny],[A[0]-nx,A[1]-ny]].map(q=>[q[0],q[1],zA(Math.max(X0,Math.min(X1,q[0])),Math.max(Y0,Math.min(Y1,q[1])))+0.2]),r.cross?'swc':'swr')})}}});
+  qs.sort((a,c)=>a.k-c.k).forEach(q=>h+=q.s)}
+ else sts.forEach(k=>{h+=band(k,0,6,'swk')});
  if(o.park){const z=o.park;h+=pg(drape([[1,1],[W-1,1],[W-1,z.zd],[1,z.zd]]),'asph');z.rows.forEach(([a,b])=>{for(let i=0;i<=z.per;i++){const x=2+i*9;h+=ln([[x,a,zA(x,a)+0.2],[x,b,zA(x,b)+0.2]],'stall')}})}
  h+=ln(drape(lotL||[[0,0],[W,0],[W,D],[0,D]]),'lotl');
  const ex2=W-o.xl-o.xr,ey=D-s.fs-s.rs;if(ex2>0&&ey>0)h+=ln(drape([[o.xl,s.rs],[o.xl+ex2,s.rs],[o.xl+ex2,s.rs+ey],[o.xl,s.rs+ey]]),'env');
@@ -515,6 +519,7 @@ const renderSite=()=>{const tg=$('srcTag');
  else $('s-fall').textContent=site&&site.kind==='live'?(site.terrFail?'Terrain unavailable here; drawn flat':'Loading…'):'Flat (no terrain loaded)';
  $('s-lot').textContent=S.parcel?`PIN ${S.parcel.pin}, ${fmt(S.parcel.area)} sf, about ${S.W} × ${S.D} ft. From ${S.parcel.src}.`:site&&site.kind==='live'?`Drawn box, ${S.W} × ${S.D} ft (no lot lines here)`:`${S.W} × ${S.D} ft test lot`;
  $('s-rd').textContent=!site?'Assumed street on the front':S.parcel&&!(site.rdOk&&site.rd.length)?['Street in front (from the gap between lots)',FR.left||FR.right?'corner lot':'',FR.rear?'alley at the rear':'no alley'].filter(Boolean).join(', ')+'.':site.rdOk?(site.rd.length?[FR.front?'Front: '+rdName(FR.front):'No street directly in front; turn the lot or check the street side',FR.left?'Corner: '+rdName(FR.left):FR.right?'Corner: '+rdName(FR.right):'',FR.rear?'Alley at the rear':FR.rearSt?'Street at the rear (through lot)':'No alley'].filter(Boolean).join('. ')+'.':'No mapped streets nearby'):site.blFail?'Unavailable right now; try Reload live data':'Loading…';
+ if(site&&site.rdOk&&site.kind==='live')$('s-rd').textContent+=site.sw&&site.sw.length?' Mapped sidewalks shown.':' No sidewalks mapped here; typical sidewalk drawn.';
  $('s-flood').textContent=site?site.flood:'–';
  const nb=neighbors().filter(b=>!b.inside),ex=neighbors().filter(b=>b.inside);
  if(site&&(site.kind==='sample'||site.blOk)){const hs=nb.map(b=>b.h).sort((a,b)=>a-b),med=hs.length?hs[Math.floor(hs.length/2)]:0,est=nb.filter(b=>b.est).length;
@@ -583,6 +588,7 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# Site Test export, un
   if(b.roof){const H=zb+b.h,xm=b.x+b.w/2,a=v(b.x,b.y,H),c=v(b.x+b.w,b.y,H),d=v(b.x+b.w,b.y+b.d,H),e=v(b.x,b.y+b.d,H),r1=v(xm,b.y,H+b.roof),r2=v(xm,b.y+b.d,H+b.roof);F2.push(`f ${a} ${e} ${r2} ${r1}`,`f ${r1} ${r2} ${d} ${c}`,`f ${a} ${r1} ${c}`,`f ${e} ${d} ${r2}`)}});
  F2.push('g context_buildings');neighbors().filter(b=>!b.inside).forEach(b=>{const zs=b.p.map(q=>T.z(...q));prism(b.p,Math.min(...zs),zs.reduce((a,x)=>a+x,0)/zs.length+b.h)});
  if(site&&site.rd){F2.push('g roads');site.rd.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]),Math.abs(b[0]),Math.abs(b[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.1));F2.push('f '+q.join(' '))}})}
+ if(site&&site.sw&&site.sw.length){F2.push('g sidewalks');site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.5));F2.push('f '+q.join(' '))}})}
  F2.push('g lot_line');const lp=[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>v(q[0],q[1],T.z(...q)));F2.push('l '+lp.join(' ')+' '+lp[0]);
  return out.concat(V,F2).join('\n')};
 $('obj').addEventListener('click',async()=>{const txt=buildOBJ(),name='site-test-'+(S.prog==='sf'?'single-family':'multifamily')+'.obj',done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',4000)};

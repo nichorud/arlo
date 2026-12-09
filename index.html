@@ -545,7 +545,8 @@ const selectParcel=async(f,src)=>{const ring=ringOf(f.geometry);if(!ring)return 
  const by=n=>sides.find(sd=>Math.abs(sd.n[0]-n[0])<1e-6&&Math.abs(sd.n[1]-n[1])<1e-6);const rear=by([-fn[0],-fn[1]]),right=by(rr),left=by([-rr[0],-rr[1]]);
  S.lat=+lat.toFixed(7);S.lon=+lon.toFixed(7);S.off=c;S.br=Math.round(((Math.atan2(fn[0],fn[1])/R)%360+360)%360);S.W=Math.round(fr.len);S.D=Math.round(fr.h*2);
  S.parcel={ring:W0,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),area:areaOf(W0),src:src.name+' parcels ('+src.yr+')',g:{front:fr.g,rear:rear.g,left:left.g,right:right.g},nb:nb.filter(r=>Math.hypot(r[0][0],r[0][1])<450)};
- S.auto=false;reqId++;msg('');sync();loadLive(true);return true};
+ S.auto=false;reqId++;msg('');sync();loadLive(true);afterSite();return true};
+const afterSite=()=>{if(S.prog==='sf'){S.plan=null;setTimeout(()=>{if(typeof openPlanner==='function')openPlanner()},450)}};
 const tryParcel=async(la,lo)=>{const src=pSrc(la,lo);if(!src)return false;try{const j=await pQuery(src,`intersects(the_geom,'POINT(${lo} ${la})')`,5);const f=(j.features||[])[0];if(!f)return false;return await selectParcel(f,src)}catch(e){return false}};
 const parcelFR=()=>{const g=S.parcel.g,cd=x=>x>=58?33:x/2;FR={};FR.front={d:g.front>=28?cd(g.front):20,name:'',cls:'street',w:30};
  if(g.left>=36)FR.left={d:cd(g.left),name:'',cls:'street',w:30};if(g.right>=36)FR.right={d:cd(g.right),name:'',cls:'street',w:30};if(g.rear>=10&&g.rear<36)FR.rear={d:g.rear/2,name:'',alley:true,cls:'alley',w:16};else if(g.rear>=36)FR.rearSt={d:cd(g.rear),name:'',cls:'street',w:30}};
@@ -736,12 +737,12 @@ if(window.L){map=L.map('map',{zoomControl:true}).setView(S.lat!=null?[S.lat,S.lo
    pLayer=L.geoJSON(j,{interactive:false,style:pStyle()}).addTo(map);if(lotPoly)lotPoly.bringToFront();$('pnote').textContent=`Lot lines: ${src.name} (${src.yr}). Click inside a lot to select it.`}).catch(()=>{if(tk===pTok)$('pnote').textContent='Lot lines could not load right now.'})};
  map.on('moveend',loadOverlay);
  map.on('click',async e=>{const la=e.latlng.lat,lo=e.latlng.lng;if(map.getZoom()<17&&pSrc(la,lo)){map.setView(e.latlng,18);return}
-  msg('Finding the lot…');if(await tryParcel(la,lo))return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);if(map.getZoom()<17)map.setView(e.latlng,18);sync();loadLive()});
+  msg('Finding the lot…');if(await tryParcel(la,lo))return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);if(map.getZoom()<17)map.setView(e.latlng,18);sync();loadLive();afterSite()});
  setTimeout(loadOverlay,300)}
 else{$('mapmsg').hidden=false;$('mapmsg').textContent='The map library did not load.'}
 $('srch').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;msg('Searching…');
  getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q)).then(j=>{if(!j[0]){msg('No US match for that search.');return}
-  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive()})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
+  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
 
 /* ---------- controls ---------- */
 allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(['W','D','br'].includes(k))rebuild();else render()}));
@@ -785,7 +786,7 @@ $('lst').addEventListener('submit',e=>{e.preventDefault();const raw=$('lurl').va
  if(sf>0){let D=S.D;if(sf/D<20)D=Math.max(60,Math.round(Math.sqrt(sf*2.5)/5)*5);S.D=Math.min(400,D);S.W=Math.max(20,Math.min(300,Math.round(sf/S.D/5)*5));S.lotsf=sf}
  msg('Finding '+addr+'…');
  getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(addr)).then(j=>{if(!j[0]){msg('Could not find that address. Try typing it as street, city, state.');return}
-  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive()});
+  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()});
   if(sf>0)setTimeout(()=>msg(`Listing placed. Lot drawn as ${S.W} × ${S.D} ft to match ${fmt(sf)} sf; adjust width, depth and street side to match the real lot.`),50)})
  .catch(()=>{sync();rebuild();msg('Could not reach the geocoder. In Claude\'s preview outside data is blocked; the price and lot size are applied, and the address search works from a file or GitHub Pages.')})});
 let SL;try{SL=JSON.parse(localStorage.getItem('siteTestSL')||'[]')}catch(e){SL=[]}
@@ -808,7 +809,7 @@ const outline=r=>{const xs=r.map(q=>q[0]),ys=r.map(q=>q[1]),x0=Math.min(...xs),y
 const sugCard=(g,i)=>`<button class="lc" data-i="${i}" type="button">${outline(g.r)}<div><b id="sa-${i}">${esc(g.addr||'Lot '+g.pin)}</b><span>${fmt(g.area)} sf, about ${g.w} × ${g.d} ft</span><span>${g.prog==='sf'?'Room for a '+g.st+'-story house':'About '+g.units+' units'}. ${esc(CLS[g.cls]||'')}</span></div></button>`;
 const drawSug=()=>{const html=SUG.length?`<div class="sl2">${SUG.map(sugCard).join('')}</div>`:'';$('sres').innerHTML=SUG.length?`<p class="gh">Suggested lots</p>${html}`:'';$('sugg').innerHTML=SUG.length?`<p class="gh" style="margin-top:12px">Suggested lots</p>${html}`:'';
  if(map){if(sugLayer){sugLayer.remove();sugLayer=null}if(SUG.length)sugLayer=L.geoJSON({type:'FeatureCollection',features:SUG.map(g=>g.f)},{interactive:false,style:{color:'#ff6a1a',weight:2.5,fillOpacity:.25,fillColor:'#ff6a1a'}}).addTo(map)}};
-const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);if(g.prog==='sf'){S.plan=null;setTimeout(openPlanner,400)}try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
+const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
 $('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and state.');return}SUG=[];drawSug();sm('Finding '+q+'…');

@@ -316,7 +316,10 @@ const loadTerrain=async(lat,lon,Rm)=>{const dLa=Rm/111320,dLo=Rm/(111320*Math.co
  await Promise.all(jobs);const cl=Math.cos(lat*R);
  return (e,n)=>{const [px,py]=merc(lat+n/FT/111320,lon+e/FT/(111320*cl)),x=px-0.5,y=py-0.5,x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0;
   return FT*((pix(x0,y0)*(1-fx)+pix(x0+1,y0)*fx)*(1-fy)+(pix(x0,y0+1)*(1-fx)+pix(x0+1,y0+1)*fx)*fy)}};
-const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const getJSON=(u,ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(t))};
+const retry=async(fn,n=2)=>{let e;for(let i=0;i<n;i++){try{return await fn()}catch(x){e=x}}throw e};
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const overpass=async q=>{let e;for(const h of OVP){try{const j=await getJSON(h+'?data='+encodeURIComponent(q),25000);if(j&&Array.isArray(j.elements))return j}catch(x){e=x}}throw e||new Error('overpass')};
 const nearest=(lat,lon)=>C.reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1]-lon)*Math.cos(lat*R))*69;return d<b.d?{c,d}:b},{c:null,d:1e9});
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async()=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+150)/FT;
@@ -325,12 +328,12 @@ const loadLive=async()=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.
  msg(`Loading terrain, buildings and flood data… Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nr.d)} mi).`);sync();rebuild();
  const fail=()=>{if(id!==reqId)return;site.fails++;if(site.fails>=3)msg('Live data could not load here. Claude\'s preview blocks outside data; open the HTML file from your computer or GitHub Pages to fetch real terrain, buildings and flood zones.')};
  loadTerrain(lat,lon,Rm).then(f=>{if(id!==reqId)return;site.elevW=f;rebuild()}).catch(()=>{fail();if(id===reqId){site.terrFail=1;rebuild()}});
- getJSON('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(`[out:json][timeout:25];way["building"](around:${Math.round(Rm)},${lat},${lon});out geom tags;`)).then(j=>{if(id!==reqId)return;
-  site.bl=(j.elements||[]).filter(e=>e.geometry&&e.geometry.length>3).map(e=>{const p=e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]);p.pop();const t=e.tags||{},ht=parseFloat(t.height),lv=parseFloat(t['building:levels']);
+ overpass(`[out:json][timeout:25];way["building"](around:${Math.round(Rm)},${lat},${lon});out geom;`).then(j=>{if(id!==reqId)return;
+  site.bl=(j.elements||[]).filter(e=>e.type==='way').filter(e=>e.geometry&&e.geometry.length>3).map(e=>{const p=e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]);p.pop();const t=e.tags||{},ht=parseFloat(t.height),lv=parseFloat(t['building:levels']);
    const h=ht>0?ht:lv>0?lv*3.2:(['garage','garages','shed','carport'].includes(t.building)?3.2:7);return {p,h:h*FT,est:!(ht>0||lv>0)}});site.blOk=1;rebuild()}).catch(()=>{fail();if(id===reqId){site.blFail=1;rebuild()}});
- getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`).then(j=>{if(id!==reqId)return;
+ retry(()=>getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`)).then(j=>{if(id!==reqId)return;
   const a=(j.features||[])[0]?.attributes;if(!a){site.flood='No mapped flood zone at this point';site.sfha=0}else{const z=String(a.FLD_ZONE||''),sub=String(a.ZONE_SUBTY||'');site.sfha=/^(A|V)/.test(z);
-   site.flood='Zone '+z+(site.sfha?', 100-year floodplain':/0\.2/.test(sub)?', 500-year floodplain':', minimal risk')+(a.STATIC_BFE>0&&a.STATIC_BFE<9000?`, BFE ${a.STATIC_BFE} ft`:'')}rebuild()}).catch(()=>{fail();if(id===reqId){site.flood='Unavailable';rebuild()}});
+   site.flood='Zone '+z+(site.sfha?', 100-year floodplain':/0\.2/.test(sub)?', 500-year floodplain':', minimal risk')+(a.STATIC_BFE>0&&a.STATIC_BFE<9000?`, BFE ${a.STATIC_BFE} ft`:'')}rebuild()}).catch(()=>{fail();if(id===reqId){site.flood='Unavailable right now; try Reload live data';rebuild()}});
  getJSON(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${lat}&lon=${lon}`).then(j=>{if(id!==reqId)return;const a=j.address||{};
   site.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.city||a.town||a.village||a.county,a.state].filter(Boolean).join(', ')||site.addr;renderSite()}).catch(()=>{})};
 
@@ -443,7 +446,7 @@ const renderSite=()=>{const tg=$('srcTag');
  const nb=neighbors().filter(b=>!b.inside),ex=neighbors().filter(b=>b.inside);
  if(site&&(site.kind==='sample'||site.blOk)){const hs=nb.map(b=>b.h).sort((a,b)=>a-b),med=hs.length?hs[Math.floor(hs.length/2)]:0,est=nb.filter(b=>b.est).length;
   $('s-nb').textContent=nb.length?`${nb.length} nearby, median ${Math.round(med)} ft, tallest ${Math.round(hs.at(-1))} ft${est?` (${est} heights estimated)`:''}${ex.length?`; ${ex.length} existing on the lot`:''}`:'None mapped nearby'}
- else $('s-nb').textContent=site&&site.kind==='live'?(site.blFail?'Unavailable here':'Loading…'):'–'};
+ else $('s-nb').textContent=site&&site.kind==='live'?(site.blFail?'Unavailable right now (OpenStreetMap building servers busy); try Reload live data':'Loading…'):'–'};
 let last=null;
 const render=()=>{const o=calc(S),s=S,c=o.c,pl=place(o,1);
  if(T&&T.ok){const sl=Math.hypot(T.gx,T.gy)*100;if(sl>15)o.warn.push(`Steep site (${sl.toFixed(0)}% average slope): expect retaining walls or a stepped section.`);

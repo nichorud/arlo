@@ -6,6 +6,7 @@
 <title>ARLO</title>
 <meta name="claude:search" content="ARLO, the Automated Residential Lot Optimizer: an interactive zoning and massing tool for testing housing on a lot anywhere in the US. Click a map to place a lot, load real terrain, neighboring buildings and flood zones, set setbacks, height and FAR, then choose single family or multifamily and see an axonometric massing on the topography with units, floor area, parking and cost. Paste a listing link such as a Zillow URL with asking price and lot size, and save candidate lots to a shortlist. Exports an OBJ model for Rhino. Like CADMapper combined with an architect's site-capacity study, followed by a development roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://photon.komoot.io" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -15,7 +16,7 @@
    COLOUR white paper, graphite ink, site green, warm massing, cool context, one redline red
    TYPE IBM Plex Sans throughout
    LAYOUT site band (map | conditions), then controls | drawing | metrics; 720px drawing on top; phone stacks title, map, drawing, metrics, controls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#15191d,#e6eaee);--mute:light-dark(#5b646c,#9aa5ae);--line:light-dark(#d9dee2,#2a3239);--pan:light-dark(#f5f6f4,#161c21);--red:light-dark(#d7263d,#ff5d6c);--lot:light-dark(#d6e8c4,#1e3324);--ctx:light-dark(#f2f0ea,#1b2127);--walk:light-dark(#e6e4dd,#262b30);--road:light-dark(#c8cbcf,#30363c);--asph:light-dark(#b7bbc0,#3b4249);--ft:light-dark(#fbfaf6,#5d656e);--ff:light-dark(#e6e1d5,#475058);--fr:light-dark(#cdc5b4,#363c43);--fg:light-dark(#8e8a82,#23282d);--rl:light-dark(#b8735b,#8a5544);--rr:light-dark(#975843,#6b4134);--nt:light-dark(#ffffff,#3d454e);--nf:light-dark(#dfe3e8,#30373f);--nr:light-dark(#c3c9d0,#272d34);--con:light-dark(#8a6a4a,#b08d6a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0c);--ink:light-dark(#0b0b0c,#f4f4f4);--mute:light-dark(#6e6e73,#9a9a9f);--line:light-dark(#e8e8ea,#26262a);--pan:light-dark(#f6f6f7,#141416);--red:#ff6a1a;--glow:0 0 0 1px rgba(255,106,26,.55),0 0 22px rgba(255,106,26,.45);--lot:light-dark(#fff0e6,#3a2416);--ctx:light-dark(#f7f7f7,#121214);--walk:light-dark(#ececee,#232326);--road:light-dark(#d9d9dc,#2c2c30);--asph:light-dark(#c6c6c9,#3a3a3e);--ft:light-dark(#ffffff,#55555a);--ff:light-dark(#eeeeef,#3e3e43);--fr:light-dark(#d4d4d7,#2e2e32);--fg:light-dark(#8d8d92,#1d1d20);--rl:light-dark(#9b9ba0,#5c5c61);--rr:light-dark(#7a7a7f,#454549);--nt:light-dark(#ffffff,#3a3a3e);--nf:light-dark(#e4e4e7,#2c2c30);--nr:light-dark(#cbcbcf,#232326);--con:light-dark(#b0b0b5,#5a5a5f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -73,7 +74,7 @@ h3{font-size:19px;margin:0 0 6px}
 .fig{position:relative;height:clamp(380px,62vh,640px);border:1px solid var(--line);background:var(--bg)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font:600 13px "IBM Plex Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.rdp{fill:var(--road);stroke:none}.swk{fill:light-dark(#f4f2ec,#3a4047);stroke:var(--mute);stroke-width:.5}.swr{fill:light-dark(#f4f2ec,#3a4047);stroke:light-dark(#f4f2ec,#3a4047);stroke-width:.8}.zb{fill:#ffffff;stroke:none;opacity:.92}.swc{fill:light-dark(#ffffff,#4a525b);stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2}.pkw{fill:light-dark(#c9dfb3,#24392a);stroke:none}.pl{fill:none;stroke:var(--mute);stroke-width:.6;opacity:.7}.rda{fill:var(--walk);stroke:none}
+.rdp{fill:var(--road);stroke:none}.swk{fill:light-dark(#fbfbfb,#3a3a3e);stroke:var(--mute);stroke-width:.5}.swr{fill:light-dark(#fbfbfb,#3a3a3e);stroke:light-dark(#fbfbfb,#3a3a3e);stroke-width:.8}.zb{fill:#ffffff;stroke:none;opacity:.92}.swc{fill:light-dark(#ffffff,#4a525b);stroke:var(--mute);stroke-width:.5;stroke-dasharray:2 2}.pkw{fill:light-dark(#e3e8df,#1f2420);stroke:none}.pl{fill:none;stroke:var(--mute);stroke-width:.6;opacity:.7}.rda{fill:var(--walk);stroke:none}
 .lotl{fill:none;stroke:var(--ink);stroke-width:1.4}
 .env{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
 .exi{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
@@ -142,25 +143,96 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 @media(max-width:1060px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"fig fig" "ctl met"}}
 @media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}.site{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "met" "ctl"}.route,.two{grid-template-columns:minmax(0,1fr)}.fig{height:380px}#map{height:280px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}}
+
+/* ---- black & white theme with orange glow ---- */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em}
+.btn{border-radius:999px;border:1px solid var(--line);padding:0 18px;font-weight:500;transition:box-shadow .2s,border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.dark,.pill{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn.dark:hover,.pill:hover{box-shadow:var(--glow)}
+.pill{min-height:40px;border-radius:999px;padding:0 18px;font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:none;box-shadow:var(--glow)}
+.srch input,.lst input,.lst select,select{border:1px solid var(--line);border-radius:12px}
+.srch input:focus,.lst input:focus,select:focus{border-color:var(--red)}
+.seg{border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.seg button{border-radius:999px;min-height:38px}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 0 14px rgba(255,106,26,.35)}
+input[type=range]::-webkit-slider-thumb{background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
+.chk input{accent-color:#ff6a1a}
+.bar{border-radius:3px;overflow:hidden}.bar b{background:var(--ink)}
+.bad .bar b{background:var(--red);box-shadow:0 0 10px rgba(255,106,26,.6)}
+.fig{border-radius:16px;overflow:hidden}
+#map{border-radius:16px;overflow:hidden}
+.tag{border-radius:999px;padding:2px 10px}
+.brand b{color:var(--ink)}
+.brand b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px 2px rgba(255,106,26,.7);margin-right:7px;vertical-align:1px}
+.rm{background:var(--pan)}
+.st.now{border-top-color:var(--red)}.st.now::before{border-color:var(--red);background:var(--red);box-shadow:0 0 12px rgba(255,106,26,.7)}
+/* start screen */
+.start{padding:0;background:var(--bg)}
+#dots{position:absolute;left:0;top:0;width:100%;height:min(820px,100svh);pointer-events:none}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);padding:20px 16px;font-size:14px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;opacity:.8}.nav a:hover{opacity:1}
+.logo{font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 3px rgba(255,106,26,.75)}
+.hero{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:clamp(48px,11vh,120px) 16px 30px;text-align:center}
+.sh{font-size:clamp(36px,5.4vw,60px);line-height:1.04;margin:0}
+.sh span{display:block;color:light-dark(#a3a3a8,#6e6e73);font-weight:400}
+.big{font-size:clamp(72px,13vw,150px);line-height:.95;letter-spacing:-.045em}
+.big span{font-size:clamp(17px,2vw,22px);letter-spacing:0;margin-bottom:10px;font-weight:400}
+#land .go{margin-top:30px}
+#build{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#build{animation:none}}
+.hero .sub{margin:16px auto 0;max-width:46ch;font-size:16px}
+.sq input{width:100%;font:400 19px "IBM Plex Sans",sans-serif;padding:15px 22px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);margin-top:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);text-align:left}
+.sq input:focus{outline:none;border-color:var(--red);box-shadow:var(--glow)}
+#sqlist{top:calc(100% + 8px);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.14);text-align:left}
+#sqlist li{border:0;border-radius:12px;padding:10px 14px;font-size:16px}
+#sqlist li[aria-selected=true],#sqlist li:hover{background:var(--pan);box-shadow:inset 3px 0 0 var(--red)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.pc{grid-template-columns:56px minmax(0,1fr);align-items:center;gap:12px;border-radius:16px;padding:12px 14px;border:1px solid var(--line);background:var(--bg)}
+.pc svg{width:56px;max-width:none;margin:0}
+.pc span{display:block;font-size:13px;color:var(--mute)}.pc b{display:block;font-size:16px;color:var(--ink)}
+.pc[aria-pressed=true]{border:1px solid var(--red);padding:12px 14px;box-shadow:var(--glow)}
+.i1{fill:var(--bg)}.i2{fill:var(--ink)}.i3{fill:var(--line)}
+.tear{justify-content:center;font-size:13px;color:var(--mute);min-height:36px}
+.go{margin-top:8px;min-height:46px;padding:0 28px;font-size:15px;position:relative}
+.go::after{content:"";position:absolute;left:18%;right:18%;bottom:-8px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,106,26,.85),rgba(255,106,26,0));filter:blur(6px);z-index:-1}
+#smsg{max-width:60ch;margin:14px auto 0}
+.start .sw{position:relative;z-index:2;max-width:1080px;padding:0 16px 60px}
+.lc{border-radius:14px}.lc:hover{border-color:var(--red);box-shadow:var(--glow)}
+.lc svg path{fill:var(--lot);stroke:var(--red)}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.nav a{display:none}}
 </style>
 </head>
 <body>
 <section id="start" class="start" aria-label="Start a search">
-<div class="sw">
-<p class="brand"><b>ARLO</b> Automated Residential Lot Optimizer</p>
-<h1 class="sh">Where do you want to build?</h1>
-<p class="sub">Search a city and state, choose what to build, and ARLO suggests lots that fit.</p>
-<form id="sform" class="sq"><div class="ac"><input id="sq" type="search" value="Chicago, IL" aria-label="City and state" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sqlist"><ul id="sqlist" role="listbox" hidden></ul></div></form>
-<p class="gh" style="margin-top:22px">What do you want to build?</p>
+<canvas id="dots" aria-hidden="true"></canvas>
+<nav class="nav"><span class="logo"><i></i>ARLO</span><a href="#roadmap" id="navroad">Roadmap</a><a href="https://github.com/nichorud/arlo">GitHub</a><button class="pill" id="sskip" type="button">Open the tool</button></nav>
+<div class="hero">
+<div id="land">
+<h1 class="sh big"><span>Automated Residential Lot Optimizer</span>ARLO</h1>
+<p class="sub">Find a lot anywhere in Cook County, test how much housing fits, and take the massing into Rhino.</p>
+<button class="pill go" id="create" type="button">Create</button>
+</div>
+<div id="build" hidden>
+<h2 class="sh"><span>Where do you want</span>to build?</h2>
+<form id="sform" class="sq"><div class="ac"><input id="sq" type="search" value="Chicago, IL" aria-label="City and state" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sqlist" spellcheck="false"><ul id="sqlist" role="listbox" hidden></ul></div></form>
 <div class="cards" id="pcards">
-<button class="pc" data-v="sf" type="button"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 70V38L50 14l32 24v32z" class="i1"/><path d="M50 14l32 24h18L68 14z" class="i2"/><path d="M82 38h18v32H82z" class="i3"/><rect x="42" y="50" width="14" height="20" class="i4"/><rect x="26" y="42" width="10" height="10" class="i4"/><rect x="64" y="42" width="10" height="10" class="i4"/><path d="M4 70h112" class="i5"/></svg><b>Single family</b><span>One house, with room for a garage at the back</span></button>
-<button class="pc" data-v="mf" type="button"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M22 70V14h52v56z" class="i1"/><path d="M74 14l22-8v56l-22 8z" class="i3"/><path d="M22 14l22-8h52l-22 8z" class="i2"/><g class="i4"><rect x="30" y="22" width="10" height="9"/><rect x="56" y="22" width="10" height="9"/><rect x="30" y="38" width="10" height="9"/><rect x="56" y="38" width="10" height="9"/><rect x="30" y="54" width="10" height="9"/><rect x="43" y="56" width="10" height="14"/><rect x="56" y="54" width="10" height="9"/></g><path d="M4 70h112" class="i5"/></svg><b>Multifamily</b><span>Flats or a small apartment building</span></button>
+<button class="pc" data-v="sf" type="button"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 40V20L28 6l20 14v20z" class="i1"/><path d="M28 6l20 14h8L36 6z" class="i2"/><path d="M48 20h8v20h-8z" class="i3"/><rect x="23" y="27" width="9" height="13" class="i4"/><path d="M2 40h60" class="i5"/></svg><span><b>Single family</b>One house and a garage</span></button>
+<button class="pc" data-v="mf" type="button"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M12 40V9h28v31z" class="i1"/><path d="M40 9l12-5v31l-12 5z" class="i3"/><path d="M12 9l12-5h28l-12 5z" class="i2"/><g class="i4"><rect x="16" y="14" width="6" height="5"/><rect x="30" y="14" width="6" height="5"/><rect x="16" y="23" width="6" height="5"/><rect x="30" y="23" width="6" height="5"/><rect x="23" y="31" width="6" height="9"/></g><path d="M2 40h60" class="i5"/></svg><span><b>Multifamily</b>Flats or a small apartment building</span></button>
 </div>
-<label class="chk"><input type="checkbox" id="tear"> Also suggest teardown candidates (small one-story houses)</label>
-<div class="btns"><button class="btn dark" id="sgo" type="button">Find lots</button><button class="btn" id="sskip" type="button">Skip to the tool</button></div>
+<label class="chk tear"><input type="checkbox" id="tear"> Also suggest teardown candidates</label>
+<button class="pill go" id="sgo" type="button">Find lots</button>
 <p class="note" id="smsg" aria-live="polite"></p>
-<div id="sres"></div>
 </div>
+</div>
+<div class="sw"><div id="sres"></div></div>
 </section>
 <section class="band">
 <div class="wrap">
@@ -233,7 +305,7 @@ code{font-size:14px;background:var(--line);padding:1px 5px;overflow-wrap:anywher
 </div>
 <div class="figw">
 <div class="fig"><svg id="svg" role="img" aria-label="Axonometric massing of the lot on its terrain"></svg></div>
-<div class="cap"><span><i style="background:var(--lot)"></i>Lot</span><span><i style="border:1.5px dashed var(--red)"></i>Setback envelope</span><span><i style="background:var(--ff);outline:1px solid var(--ink)"></i>Proposed</span><span><i style="background:var(--nf);outline:1px solid var(--mute)"></i>Neighbors</span><span><i style="background:light-dark(#f4f2ec,#3a4047);outline:1px solid var(--mute)"></i>Sidewalk</span><span><i style="background:light-dark(#c9dfb3,#24392a)"></i>Parkway</span><span><i style="border-top:1.5px solid var(--con);height:0"></i><span id="ctl">Contours</span></span></div>
+<div class="cap"><span><i style="background:var(--lot)"></i>Lot</span><span><i style="border:1.5px dashed var(--red)"></i>Setback envelope</span><span><i style="background:var(--ff);outline:1px solid var(--ink)"></i>Proposed</span><span><i style="background:var(--nf);outline:1px solid var(--mute)"></i>Neighbors</span><span><i style="background:light-dark(#fbfbfb,#3a3a3e);outline:1px solid var(--mute)"></i>Sidewalk</span><span><i style="background:light-dark(#e3e8df,#1f2420)"></i>Parkway</span><span><i style="border-top:1.5px solid var(--con);height:0"></i><span id="ctl">Contours</span></span></div>
 </div>
 <div class="met">
 <div class="big num" id="mu">0</div>
@@ -603,7 +675,7 @@ const ro=new ResizeObserver(()=>last&&draw(last));ro.observe(svg);
 /* ---------- map ---------- */
 let map=null,lotPoly=null,satOn=true;const pStyle=()=>({color:satOn?'#ffffff':'#1a1a1a',weight:1,opacity:satOn?.85:.7,fillOpacity:0});
 const mapLot=()=>{if(!map||S.lat==null)return;const cl=Math.cos(S.lat*R),ll=(S.parcel?S.parcel.ring:[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>toWorld(...q))).map(q=>{const [e,n]=q;return [S.lat+n/FT/111320,S.lon+e/FT/(111320*cl)]});
- if(lotPoly)lotPoly.setLatLngs(ll);else lotPoly=L.polygon(ll,{color:'#d7263d',weight:2,fillOpacity:0.15}).addTo(map)};
+ if(lotPoly)lotPoly.setLatLngs(ll);else lotPoly=L.polygon(ll,{color:'#ff6a1a',weight:2.5,fillOpacity:0.18}).addTo(map)};
 if(window.L){map=L.map('map',{zoomControl:true}).setView(S.lat!=null?[S.lat,S.lon]:[39.5,-96],S.lat!=null?18:4);
  const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),lbl=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,opacity:.85}),osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap contributors'}),satG=L.layerGroup([sat,lbl]).addTo(map),tl=sat;
  L.control.layers({'Satellite':satG,'Street map':osm},null,{position:'topright'}).addTo(map);map.on('baselayerchange',e=>{satOn=e.name==='Satellite';if(pLayer)pLayer.setStyle(pStyle())});let te=0;
@@ -677,14 +749,14 @@ if(!SL.length)SL=[];drawSL();
 /* ---------- start screen: town search and suggested lots ---------- */
 const CLS={'100':'Vacant land','190':'Vacant land with a minor improvement','241':'Vacant lot beside a house','202':'Small one-story house (teardown candidate)'};
 let SUG=[],sugLayer=null;
-const startEl=$('start'),showStart=v=>{startEl.hidden=!v;if(!v&&map)setTimeout(()=>map.invalidateSize(),50)};
+const startEl=$('start'),showStart=v=>{startEl.hidden=!v;if(v&&window.__paintDots)setTimeout(window.__paintDots,30);if(!v&&map)setTimeout(()=>map.invalidateSize(),50)};
 let sProg=S.prog||'mf';const setP=v=>{sProg=v;for(const b of $('pcards').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v)};setP(sProg);
 $('pcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(b.dataset.v)});
 const sm=t=>{$('smsg').textContent=t};
 const outline=r=>{const xs=r.map(q=>q[0]),ys=r.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),sc=56/Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0,1);return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M${r.map(q=>((q[0]-x0)*sc+4).toFixed(1)+' '+(60-(q[1]-y0)*sc).toFixed(1)).join('L')}Z"/></svg>`};
 const sugCard=(g,i)=>`<button class="lc" data-i="${i}" type="button">${outline(g.r)}<div><b id="sa-${i}">${esc(g.addr||'Lot '+g.pin)}</b><span>${fmt(g.area)} sf, about ${g.w} × ${g.d} ft</span><span>${g.prog==='sf'?'Room for a '+g.st+'-story house':'About '+g.units+' units'}. ${esc(CLS[g.cls]||'')}</span></div></button>`;
 const drawSug=()=>{const html=SUG.length?`<div class="sl2">${SUG.map(sugCard).join('')}</div>`:'';$('sres').innerHTML=SUG.length?`<p class="gh">Suggested lots</p>${html}`:'';$('sugg').innerHTML=SUG.length?`<p class="gh" style="margin-top:12px">Suggested lots</p>${html}`:'';
- if(map){if(sugLayer){sugLayer.remove();sugLayer=null}if(SUG.length)sugLayer=L.geoJSON({type:'FeatureCollection',features:SUG.map(g=>g.f)},{interactive:false,style:{color:'#e8862a',weight:2.5,fillOpacity:.25,fillColor:'#e8862a'}}).addTo(map)}};
+ if(map){if(sugLayer){sugLayer.remove();sugLayer=null}if(SUG.length)sugLayer=L.geoJSON({type:'FeatureCollection',features:SUG.map(g=>g.f)},{interactive:false,style:{color:'#ff6a1a',weight:2.5,fillOpacity:.25,fillColor:'#ff6a1a'}}).addTo(map)}};
 const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
 $('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
@@ -716,23 +788,43 @@ const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and
   document.querySelectorAll('#sa-'+i).forEach(el=>{el.textContent=g.addr||('Lot '+g.pin)})}catch(e){}}};
 /* town autocomplete (Photon, built for search-as-you-type) */
 const STA={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+const CHI='Albany Park,Archer Heights,Armour Square,Ashburn,Auburn Gresham,Austin,Avalon Park,Avondale,Belmont Cragin,Beverly,Bridgeport,Brighton Park,Burnside,Calumet Heights,Chatham,Chicago Lawn,Clearing,Douglas,Dunning,East Garfield Park,East Side,Edgewater,Edison Park,Englewood,Forest Glen,Fuller Park,Gage Park,Garfield Ridge,Grand Boulevard,Greater Grand Crossing,Hegewisch,Hermosa,Humboldt Park,Hyde Park,Irving Park,Jefferson Park,Kenwood,Lake View,Lincoln Park,Lincoln Square,Logan Square,Lower West Side,McKinley Park,Montclare,Morgan Park,Mount Greenwood,Near North Side,Near South Side,Near West Side,New City,North Center,North Lawndale,North Park,Norwood Park,Oakland,O’Hare,Portage Park,Pullman,Riverdale,Rogers Park,Roseland,South Chicago,South Deering,South Lawndale,South Shore,The Loop,Uptown,Washington Heights,Washington Park,West Elsdon,West Englewood,West Garfield Park,West Lawn,West Pullman,West Ridge,West Town,Woodlawn,Wicker Park,Bucktown,Pilsen,Little Village,Ukrainian Village,West Loop,River North,Gold Coast,Old Town,Andersonville,Ravenswood,Bronzeville,Chinatown,Wrigleyville,Lakeview East,Streeterville,South Loop,Printers Row'.split(',');
+const COOK='Arlington Heights,Barrington,Bedford Park,Bellwood,Berwyn,Blue Island,Bridgeview,Broadview,Brookfield,Burbank,Calumet City,Chicago Heights,Chicago Ridge,Cicero,Country Club Hills,Countryside,Des Plaines,Dolton,Elk Grove Village,Elmwood Park,Evanston,Evergreen Park,Forest Park,Franklin Park,Glencoe,Glenview,Harvey,Harwood Heights,Hazel Crest,Hickory Hills,Hillside,Hoffman Estates,Homewood,Justice,Kenilworth,La Grange,La Grange Park,Lansing,Lemont,Lincolnwood,Lyons,Markham,Matteson,Maywood,Melrose Park,Midlothian,Morton Grove,Mount Prospect,Niles,Norridge,Northbrook,Northfield,Oak Forest,Oak Lawn,Oak Park,Orland Park,Palatine,Palos Heights,Palos Hills,Palos Park,Park Forest,Park Ridge,Prospect Heights,River Forest,River Grove,Riverdale,Riverside,Robbins,Rolling Meadows,Rosemont,Schaumburg,Schiller Park,Skokie,South Holland,Stickney,Streamwood,Summit,Tinley Park,Westchester,Western Springs,Wheeling,Wilmette,Winnetka,Worth'.split(',');
+const USC='New York,NY;Los Angeles,CA;Houston,TX;Phoenix,AZ;Philadelphia,PA;San Antonio,TX;San Diego,CA;Dallas,TX;Austin,TX;Jacksonville,FL;San Jose,CA;Fort Worth,TX;Columbus,OH;Charlotte,NC;Indianapolis,IN;San Francisco,CA;Seattle,WA;Denver,CO;Nashville,TN;Washington,DC;Oklahoma City,OK;El Paso,TX;Boston,MA;Portland,OR;Las Vegas,NV;Detroit,MI;Memphis,TN;Louisville,KY;Baltimore,MD;Milwaukee,WI;Albuquerque,NM;Tucson,AZ;Fresno,CA;Sacramento,CA;Kansas City,MO;Kansas City,KS;Mesa,AZ;Atlanta,GA;Omaha,NE;Colorado Springs,CO;Raleigh,NC;Miami,FL;Minneapolis,MN;Tulsa,OK;Cleveland,OH;Wichita,KS;New Orleans,LA;Tampa,FL;Pittsburgh,PA;Cincinnati,OH;St. Louis,MO;Saint Paul,MN;Madison,WI;Des Moines,IA;Salt Lake City,UT;Richmond,VA;Boise,ID;Spokane,WA;Overland Park,KS;Lawrence,KS;Champaign,IL;Urbana,IL;Springfield,IL;Peoria,IL;Rockford,IL;Naperville,IL;Aurora,IL;Joliet,IL;Elgin,IL;Waukegan,IL;Wheaton,IL;Downers Grove,IL;Bloomington,IL;Ann Arbor,MI;Grand Rapids,MI;Buffalo,NY;Rochester,NY;Providence,RI;Hartford,CT;New Haven,CT;Charleston,SC;Savannah,GA;Orlando,FL;Birmingham,AL;Little Rock,AR;Lexington,KY;Knoxville,TN;Chattanooga,TN;Durham,NC;Asheville,NC'.split(';');
+const LOCAL=[{name:'Chicago',rest:', IL',kind:'Town'}].concat(CHI.map(n=>({name:n,rest:', Chicago, IL',kind:'Neighborhood'})),COOK.map(n=>({name:n,rest:', IL',kind:'Town'})),USC.map(x=>{const [n,st]=x.split(',');return {name:n,rest:', '+st,kind:'Town'}})).map(o=>Object.assign(o,{label:o.name+o.rest,key:(o.name+o.rest).toLowerCase()}));
+const localMatch=v=>{const q=v.toLowerCase().replace(/\s+/g,' ').trim();if(!q)return [];const sc=o=>o.key.startsWith(q)?0:o.key.split(/[ ,]+/).some(w=>w.startsWith(q))?1:o.key.includes(q)?2:9;return LOCAL.map(o=>[sc(o),o]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(a[1].kind==='Town'?0:1)-(b[1].kind==='Town'?0:1)||a[1].name.length-b[1].name.length).slice(0,7).map(x=>Object.assign({},x[1],{geo:null}))};
+const acCache=new Map();let acCtl=null;
 let acItems=[],acSel=-1,acTimer=0,acTok=0,acPick=null;const sqI=$('sq'),acBox=$('sqlist');
 const acClose=()=>{acBox.hidden=true;acSel=-1;sqI.setAttribute('aria-expanded','false');sqI.removeAttribute('aria-activedescendant')};
 const acDraw=()=>{acBox.innerHTML=acItems.map((it,i)=>`<li role="option" id="ac-${i}" data-i="${i}" aria-selected="${i===acSel}"><small>${esc(it.kind)}</small><b>${esc(it.name)}</b><span>${esc(it.rest)}</span></li>`).join('');acBox.hidden=!acItems.length;sqI.setAttribute('aria-expanded',String(!!acItems.length));if(acSel>=0){sqI.setAttribute('aria-activedescendant','ac-'+acSel);const el=$('ac-'+acSel);if(el)el.scrollIntoView({block:'nearest'})}};
-const acFetch=async v=>{const tk=++acTok;let j;try{j=await getJSON('https://photon.komoot.io/api/?limit=10&lang=en&layer=city&layer=district&layer=locality&q='+encodeURIComponent(v),8000)}catch(e){return}if(tk!==acTok)return;
+const acFetch=async v=>{const tk=++acTok,key=v.toLowerCase();let j=acCache.get(key);if(!j){if(acCtl)acCtl.abort();acCtl=new AbortController();try{j=await fetch('https://photon.komoot.io/api/?limit=10&lang=en&layer=city&layer=district&layer=locality&lat=41.88&lon=-87.63&location_bias_scale=0.2&q='+encodeURIComponent(v),{signal:acCtl.signal}).then(r=>r.json());acCache.set(key,j)}catch(e){return}}if(tk!==acTok)return;const loc=localMatch(v);
  const seen=new Set();acItems=(j.features||[]).filter(f=>f.properties.countrycode==='US').map(f=>{const p=f.properties,ab=STA[p.state]||p.state||'',ex=p.extent,[lo,la]=f.geometry.coordinates,city=p.type==='city'?p.name:(p.city||''),pad=p.type==='city'?0.05:0.015;
   const rest=(p.type!=='city'&&p.city?', '+p.city:'')+(ab?', '+ab:''),label=p.name+rest;
-  return {name:p.name,rest,label,kind:p.type==='city'?'Town':'Neighborhood',geo:{lat:la,lon:lo,display_name:label,address:{city},boundingbox:ex?[ex[3],ex[1],ex[0],ex[2]]:[la-pad,la+pad,lo-pad*1.35,lo+pad*1.35]}}}).filter(it=>{if(seen.has(it.label))return false;seen.add(it.label);return true}).slice(0,7);acSel=-1;acDraw()};
-const acChoose=i=>{const it=acItems[i];if(!it)return;acPick=it.geo;sqI.value=it.label;acClose()};
-sqI.addEventListener('input',()=>{acPick=null;clearTimeout(acTimer);const v=sqI.value.trim();if(v.length<2){acItems=[];acClose();return}acTimer=setTimeout(()=>acFetch(v),200)});
+  return {name:p.name,rest,label,kind:p.type==='city'?'Town':'Neighborhood',geo:{lat:la,lon:lo,display_name:label,address:{city},boundingbox:ex?[ex[3],ex[1],ex[0],ex[2]]:[la-pad,la+pad,lo-pad*1.35,lo+pad*1.35]}}}).filter(it=>{if(seen.has(it.label))return false;seen.add(it.label);return true});const remote=acItems;acItems=remote.concat(loc.filter(l=>!seen.has(l.label))).slice(0,7);if(loc.length&&remote.length){const top=loc.filter(l=>!remote.some(r=>r.label===l.label));acItems=remote.slice(0,5).concat(top).slice(0,7)}acDraw()};
+const acChoose=i=>{const it=acItems[i];if(!it)return;acPick=it.geo?Object.assign(it.geo,{display_name:it.label}):null;sqI.value=it.label;acClose()};
+sqI.addEventListener('input',()=>{acPick=null;clearTimeout(acTimer);const v=sqI.value.trim();if(!v){acItems=[];acClose();return}acItems=localMatch(v);acSel=-1;acDraw();if(v.length>=2)acTimer=setTimeout(()=>acFetch(v),110)});
+let warmed=false;const warm=()=>{if(warmed)return;warmed=true;fetch('https://photon.komoot.io/api/?limit=1&q=chicago').catch(()=>{})};sqI.addEventListener('focus',warm);
 sqI.addEventListener('keydown',e=>{if(acBox.hidden||!acItems.length)return;if(e.key==='ArrowDown'){e.preventDefault();acSel=(acSel+1)%acItems.length;acDraw()}else if(e.key==='ArrowUp'){e.preventDefault();acSel=(acSel-1+acItems.length)%acItems.length;acDraw()}else if(e.key==='Enter'&&acSel>=0){e.preventDefault();acChoose(acSel)}else if(e.key==='Escape'){acClose()}});
 acBox.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();acChoose(+li.dataset.i)}});
 sqI.addEventListener('blur',()=>setTimeout(acClose,150));
 sqI.addEventListener('focus',()=>{if(acItems.length&&!acPick)acDraw()});
 $('sgo').addEventListener('click',findLots);
+$('create').addEventListener('click',()=>{warm();$('land').hidden=true;$('build').hidden=false;setTimeout(()=>{sqI.focus();sqI.select()},50)});
+$('navroad').addEventListener('click',()=>showStart(false));
+{const cv=$('dots'),US=[[-124.7,48.4],[-123,48.2],[-122.8,49],[-95.2,49],[-94.8,49.4],[-89.6,48],[-84.8,46.8],[-82.4,45.3],[-82.5,42.6],[-79,43.3],[-76.5,44.2],[-74.8,45],[-71.5,45],[-69.2,47.4],[-67.8,47.1],[-67,44.8],[-70.6,43],[-70.6,41.7],[-73.9,40.6],[-74.1,39.5],[-75.5,38.4],[-76.2,36.9],[-75.5,35.2],[-77.9,33.8],[-80.9,32.1],[-81.4,30.5],[-80,26.8],[-80.4,25.2],[-81.8,25.9],[-82.7,27.8],[-82.9,29.2],[-84.3,30],[-86.5,30.4],[-89.6,30.2],[-89.4,29],[-91.5,29.3],[-93.8,29.7],[-95.2,28.9],[-97.2,27.7],[-97.4,25.9],[-99.5,27.5],[-101.4,29.8],[-103.2,29],[-104.5,29.7],[-106.5,31.8],[-108.2,31.3],[-111,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-121.9,36.6],[-122.5,37.8],[-123.8,39.8],[-124.2,41.9],[-124.1,43.7],[-124,46.2]];
+ const LAKES=[[-87.9,42.4],[-87.5,41.65],[-86.8,41.75],[-86.2,42.7],[-86.4,44.6],[-85.2,45.9],[-84.8,46.0],[-87.0,45.6],[-87.8,44.6]];
+ const paint=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||startEl.hidden)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const k=Math.cos(38*R),x0=-125,x1=-66.5,y0=24,y1=49.6,sc=W<700?H*0.6/(y1-y0):Math.min(W*0.98/((x1-x0)*k),H*0.86/(y1-y0)),ox=(W-(x1-x0)*k*sc)/2,oy=W<700?H*0.06:H*0.08,P=(lo,la)=>[ox+(lo-x0)*k*sc,oy+(y1-la)*sc];
+  const ink=getComputedStyle(document.body).color,step=Math.max(7,Math.round(W/150)),cx=W/2,cy=H*0.42;
+  for(let y=oy;y<H;y+=step)for(let x=0;x<W;x+=step){const lo=x0+(x-ox)/(k*sc),la=y1-(y-oy)/sc;if(!pip([lo,la],US)||pip([lo,la],LAKES))continue;
+   const n=0.5+0.5*Math.sin(lo*0.9+Math.cos(la*1.3)*2)*Math.cos(la*0.7-lo*0.21),dx=(x-cx)/Math.max(W*0.3,200),dy=(y-cy)/(H*0.36),fade=Math.min(1,Math.max(0,(Math.hypot(dx,dy)-0.8)*2.2));if(fade<=0.02||n<0.16)continue;
+   const r=step*(0.1+0.22*n);g.globalAlpha=(0.18+0.55*n)*fade;g.fillStyle=ink;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  g.globalAlpha=1;C.forEach(c=>{const [x,y]=P(c.ll[1],c.ll[0]),big=c.id==='chi',rr=big?3.6:1.8;if(Math.hypot((x-cx)/Math.max(W*0.3,200),(y-cy)/(H*0.36))<1.05)return;if(big){const gr=g.createRadialGradient(x,y,0,x,y,22);gr.addColorStop(0,'rgba(255,106,26,.55)');gr.addColorStop(1,'rgba(255,106,26,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,22,0,7);g.fill()}g.globalAlpha=big?1:0.8;g.fillStyle='#ff6a1a';g.beginPath();g.arc(x,y,rr,0,7);g.fill();g.globalAlpha=1})};
+ const roD=new ResizeObserver(paint);roD.observe(cv);window.__paintDots=paint}
+
 $('sform').addEventListener('submit',e=>{e.preventDefault();findLots()});
 $('sskip').addEventListener('click',()=>{if(sProg!==S.prog){S=defs(S.city,sProg,Object.assign({},S));sync();rebuild()}showStart(false)});
-$('newsearch').addEventListener('click',()=>{showStart(true);window.scrollTo(0,0)});
+$('newsearch').addEventListener('click',()=>{$('land').hidden=true;$('build').hidden=false;showStart(true);window.scrollTo(0,0)});
 
 /* ---------- start ---------- */
 sync();

@@ -676,20 +676,23 @@ const pick=async i=>{const g=SUG[+i];if(!g)return;showStart(false);reqId++;S=def
 $('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and state.');return}SUG=[];drawSug();sm('Finding '+q+'…');
- let geo;try{geo=(await getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q)))[0]}catch(e){sm('Could not reach the place search. Open ARLO from nichorud.github.io/arlo to search; Claude\'s preview blocks outside data.');return}
+ let geo;try{geo=(await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q='+encodeURIComponent(q)))[0]}catch(e){sm('Could not reach the place search. Open ARLO from nichorud.github.io/arlo to search; Claude\'s preview blocks outside data.');return}
  if(!geo){sm('No US place matched. Try "City, ST".');return}const la=+geo.lat,lo=+geo.lon,bb=geo.boundingbox.map(Number),src=pSrc(la,lo),nr=nearest(la,lo);
  S.city=nr.c.id;S=defs(S.city,sProg,Object.assign({},S,{parcel:null}));sync();
  if(map)map.fitBounds([[bb[0],bb[2]],[bb[1],bb[3]]]);
  if(!src){sm(`Lot suggestions work in Cook County, IL for now. You can still test any lot in ${geo.display_name.split(',')[0]}: click "Skip to the tool" and click the map.`);return}
  sm('Searching vacant lots…');const cls=["'100'","'190'","'241'"].concat($('tear').checked?["'202'"]:[]).join(',');
- let j;try{j=await getJSON(src.url+'?'+encodeURI(`$select=pin10,assessorbldgclass,the_geom&$where=assessorbldgclass in(${cls}) AND within_box(the_geom,${bb[1]},${bb[2]},${bb[0]},${bb[3]})&$limit=1500`),30000)}catch(e){sm('The county lot data did not respond. Try again in a moment.');return}
+ const ad=geo.address||{},town=ad.city||ad.town||ad.village||ad.hamlet||'',where=`assessorbldgclass in(${cls}) AND within_box(the_geom,${bb[1]},${bb[2]},${bb[0]},${bb[3]})`+(town?` AND upper(municipality)='${town.toUpperCase().replace(/'/g,"''")}'`:''),base=src.url.replace('.geojson','');
+ let j,total=0;try{total=+((await getJSON(base+'.json?'+encodeURI(`$select=count(*) as n&$where=${where}`),20000))[0]||{}).n||0;
+  const qs=total<=1500?[`$limit=1500`]:[0,1,2,3,4].map(k=>`$order=pin10&$offset=${Math.floor(total*k/5)}&$limit=320`);
+  const parts=await Promise.all(qs.map(x=>getJSON(src.url+'?'+encodeURI(`$select=pin10,assessorbldgclass,the_geom&$where=${where}&${x}`),30000)));j={features:parts.flatMap(p=>p.features||[])}}catch(e){sm('The county lot data did not respond. Try again in a moment.');return}
  const ideal=sProg==='sf'?[3000,9000]:[6000,20000],out=[];
  (j.features||[]).forEach(f=>{const r=ringOf(f.geometry);if(!r)return;const cla=r.reduce((a,q)=>a+q[1],0)/r.length,clo=r.reduce((a,q)=>a+q[0],0)/r.length,F=r.map(q=>llToF(q[1],q[0],cla,clo)),area=areaOf(F);if(area<ideal[0]*0.6||area>ideal[1]*2.5)return;
   const m=mbr(F),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.round(Math.min(a,b)),d=Math.round(Math.max(a,b)),rect=area/(a*b);if(w<24||rect<0.82||d/w>8)return;
   const mid=Math.sqrt(ideal[0]*ideal[1]),fit=1-Math.min(1,Math.abs(Math.log(area/mid))/1.2);out.push({f,src,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),lat:cla,lon:clo,area,w,d,r:F,score:fit+rect*0.6+(f.properties.assessorbldgclass==='202'?-0.15:0),prog:sProg})});
  out.sort((a,b)=>b.score-a.score);const keep=[];for(const g of out){if(keep.every(k=>Math.hypot((k.lat-g.lat)*364000,(k.lon-g.lon)*364000*Math.cos(g.lat*R))>400))keep.push(g);if(keep.length>=8)break}
  const sv=FR;keep.forEach(g=>{FR={};const o=calc(Object.assign({},S,{prog:sProg,W:g.w,D:g.d,parcel:{area:g.area}}));g.units=sProg==='sf'?1:Math.max(1,Math.min(o.units,Math.floor(S.far*g.area*S.eff/S.us)));g.st=S.sfst});FR=sv;
- SUG=keep;drawSug();sm(keep.length?`${keep.length} lots that suit ${sProg==='sf'?'a single-family house':'multifamily'} in ${geo.display_name.split(',')[0]}, from ${out.length} candidates. Vacant land from the county assessor (2021); check a lot is still for sale before relying on it.`:'No vacant lots matched here. Try another town, include teardown candidates, or switch building type.');
+ SUG=keep;drawSug();sm(keep.length?`${keep.length} lots that suit ${sProg==='sf'?'a single-family house':'multifamily'} in ${geo.display_name.split(',')[0]}.${total>1500?` ${town||'This area'} has ${fmt(total)} vacant lots, so these are picked from across it; search a neighborhood, like "Logan Square, Chicago, IL", to focus.`:''} Vacant land from the county assessor (2021); check a lot is still for sale before relying on it.`:'No vacant lots matched here. Try another town, include teardown candidates, or switch building type.');
  for(let i=0;i<keep.length;i++){await new Promise(r=>setTimeout(r,1100));const g=keep[i];if(SUG!==keep)return;try{const a=(await getJSON(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${g.lat}&lon=${g.lon}`)).address||{};g.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.neighbourhood||a.suburb||a.city||a.town||a.village].filter(Boolean).join(', ');
   document.querySelectorAll('#sa-'+i).forEach(el=>{el.textContent=g.addr||('Lot '+g.pin)})}catch(e){}}};
 $('sgo').addEventListener('click',findLots);

@@ -21,13 +21,14 @@ parapet_ft: 0
 cornice: false
 wall: brick          # brick | limestone | frame | stucco | panel
 wall_sides: 
+party_walls: false  # true for row houses: no side windows
 front_bays: 3
 window_w_ft: 
 window_h_ft: 
 sill_ft: 2.5
 door: side           # side | offset | center | two
 stoop: true
-porch: none          # none | entry | full
+porch: none          # none | entry | full | side (piazza) | stacked (every floor)
 porch_depth_ft: 0
 porch_piers: none    # none | brick | stone | columns
 front_bay: none      # or {type: angled, width_ft: 12, depth_ft: 3, floors: 1}

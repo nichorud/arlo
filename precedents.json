@@ -1,0 +1,4084 @@
+{
+ "generated": "2026-12-10T00:25:23.463Z",
+ "precedents": [
+  {
+   "id": "cassens-1042",
+   "name": "Cassens 1,042 sf ranch",
+   "kind": "measured",
+   "style": "ranch",
+   "era": 1953,
+   "region": "Midwest suburbs",
+   "stories": 1,
+   "basement": true,
+   "source": "Alwin Cassens Jr., *Ranch Homes for Today* (1953), p. 18",
+   "url": "https://archive.org/details/AlwinCassensJrRanchhomesfortoday0001/page/n18/mode/1up",
+   "note": "Square ranch: living room in the center left, dining and kitchen on the right with a side door, a dinette by the entry, three bedrooms around a tiled bath on the left and front.",
+   "file": "vault/Precedents/Cassens 1042 sf ranch.md",
+   "plan": {
+    "W": 34.7,
+    "D": 34.7,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 10
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 10.5,
+       "w": 8,
+       "h": 5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 12.5,
+       "y": 0,
+       "w": 9,
+       "h": 17
+      },
+      {
+       "t": "Stair",
+       "n": "Basement stair",
+       "x": 18,
+       "y": 8,
+       "w": 3,
+       "h": 7
+      },
+      {
+       "t": "Dining",
+       "n": "Dining",
+       "x": 23.5,
+       "y": 0,
+       "w": 11.2,
+       "h": 9.5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 21.5,
+       "y": 9.5,
+       "w": 13.2,
+       "h": 7.7
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 8,
+       "y": 15,
+       "w": 15,
+       "h": 6
+      },
+      {
+       "t": "Entry",
+       "n": "Entry",
+       "x": 23,
+       "y": 17.5,
+       "w": 3.5,
+       "h": 5.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dinette",
+       "x": 26.5,
+       "y": 17.2,
+       "w": 8.2,
+       "h": 5
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 21,
+       "w": 13,
+       "h": 13.7
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 13,
+       "y": 24.5,
+       "w": 10.5,
+       "h": 10.2
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 24.5
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 13
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "cassens-936",
+   "name": "Cassens 936 sf ranch",
+   "kind": "measured",
+   "style": "ranch",
+   "era": 1953,
+   "region": "Midwest suburbs (Chicago architect)",
+   "stories": 1,
+   "basement": true,
+   "source": "Alwin Cassens Jr., *Ranch Homes for Today* (1953), p. 5",
+   "url": "https://archive.org/details/AlwinCassensJrRanchhomesfortoday0001/page/n5/mode/1up",
+   "note": "Three bedrooms across the rear, living room front left, dining-kitchen front right with a side service door; central hall and basement stair.",
+   "file": "vault/Precedents/Cassens 936 sf ranch.md",
+   "plan": {
+    "W": 36,
+    "D": 26,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12.5,
+       "h": 11.2
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 12.5,
+       "y": 0,
+       "w": 9,
+       "h": 9
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 3",
+       "x": 24,
+       "y": 0,
+       "w": 12,
+       "h": 9
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 16,
+       "y": 9,
+       "w": 8,
+       "h": 4.5
+      },
+      {
+       "t": "Stair",
+       "n": "Basement stair",
+       "x": 17,
+       "y": 13.5,
+       "w": 2.5,
+       "h": 6
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 13.5,
+       "w": 17,
+       "h": 12.5
+      },
+      {
+       "t": "Entry",
+       "n": "Entry",
+       "x": 17,
+       "y": 19.5,
+       "w": 3,
+       "h": 6.5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Dining-kitchen",
+       "x": 20,
+       "y": 12,
+       "w": 16,
+       "h": 14
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 18.5
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 21
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "cassens-garage",
+   "name": "Cassens story-and-a-half with attached garage",
+   "kind": "measured",
+   "style": "cape",
+   "era": 1953,
+   "region": "Midwest suburbs",
+   "stories": 1.5,
+   "basement": true,
+   "source": "Alwin Cassens Jr., *Ranch Homes for Today* (1953), p. 8",
+   "url": "https://archive.org/details/AlwinCassensJrRanchhomesfortoday0001/page/n8/mode/1up",
+   "note": "Two bedrooms downstairs and one up; galley kitchen with a side door and dining nook on the left; living room on the right; a 10 ft garage attached on the right side.",
+   "file": "vault/Precedents/Cassens story-and-a-half with attached garage.md",
+   "plan": {
+    "W": 31,
+    "D": 34,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 11.5,
+       "h": 11
+      },
+      {
+       "t": "Closet",
+       "n": "Closets",
+       "x": 11.5,
+       "y": 0,
+       "w": 4,
+       "h": 6
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 11.5,
+       "y": 6,
+       "w": 4,
+       "h": 5.5
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 2",
+       "x": 15.5,
+       "y": 0,
+       "w": 15.5,
+       "h": 11.5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 11.5,
+       "w": 8,
+       "h": 15.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 8,
+       "y": 11.5,
+       "w": 3,
+       "h": 10
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 11,
+       "y": 11.5,
+       "w": 4.5,
+       "h": 15.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 15.5,
+       "y": 12,
+       "w": 15.5,
+       "h": 11.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining",
+       "x": 0,
+       "y": 27,
+       "w": 8,
+       "h": 7
+      },
+      {
+       "t": "Entry",
+       "n": "Entry",
+       "x": 8,
+       "y": 27,
+       "w": 7,
+       "h": 7
+      }
+     ],
+     [
+      {
+       "t": "Office",
+       "n": "Den",
+       "x": 0,
+       "y": 2,
+       "w": 9.2,
+       "h": 7.7
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 8,
+       "y": 11.5,
+       "w": 3,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 12,
+       "y": 2,
+       "w": 16.5,
+       "h": 9.2
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 11.5
+     },
+     {
+      "kind": "side",
+      "side": "left",
+      "at": 30
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "attached-side",
+    "garage_box": [
+     31,
+     6,
+     10,
+     28
+    ],
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "habs-charleston-single",
+   "name": "Charleston single house, 8 Court House Square",
+   "kind": "measured",
+   "style": "charleston",
+   "era": 1800,
+   "region": "Charleston and the Carolina Lowcountry",
+   "stories": 3,
+   "basement": false,
+   "source": "Historic American Buildings Survey, HABS SC,10-CHAR,240- (sheet 2 of 5)",
+   "url": "https://commons.wikimedia.org/wiki/File:8_Court_House_Square_(House),_Charleston,_Charleston_County,_SC_HABS_SC,10-CHAR,240-_(sheet_2_of_5).png",
+   "note": "One room wide and two rooms deep with a central stair hall entered from the side, the long side facing a piazza. Front room 15 ft 10 in x 17 ft 1 in; rear room 13 ft 8 in x 17 ft 11 in.",
+   "file": "vault/Precedents/Charleston single house 8 Court House Square.md",
+   "plan": {
+    "W": 20,
+    "D": 39.6,
+    "floors": [
+     [
+      {
+       "t": "Dining",
+       "n": "Rear room",
+       "x": 1.5,
+       "y": 0,
+       "w": 17,
+       "h": 13.7
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 1.5,
+       "y": 14,
+       "w": 9,
+       "h": 8
+      },
+      {
+       "t": "Entry",
+       "n": "Side hall",
+       "x": 10.5,
+       "y": 14,
+       "w": 8,
+       "h": 8
+      },
+      {
+       "t": "Living room",
+       "n": "Front room",
+       "x": 1.5,
+       "y": 22.5,
+       "w": 17,
+       "h": 15.8
+      }
+     ],
+     [
+      {
+       "t": "Primary bedroom",
+       "n": "Rear chamber",
+       "x": 2,
+       "y": 0,
+       "w": 15.5,
+       "h": 14.3
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 2,
+       "y": 14.5,
+       "w": 8,
+       "h": 7
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 11.5,
+       "y": 14.5,
+       "w": 6.9,
+       "h": 5.4
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front chamber",
+       "x": 2,
+       "y": 22,
+       "w": 15.7,
+       "h": 17.5
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Rear room",
+       "x": 2,
+       "y": 0,
+       "w": 15.5,
+       "h": 14
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 2,
+       "y": 14.5,
+       "w": 8,
+       "h": 7
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front room",
+       "x": 2,
+       "y": 22,
+       "w": 15.7,
+       "h": 17.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 18
+     },
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 17
+     }
+    ],
+    "porch": "side-right",
+    "porch_box": [
+     20,
+     0,
+     8,
+     39.6
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "nhs-radford-two-flat",
+   "name": "Chicago two-flat (Radford Design No. 4037)",
+   "kind": "measured",
+   "style": "twoflat",
+   "era": 1913,
+   "region": "Chicago",
+   "stories": 2,
+   "basement": true,
+   "source": "Neighborhood Housing Services of Chicago, *Better Basement Units: Common Conversions*, pp. 30-35; Radford, *Stores and Flat Buildings* (1913)",
+   "url": "https://siteations.com/NHSprototypes/commonConversions.html",
+   "note": "One flat per floor over a raised basement. Common front stair hall on the left; parlor and study at the front, dining room with a side bay in the middle, kitchen and a bedroom at the rear; bath and a second bedroom off a short hall; rear porch and exterior stair.",
+   "file": "vault/Precedents/Chicago two-flat Radford Design No 4037.md",
+   "plan": {
+    "W": 25,
+    "D": 61.5,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 12.5,
+       "h": 14
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 12.5,
+       "y": 0,
+       "w": 12.5,
+       "h": 11
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 6,
+       "y": 14,
+       "w": 4,
+       "h": 10
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 15,
+       "y": 14,
+       "w": 7,
+       "h": 8.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 24,
+       "w": 9,
+       "h": 9.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 9,
+       "y": 24,
+       "w": 16,
+       "h": 14
+      },
+      {
+       "t": "Stair",
+       "n": "Common stair",
+       "x": 0,
+       "y": 34,
+       "w": 9,
+       "h": 10
+      },
+      {
+       "t": "Office",
+       "n": "Study",
+       "x": 0,
+       "y": 44,
+       "w": 9,
+       "h": 10
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 9,
+       "y": 38,
+       "w": 16,
+       "h": 23.5
+      }
+     ],
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 12.5,
+       "h": 14
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 12.5,
+       "y": 0,
+       "w": 12.5,
+       "h": 11
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 6,
+       "y": 14,
+       "w": 4,
+       "h": 10
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 15,
+       "y": 14,
+       "w": 7,
+       "h": 8.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 24,
+       "w": 9,
+       "h": 9.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 9,
+       "y": 24,
+       "w": 16,
+       "h": 14
+      },
+      {
+       "t": "Stair",
+       "n": "Common stair",
+       "x": 0,
+       "y": 34,
+       "w": 9,
+       "h": 10
+      },
+      {
+       "t": "Office",
+       "n": "Study",
+       "x": 0,
+       "y": 44,
+       "w": 9,
+       "h": 10
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 9,
+       "y": 38,
+       "w": 16,
+       "h": 23.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 4.5
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 8
+     }
+    ],
+    "porch": "entry",
+    "porch_box": [
+     0,
+     61.5,
+     9,
+     5
+    ],
+    "garage": "detached-rear",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "nhs-vixen-cottage",
+   "name": "Chicago worker's cottage ('The Vixen')",
+   "kind": "measured",
+   "style": "cottage",
+   "era": 1904,
+   "region": "Chicago",
+   "stories": 1.5,
+   "basement": true,
+   "source": "Neighborhood Housing Services of Chicago, *Better Basement Units: Common Conversions*, pp. 36-41; Hodgson, *Low-Cost American Homes* (1904)",
+   "url": "https://siteations.com/NHSprototypes/commonConversions.html",
+   "note": "Front vestibule on the left reached by a raised exterior stair; parlor front right, dining middle, kitchen and bath at the rear; two first-floor bedrooms on the left; winder stair mid-plan to a study and bedroom under the front gable.",
+   "file": "vault/Precedents/Chicago workers cottage The Vixen.md",
+   "plan": {
+    "W": 20,
+    "D": 42,
+    "floors": [
+     [
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 3,
+       "w": 8,
+       "h": 7
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 8,
+       "y": 0,
+       "w": 12,
+       "h": 12
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 11,
+       "w": 9,
+       "h": 9
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 20,
+       "w": 6,
+       "h": 6
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 9,
+       "y": 12,
+       "w": 11,
+       "h": 15
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 27,
+       "w": 9,
+       "h": 9
+      },
+      {
+       "t": "Entry",
+       "n": "Vestibule",
+       "x": 0,
+       "y": 36,
+       "w": 5,
+       "h": 6
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 9,
+       "y": 27,
+       "w": 11,
+       "h": 15
+      }
+     ],
+     [
+      {
+       "t": "Office",
+       "n": "Study",
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 14
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 13,
+       "y": 14,
+       "w": 5,
+       "h": 6
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 20,
+       "w": 6,
+       "h": 6
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 6,
+       "y": 20,
+       "w": 7,
+       "h": 6
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 27,
+       "w": 20,
+       "h": 15
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 2.5
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 17
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "detached-rear",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "habs-crosby-dogtrot",
+   "name": "Crosby House (dogtrot), Island Grove, Florida",
+   "kind": "measured",
+   "style": "dogtrot",
+   "era": 1880,
+   "region": "Deep South",
+   "stories": 1,
+   "basement": false,
+   "source": "Historic American Buildings Survey, HABS FLA,1-IGRO,1- (sheet 3 of 8)",
+   "url": "https://commons.wikimedia.org/wiki/File:Crosby_House,_State_Road_200-A,_Island_Grove,_Alachua_County,_FL_HABS_FLA,1-IGRO,1-_(sheet_3_of_8).png",
+   "note": "Two pens (bedroom and parlor; two bedrooms) either side of a 7 ft 10 in open breezeway; full front porch; the kitchen, pantry and dining room sit in a separate rear wing reached by a porch.",
+   "file": "vault/Precedents/Crosby House dogtrot Island Grove Florida.md",
+   "plan": {
+    "W": 37,
+    "D": 25,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 14.7,
+       "h": 8.5
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 0,
+       "y": 10,
+       "w": 12,
+       "h": 15
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 12,
+       "y": 20,
+       "w": 2.7,
+       "h": 5
+      },
+      {
+       "t": "Hall",
+       "n": "Breezeway",
+       "x": 14.7,
+       "y": 0,
+       "w": 7.8,
+       "h": 25
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 22.5,
+       "y": 0,
+       "w": 14.5,
+       "h": 10
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 3",
+       "x": 22.5,
+       "y": 11,
+       "w": 14.5,
+       "h": 14
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 18.5
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 18.5
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     25,
+     37,
+     8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "shc-c329",
+   "name": "Design C-329 ranch with front wing and garage",
+   "kind": "measured",
+   "style": "ranch",
+   "era": 1956,
+   "region": "National",
+   "stories": 1,
+   "basement": true,
+   "source": "Small House Planning Bureau, *3 Bedroom House Plans* (1956), Design C-329",
+   "url": "https://archive.org/details/3bedroomhousepla00smal/page/n10/mode/1up",
+   "note": "L-shaped ranch: kitchen and dining across the rear with a covered walk to a garage on the left; living room in the middle; vestibule front door; bedroom wing projecting toward the street on the right.",
+   "file": "vault/Precedents/Design C-329 ranch with front wing and garage.md",
+   "plan": {
+    "W": 38,
+    "D": 36,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 10,
+       "h": 10.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining",
+       "x": 10,
+       "y": 0,
+       "w": 9,
+       "h": 10.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 19,
+       "y": 0,
+       "w": 6,
+       "h": 7
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 26,
+       "y": 0,
+       "w": 12,
+       "h": 10.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 10.5,
+       "w": 20.5,
+       "h": 13.5
+      },
+      {
+       "t": "Closet",
+       "n": "Closets",
+       "x": 20.5,
+       "y": 10,
+       "w": 4.5,
+       "h": 9
+      },
+      {
+       "t": "Entry",
+       "n": "Vestibule",
+       "x": 20.5,
+       "y": 19,
+       "w": 4,
+       "h": 5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 26,
+       "y": 12,
+       "w": 12,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 24,
+       "y": 24,
+       "w": 14,
+       "h": 12
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 22.5
+     },
+     {
+      "kind": "side",
+      "side": "left",
+      "at": 2.5
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "attached-side",
+    "garage_box": [
+     -17.5,
+     3,
+     13,
+     21
+    ],
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "shc-c54",
+   "name": "Design C-54 ranch with breezeway",
+   "kind": "measured",
+   "style": "ranch",
+   "era": 1956,
+   "region": "National",
+   "stories": 1,
+   "basement": true,
+   "source": "Small House Planning Bureau, *3 Bedroom House Plans* (1956), Design C-54",
+   "url": "https://archive.org/details/3bedroomhousepla00smal/page/n17/mode/1up",
+   "note": "Three bedrooms and bath at the rear and right; living room front left; kitchen-dining at the front right; entry at the stair to a 7 ft breezeway and a front-facing garage.",
+   "file": "vault/Precedents/Design C-54 ranch with breezeway.md",
+   "plan": {
+    "W": 29,
+    "D": 38,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 10
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 12,
+       "y": 0,
+       "w": 6,
+       "h": 7
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 2",
+       "x": 18,
+       "y": 0,
+       "w": 11,
+       "h": 10
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 12,
+       "y": 7,
+       "w": 6,
+       "h": 5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 18,
+       "y": 12,
+       "w": 11,
+       "h": 9
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 12,
+       "w": 13,
+       "h": 18
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 13,
+       "y": 21,
+       "w": 8,
+       "h": 5
+      },
+      {
+       "t": "Mudroom",
+       "n": "Entry",
+       "x": 21,
+       "y": 21,
+       "w": 8,
+       "h": 5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen-dining",
+       "x": 13,
+       "y": 28,
+       "w": 15,
+       "h": 9.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 10
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 24
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "breezeway",
+    "garage_box": [
+     36,
+     18,
+     11,
+     20
+    ],
+    "breezeway_box": [
+     29,
+     21,
+     7,
+     11
+    ]
+   }
+  },
+  {
+   "id": "type-chicago-new-build",
+   "name": "Narrow-lot 3-story new build, 25 ft wide (plan 68985VR)",
+   "kind": "type",
+   "style": "modern",
+   "era": 2020,
+   "region": "Chicago and other narrow city lots",
+   "stories": 3,
+   "basement": false,
+   "source": "Architectural Designs, plan 68985VR",
+   "url": "https://www.architecturaldesigns.com/house-plans/3-story-house-plan-with-rooftop-deck-68985vr",
+   "note": "Ground floor: one-car side-entry garage, mudroom and a primary suite. Second floor: open living and kitchen with a front balcony, laundry and powder room at the back. Third floor: second primary suite and bedroom; roof deck. Room positions inferred from the published description.",
+   "file": "vault/Precedents/Narrow-lot 3-story new build 25 ft wide plan 68985VR.md",
+   "plan": {
+    "W": 25,
+    "D": 30,
+    "floors": [
+     [
+      {
+       "t": "Mudroom",
+       "n": "Mudroom",
+       "x": 0,
+       "y": 0,
+       "w": 8,
+       "h": 10
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Suite",
+       "x": 8,
+       "y": 0,
+       "w": 17,
+       "h": 14
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 14,
+       "y": 14,
+       "w": 11,
+       "h": 7
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 10,
+       "w": 4,
+       "h": 14
+      },
+      {
+       "t": "Entry",
+       "n": "Entry",
+       "x": 16,
+       "y": 21,
+       "w": 9,
+       "h": 9
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 10,
+       "w": 4,
+       "h": 14
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 4,
+       "y": 16,
+       "w": 21,
+       "h": 14
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 4,
+       "y": 4,
+       "w": 21,
+       "h": 12
+      },
+      {
+       "t": "Laundry",
+       "n": "Laundry",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 10
+      },
+      {
+       "t": "Powder room",
+       "n": "Powder",
+       "x": 0,
+       "y": 24,
+       "w": 4,
+       "h": 6
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 10,
+       "w": 4,
+       "h": 14
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Suite",
+       "x": 4,
+       "y": 14,
+       "w": 21,
+       "h": 16
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 14,
+       "y": 4,
+       "w": 11,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 4,
+       "y": 0,
+       "w": 10,
+       "h": 14
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 20
+     },
+     {
+      "kind": "side",
+      "side": "left",
+      "at": 4
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "tuck-under-front",
+    "garage_box": [
+     0,
+     16,
+     14,
+     14
+    ],
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "type-triple-decker",
+   "name": "New England three-decker",
+   "kind": "type",
+   "style": "tripledecker",
+   "era": 1900,
+   "region": "Massachusetts, Rhode Island, Connecticut, upstate New York",
+   "stories": 3,
+   "basement": true,
+   "source": "Holy Cross Worcester project; Wikipedia, 'Three-decker (house)'",
+   "url": "https://college.holycross.edu/projects/worcester/immigration/3deckers.htm",
+   "note": "Three identical stacked flats, each with parlor and dining room at the front, bath in the middle, bedrooms and kitchen at the back; front and rear porches on every floor; front stair hall at the side and a rear stair. Width and depth are typical values.",
+   "file": "vault/Precedents/New England three-decker.md",
+   "plan": {
+    "W": 26,
+    "D": 52,
+    "floors": [
+     [
+      {
+       "t": "Stair",
+       "n": "Front stair",
+       "x": 0,
+       "y": 36,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 5,
+       "y": 38,
+       "w": 21,
+       "h": 14
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 5,
+       "y": 26,
+       "w": 21,
+       "h": 12
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 16,
+       "y": 18,
+       "w": 10,
+       "h": 8
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 5,
+       "y": 10,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 10,
+       "y": 10,
+       "w": 16,
+       "h": 8
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 18,
+       "w": 5,
+       "h": 8
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 26,
+       "h": 10
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Front stair",
+       "x": 0,
+       "y": 36,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 5,
+       "y": 38,
+       "w": 21,
+       "h": 14
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 5,
+       "y": 26,
+       "w": 21,
+       "h": 12
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 16,
+       "y": 18,
+       "w": 10,
+       "h": 8
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 5,
+       "y": 10,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 10,
+       "y": 10,
+       "w": 16,
+       "h": 8
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 18,
+       "w": 5,
+       "h": 8
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 26,
+       "h": 10
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Front stair",
+       "x": 0,
+       "y": 36,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Living room",
+       "n": "Parlor",
+       "x": 5,
+       "y": 38,
+       "w": 21,
+       "h": 14
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 5,
+       "y": 26,
+       "w": 21,
+       "h": 12
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 16,
+       "y": 18,
+       "w": 10,
+       "h": 8
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 5,
+       "y": 10,
+       "w": 5,
+       "h": 16
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 10,
+       "y": 10,
+       "w": 16,
+       "h": 8
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 18,
+       "w": 5,
+       "h": 8
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 26,
+       "h": 10
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 4
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 22
+     }
+    ],
+    "porch": "stacked",
+    "porch_box": [
+     0,
+     52,
+     26,
+     7
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "type-brooklyn-rowhouse",
+   "name": "New York row house (Hatfield, 1844)",
+   "kind": "type",
+   "style": "brownstone",
+   "era": 1844,
+   "region": "New York, Brooklyn, Hoboken, Boston",
+   "stories": 3,
+   "basement": true,
+   "source": "Brownstoner, 'Designed for City Living: The Row House Plans of Robert G. Hatfield'",
+   "url": "https://www.brownstoner.com/architecture/row-house-floor-plan-brownstone-design-19th-century-robert-griffith-hatfield-pattern-books",
+   "note": "20 ft wide on a 25 ft lot. Basement: dining room front, kitchen rear. Parlor floor up the stoop: double parlors, library behind the stair, rear portico. Second floor: bedrooms and rear bath. Attic bedrooms. Depth is typical.",
+   "file": "vault/Precedents/New York row house Hatfield 1844.md",
+   "plan": {
+    "W": 20,
+    "D": 45,
+    "floors": [
+     [
+      {
+       "t": "Stair",
+       "n": "Stair hall",
+       "x": 0,
+       "y": 18,
+       "w": 6,
+       "h": 27
+      },
+      {
+       "t": "Living room",
+       "n": "Front parlor",
+       "x": 6,
+       "y": 27,
+       "w": 14,
+       "h": 18
+      },
+      {
+       "t": "Living room",
+       "n": "Rear parlor",
+       "x": 6,
+       "y": 10,
+       "w": 14,
+       "h": 17
+      },
+      {
+       "t": "Office",
+       "n": "Library",
+       "x": 0,
+       "y": 0,
+       "w": 20,
+       "h": 10
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 18,
+       "w": 6,
+       "h": 27
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Front bedroom",
+       "x": 6,
+       "y": 27,
+       "w": 14,
+       "h": 18
+      },
+      {
+       "t": "Bedroom",
+       "n": "Middle room",
+       "x": 6,
+       "y": 12,
+       "w": 14,
+       "h": 15
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 0,
+       "w": 10,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Rear bedroom",
+       "x": 10,
+       "y": 0,
+       "w": 10,
+       "h": 12
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 18,
+       "w": 6,
+       "h": 27
+      },
+      {
+       "t": "Bedroom",
+       "n": "Attic front",
+       "x": 6,
+       "y": 27,
+       "w": 14,
+       "h": 18
+      },
+      {
+       "t": "Bedroom",
+       "n": "Attic rear",
+       "x": 6,
+       "y": 8,
+       "w": 14,
+       "h": 19
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 4
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 14
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "type-philly-porchfront",
+   "name": "Philadelphia porchfront row house",
+   "kind": "type",
+   "style": "rowhouse",
+   "era": 1925,
+   "region": "Philadelphia; East Coast rowhouse cities",
+   "stories": 2,
+   "basement": true,
+   "source": "City of Philadelphia, *Philadelphia Rowhouse Manual* (2008), p. 8",
+   "url": "https://www.phila.gov/media/20190521124726/Philadelphia_Rowhouse_Manual.pdf",
+   "note": "1,200-1,500 sf on two floors: one-car garage at the lower level off a rear driveway, elevated front yard and porch, second-floor front bay, shared rear deck. Room positions follow the usual front living room, middle dining room, rear kitchen.",
+   "file": "vault/Precedents/Philadelphia porchfront row house.md",
+   "plan": {
+    "W": 16,
+    "D": 44,
+    "floors": [
+     [
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 29,
+       "w": 16,
+       "h": 15
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 18,
+       "w": 4,
+       "h": 11
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 4,
+       "y": 16,
+       "w": 12,
+       "h": 13
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 4,
+       "w": 16,
+       "h": 12
+      }
+     ],
+     [
+      {
+       "t": "Primary bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 30,
+       "w": 16,
+       "h": 14
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 18,
+       "w": 4,
+       "h": 11
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 4,
+       "y": 18,
+       "w": 4,
+       "h": 11
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 8,
+       "y": 22,
+       "w": 8,
+       "h": 7
+      },
+      {
+       "t": "Bedroom",
+       "n": "Middle bedroom",
+       "x": 8,
+       "y": 12,
+       "w": 8,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Rear bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 16,
+       "h": 12
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 3
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 8
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     44,
+     16,
+     7
+    ],
+    "garage": "tuck-under-rear",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "type-philly-trinity",
+   "name": "Philadelphia trinity (bandbox)",
+   "kind": "type",
+   "style": "rowhouse",
+   "era": 1800,
+   "region": "Philadelphia (Society Hill, Queen Village)",
+   "stories": 3,
+   "basement": true,
+   "source": "City of Philadelphia, *Philadelphia Rowhouse Manual* (2008), p. 6",
+   "url": "https://www.phila.gov/media/20190521124726/Philadelphia_Rowhouse_Manual.pdf",
+   "note": "400-600 sf: one room per floor stacked three high with a winder stair in a corner, single entry.",
+   "file": "vault/Precedents/Philadelphia trinity bandbox.md",
+   "plan": {
+    "W": 14,
+    "D": 16,
+    "floors": [
+     [
+      {
+       "t": "Living room",
+       "n": "Ground room",
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Winder stair",
+       "x": 0,
+       "y": 12,
+       "w": 5,
+       "h": 4
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchenette",
+       "x": 5,
+       "y": 12,
+       "w": 9,
+       "h": 4
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Second-floor room",
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 12,
+       "w": 5,
+       "h": 4
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 5,
+       "y": 12,
+       "w": 9,
+       "h": 4
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Third-floor room",
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 12,
+       "w": 5,
+       "h": 4
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 7
+     }
+    ],
+    "porch": "none",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "habs-thomas-pyramidal",
+   "name": "Pyramidal cottage, 303 Third Street, Thomas, Alabama",
+   "kind": "measured",
+   "style": "pyramidal",
+   "era": 1900,
+   "region": "South",
+   "stories": 1,
+   "basement": false,
+   "source": "Historic American Engineering Record, Thomas Worker Housing, HAER ALA,37-THOS,7- (sheet 2 of 2), 1992",
+   "url": "https://commons.wikimedia.org/wiki/File:Gable_Front_House,_Shotgun_House,_and_Pyramidal_Cottage_-_Thomas_Worker_Housing,_Thomas,_Jefferson_County,_AL_HAER_ALA,37-THOS,7-_(sheet_2_of_2).png",
+   "note": "Square four-room cottage under a pyramid roof with a central chimney: living room and bedroom at the front, kitchen and bedroom behind; full-width front porch; side porch off the kitchen; study and bath added at the rear.",
+   "file": "vault/Precedents/Pyramidal cottage 303 Third Street Thomas Alabama.md",
+   "plan": {
+    "W": 28.3,
+    "D": 35.5,
+    "floors": [
+     [
+      {
+       "t": "Office",
+       "n": "Study",
+       "x": 0,
+       "y": 0,
+       "w": 9.3,
+       "h": 9.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 9.3,
+       "y": 0,
+       "w": 6.3,
+       "h": 9.6
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 9.5,
+       "w": 10.7,
+       "h": 12.8
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 13,
+       "y": 7,
+       "w": 15.3,
+       "h": 14
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 22.3,
+       "w": 12.8,
+       "h": 13.2
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 13,
+       "y": 21.5,
+       "w": 15.3,
+       "h": 14
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 24
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 14
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     35.5,
+     28.3,
+     6.8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-clyde",
+   "name": "Sears 'The Clyde' (No. 9030)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National; narrow lots (28 ft)",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 26",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n30/mode/1up",
+   "note": "Five rooms on a 20 ft wide plan for a 28 ft lot. Living room across the full front, dining room and bedroom behind, kitchen and grade entrance at the rear.",
+   "file": "vault/Precedents/Sears The Clyde No 9030.md",
+   "plan": {
+    "W": 20,
+    "D": 38.5,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 8.5,
+       "h": 9.5
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entrance",
+       "x": 8.5,
+       "y": 0,
+       "w": 2.5,
+       "h": 5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 11,
+       "y": 0,
+       "w": 9,
+       "h": 10.2
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 10,
+       "w": 5.8,
+       "h": 5.3
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 5.8,
+       "y": 10,
+       "w": 3,
+       "h": 8
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 16.5,
+       "w": 9.5,
+       "h": 8.6
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 9.5,
+       "y": 11,
+       "w": 10.5,
+       "h": 12.1
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 25.5,
+       "w": 20,
+       "h": 11.2
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 14
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 10
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     7.5,
+     38.5,
+     12.5,
+     7
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-columbine",
+   "name": "Sears 'The Columbine'",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 40",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n44/mode/1up",
+   "note": "Six rooms. Living and dining rooms across the front, kitchen behind the dining room with a side entrance at a landing on the right; three bedrooms and bath along a central hall.",
+   "file": "vault/Precedents/Sears The Columbine.md",
+   "plan": {
+    "W": 28,
+    "D": 37.5,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 9.5,
+       "h": 11
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 9.5,
+       "y": 0,
+       "w": 6,
+       "h": 7.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 15.5,
+       "y": 0,
+       "w": 12.5,
+       "h": 9.5
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9.5,
+       "y": 7.5,
+       "w": 3.5,
+       "h": 16.5
+      },
+      {
+       "t": "Mudroom",
+       "n": "Side entry landing",
+       "x": 23.5,
+       "y": 10,
+       "w": 4.5,
+       "h": 4
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 0,
+       "y": 12,
+       "w": 9.5,
+       "h": 11
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 13,
+       "y": 14,
+       "w": 15,
+       "h": 10
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 24,
+       "w": 15.5,
+       "h": 13.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 16,
+       "y": 24,
+       "w": 12,
+       "h": 13.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 16
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 12
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     4,
+     37.5,
+     24,
+     9.5
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-del-rey",
+   "name": "Sears 'The Del Rey' (No. 3065)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National; California bungalow type",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 22",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n26/mode/1up",
+   "note": "Five rooms and sleeping porch. Living room across the middle with a fireplace; bedrooms and bath along the left side; kitchen and grade entrance at the rear right. The front porch is set into the footprint.",
+   "file": "vault/Precedents/Sears The Del Rey No 3065.md",
+   "plan": {
+    "W": 40,
+    "D": 38,
+    "floors": [
+     [
+      {
+       "t": "Office",
+       "n": "Screened sleeping porch",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 8
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 8,
+       "w": 13.5,
+       "h": 11.4
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 20,
+       "w": 9.8,
+       "h": 6
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9.8,
+       "y": 20,
+       "w": 3.7,
+       "h": 6
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 26,
+       "w": 13.5,
+       "h": 10.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 13.5,
+       "y": 0,
+       "w": 13.7,
+       "h": 13.5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 27.2,
+       "y": 0,
+       "w": 9,
+       "h": 13.3
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entry and stair",
+       "x": 36.2,
+       "y": 0,
+       "w": 3.8,
+       "h": 13.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 13.5,
+       "y": 14,
+       "w": 21.5,
+       "h": 15.4
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 24
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 38
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     15,
+     30,
+     20,
+     8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-elmwood",
+   "name": "Sears 'The Elmwood' (No. 3068)",
+   "kind": "measured",
+   "style": "foursquare",
+   "era": 1921,
+   "region": "National; Craftsman two-story",
+   "stories": 2,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 70",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n74/mode/1up",
+   "note": "Open stair along the back of the living room; kitchen and pantry rear left with a back stoop; dining front left. Two bedrooms and bath upstairs, with a sleeping balcony over the porch.",
+   "file": "vault/Precedents/Sears The Elmwood No 3068.md",
+   "plan": {
+    "W": 29,
+    "D": 21,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 9,
+       "h": 9
+      },
+      {
+       "t": "Pantry",
+       "n": "Pantry",
+       "x": 9,
+       "y": 0,
+       "w": 3,
+       "h": 9
+      },
+      {
+       "t": "Stair",
+       "n": "Open stair",
+       "x": 13,
+       "y": 0,
+       "w": 16,
+       "h": 3.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 13,
+       "y": 3.5,
+       "w": 16,
+       "h": 17.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 0,
+       "y": 9.5,
+       "w": 13,
+       "h": 11.5
+      }
+     ],
+     [
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 0,
+       "w": 9,
+       "h": 8
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9,
+       "y": 0,
+       "w": 4,
+       "h": 8
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 13,
+       "y": 0,
+       "w": 16,
+       "h": 3.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 8.5,
+       "w": 13,
+       "h": 12.5
+      },
+      {
+       "t": "Closet",
+       "n": "Closets",
+       "x": 13,
+       "y": 9,
+       "w": 2,
+       "h": 12
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 2",
+       "x": 15,
+       "y": 3.5,
+       "w": 14,
+       "h": 17.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 20
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 2
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     2,
+     21,
+     25,
+     9
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-homeville",
+   "name": "Sears 'The Homeville' (No. 3072)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National; 26 ft wide",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 51",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n55/mode/1up",
+   "note": "Front door into a small hall at the front right; living room front left with a brick mantel; dining room in the middle; kitchen and a rear landing with the basement stair at the back; three bedrooms and bath off a side hall.",
+   "file": "vault/Precedents/Sears The Homeville No 3072.md",
+   "plan": {
+    "W": 26,
+    "D": 44,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 11.3
+      },
+      {
+       "t": "Mudroom",
+       "n": "Rear landing and stair",
+       "x": 12,
+       "y": 0,
+       "w": 3.5,
+       "h": 9
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 16,
+       "y": 0,
+       "w": 10,
+       "h": 12.2
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 11.5,
+       "w": 8,
+       "h": 5
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 8,
+       "y": 11.5,
+       "w": 3.5,
+       "h": 15.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 17,
+       "w": 8,
+       "h": 10
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 12,
+       "y": 12.5,
+       "w": 14,
+       "h": 15.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 28,
+       "w": 17.5,
+       "h": 16
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 17.5,
+       "y": 28,
+       "w": 8.5,
+       "h": 11
+      },
+      {
+       "t": "Entry",
+       "n": "Front hall",
+       "x": 17.5,
+       "y": 39,
+       "w": 8.5,
+       "h": 5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 22
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 13.5
+     }
+    ],
+    "porch": "none",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-martha-washington",
+   "name": "Sears 'The Martha Washington' (No. 3080)",
+   "kind": "measured",
+   "style": "colonial",
+   "era": 1921,
+   "region": "National; Dutch Colonial",
+   "stories": 2,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 14",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n18/mode/1up",
+   "note": "Center Colonial door into a living room across the full front; dining room and kitchen behind; stair along the right side with a landing at a side grade entrance shared with the basement stair. Three bedrooms, bath and a sleeping porch upstairs.",
+   "file": "vault/Precedents/Sears The Martha Washington No 3080.md",
+   "plan": {
+    "W": 32,
+    "D": 28,
+    "floors": [
+     [
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 0,
+       "y": 0,
+       "w": 15.5,
+       "h": 12.5
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 16,
+       "y": 0,
+       "w": 12,
+       "h": 12.5
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entrance landing",
+       "x": 28,
+       "y": 0,
+       "w": 4,
+       "h": 13
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 13.5,
+       "w": 28,
+       "h": 14.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 28,
+       "y": 13,
+       "w": 4,
+       "h": 15
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 10,
+       "h": 12.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 10,
+       "y": 0,
+       "w": 6,
+       "h": 9
+      },
+      {
+       "t": "Office",
+       "n": "Sleeping porch",
+       "x": 16,
+       "y": 0,
+       "w": 15.5,
+       "h": 9
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 10,
+       "y": 9.5,
+       "w": 14,
+       "h": 4
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 26,
+       "y": 9,
+       "w": 6,
+       "h": 11
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 16,
+       "w": 15,
+       "h": 12
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 3",
+       "x": 15,
+       "y": 13.5,
+       "w": 12.5,
+       "h": 14.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 16
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 8
+     }
+    ],
+    "porch": "entry",
+    "porch_box": [
+     9,
+     28,
+     13,
+     6
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-maytown",
+   "name": "Sears 'The Maytown' (No. 3047)",
+   "kind": "measured",
+   "style": "queenanne",
+   "era": 1921,
+   "region": "National; late Queen Anne / gable-front two-story",
+   "stories": 2,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 68",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n72/mode/1up",
+   "note": "Open stair on the left of the living room; dining room with a bay at the rear right; kitchen and pantry rear left with a back stoop. Three bedrooms and bath upstairs.",
+   "file": "vault/Precedents/Sears The Maytown No 3047.md",
+   "plan": {
+    "W": 23.5,
+    "D": 30.5,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 9.5,
+       "h": 9.5
+      },
+      {
+       "t": "Pantry",
+       "n": "Pantry",
+       "x": 0,
+       "y": 10,
+       "w": 5.5,
+       "h": 4.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 14.5,
+       "w": 4,
+       "h": 8
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 9.5,
+       "y": 0,
+       "w": 14,
+       "h": 14.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 4,
+       "y": 15,
+       "w": 19.5,
+       "h": 15.5
+      }
+     ],
+     [
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 0,
+       "w": 7.5,
+       "h": 9.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 0,
+       "y": 10,
+       "w": 4,
+       "h": 9
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 4,
+       "y": 10,
+       "w": 6,
+       "h": 9
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 9,
+       "y": 0,
+       "w": 14.5,
+       "h": 12.5
+      },
+      {
+       "t": "Closet",
+       "n": "Closets",
+       "x": 10,
+       "y": 12.5,
+       "w": 13.5,
+       "h": 2.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 19,
+       "w": 9.5,
+       "h": 9.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 10,
+       "y": 15,
+       "w": 13.5,
+       "h": 13.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 12
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 7
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     1,
+     30.5,
+     21.5,
+     8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-olivia",
+   "name": "Sears 'The Olivia' (No. 7028)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National; 28 ft lots",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 27",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n31/mode/1up",
+   "note": "Four rooms and bath. Kitchen at the rear left with a back door down three steps to a landing; living room front left; two bedrooms and bath off a short hall on the right.",
+   "file": "vault/Precedents/Sears The Olivia No 7028.md",
+   "plan": {
+    "W": 22,
+    "D": 29,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 9,
+       "h": 11.1
+      },
+      {
+       "t": "Closet",
+       "n": "Closet",
+       "x": 9,
+       "y": 0,
+       "w": 2.8,
+       "h": 6
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 11.8,
+       "y": 0,
+       "w": 10.2,
+       "h": 9.7
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 10.8,
+       "y": 10.5,
+       "w": 3.4,
+       "h": 8
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 15.2,
+       "y": 10.5,
+       "w": 6.8,
+       "h": 5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 13.5,
+       "w": 10.7,
+       "h": 15.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 11.8,
+       "y": 18,
+       "w": 10.2,
+       "h": 11
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 6
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 4
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     29,
+     16,
+     7
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-osborn",
+   "name": "Sears 'The Osborn' (No. 2050)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "\"From the Golden West\": California bungalow",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), pp. 30-31",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n34/mode/1up",
+   "note": "Living room across the front; dining room opens through French doors to a side porch on the right; kitchen rear right with a grade entrance; bedrooms and bath along the left side; rear sleeping porch.",
+   "file": "vault/Precedents/Sears The Osborn No 2050.md",
+   "plan": {
+    "W": 26,
+    "D": 44,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12.5,
+       "h": 10
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entrance and basement stair",
+       "x": 12.5,
+       "y": 0,
+       "w": 4.5,
+       "h": 4.5
+      },
+      {
+       "t": "Closet",
+       "n": "Closet",
+       "x": 12.5,
+       "y": 4.5,
+       "w": 3,
+       "h": 6
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 17.5,
+       "y": 0,
+       "w": 8.5,
+       "h": 14.3
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 10.5,
+       "w": 8.5,
+       "h": 5
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 8.5,
+       "y": 10.5,
+       "w": 3.8,
+       "h": 9.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 19.5,
+       "w": 12.5,
+       "h": 11
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 12.5,
+       "y": 15,
+       "w": 13.5,
+       "h": 15.3
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 31,
+       "w": 26,
+       "h": 13
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 13
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 22
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 14
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     44,
+     26,
+     8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-rodessa",
+   "name": "Sears 'The Rodessa' (No. 7041)",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National (mail-order); Midwest suburbs",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 47",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n51/mode/1up",
+   "note": "Four rooms, bath and porch. Front-gable bungalow. Glazed front door into the combined living and dining room; grade entrance at the rear stair shared with the basement.",
+   "file": "vault/Precedents/Sears The Rodessa No 7041.md",
+   "plan": {
+    "W": 22,
+    "D": 28,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 0,
+       "w": 9.5,
+       "h": 10.8
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entry and basement stair",
+       "x": 9.5,
+       "y": 0,
+       "w": 3.5,
+       "h": 6
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 13,
+       "y": 0,
+       "w": 9,
+       "h": 9.4
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 0,
+       "y": 11,
+       "w": 6,
+       "h": 6.2
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 6,
+       "y": 11,
+       "w": 3.6,
+       "h": 6.2
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 0,
+       "y": 17.4,
+       "w": 9.5,
+       "h": 10.6
+      },
+      {
+       "t": "Living room",
+       "n": "Living and dining",
+       "x": 9.8,
+       "y": 9.8,
+       "w": 12.2,
+       "h": 18.2
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 16
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 11
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     5,
+     28,
+     12,
+     6
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-stone-ridge",
+   "name": "Sears 'The Stone Ridge'",
+   "kind": "measured",
+   "style": "bungalow",
+   "era": 1921,
+   "region": "Midwest; narrow city lots (text cites Cicero, IL)",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 25",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n29/mode/1up",
+   "note": "A 25 ft wide side-entry bungalow: the porch and porte-cochère are on the left side, entering the living room. Kitchen, pantry and a grade entrance with the basement stair at the rear; two bedrooms and bath off a side hall.",
+   "file": "vault/Precedents/Sears The Stone Ridge.md",
+   "plan": {
+    "W": 25,
+    "D": 44,
+    "floors": [
+     [
+      {
+       "t": "Mudroom",
+       "n": "Grade entrance, pantry and entry",
+       "x": 0,
+       "y": 0,
+       "w": 8,
+       "h": 6
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 6,
+       "w": 12,
+       "h": 8.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 12.5,
+       "y": 0,
+       "w": 12.5,
+       "h": 12
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 15.5,
+       "y": 12,
+       "w": 9.5,
+       "h": 5.7
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 12.5,
+       "y": 12,
+       "w": 3,
+       "h": 15
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 14.5,
+       "y": 17.7,
+       "w": 10.5,
+       "h": 12.7
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 0,
+       "y": 15,
+       "w": 12.5,
+       "h": 13
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 4,
+       "y": 31.5,
+       "w": 21,
+       "h": 12.5
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "side",
+      "side": "left",
+      "at": 36
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 3
+     }
+    ],
+    "porch": "side-left",
+    "porch_box": [
+     -8,
+     29.5,
+     8,
+     14.5
+    ],
+    "garage": "porte-cochere",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-vallonia",
+   "name": "Sears 'The Vallonia'",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National; Midwest",
+   "stories": 1.5,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 36",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n40/mode/1up",
+   "note": "Eight rooms with a finished attic. Living and dining on the left, kitchen rear left with pantry and a projecting rear entry; two bedrooms and bath off a small hall on the right; three attic bedrooms under the roof.",
+   "file": "vault/Precedents/Sears The Vallonia.md",
+   "plan": {
+    "W": 26,
+    "D": 34,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 9.5
+      },
+      {
+       "t": "Pantry",
+       "n": "Pantry",
+       "x": 12,
+       "y": 1,
+       "w": 3,
+       "h": 5
+      },
+      {
+       "t": "Stair",
+       "n": "Attic stair",
+       "x": 12,
+       "y": 6,
+       "w": 4,
+       "h": 7
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 16,
+       "y": 0,
+       "w": 10,
+       "h": 10
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 0,
+       "y": 10,
+       "w": 12,
+       "h": 11.2
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 12,
+       "y": 13,
+       "w": 4,
+       "h": 8.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 18,
+       "y": 12.5,
+       "w": 8,
+       "h": 6
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 21.5,
+       "w": 15.5,
+       "h": 12.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 16,
+       "y": 22,
+       "w": 10,
+       "h": 12
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Attic bedroom 1",
+       "x": 0,
+       "y": 13,
+       "w": 12,
+       "h": 11.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 12,
+       "y": 6,
+       "w": 4,
+       "h": 7
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 12,
+       "y": 13,
+       "w": 4,
+       "h": 10
+      },
+      {
+       "t": "Bedroom",
+       "n": "Attic bedroom 2",
+       "x": 16,
+       "y": 13,
+       "w": 10,
+       "h": 11.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Attic bedroom 3",
+       "x": 8.5,
+       "y": 25,
+       "w": 9.5,
+       "h": 9
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 8
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 11.5
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     34,
+     26,
+     8
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "sears-p32",
+   "name": "Sears five-room bungalow, p. 32",
+   "kind": "measured",
+   "style": "craftsman",
+   "era": 1921,
+   "region": "National",
+   "stories": 1,
+   "basement": true,
+   "source": "Sears, Roebuck and Co., *Honor Bilt Modern Homes* (Chicago, 1921), p. 32",
+   "url": "https://archive.org/details/honorbiltmodernh00sear/page/n36/mode/1up",
+   "note": "Wide, shallow plan: living room in the center, dining room left, two bedrooms right, kitchen and a rear entry with the basement stair behind.",
+   "file": "vault/Precedents/Sears five-room bungalow p 32.md",
+   "plan": {
+    "W": 34,
+    "D": 24,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 9,
+       "h": 10.2
+      },
+      {
+       "t": "Mudroom",
+       "n": "Rear entry and stairs",
+       "x": 9,
+       "y": 0,
+       "w": 4.5,
+       "h": 5
+      },
+      {
+       "t": "Stair",
+       "n": "Attic stair",
+       "x": 13,
+       "y": 0,
+       "w": 3,
+       "h": 8
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 16,
+       "y": 0,
+       "w": 8.2,
+       "h": 5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 25,
+       "y": 0,
+       "w": 9,
+       "h": 9.5
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 0,
+       "y": 11,
+       "w": 10.5,
+       "h": 13
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 10.5,
+       "y": 10,
+       "w": 14,
+       "h": 14
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 24.5,
+       "y": 12,
+       "w": 9.5,
+       "h": 12
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 17
+     },
+     {
+      "kind": "rear",
+      "side": "rear",
+      "at": 11
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     7,
+     24,
+     20,
+     7
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "habs-thomas-shotgun",
+   "name": "Shotgun house, 355 Third Street, Thomas, Alabama",
+   "kind": "measured",
+   "style": "shotgun",
+   "era": 1890,
+   "region": "South (AL, LA, KY, TN, TX)",
+   "stories": 1,
+   "basement": false,
+   "source": "Historic American Engineering Record, Thomas Worker Housing, HAER ALA,37-THOS,7- (sheet 2 of 2), 1992",
+   "url": "https://commons.wikimedia.org/wiki/File:Gable_Front_House,_Shotgun_House,_and_Pyramidal_Cottage_-_Thomas_Worker_Housing,_Thomas,_Jefferson_County,_AL_HAER_ALA,37-THOS,7-_(sheet_2_of_2).png",
+   "note": "Three rooms in a line, one room wide: two bedrooms then the kitchen, each opening into the next. Kitchen side door with steps on the right; bath added at the rear in 1958.",
+   "file": "vault/Precedents/Shotgun house 355 Third Street Thomas Alabama.md",
+   "plan": {
+    "W": 14.2,
+    "D": 45.4,
+    "floors": [
+     [
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 14.5
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 14.5,
+       "w": 13.2,
+       "h": 15.3
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 30,
+       "w": 13.2,
+       "h": 15.4
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 11
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 8
+     }
+    ],
+    "porch": "front",
+    "porch_box": [
+     0,
+     45.4,
+     14.2,
+     5.2
+    ],
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "shpb-d114",
+   "name": "Small House Planning Bureau Design D-114",
+   "kind": "measured",
+   "style": "cape",
+   "era": 1940,
+   "region": "National; Midwest",
+   "stories": 1.5,
+   "basement": true,
+   "source": "Small House Planning Bureau, *1 1/2 Story House Plans* (1940), Design D-114",
+   "url": "https://archive.org/details/SmallHousePlanningBureau1halfStoryHousePlans0001/page/n5/mode/1up",
+   "note": "Bedrooms and bath across the rear; living room, kitchen and dinette across the front; a band of closets through the middle; side entry at the stair landing.",
+   "file": "vault/Precedents/Small House Planning Bureau Design D-114.md",
+   "plan": {
+    "W": 32,
+    "D": 26,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 12,
+       "h": 10.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 12.5,
+       "y": 0,
+       "w": 6.5,
+       "h": 8
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom 2",
+       "x": 20,
+       "y": 0,
+       "w": 12,
+       "h": 10.5
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 12,
+       "y": 8,
+       "w": 8,
+       "h": 3
+      },
+      {
+       "t": "Closet",
+       "n": "Closets",
+       "x": 0,
+       "y": 10.5,
+       "w": 12,
+       "h": 2.5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 12.5,
+       "y": 13,
+       "w": 9,
+       "h": 5
+      },
+      {
+       "t": "Mudroom",
+       "n": "Side entry",
+       "x": 26,
+       "y": 13,
+       "w": 6,
+       "h": 5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 13,
+       "w": 12.5,
+       "h": 13
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 12.5,
+       "y": 18,
+       "w": 12.5,
+       "h": 8
+      },
+      {
+       "t": "Dining",
+       "n": "Dinette",
+       "x": 25,
+       "y": 18,
+       "w": 7,
+       "h": 8
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 11
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 15.5
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "none",
+    "garage_box": null,
+    "breezeway_box": null
+   }
+  },
+  {
+   "id": "shpb-d168",
+   "name": "Small House Planning Bureau Design D-168",
+   "kind": "measured",
+   "style": "cape",
+   "era": 1940,
+   "region": "National",
+   "stories": 1.5,
+   "basement": true,
+   "source": "Small House Planning Bureau, *1 1/2 Story House Plans* (1940), Design D-168",
+   "url": "https://archive.org/details/SmallHousePlanningBureau1halfStoryHousePlans0001/page/n14/mode/1up",
+   "note": "Garage linked by a 7 ft breezeway to a grade entry at the stair; kitchen-dinette across the rear; living room front right; two bedrooms down, two up.",
+   "file": "vault/Precedents/Small House Planning Bureau Design D-168.md",
+   "plan": {
+    "W": 36,
+    "D": 26,
+    "floors": [
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom",
+       "x": 0,
+       "y": 0,
+       "w": 10,
+       "h": 10.5
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 10,
+       "y": 0,
+       "w": 5,
+       "h": 7
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen-dinette",
+       "x": 15,
+       "y": 0,
+       "w": 16.5,
+       "h": 9
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 6,
+       "y": 9,
+       "w": 12,
+       "h": 5
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 18,
+       "y": 9,
+       "w": 11,
+       "h": 4
+      },
+      {
+       "t": "Mudroom",
+       "n": "Grade entry",
+       "x": 29,
+       "y": 9,
+       "w": 7,
+       "h": 4
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 0,
+       "y": 15.5,
+       "w": 14,
+       "h": 10.5
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 15,
+       "y": 14,
+       "w": 21,
+       "h": 12
+      }
+     ],
+     [
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 2,
+       "y": 2,
+       "w": 12,
+       "h": 11
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 18,
+       "y": 9,
+       "w": 11,
+       "h": 4
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 4",
+       "x": 16,
+       "y": 0,
+       "w": 12,
+       "h": 9
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 17
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 4
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "breezeway",
+    "garage_box": [
+     43,
+     0,
+     11,
+     21
+    ],
+    "breezeway_box": [
+     36,
+     0,
+     7,
+     12
+    ]
+   }
+  },
+  {
+   "id": "type-split-level",
+   "name": "Split-level (1950s-1970s)",
+   "kind": "type",
+   "style": "ranch",
+   "era": 1960,
+   "region": "National suburbs",
+   "stories": 2,
+   "basement": false,
+   "source": "Pennsylvania Historical and Museum Commission, Suburbs field guide; History Colorado, 'Split Level'",
+   "url": "https://www.phmc.state.pa.us/portal/communities/pa-suburbs/field-guide/split-level.html",
+   "note": "Three staggered levels: garage and family room partly below grade, living, dining and kitchen at the entry level, bedrooms half a level up over the garage wing. Low-pitched roof. Dimensions are typical; ARLO draws it as two levels for now.",
+   "file": "vault/Precedents/Split-level 1950s-1970s.md",
+   "plan": {
+    "W": 44,
+    "D": 28,
+    "floors": [
+     [
+      {
+       "t": "Entry",
+       "n": "Entry",
+       "x": 18,
+       "y": 22,
+       "w": 6,
+       "h": 6
+      },
+      {
+       "t": "Living room",
+       "n": "Living room",
+       "x": 0,
+       "y": 12,
+       "w": 18,
+       "h": 16
+      },
+      {
+       "t": "Dining",
+       "n": "Dining",
+       "x": 0,
+       "y": 0,
+       "w": 14,
+       "h": 12
+      },
+      {
+       "t": "Kitchen",
+       "n": "Kitchen",
+       "x": 14,
+       "y": 0,
+       "w": 12,
+       "h": 12
+      },
+      {
+       "t": "Family room",
+       "n": "Family room (lower)",
+       "x": 26,
+       "y": 4,
+       "w": 18,
+       "h": 14
+      },
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 24,
+       "y": 18,
+       "w": 4,
+       "h": 10
+      }
+     ],
+     [
+      {
+       "t": "Stair",
+       "n": "Stair",
+       "x": 24,
+       "y": 18,
+       "w": 4,
+       "h": 10
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 28,
+       "y": 12,
+       "w": 16,
+       "h": 4
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 28,
+       "y": 16,
+       "w": 16,
+       "h": 12
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 2",
+       "x": 28,
+       "y": 0,
+       "w": 9,
+       "h": 12
+      },
+      {
+       "t": "Bedroom",
+       "n": "Bedroom 3",
+       "x": 37,
+       "y": 0,
+       "w": 7,
+       "h": 12
+      },
+      {
+       "t": "Bathroom",
+       "n": "Bath",
+       "x": 20,
+       "y": 10,
+       "w": 8,
+       "h": 8
+      }
+     ]
+    ],
+    "entries": [
+     {
+      "kind": "front",
+      "side": "front",
+      "at": 20
+     },
+     {
+      "kind": "side",
+      "side": "right",
+      "at": 8
+     }
+    ],
+    "porch": "stoop",
+    "porch_box": null,
+    "garage": "attached-side",
+    "garage_box": [
+     44,
+     4,
+     12,
+     24
+    ],
+    "breezeway_box": null
+   }
+  }
+ ]
+}

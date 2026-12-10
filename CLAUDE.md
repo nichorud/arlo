@@ -1,22 +1,25 @@
 # ARLO – Automated Residential Lot Optimizer
 
-ARLO tests housing on real Illinois lots: pick a lot, lay out room bubbles, generate floor plans, see the mass on real terrain, choose a house style, export OBJ for Rhino. Scope for now: **typical Illinois houses only**. The rest of the US comes later.
+ARLO tests housing on real US lots: pick a lot, start from a real precedent house, lay out room bubbles, generate floor plans, see the mass on real terrain, choose a house style, export OBJ for Rhino. Houses are built from **real, sourced precedents** in `vault/Precedents`.
 
 Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` from `main`).
 
 ## Layout of this repo
 - `index.html` – the whole app: one self-contained file, inline CSS and JS inside a `{ }` block, Leaflet from cdnjs. No build step for the app itself.
 - `vault/` – the Obsidian vault and ARLO's knowledge base. Open this folder in Obsidian.
-  - `Styles/` – one note per Illinois house type. **The YAML front matter drives how ARLO draws the house.** Field names must match `vault/Templates/Style template.md`.
+  - `Precedents/` – real house plans (Sears 1921, HABS, NHS Chicago, 1940s–50s plan books, documented types). Each has front matter plus an `arlo-plan` JSON block with rooms in feet (x from the left seen from the street, y rear→front), entries and garage. `_Rules from precedents.md` is generated.
+  - `Styles/` – one note per house type (21, nationwide). **The YAML front matter drives how ARLO draws the house.** Field names must match `vault/Templates/Style template.md`.
   - `Layouts/` – typical plans and the layout principles behind the floor-plan rules.
   - `Code/` – IRC basics, Chicago zoning, town presets.
   - `Spaces/` – room sizes and clearances (should match the `RT`, `MINW` and `RULE` tables in `index.html`).
   - `Sources/` – one note per book, PDF or site; PDFs live in `Sources/PDFs/` (gitignored).
-- `tools/build-styles.mjs` – reads `vault/Styles/*.md` → writes `styles.json` and refreshes the embedded copy in `index.html` between `/*STYLES:BEGIN*/` and `/*STYLES:END*/`. Run `node tools/build-styles.mjs` after any style-note change. No dependencies.
+- `tools/build-styles.mjs` – reads `vault/Styles/*.md` and `vault/Precedents/*.md` → writes `styles.json`, `precedents.json`, the generated rules note, and refreshes the embedded copies in `index.html` (`/*STYLES:BEGIN*/…/*STYLES:END*/`, `/*PREC:BEGIN*/…/*PREC:END*/`).
+- `tools/precedent_data.py` – the source data used to write the first precedent notes. Edit notes directly from now on, or add records here and rerun it (it rewrites every precedent note). Run `node tools/build-styles.mjs` after any style-note change. No dependencies.
 - `styles.json` – generated; the live site fetches it and falls back to the embedded copy.
 
 ## How the app is organised (index.html)
-- Flow: **Site selection → lot check on satellite → Floor plan bubbles → Floor plans → Mass → Style**. `afterSite()` opens the lot check (`#sitec`); Continue opens the planner (single family) or the massing (multifamily).
+- Flow: **Site selection → lot check on satellite → Floor plan bubbles (starting from a precedent) → Floor plans → Mass → Style**.
+- Precedents: `PREC` (from `PREC_DATA`/`precedents.json`), `precFit` ranks them for the lot, `fromPrec` sizes the house (fill to 40% coverage / FAR) and makes bubbles, `precGen` follows the original plan, `genHouse` rearranges by rules. `garType` picks detached/attached/breezeway/none. `afterSite()` opens the lot check (`#sitec`); Continue opens the planner (single family) or the massing (multifamily).
 - Data: Cook County parcels (Socrata `77tz-riq7`), Overpass (OSM buildings, roads, sidewalks), AWS Terrarium elevation, FEMA NFHL, Nominatim and Photon (both limited to Illinois).
 - Lot frame: local x across the lot, y from rear (0) to front (D). `toWorld`/`toLocal` convert.
 - Planner: `RT` room types, `PROG` default bubbles, `RULE` hard rules, `ADJR` adjacencies, `genHouse` → `S.plan.gen` (rooms, doors, windows per floor).
@@ -31,4 +34,7 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 - Code basis: 2021 IRC as the baseline; Chicago has its own code (Title 14B). Flag anything that should be checked against the local code.
 
 ## Slash commands
-See `.claude/commands/`: `/refine-style`, `/add-style`, `/add-source`, `/check-house`, `/sync-rules`.
+See `.claude/commands/`: `/add-precedent`, `/refine-style`, `/add-style`, `/add-source`, `/check-house`, `/sync-rules`.
+
+## How precedents were read
+Plans come from public-domain scans. To read one: open the page image (archive.org BookReader `BookReaderImages.php?...&scale=1`, or a Wikimedia Commons HABS sheet), zoom to the plan, and transcribe each room's label and dimensions into rectangles. Record the source page and URL, and say in `kind` whether it is a measured plan or a documented type.

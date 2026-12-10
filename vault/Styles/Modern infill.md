@@ -21,6 +21,7 @@ parapet_ft: 1
 cornice: false
 wall: panel
 wall_sides: panel
+party_walls: false
 front_bays: 2
 window_w_ft: 6
 window_h_ft: 7.5
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "Typical values for current Chicago new builds; not from a style source."
 sources: "[[Chicago zoning RS-3 and RT-4]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Modern infill
 

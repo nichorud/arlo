@@ -21,6 +21,7 @@ parapet_ft: 3
 cornice: true
 wall: limestone
 wall_sides: common brick
+party_walls: false
 front_bays: 3
 window_w_ft: 3
 window_h_ft: 6.5
@@ -34,7 +35,7 @@ front_bay: {type: angled, width_ft: 10, depth_ft: 3, floors: all}
 dormer: none
 confidence: "Dates, Indiana limestone front, 25 x 125 lot, vertical proportions, cornice and stone stoop are sourced. Raise uses the NHS 3–6 ft range for raised basements. Floor height and window sizes are typical values."
 sources: "[[Greystone design guidelines]], [[Chicago Architecture Center two- and three-flats]], [[NHS Common Conversions]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Chicago greystone
 
@@ -56,7 +57,7 @@ Greystones were built as single houses, two-flats, row houses and mansions (sour
 - Basement windows sit half above grade (sourced: NHS Common Conversions p. 31).
 
 ## Typical plan
-See [[Two-flat stacked plan]] and [[Side-hall plan]].
+See [[Two-flat stacked plan]].
 
 ## Sources
 - [[Greystone design guidelines]]

@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: brick
 wall_sides: brick
+party_walls: false
 front_bays: 4
 window_w_ft: 4
 window_h_ft: 4
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions."
 sources: "[[A Field Guide to American Houses]], [[Illinois SHPO mid-century preservation]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Ranch
 

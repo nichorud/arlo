@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: brick
 wall_sides: common brick
+party_walls: false
 front_bays: 3
 window_w_ft: 3
 window_h_ft: 5
@@ -34,7 +35,7 @@ front_bay: {type: angled, width_ft: 14, depth_ft: 3, floors: 1}
 dormer: hip
 confidence: "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet."
 sources: "[[Historic Chicago Bungalow Association design guide]], [[Chicago Bungalow Association]], [[Your House Has a History]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Chicago bungalow
 

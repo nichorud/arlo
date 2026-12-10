@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: frame
 wall_sides: frame
+party_walls: false
 front_bays: 3
 window_w_ft: 3
 window_h_ft: 4.75
@@ -34,7 +35,7 @@ front_bay: none
 dormer: gable
 confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book."
 sources: "[[A Field Guide to American Houses]], [[Get Your House Right]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Cape Cod
 

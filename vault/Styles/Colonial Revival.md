@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: brick
 wall_sides: brick
+party_walls: false
 front_bays: 5
 window_w_ft: 3
 window_h_ft: 5.25
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]], [[Get Your House Right]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Colonial Revival
 

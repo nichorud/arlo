@@ -21,6 +21,7 @@ parapet_ft: 2.5
 cornice: true
 wall: brick
 wall_sides: common brick
+party_walls: false
 front_bays: 3
 window_w_ft: 3
 window_h_ft: 5.5
@@ -34,7 +35,7 @@ front_bay: {type: angled, width_ft: 10, depth_ft: 3, floors: all}
 dormer: none
 confidence: "Radford plan 25 x 61.5 ft, raised basement 3–6 ft, unit sizes, entry porch on one side and window bay on the other are sourced. Floor height and window sizes are typical values."
 sources: "[[NHS Common Conversions]], [[Chicago Architecture Center two- and three-flats]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Chicago two-flat
 

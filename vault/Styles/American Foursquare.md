@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: frame
 wall_sides: frame
+party_walls: false
 front_bays: 2
 window_w_ft: 3
 window_h_ft: 5.5
@@ -34,7 +35,7 @@ front_bay: none
 dormer: hip
 confidence: "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values."
 sources: "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[A Field Guide to American Houses]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # American Foursquare
 

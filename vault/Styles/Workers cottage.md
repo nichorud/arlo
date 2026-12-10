@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: frame
 wall_sides: frame
+party_walls: false
 front_bays: 3
 window_w_ft: 2.75
 window_h_ft: 5.5
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block."
 sources: "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[NHS Common Conversions]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Worker's cottage
 

@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: frame
 wall_sides: frame
+party_walls: false
 front_bays: 3
 window_w_ft: 3
 window_h_ft: 5.5
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions."
 sources: "[[A Field Guide to American Houses]], [[McHenry County rural survey types]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # I-house farmhouse
 

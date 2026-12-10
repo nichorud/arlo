@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: stucco
 wall_sides: stucco
+party_walls: false
 front_bays: 4
 window_w_ft: 2.5
 window_h_ft: 4.5
@@ -34,7 +35,7 @@ front_bay: none
 dormer: none
 confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]]"
-tags: [style, illinois]
+tags: [style, us]
 ---
 # Prairie
 

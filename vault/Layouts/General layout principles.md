@@ -31,3 +31,7 @@ These are the ideas ARLO's floor-plan rules come from. Each one names the rule i
 ## Façade follows plan, plan follows façade
 - Pick the façade bays first (see each style note), then fit the rooms so their windows land on those bays.
 - Upper-floor windows sit directly over lower ones.
+
+
+## Roofs on deep houses
+A gable roof's height grows with the depth it spans, so a 40 ft deep side-gabled house would need a ridge too tall for its style. Real houses solve this by keeping the main roof over the front block (about 34 ft deep at most) and adding a **rear wing**: a lower gable running front to back that meets the main roof in two valleys. A house that is both wide and deep usually gets a **hip roof** instead. ARLO never ends a roof with a flat top unless the style has a flat roof.

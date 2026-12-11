@@ -29,6 +29,14 @@ Every house has a **public side** and a **private side**, joined by circulation:
 
 A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet needs about 2 ft.
 
+## Rules from review (December 2026)
+- **No bedrooms on the first floor** of a house with more than one floor; they go upstairs. Flats (two-flat, three-decker, greystone) are the exception, because each floor is its own apartment.
+- **Exterior doors open only into an entry, foyer, vestibule, mudroom or enclosed porch.** A side or rear door may also open into a hall. If a precedent's door lands in a room, ARLO moves it along the wall to an entry, or carves a small entry or mudroom (6 × 6 ft, down to 4 × 5) there.
+- **Reach-in closets get sliding (bypass) doors.** Walk-in closets get swinging doors.
+- **Kitchens have no doors.** They connect to halls and main rooms with wide cased openings. A pantry or laundry off the kitchen still gets its own door.
+- **A stair is not a passage.** You can't walk past a room by going "through" the stair run, and a kitchen is not a passage to a hall either. On the first floor, the stair must open onto a hall, entry or main room.
+- **Halls that touch are one hall,** so each is connected to the entry with an opening, not a wall.
+
 ## Typical hall arrangements (from the precedents)
 - **Bungalow and ranch:** a short **bedroom hall** off the living or dining room serves two or three bedrooms and the bath (the Sears Columbine, the C-54 ranch).
 - **Two-story (Colonial, Foursquare):** the stair arrives at a **landing or center hall**, and every bedroom and the bath open onto it (Martha Washington, Elmwood).

@@ -1,5 +1,5 @@
 const fs=require('fs');const M=require('./metrics.js');const out=JSON.parse(fs.readFileSync(process.argv[2]||'bench/out.json'));
-const flags=[];const rows=out.map(o=>{const fl=M.fromGen(o.gen),gd=(o.gen[0].doors||[]).filter(d=>/front|rear|side/.test(d.kind)).map(d=>[(d.x1+d.x2)/2,(d.y1+d.y2)/2]),m=M.measure(fl,null,gd);const f=[];const pr=M.P.find(q=>q.id===o.prec),pm=pr?M.measure(M.fromPrec(pr.plan)):null;
+const flags=[];const rows=out.map(o=>{const fl=M.fromGen(o.gen),gd=(o.gen[0].doors||[]).filter(d=>d.kind==='front').map(d=>[(d.x1+d.x2)/2,(d.y1+d.y2)/2]),m=M.measure(fl,null,gd);const f=[];const pr=M.P.find(q=>q.id===o.prec),pm=pr?M.measure(M.fromPrec(pr.plan)):null;
  const ent=(o.gen[0].doors||[]).filter(d=>/front|rear|side/.test(d.kind));m.entries=ent.length;if(!ent.some(d=>d.kind!=='front'))f.push('only one entrance');
  const st=o.style;const FULL2=['colonial','foursquare','ihouse','queenanne','prairie','greystone','brownstone','charleston','modern','tripledecker','rowhouse','twoflat'];
  if(m.fl>=2&&m.fl1Beds>0&&!['twoflat','tripledecker','greystone'].includes(st))f.push(`${m.fl1Beds} bedroom(s) on floor 1 of a ${m.fl}-story ${st}`);

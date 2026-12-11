@@ -13,7 +13,7 @@ Knowledge base for ARLO: real house plans and the rules drawn from them, for hou
 - **Styles**: 21 house types; the numbers at the top of each note drive how ARLO draws the mass.
 - **Layouts**: plan types and the principles behind ARLO's rules. Start with [[General layout principles]].
 - **Code**: [[Illinois residential code basics]] (2021 IRC baseline), [[Chicago zoning RS-3 and RT-4]], [[Illinois town presets]].
-- **Spaces**: [[Room standards]], [[Kitchen]], [[Bathroom]], [[Stairs and circulation]], [[Parking and garages]].
+- **Spaces**: [[Room standards]], [[Kitchen]], [[Bathroom]], [[Stairs and circulation]], [[Circulation and room access]], [[Parking and garages]].
 - **Sources**: books, PDFs and sites; see [[Sources index]]. PDFs go in `Sources/PDFs`.
 - **Prompts**: [[Prompting ARLO with Claude Code]].
 

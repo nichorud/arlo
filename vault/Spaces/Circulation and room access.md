@@ -45,6 +45,7 @@ A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet nee
 - **No walking through the dining room to the back of the house.** A dining room leads only to the kitchen, and a kitchen only to a rear entry or mudroom. Bedrooms, baths and halls must connect to the front of the house through halls, the entry or the living room.
 - **The front door is the way in.** A rear or side door doesn't count: a mudroom has to connect back to the house through the kitchen or a hall, and bedrooms never open off it. Bedrooms and full baths open only onto a hall, landing or foyer.
 - **A bath with the same room on two opposite sides is floating** and moves to a corner of that room before halls are planned, so the hall reaches it there.
+- **A stair is entered at its foot or head,** not from the side of the run; on upper floors it arrives at a landing (see [[Upper floors]]).
 - **Added passages run straight;** every turn costs as much as several feet of extra hall.
 
 ## Typical hall arrangements (from the precedents)

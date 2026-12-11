@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARLO test: 20 houses vs real plans</title>
+<meta name="claude:search" content="A test report for the ARLO house generator. Twenty generated houses on lots around the US are shown next to the real measured floor plans they were adapted from, with a mass view, flagged problems and what was fixed. Looks like an architect's drawing sheet: black linework, coloured rooms, orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working review sheet from a design studio, plain and exact
+   IDEA: an architect's drawing set: each case is a sheet with the output beside the precedent
+   PICTURE: the plans themselves, ARLO left, real house right, at one scale
+   COLOUR and TYPE: white sheet, black linework, ARLO orange accent; IBM Plex (ARLO's own type)
+   LAYOUT: finding and scorecard first, then 20 sheets, then what is still wrong */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#151515,#ececec);--mut:light-dark(#666,#a2a2a2);--line:light-dark(#d9d9d9,#2c2e33);--or:#ff6a1a;--card:light-dark(#fafafa,#17191c);--bad:light-dark(#c4161c,#ff6b6b);--ok:light-dark(#137a3f,#5fd38d);--gap:light-dark(#8a5a00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.6vw,50px)/1.05 "IBM Plex Sans Condensed",sans-serif;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font:700 26px/1.15 "IBM Plex Sans Condensed",sans-serif;margin:0 0 12px}
+h3{font-size:17px;margin:0;line-height:1.25}
+.lede{font-size:17px;max-width:68ch;margin:0}
+.top{border-top:6px solid var(--or)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0 0;border-top:2px solid var(--ink)}
+.score div{padding:14px 16px 6px 0}
+.score b{display:block;font:700 clamp(40px,6vw,64px)/1 "IBM Plex Sans Condensed",sans-serif}
+.score .g b{color:var(--ok)}.score .y b{color:var(--gap)}.score .r b{color:var(--bad)}
+.score span{color:var(--mut);font-size:14px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;margin-top:20px}
+.fixes p{margin:0;font-size:15px}.fixes b{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:16px 0 0}
+.key i{display:inline-block;width:12px;height:12px;border:1px solid #333;vertical-align:-1px;margin-right:5px}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-top:14px}
+.scroll a{flex:none;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:5px 9px;border-radius:3px}
+.scroll a.bad{border-color:var(--bad)}.scroll a.gap{border-color:var(--gap)}
+.case{border-top:2px solid var(--ink);padding:18px 0 26px}
+.case header{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.case header>div{flex:1 1 320px}.case header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.n{font:700 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--or);width:46px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:3px;white-space:nowrap}
+.tag.ok{background:light-dark(#e3f4ea,#163222);color:var(--ok)}.tag.bad{background:light-dark(#fde6e6,#3a1717);color:var(--bad)}.tag.gap{background:light-dark(#fbf0d9,#33280f);color:var(--gap)}
+.row{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.mass{margin:0;flex:0 0 220px}.mass img{width:220px;height:auto;display:block;border:1px solid var(--line);background:#fff}
+figcaption{font-size:12px;color:var(--mut);margin-bottom:3px}
+.plans{flex:0 1 auto}.lab{font-size:13px;font-weight:500;margin-bottom:4px}.lab.o{color:var(--or)}.lab a{color:inherit}
+.plans.real{padding-left:22px;border-left:1px dashed var(--line)}
+.fl{display:flex;gap:8px;flex-wrap:wrap}.fl figure{margin:0}.fl svg{display:block;background:#fff;max-width:100%;height:auto}
+.notes{margin:12px 0 0;padding:0;list-style:none;font-size:14px;max-width:90ch}
+.notes li{padding-left:16px;position:relative;margin:2px 0}.notes li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%}
+.notes .b::before{background:var(--bad)}.notes .g::before{background:var(--gap)}.notes .i::before{background:var(--line)}.notes .i{color:var(--mut)}
+.next{background:var(--card);border-top:1px solid var(--line)}
+.next ol{padding-left:20px;max-width:75ch}.next li{margin:8px 0}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.score{grid-template-columns:1fr}.fixes{grid-template-columns:1fr}.plans.real{padding-left:0;border-left:0}.mass{flex-basis:100%}.mass img{width:100%}}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>Every room in the 20 test houses now opens onto a hall or a main room</h1>
+<p class="lede">I generated 20 houses with ARLO on lots in 18 places, mixing automatic and chosen styles, and in four cases adding a room the way you would in the bubble diagram. Each output is drawn below beside the real plan it was adapted from, at the same scale, and checked against room sizes, layout and code minimums measured from the 26 real plans in the library. This round added hallways and access rules, and fixed bathroom proportions.</p>
+<div class="score"><div class="g"><b>{{GOOD}}</b><span>follow a real plan of their own style, with no problems beyond what that house has</span></div><div class="y"><b>{{GAP}}</b><span>are real plans, but there's no precedent yet for the chosen style, so the closest one was used</span></div><div class="r"><b>{{NEW}}</b><span>still have something ARLO added that the real house doesn't: a slightly oversized closet, entry or kitchen, or an odd-shaped kitchen</span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>This round: halls, access and bathrooms</h2>
+<div class="fixes">
+<p><b>Why rooms couldn't be reached</b>The real plans in the library were transcribed room by room, and most halls, landings and closets were left blank. As transcribed, 21 of the 26 measured plans have a room you can only reach by walking through another bedroom, a bath or the kitchen. ARLO inherited those gaps.</p>
+<p><b>Access rules</b>Bedrooms and shared baths now open only onto a hall, landing, entry or foyer. A primary bath may open from its bedroom, closets open from their room, and a pantry opens from the kitchen. Living, dining, family room and kitchen must connect back to the front door. Doors are placed by the same rules. In this run, <b>0 of 20</b> houses have an unreachable room.</p>
+<p><b>Halls like real houses</b>Long gaps 2.5–5.5 ft wide in a transcribed plan are drawn as halls, and 2 ft gaps on a bedroom wall become closets. Where rooms still can't be reached, ARLO adds one straight 3.5 ft hall inside the house, picking the band that serves the most rooms while cutting the least from kitchens and bedrooms. A hall may not split a room or leave it under 7.5 ft wide. 9 of the 20 houses got a new or recovered hall.</p>
+<p><b>Bathrooms</b>A full bath is now at least 5 ft wide (a tub is 5 ft long) and no longer than about twice its width, like the classic 5 × 8. Powder rooms are at least 3 ft wide. Baths that are too long give their far end to a neighbor; baths that are too narrow widen into one. <b>0 of 20</b> houses have a skinny bath.</p>
+<p><b>Door swings</b>Doors swing into the room they serve. A door whose swing would hit another door's slides along its wall, swings into the other room or gets narrower; if nothing works it becomes a pocket door. Across the 20 houses: 128 swinging doors, <b>0 overlapping</b>, and 7 pocket doors.</p>
+</div>
+<h2 style="margin-top:28px">Earlier fixes</h2>
+<div class="fixes">
+<p><b>Bedrooms on the first floor of two-story houses</b>Full two-story styles (Colonial, Foursquare, I-house, Queen Anne, Prairie) now keep bedrooms upstairs. Story-and-a-half houses and flats still allow them downstairs, because the real ones do: the Vixen cottage, Cassens cape and Radford two-flat all have first-floor bedrooms.</p>
+<p><b>Huge closets and leftover rooms</b>Closets, pantries, baths and entries are capped at real sizes (the largest real closet is 41 sf). Unused rooms from a precedent become a real room (office, family room or bedroom) or join a neighbor only if it stays a normal size. They no longer turn into large storage rooms.</p>
+<p><b>Wrong house for the style</b>A chosen style now sets the story count and draws only from plans of that style. In the first run an I-house came out one story, and a triple-decker came out as a one-story ranch.</p>
+<p><b>Wrong house for the place</b>In auto mode, location counts more: a 25 ft Chicago lot now gets the Chicago workers cottage, not a Charleston single house.</p>
+<p><b>Stretched rooms</b>Precedents are stretched less (no more than 15% wider or 20% deeper), so a living room no longer grows to 556 sf.</p>
+<p><b>Rooms squeezed to fit an added room</b>An added room is only cut from a room that stays a usable size. If nothing qualifies, ARLO says the room doesn't fit. In the first run this produced 3.6 ft wide living rooms.</p>
+<p><b>Holes in the plans</b>The transcribed plans have unrecorded walls and closets, and the outputs had the same holes. Thin gaps now close and real holes fill in, so floors are solid.</p>
+<p><b>Missing basics</b>Every plan gets a bath and a living room. The 1890 shotgun precedent had neither, so the front room becomes the living room and a bath goes at the rear, as it was added to the real house in 1958.</p>
+</div>
+<div class="key"><span><i style="background:#fff4c2"></i>Living</span><span><i style="background:#fdeccb"></i>Dining</span><span><i style="background:#fde3cf"></i>Kitchen</span><span><i style="background:#e9e1f5"></i>Bedroom</span><span><i style="background:#d6ecf3"></i>Bath</span><span><i style="background:#e3f0d9"></i>Office / den</span><span><i style="background:#ddd"></i>Stair / hall</span><span><i style="background:#ff6a1a"></i>Exterior door</span><span>Street is at the bottom of every plan.</span></div>
+<nav class="scroll" id="nav"></nav>
+{{CARDS}}
+</div></section>
+<section class="band next"><div class="wrap">
+<h2>What would make it better next</h2>
+<ol>
+<li><b>More precedents, starting with the gaps.</b> Prairie, I-house, Spanish Revival, greystone, dogtrot and modern each have one documented type or none. The test shows this is now the biggest limit: where a style has its own plan, the output is good.</li>
+<li><b>Re-measure the plans at higher detail.</b> ARLO now repairs missing halls and closets, but a repair is a guess. Recording each plan's real halls, closets and doors would make the outputs match the real houses exactly. The story-and-a-half Cassens plan (cases 7 and 8) shows this most: its center is still crowded.</li>
+<li><b>Several precedents per style.</b> With five or more Colonials, ARLO could pick the one closest to your bubbles instead of bending a single plan.</li>
+<li><b>Run this test after every change.</b> It runs headless in about two minutes and catches regressions such as the triple-decker turning into a ranch.</li>
+</ol>
+<p class="small">Method: each house was generated in the live ARLO code, with the lot, style and program set and Generate pressed, then compared with the 26 measured plans for room areas (outside the real range by more than 25%), habitable minimums (70 sf, 7 ft), circulation share, closet size, kitchen adjacency, entrances and story count. Access was checked by walking each floor from the front door (or the stair) under the rules above, and bath shape by width and length. Sources for sizes: IRC R304 and R311.6 (70 sf and 7 ft rooms, 3 ft halls), NKBA planning guidelines (36 in passages, fixture clearances) and typical bath and bedroom sizes from This Old House and Bob Vila. Problems that also occur in the real house it came from are shown in grey and not counted.</p>
+</div></section>
+<script>{const n=document.getElementById('nav');n.innerHTML=[...document.querySelectorAll('.case')].map(c=>`<a href="#${c.id}" class="${c.classList.contains('bad')?'bad':c.classList.contains('gap')?'gap':''}">${c.id.slice(1)}</a>`).join('')}</script>
+</body></html>

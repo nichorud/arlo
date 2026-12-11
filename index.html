@@ -514,7 +514,7 @@ let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=nul
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
 const save=()=>{try{localStorage.setItem('siteTest3',JSON.stringify(S))}catch(e){}};
-if(/arlotest/.test(location.hash))window.__A={get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null}};
+if(/arlotest/.test(location.hash))window.__A={get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
 const U={};
 Object.entries(F).forEach(([g,arr])=>{$('g-'+g).innerHTML=arr.map(([k,l,mn,mx,st,u])=>{U[k]=u;return `<label class="f" for="i-${k}">${l}<output id="o-${k}"></output><input type="range" id="i-${k}" min="${mn}" max="${mx}" step="${st}"></label>`}).join('')});
 const allF=Object.values(F).flat();
@@ -569,7 +569,7 @@ const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat
   site.rd=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.highway&&e.geometry&&e.geometry.length>1).map(e=>{const t=e.tags,hw=t.highway,alley=hw==='service'&&t.service==='alley';if(!(RW[hw]||alley))return null;const wd=parseFloat(t.width),ln=parseFloat(t.lanes);
    return {p:e.geometry.map(toF),name:t.name||t.ref||'',cls:alley?'alley':hw,alley,w:wd>0?wd*FT:ln>0?ln*11+(hw==='residential'?8:0):alley?16:RW[hw]}}).filter(Boolean);site.sw=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.geometry&&e.geometry.length>1&&(e.tags.highway==='footway'||e.tags.highway==='pedestrian'||(e.tags.highway==='path'&&e.tags.footway))).map(e=>{const t=e.tags,wd=parseFloat(t.width);return {p:e.geometry.map(toF),cross:t.footway==='crossing',w:wd>0?wd*FT:t.footway==='crossing'?10:6}});site.rdOk=1;if(S.auto&&!S.parcel)autoAlign();
   site.bl=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.building).filter(e=>e.geometry&&e.geometry.length>3).map(e=>{const p=e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]);p.pop();const t=e.tags||{},ht=parseFloat(t.height),lv=parseFloat(t['building:levels']);
-   const h=ht>0?ht:lv>0?lv*3.2:(['garage','garages','shed','carport'].includes(t.building)?3.2:7);return {p,h:h*FT,est:!(ht>0||lv>0)}});site.blOk=1;rebuild()}).catch(()=>{fail();if(id===reqId){site.blFail=1;rebuild()}});
+   const h=ht>0?ht:lv>0?lv*3.2:(['garage','garages','shed','carport'].includes(t.building)?3.2:7);return {p,h:h*FT,est:!(ht>0||lv>0),tag:t.building}});site.drv=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.highway==='service'&&e.tags.service==='driveway'&&e.geometry&&e.geometry.length>1).map(e=>e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]));site.blOk=1;rebuild()}).catch(()=>{fail();if(id===reqId){site.blFail=1;rebuild()}});
  retry(()=>getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`)).then(j=>{if(id!==reqId)return;
   const a=(j.features||[])[0]?.attributes;if(!a){site.flood='No mapped flood zone at this point';site.sfha=0}else{const z=String(a.FLD_ZONE||''),sub=String(a.ZONE_SUBTY||'');site.sfha=/^(A|V)/.test(z);
    site.flood='Zone '+z+(site.sfha?', 100-year floodplain':/0\.2/.test(sub)?', 500-year floodplain':', minimal risk')+(a.STATIC_BFE>0&&a.STATIC_BFE<9000?`, BFE ${a.STATIC_BFE} ft`:'')}rebuild()}).catch(()=>{fail();if(id===reqId){site.flood='Unavailable right now; try Reload live data';rebuild()}});
@@ -669,7 +669,9 @@ const precById=id=>PREC.find(q=>q.id===id),RUN=17;
 /* without street data (sample or flat lot), assume a rear alley where alleys are the norm */
 const ALLEY_CITIES=['chi','opk','evn','bwn','cic','skk','den','msp','phl'];
 const hasAlley=s=>!!FR.rear||(!(site&&site.rdOk&&site.rd&&site.rd.length)&&ALLEY_CITIES.includes(s.city));
-const garType=(s,ew)=>{const t=s.gt||(s.gar===false?'none':'auto'),deep=s.D-s.fs-s.rs>=70,al=hasAlley(s);if(t==='detached'&&!al)return 'driveway';if(t!=='auto')return t;if(al)return 'detached';const p=s.plan&&s.plan.prec?precById(s.plan.prec):null,pg=p?p.plan.garage:'';
+const garType=(s,ew)=>{const t=s.gt||(s.gar===false?'none':'auto'),deep=s.D-s.fs-s.rs>=70,al=hasAlley(s);if(t==='detached'&&!al)return 'driveway';if(t!=='auto')return t;if(al)return 'detached';
+ /* no alley: follow what the neighbors built */
+ const ng=nbrGarages();if(ng&&ng.houses>=1){const sh=x=>x/ng.houses;if((sh(ng.rear)>=0.4||ng.drv>=1)&&ew-Math.max(0,11-s.ss)>=16)return 'driveway';if(sh(ng.att)>=0.4)return ew>=36?'attached':(s.sfst||1)>=2&&ew>=22?'integral':'attached'}const p=s.plan&&s.plan.prec?precById(s.plan.prec):null,pg=p?p.plan.garage:'';
  /* no alley: the garage is reached from the street, so it is attached, built into the first floor, or at the rear down a side driveway */
  if(['tripledecker','twoflat','greystone','rowhouse','brownstone','shotgun','charleston'].includes(s.style))return 'none';/* city flats and row houses park on the street */
  if(/breezeway/.test(pg)&&ew>=44)return 'breezeway';if(ew>=36)return 'attached';if(ew-Math.max(0,11-s.ss)>=18&&deep)return 'driveway';if((s.sfst||1)>=2&&ew>=22)return 'integral';return 'none'};
@@ -684,10 +686,10 @@ const calc=s=>{
   {const lo2=Math.floor(st.stories),hi2=Math.ceil(st.stories);if(s.sfst>hi2||s.sfst<lo2)o.warn.push(`A ${st.n.toLowerCase()} usually has ${st.stories} stor${st.stories===1?'y':'ies'}; this plan has ${s.sfst} floor${s.sfst>1?'s':''}. Change the floors in the bubble step or pick another style.`)}
   if(ew>st.wmax+4&&!s.hw)o.warn.push(`A typical ${st.n.toLowerCase()} is at most ${st.wmax} ft wide, so the house is narrower than the buildable width.`);
   if(s.hd>ed)o.warn.push(`House depth is capped at ${fmt(ed)} ft by the front and rear setbacks.`);
-  o.gt=gt;s._gt=gt;s._igw=gt==='integral'?(w>=34?20:12):0;
+  o.gt=gt;s._gt=gt;{const ng=!hasAlley(s)&&nbrGarages();if(ng&&(ng.rear||ng.att||ng.drv))o.warn.push(`Neighbors: ${ng.rear} detached rear garage${ng.rear===1?'':'s'}${ng.drv?` and ${ng.drv} side driveway${ng.drv===1?'':'s'}`:''}, ${ng.att} attached, among ${ng.houses} nearby house${ng.houses===1?'':'s'}. ${!s.gt||s.gt==='auto'?'ARLO follows the most common arrangement.':''}`)}s._igw=gt==='integral'?(w>=34?20:12):0;
   if(gt==='integral'){o.b.find(q=>q.main).igar=s._igw;o.sp=s._igw>=20?2:1;o.warn.push(`No alley and no room for a driveway: a ${s._igw>=20?'two':'one'}-car garage is built into the front of the first floor, which takes ${fmt(s._igw*22)} sf from the plan.`)}
   if(gt==='driveway'){const gw2=Math.min(22,Math.max(12,W-x-w-3)),gd=22;if(y<gd+12)o.warn.push('Not enough rear yard for a garage with a 10 ft gap.');else{o.b.unshift({x:W-gw2-1.5,y:3,w:gw2,d:gd,h:10,fl:0,roof:Math.min(gw2,22)*0.25,g:1,door:'front'});o.drive={x:W-11,y:3+gd,w:10,d:D-3-gd};o.sp=gw2>=20?2:1;o.fp+=gw2*gd;o.warn.push(`No alley: a 10 ft driveway runs along the right side to the rear garage, so the house is held ${fmt(Math.max(xr,11))} ft from that lot line.`)}}
-  if(gt==='detached'){const gw2=Math.min(22,W-4),gd=22;if(y<gd+12)o.warn.push('Not enough rear yard for a detached garage with a 10 ft gap.');else{o.b.unshift({x:W-gw2-2,y:3,w:gw2,d:gd,h:10,fl:0,roof:Math.min(gw2,22)*0.25,g:1,door:FR.rear?'rear':'front'});o.sp=2;o.fp+=gw2*gd;if(!FR.rear)o.warn.push('No alley: the detached garage needs a side driveway and a curb cut.')}}
+  if(gt==='detached'){const gw2=Math.min(22,W-4),gd=22;if(y<gd+12)o.warn.push('Not enough rear yard for a detached garage with a 10 ft gap.');else{o.b.unshift({x:W-gw2-2,y:3,w:gw2,d:gd,h:10,fl:0,roof:Math.min(gw2,22)*0.25,g:1,door:hasAlley(s)?'rear':'front'});o.sp=2;o.fp+=gw2*gd;o.warn.push(FR.rear?'Rear alley: a detached garage at the rear opens onto the alley.':'Detached garage at the rear, opening onto the alley that is typical here (no street data loaded to confirm it).')}}
   else if(gt==='attached'||gt==='breezeway'){const gd=Math.min(22,d),gx=x+w+(gt==='breezeway'?7:0),gy=y+d-gd-2;if(gt==='breezeway')o.b.push({x:x+w,y:y+d-12,w:7,d:10,h:8.5,fl:0,roof:0,g:1,bz:1});o.b.push({x:gx,y:gy,w:gw,d:gd,h:9.5,fl:0,roof:Math.min(gw,22)*0.22,g:1,att:1,door:'front'});o.sp=gw>=20?2:1;o.fp+=gw*gd+(gt==='breezeway'?70:0)}
   else if(gt==='none'&&s.pr>0)o.warn.push('No garage fits: parking would be a driveway pad or on the street.');
   o.desc=`A ${st.n.toLowerCase()}${s.plan&&s.plan.prec&&precById(s.plan.prec)?' based on '+precById(s.plan.prec).name:''}, ${s.sfst} floor${s.sfst>1?'s':''}, ${fmt(w)} × ${fmt(d)} ft, with ${fmt(o.gfa)} sf of floor area${s.gar&&o.sp?' and a rear garage':''}.`;
@@ -722,7 +724,14 @@ const place=(o,ex)=>{const main=o.b.filter(b=>!b.g),pts=[];main.forEach(b=>{for(
  return {zb:avg*ex,avg,fall:hi-lo,base:b=>Math.min(...[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.d],[b.x+b.w,b.y+b.d]].map(q=>T.z(...q)))*ex}};
 /* neighbors in lot coordinates */
 const neighbors=()=>{if(!site||!site.bl)return [];const W=S.W,D=S.D;return site.bl.map(b=>{let p=b.p.map(q=>toLocal(...q));let a=0;p.forEach((q,i)=>{const n=p[(i+1)%p.length];a+=q[0]*n[1]-n[0]*q[1]});if(a<0)p=p.reverse();
- const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length,inside=cx>0&&cx<W&&cy>0&&cy<D,near=cx>-75&&cx<W+75&&cy>-75&&cy<D+75;return {p,h:b.h,cx,cy,inside,near,est:b.est}}).filter(b=>b.near)};
+ const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length,inside=cx>0&&cx<W&&cy>0&&cy<D,near=cx>-75&&cx<W+75&&cy>-75&&cy<D+75;return {p,h:b.h,cx,cy,inside,near,est:b.est,tag:b.tag}}).filter(b=>b.near)};
+/* what the neighbors do for parking: detached rear garages (with side driveways) or garages attached to the house */
+const nbrGarages=()=>{if(!site||!site.bl||!site.blOk)return null;const W=S.W,D=S.D,nb=neighbors().filter(b=>!b.inside&&b.cy>-25&&b.cy<D+25&&(b.cx<0||b.cx>W)),area=p=>{let a=0;p.forEach((q,i)=>{const n=p[(i+1)%p.length];a+=q[0]*n[1]-n[0]*q[1]});return Math.abs(a)/2};
+ const isG=b=>['garage','garages','carport'].includes(b.tag)||(area(b.p)>=150&&area(b.p)<=800&&b.h<=16),houses=nb.filter(b=>!isG(b)&&area(b.p)>500),gars=nb.filter(isG);
+ const near=(a,b)=>a.p.some(q=>b.p.some(r=>Math.hypot(q[0]-r[0],q[1]-r[1])<4));
+ const rear=gars.filter(gb=>gb.cy<D*0.5&&!houses.some(h=>near(gb,h))),att=gars.filter(gb=>houses.some(h=>near(gb,h)));
+ const drv=(site.drv||[]).map(l=>l.map(q=>toLocal(...q))).filter(l=>l.some(q=>(q[0]<0||q[0]>W)&&q[0]>-80&&q[0]<W+80&&q[1]>D*0.8)&&l.some(q=>q[1]<D*0.6));
+ return {houses:Math.max(houses.length,1),rear:rear.length,att:att.length,drv:drv.length}};
 
 /* ---------- drawing ---------- */
 const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)return;
@@ -1122,7 +1131,7 @@ const precScore=(p,prog)=>{const o0=calc(Object.assign({},S,{hw:999,plan:{prec:p
  const rg=REGION[S.city];if(rg&&rg.test(p.region)){sc-=S.styleAuto===false?1.5:4;why.push('common where this lot is')}
  if(prog){const d=Math.abs(prog.fl-pp.fl)*3+Math.abs(prog.bed-pp.bed)*1.5+Math.abs(prog.bath-pp.bath);sc+=d;prog.types.forEach(t=>{if(!pp.types.has(t))sc+=0.6});if(d<1.5)why.push(`same program (${pp.bed} bedrooms, ${pp.fl} floor${pp.fl>1?'s':''})`)}
  if(S.styleAuto===false&&S.style){const f=STYLE_FAM[S.style]||[S.style],i=f.indexOf(p.style);sc+=i===0?-9:i>0?-3:5;if(i===0)why.push('your chosen style')}
- if(p.plan.floors.length>1&&!FLATS.includes(p.style))sc+=p.plan.floors[0].filter(r=>BEDZ.includes(r.t)).length*0.8;if(p.kind==='measured')sc-=0.5;if(wf/pw>0.85&&wf/pw<1.25)why.push('fits the lot width');return {sc,why}};
+ if(p.plan.floors.length>1&&!FLATS.includes(p.style))sc+=p.plan.floors[0].filter(r=>BEDZ.includes(r.t)).length*0.8;if(!FLATS.includes(p.style)&&!p.plan.floors[0].some(r=>r.t==='Kitchen'))sc+=8;if(S.styleAuto!==false&&p.plan.floors.length===1&&S.W>=30)sc+=3;if(p.kind==='measured')sc-=0.5;if(wf/pw>0.85&&wf/pw<1.25)why.push('fits the lot width');return {sc,why}};
 const bestPrec=prog=>{let b=null,bs=1e9,bw=[];let pool=PREC;
  if(S.styleAuto===false&&S.style){const f=STYLE_FAM[S.style]||[S.style],ex=PREC.filter(p=>p.style===S.style),fm=PREC.filter(p=>f.includes(p.style));pool=ex.length?ex:fm.length?fm:PREC}
  if(S.styleAuto===false&&S.style){const n=styFloors(S.style),same=pool.filter(p=>p.plan.floors.length===n||(STY[S.style].half&&p.plan.floors.length<=2));if(n&&same.length)pool=same}
@@ -1159,7 +1168,9 @@ const styFloors=id=>{const st=STY[id];if(!st)return 0;const n=st.stories;return 
 /* full two-story houses keep bedrooms upstairs; story-and-a-half houses and flats may have them on the first floor (as real ones do) */
 const bedsOK1=()=>{const st=STY[S.style];return !st||st.half||st.stories<2||FLATS.includes(S.style)};
 /* in a house of 2+ floors, bedrooms (and the primary suite) live upstairs */
-const bedsUp=PL=>{if(PL.floors.length<2||FLATS.includes(S.style))return PL;/* three-story houses (row houses, new builds) often have a ground-floor bedroom */const f1=PL.floors[0],mv=f1.filter(r=>BEDZ.includes(r.type)||(r.type==='Bathroom'&&f1.filter(x=>/Bath|Powder/.test(x.type)).length>1)||(r.type==='Closet'&&f1.some(b=>BEDZ.includes(b.type))));
+const pubDown=PL=>{if(PL.floors.length<2||FLATS.includes(S.style))return PL;const T0=['Kitchen','Dining','Living room','Family room','Mudroom','Pantry'];
+ for(let f=1;f<PL.floors.length;f++){const mv=PL.floors[f].filter(r=>T0.includes(r.type));if(!mv.length)continue;PL.floors[f]=PL.floors[f].filter(r=>!mv.includes(r));mv.forEach(r=>{if(!PL.floors[0].some(o=>o.type===r.type))PL.floors[0].push(r)})}return PL};
+const bedsUp=PL=>{pubDown(PL);if(PL.floors.length<2||FLATS.includes(S.style))return PL;/* three-story houses (row houses, new builds) often have a ground-floor bedroom */const f1=PL.floors[0],mv=f1.filter(r=>BEDZ.includes(r.type)||(r.type==='Bathroom'&&f1.filter(x=>/Bath|Powder/.test(x.type)).length>1)||(r.type==='Closet'&&f1.some(b=>BEDZ.includes(b.type))));
  if(!mv.length)return PL;PL.floors[0]=f1.filter(r=>!mv.includes(r));mv.forEach((r,i)=>{const t=PL.floors[1+(i%(PL.floors.length-1))];t.push(r)});
  if(!PL.floors[0].some(r=>/Bath|Powder/.test(r.type)))PL.floors[0].push({id:pid++,name:'Powder room',type:'Powder room',sf:35,x:PL.w*0.8,y:PL.d*0.45});
  if(!PL.floors[0].some(r=>r.type==='Family room'||r.type==='Office')&&mv.some(r=>BEDZ.includes(r.type)))PL.floors[0].push({id:pid++,name:'Family room',type:'Family room',sf:180,x:PL.w*0.3,y:PL.d*0.35});return PL};
@@ -1387,6 +1398,27 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
     if(!ok)continue;const c0=cnt();if([...used.entries()].some(([o,k])=>(c0[o]-k)*g*g<(minA?minA(T(o)):20)))continue;cells.forEach(k=>own[k]=ri);changed=true;done=true;notes.push(`${r.name} widened to ${minS} ft so a tub or shower fits.`);break}
    if(!done)fails.push(`${r.name} is only ${sh.toFixed(1)} ft wide; a full bath needs about 5 ft.`)}
   break}});
+ /* a bath, closet or laundry surrounded by one room moves to a corner of that room, against its walls */
+ const SMALL=['Bathroom','Primary bath','Powder room','Closet','Walk-in closet','Pantry','Laundry'];
+ rooms.forEach((r,ri)=>{if(!SMALL.includes(r.type))return;const cells=[];for(let k=0;k<N;k++)if(own[k]===ri)cells.push(k);if(!cells.length)return;
+  const nb=new Map();let tot=0;cells.forEach(k=>{const i=k%NX,j=(k-i)/NX;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;const o=(a<0||b<0||a>=NX||b>=NY)?-9:own[b*NX+a];if(o===ri)return;tot++;nb.set(o,(nb.get(o)||0)+1)})});
+  const top=[...nb.entries()].sort((x,y)=>y[1]-x[1])[0];if(!top||top[0]<0||top[1]<tot*0.85)return;const h=top[0];
+  const xs=cells.map(k=>k%NX),ys=cells.map(k=>(k-k%NX)/NX),w0=Math.max(...xs)-Math.min(...xs)+1,h0=Math.max(...ys)-Math.min(...ys)+1,cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
+  let best=null;for(const [w,hh] of [[w0,h0],[h0,w0]])for(let py=0;py+hh<=NY;py++)for(let px=0;px+w<=NX;px++){let ok=true;for(let j=py;j<py+hh&&ok;j++)for(let i=px;i<px+w;i++){const o=own[j*NX+i];if(o!==h&&o!==ri){ok=false;break}}if(!ok)continue;
+   const out=(i,j)=>{if(i<0||j<0||i>=NX||j>=NY)return true;const o=own[j*NX+i];return o!==h&&o!==ri};let sides=0;
+   if([...Array(w).keys()].every(t=>out(px+t,py-1)))sides++;if([...Array(w).keys()].every(t=>out(px+t,py+hh)))sides++;if([...Array(hh).keys()].every(t=>out(px-1,py+t)))sides++;if([...Array(hh).keys()].every(t=>out(px+w,py+t)))sides++;
+   if(!sides)continue;const d=Math.hypot(px+w/2-cx,py+hh/2-cy)-(sides>=2?20:0);if(!best||d<best.d)best={d,px,py,w,hh}}
+  if(!best)return;cells.forEach(k=>own[k]=h);for(let j=best.py;j<best.py+best.hh;j++)for(let i=best.px;i<best.px+best.w;i++)own[j*NX+i]=ri;notes.push(`${r.name} moves against a wall of ${rooms[h].name} instead of standing in the middle of it.`)});
+ /* halls only as big as they need to be: trim hall ends and extra width while every room stays reachable, and give the space to the room next door */
+ {const isH=o=>o>=0&&(T(o)==='Hall'||T(o)==='Landing');const thin=()=>{let n=0;for(let k=0;k<N;k++){if(!isH(own[k]))continue;const i=k%NX,j=(k-i)/NX;if(Math.min(runLen(k,1,0),runLen(k,0,1))<7)n++}return n};
+  const accN=s0=>[...s0].filter(i=>rooms[i]&&rooms[i].type!=='Stair').length;let base=reach(),bN=accN(base),given=0,gTo=new Map();
+  rooms.forEach((r,h)=>{if(!isH(h))return;for(let guard=0;guard<300;guard++){let i0=NX,i1=-1,j0=NY,j1=-1;for(let k=0;k<N;k++)if(own[k]===h){const i=k%NX,j=(k-i)/NX;i0=Math.min(i0,i);i1=Math.max(i1,i);j0=Math.min(j0,j);j1=Math.max(j1,j)}if(i1<0)break;
+    let did=false;for(const [ax,v,di,dj] of [['x',i0,-1,0],['x',i1,1,0],['y',j0,0,-1],['y',j1,0,1]]){const sl=[];for(let k=0;k<N;k++){if(own[k]!==h)continue;const i=k%NX,j=(k-i)/NX;if((ax==='x'?i:j)===v)sl.push(k)}
+     const tg=sl.map(k=>{const i=k%NX,j=(k-i)/NX,a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)return -1;const o=own[b*NX+a];return o>=0&&o!==h&&T(o)!=='Stair'&&!BATH_T.includes(T(o))&&!isH(o)?o:-1});if(!sl.length||tg.some(t=>t<0))continue;
+     const th0=thin(),old=sl.map(k=>own[k]);sl.forEach((k,n)=>own[k]=tg[n]);const acc2=reach();const ok=accN(acc2)>=bN&&[...base].every(i=>rooms[i].type==='Stair'||isH(i)||acc2.has(i))&&thin()<=th0;
+     if(ok){did=true;given+=sl.length;tg.forEach(t=>gTo.set(t,(gTo.get(t)||0)+1));changed=true;break}else sl.forEach((k,n)=>own[k]=old[n])}
+    if(!did)break}});
+  if(given*g*g>=8)notes.push(`Halls were trimmed to what the rooms need; ${Math.round(given*g*g)} sf went back to ${[...gTo.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([o])=>rooms[o].name).join(', ')}.`)}
  mergeHalls();
  /* rebuild each room from its cells, largest rectangle first, so its main body stays one piece */
  rooms.forEach(r=>r.parts=[]);
@@ -1400,7 +1432,7 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  {const M=segs();rooms.forEach(r=>r._nb=new Map());M.forEach((c,k)=>{const [a,b]=k.split('|').map(Number);rooms[a]._nb.set(rooms[b],c);rooms[b]._nb.set(rooms[a],c)})}
  const gone=rooms.filter(r=>!r.parts.length&&!r.made);gone.forEach(r=>notes.push(`${r.name} was absorbed into the new hall.`));
  return rooms.filter(r=>r.parts.length)};
-const MINA={'Bedroom':90,'Primary bedroom':120,'Living room':150,'Dining':80,'Kitchen':80,'Family room':120,'Office':70,'Bathroom':35,'Primary bath':40,'Powder room':18,'Laundry':25,'Mudroom':20,'Entry':20};
+const MINA={'Bedroom':90,'Primary bedroom':120,'Living room':180,'Dining':80,'Kitchen':80,'Family room':150,'Office':70,'Bathroom':35,'Primary bath':40,'Powder room':18,'Laundry':25,'Mudroom':20,'Entry':20};
 const minA=t=>MINA[t]||20;
 const MAXA={'Closet':40,'Walk-in closet':70,'Pantry':40,'Bedroom':260,'Primary bedroom':300,'Living room':400,'Dining':230,'Kitchen':230,'Family room':400,'Office':200,'Bathroom':75,'Powder room':40,'Entry':80,'Mudroom':80,'Laundry':70};const maxA=t=>MAXA[t]||9999;
 const precGen=(p,PL,adapt)=>{const P=p.plan,kx=PL.w/P.W,ky=PL.d/P.D,W=PL.w,D=PL.d,E=2.6*Math.max(kx,ky);
@@ -1463,7 +1495,7 @@ const precGen=(p,PL,adapt)=>{const P=p.plan,kx=PL.w/P.W,ky=PL.d/P.D,W=PL.w,D=PL.
     if(Math.min(cw,ch)>=1.8&&Math.min(cw,ch)<=3.2&&Math.max(cw,ch)>=3&&A/(cw*ch)>0.7&&nbT.some(t=>/Bedroom/.test(t))&&A<=45){/* a 2 ft deep gap on a bedroom wall is an unrecorded closet */rooms.push({name:'Closet',type:'Closet',spine:false,win:null,auto:false,parts:[]});tgt=rooms.length-1}
     else if(links&&!edge&&Math.min(cw,ch)>=2.5&&Math.min(cw,ch)<=5.5&&Math.max(cw,ch)>=6&&A/(cw*ch)>0.6){/* a long narrow gap in a transcribed plan is almost always an unrecorded hall */rooms.push({name:'Hall',type:'Hall',spine:false,win:null,auto:false,parts:[]});tgt=rooms.length-1;notes.push('An unrecorded passage in the original is drawn as a hall.')}
     else if(A>=80&&Math.min(cw,ch)>=7&&A/(cw*ch)>0.7){const has=t=>rooms.some(o=>o.type===t),nt=fi>0?'Bedroom':!has('Family room')?'Family room':!has('Office')?'Office':'Flex room';rooms.push({name:nt+(has(nt)?' '+(rooms.filter(o=>o.type===nt).length+1):''),type:nt,spine:false,win:null,auto:false,parts:[]});tgt=rooms.length-1;notes.push(`An unrecorded space in the original becomes ${nt==='Flex room'?'a flex room':(/^[AEIOU]/.test(nt)?'an ':'a ')+nt.toLowerCase()}.`)}
-    else{const c=[...nb.entries()].map(([ri,n])=>[ri,n,rooms[ri]]).sort((x,y)=>{const sx=(x[2].type==='Hall'?-50:0)+(SM.includes(x[2].type)?40:0)+(aR(x[2])+A>maxA(x[2].type)?80:0)-x[1],sy=(y[2].type==='Hall'?-50:0)+(SM.includes(y[2].type)?40:0)+(aR(y[2])+A>maxA(y[2].type)?80:0)-y[1];return sx-sy});tgt=c[0][0];
+    else{const c=[...nb.entries()].map(([ri,n])=>[ri,n,rooms[ri]]).sort((x,y)=>{const sx=(['Living room','Kitchen','Family room','Dining'].includes(x[2].type)?-40:x[2].type==='Hall'?-10:0)+(SM.includes(x[2].type)?40:0)+(aR(x[2])+A>maxA(x[2].type)?80:0)-x[1],sy=(['Living room','Kitchen','Family room','Dining'].includes(y[2].type)?-40:y[2].type==='Hall'?-10:0)+(SM.includes(y[2].type)?40:0)+(aR(y[2])+A>maxA(y[2].type)?80:0)-y[1];return sx-sy});tgt=c[0][0];
      if(A>=60&&cy0+ch/g>by1&&aR(rooms[tgt])+A>maxA(rooms[tgt].type)*1.15){/* a big blank strip along the street side of a transcribed plan is its front porch */rooms.push({name:'Enclosed porch',type:'Porch',spine:false,win:null,auto:false,parts:[]});tgt=rooms.length-1;notes.push('An unrecorded space along the front becomes an enclosed porch.')}
      else if(A>=60&&!edge&&aR(rooms[tgt])+A>maxA(rooms[tgt].type)*1.15){/* too big to fold into a neighbor without making it oversized */const has=t=>rooms.some(o=>o.type===t),nt=fi>0?'Bedroom':!has('Office')?'Office':!has('Family room')?'Family room':'Flex room';rooms.push({name:nt+(has(nt)?' 2':''),type:nt,spine:false,win:null,auto:false,parts:[]});tgt=rooms.length-1;notes.push(`An unrecorded space in the original becomes ${(/^[AEIOU]/.test(nt)?'an ':'a ')+nt.toLowerCase()}.`)}}
     if(A===cw*ch){const cr={x:cx0*g,y:cy0*g,w:cw,h:ch},e=0.8;const q=rooms[tgt].parts.find(q=>(Math.abs(q.y-cr.y)<e&&Math.abs(q.h-cr.h)<e&&(Math.abs(q.x+q.w-cr.x)<e||Math.abs(cr.x+cr.w-q.x)<e))||(Math.abs(q.x-cr.x)<e&&Math.abs(q.w-cr.w)<e&&(Math.abs(q.y+q.h-cr.y)<e||Math.abs(cr.y+cr.h-q.y)<e)));

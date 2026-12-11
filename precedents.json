@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T00:25:23.463Z",
+ "generated": "2026-12-10T01:19:52.571Z",
  "precedents": [
   {
    "id": "cassens-1042",
@@ -1296,12 +1296,28 @@
        "n": "Suite",
        "x": 4,
        "y": 14,
-       "w": 21,
+       "w": 15,
        "h": 16
       },
       {
-       "t": "Bathroom",
-       "n": "Bath",
+       "t": "Walk-in closet",
+       "n": "Walk-in closet",
+       "x": 19,
+       "y": 20,
+       "w": 6,
+       "h": 10
+      },
+      {
+       "t": "Hall",
+       "n": "Hall",
+       "x": 19,
+       "y": 14,
+       "w": 6,
+       "h": 6
+      },
+      {
+       "t": "Primary bath",
+       "n": "Primary bath",
        "x": 14,
        "y": 4,
        "w": 11,
@@ -1363,9 +1379,9 @@
        "t": "Stair",
        "n": "Front stair",
        "x": 0,
-       "y": 36,
+       "y": 40,
        "w": 5,
-       "h": 16
+       "h": 12
       },
       {
        "t": "Living room",
@@ -1376,52 +1392,60 @@
        "h": 14
       },
       {
-       "t": "Dining",
-       "n": "Dining room",
-       "x": 5,
-       "y": 26,
-       "w": 21,
-       "h": 12
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9,
+       "y": 12,
+       "w": 5,
+       "h": 26
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 20,
+       "w": 9,
+       "h": 20
       },
       {
        "t": "Bathroom",
        "n": "Bath",
-       "x": 16,
-       "y": 18,
-       "w": 10,
-       "h": 8
-      },
-      {
-       "t": "Hall",
-       "n": "Hall",
-       "x": 5,
-       "y": 10,
-       "w": 5,
-       "h": 16
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom",
-       "x": 10,
-       "y": 10,
-       "w": 16,
-       "h": 8
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom 2",
        "x": 0,
-       "y": 18,
-       "w": 5,
+       "y": 12,
+       "w": 9,
        "h": 8
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 14,
+       "y": 25,
+       "w": 12,
+       "h": 13
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 14,
+       "y": 12,
+       "w": 12,
+       "h": 13
       },
       {
        "t": "Kitchen",
        "n": "Kitchen",
        "x": 0,
        "y": 0,
-       "w": 26,
-       "h": 10
+       "w": 19,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Rear stair",
+       "x": 19,
+       "y": 0,
+       "w": 7,
+       "h": 12
       }
      ],
      [
@@ -1429,9 +1453,9 @@
        "t": "Stair",
        "n": "Front stair",
        "x": 0,
-       "y": 36,
+       "y": 40,
        "w": 5,
-       "h": 16
+       "h": 12
       },
       {
        "t": "Living room",
@@ -1442,52 +1466,60 @@
        "h": 14
       },
       {
-       "t": "Dining",
-       "n": "Dining room",
-       "x": 5,
-       "y": 26,
-       "w": 21,
-       "h": 12
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9,
+       "y": 12,
+       "w": 5,
+       "h": 26
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 20,
+       "w": 9,
+       "h": 20
       },
       {
        "t": "Bathroom",
        "n": "Bath",
-       "x": 16,
-       "y": 18,
-       "w": 10,
-       "h": 8
-      },
-      {
-       "t": "Hall",
-       "n": "Hall",
-       "x": 5,
-       "y": 10,
-       "w": 5,
-       "h": 16
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom",
-       "x": 10,
-       "y": 10,
-       "w": 16,
-       "h": 8
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom 2",
        "x": 0,
-       "y": 18,
-       "w": 5,
+       "y": 12,
+       "w": 9,
        "h": 8
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 14,
+       "y": 25,
+       "w": 12,
+       "h": 13
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 14,
+       "y": 12,
+       "w": 12,
+       "h": 13
       },
       {
        "t": "Kitchen",
        "n": "Kitchen",
        "x": 0,
        "y": 0,
-       "w": 26,
-       "h": 10
+       "w": 19,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Rear stair",
+       "x": 19,
+       "y": 0,
+       "w": 7,
+       "h": 12
       }
      ],
      [
@@ -1495,9 +1527,9 @@
        "t": "Stair",
        "n": "Front stair",
        "x": 0,
-       "y": 36,
+       "y": 40,
        "w": 5,
-       "h": 16
+       "h": 12
       },
       {
        "t": "Living room",
@@ -1508,52 +1540,60 @@
        "h": 14
       },
       {
-       "t": "Dining",
-       "n": "Dining room",
-       "x": 5,
-       "y": 26,
-       "w": 21,
-       "h": 12
+       "t": "Hall",
+       "n": "Hall",
+       "x": 9,
+       "y": 12,
+       "w": 5,
+       "h": 26
+      },
+      {
+       "t": "Bedroom",
+       "n": "Front bedroom",
+       "x": 0,
+       "y": 20,
+       "w": 9,
+       "h": 20
       },
       {
        "t": "Bathroom",
        "n": "Bath",
-       "x": 16,
-       "y": 18,
-       "w": 10,
-       "h": 8
-      },
-      {
-       "t": "Hall",
-       "n": "Hall",
-       "x": 5,
-       "y": 10,
-       "w": 5,
-       "h": 16
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom",
-       "x": 10,
-       "y": 10,
-       "w": 16,
-       "h": 8
-      },
-      {
-       "t": "Bedroom",
-       "n": "Bedroom 2",
        "x": 0,
-       "y": 18,
-       "w": 5,
+       "y": 12,
+       "w": 9,
        "h": 8
+      },
+      {
+       "t": "Dining",
+       "n": "Dining room",
+       "x": 14,
+       "y": 25,
+       "w": 12,
+       "h": 13
+      },
+      {
+       "t": "Primary bedroom",
+       "n": "Bedroom",
+       "x": 14,
+       "y": 12,
+       "w": 12,
+       "h": 13
       },
       {
        "t": "Kitchen",
        "n": "Kitchen",
        "x": 0,
        "y": 0,
-       "w": 26,
-       "h": 10
+       "w": 19,
+       "h": 12
+      },
+      {
+       "t": "Stair",
+       "n": "Rear stair",
+       "x": 19,
+       "y": 0,
+       "w": 7,
+       "h": 12
       }
      ]
     ],

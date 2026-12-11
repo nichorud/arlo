@@ -53,12 +53,21 @@ figcaption{font-size:12px;color:var(--mut);margin-bottom:3px}
 @media(max-width:600px){.score{grid-template-columns:1fr}.fixes{grid-template-columns:1fr}.plans.real{padding-left:0;border-left:0}.mass{flex-basis:100%}.mass img{width:100%}}
 </style></head><body>
 <section class="band top"><div class="wrap">
-<h1>Every room in the 20 test houses now opens onto a hall or a main room</h1>
-<p class="lede">I generated 20 houses with ARLO on lots in 18 places, mixing automatic and chosen styles, and in four cases adding a room the way you would in the bubble diagram. Each output is drawn below beside the real plan it was adapted from, at the same scale, and checked against room sizes, layout and code minimums measured from the 26 real plans in the library. This round added hallways and access rules, and fixed bathroom proportions.</p>
+<h1>No first-floor bedrooms, every room reachable, doors only where they belong</h1>
+<p class="lede">I generated 20 houses with ARLO on lots in 18 places, mixing automatic and chosen styles, and in four cases adding a room the way you would in the bubble diagram. Each output is drawn below beside the real plan it was adapted from, at the same scale, and checked against room sizes, layout and code minimums measured from the 26 real plans in the library. The latest round follows your plan review: bedrooms upstairs, exterior doors only at entries, sliding closet doors, open kitchens, real access past stairs, garages that fit the lot, and roofs without flat tops.</p>
 <div class="score"><div class="g"><b>{{GOOD}}</b><span>follow a real plan of their own style, with no problems beyond what that house has</span></div><div class="y"><b>{{GAP}}</b><span>are real plans, but there's no precedent yet for the chosen style, so the closest one was used</span></div><div class="r"><b>{{NEW}}</b><span>still have something ARLO added that the real house doesn't: a slightly oversized closet, entry or kitchen, or an odd-shaped kitchen</span></div></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
-<h2>This round: halls, access and bathrooms</h2>
+<h2>Latest round: your plan review</h2>
+<div class="fixes">
+<p><b>Bedrooms upstairs</b>In houses with more than one floor, bedrooms now go upstairs; only flats keep bedrooms on every floor. <b>0 of 20</b> test houses have a first-floor bedroom. Plans whose real version has first-floor bedrooms now rank lower.</p>
+<p><b>Exterior doors only at entries</b>A door to the outside opens into an entry, foyer, mudroom or enclosed porch; a side or rear door may open into a hall. Otherwise ARLO moves the door to an entry on the same wall, or carves a small entry or mudroom. <b>0 of 20</b> houses have an exterior door into a room.</p>
+<p><b>Real access</b>A stair run and a kitchen no longer count as a way through, halls that touch are merged so each opens to the entry, and a door needs 3 ft of one straight wall. This fixes the plan you sent, where the bath sat behind the stair and the bedrooms had no doors.</p>
+<p><b>Doors</b>Kitchens connect by wide cased openings, never doors. Reach-in closets get sliding doors (7 in the test); walk-ins swing. 96 swinging doors, <b>0 overlapping</b>.</p>
+<p><b>Garages and the lot</b>With a rear alley, the garage sits at the rear off the alley. Without one, the garage is attached at the side if the lot is wide enough. Otherwise it sits at the rear down a 10 ft side driveway, which keeps the house 11 ft from that lot line, or it's built into the front of the first floor. City flats and row houses park on the street.</p>
+<p><b>Roofs</b>A side-gabled house deeper than 34 ft now gets a lower rear wing that meets the main roof in valleys. A house both wide and deep gets a hip roof. No pitched roof ends flat on top.</p>
+</div>
+<h2 style="margin-top:28px">Round 2: halls, access and bathrooms</h2>
 <div class="fixes">
 <p><b>Why rooms couldn't be reached</b>The real plans in the library were transcribed room by room, and most halls, landings and closets were left blank. As transcribed, 21 of the 26 measured plans have a room you can only reach by walking through another bedroom, a bath or the kitchen. ARLO inherited those gaps.</p>
 <p><b>Access rules</b>Bedrooms and shared baths now open only onto a hall, landing, entry or foyer. A primary bath may open from its bedroom, closets open from their room, and a pantry opens from the kitchen. Living, dining, family room and kitchen must connect back to the front door. Doors are placed by the same rules. In this run, <b>0 of 20</b> houses have an unreachable room.</p>

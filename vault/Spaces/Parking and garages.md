@@ -7,10 +7,16 @@ tags: [spaces, rules, parking]
 How ARLO decides where the car goes (`garType()` in `index.html`). The garage changes the first floor and how much of the lot the house can take, so it is decided before the plan.
 
 ## With a rear alley
-- **Detached garage at the rear, off the alley.** Chicago, its inner suburbs, Denver, Minneapolis and Philadelphia row blocks work this way. Two-car garage 20–22 × 22 ft, with about a 10 ft gap to the house.
+- **Detached garage at the rear, its door facing the alley.** Chicago, its inner suburbs, Denver, Minneapolis and Philadelphia row blocks work this way. Two-car garage 20–22 × 22 ft, with about a 10 ft gap to the house.
 - Where ARLO has no street data (a sample or flat lot), it assumes an alley in those cities.
 
-## Without an alley
+## Without an alley: follow the neighbors
+ARLO looks at the buildings on the lots to either side (OpenStreetMap building footprints and driveways):
+- **Detached garages in their rear yards, or side driveways,** on at least 40% of the neighboring houses: suggest a rear garage with a side driveway.
+- **Garages attached to the house** on at least 40%: suggest an attached garage, or one built into the first floor on a narrow lot.
+- The note under the model says what the neighbors have, for example "2 detached rear garages and 1 side driveway, 0 attached, among 2 nearby houses."
+
+## Without an alley or neighbor data
 The garage has to be reached from the street. In order of preference:
 1. **Attached at the side** when the buildable width is 36 ft or more. The garage takes 12–22 ft of the width, so the house gets narrower. A mudroom sits between garage and kitchen.
 2. **Rear garage with a side driveway.** A 10 ft driveway runs along one side to a garage at the rear. The house has to stay about 11 ft from that lot line, which narrows it.

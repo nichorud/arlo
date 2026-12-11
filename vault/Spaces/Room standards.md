@@ -10,10 +10,10 @@ Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typi
 |---|---|---|---|---|
 | Entry / foyer | 30 sf | 50 sf | 6 × 8 | 5 ft min width (ARLO `MINW`) |
 | Mudroom | 30 sf | 48 sf | 6 × 8 | At the garage or alley door |
-| Living | 150 sf | 220 sf | 14 × 16 | Faces the street |
+| Living | 180 sf | 220 sf | 14 × 16 | Faces the street; first floor |
 | Dining | 100 sf | 140 sf | 11 × 13 | Next to kitchen |
 | Kitchen | 70 sf | 140 sf | 10 × 14 | See [[Kitchen]] |
-| Family room | 150 sf | 250 sf | 15 × 17 | Often in the basement in Chicago |
+| Family room | 150 sf | 250 sf | 15 × 17 | First floor or basement |
 | Office | 70 sf | 100 sf | 10 × 10 | |
 | Primary bedroom | 120 sf | 180 sf | 13 × 14 | Egress window |
 | Bedroom | 70 sf | 120 sf | 10 × 12 | Egress window; 7 ft min; older homes about 10 × 10 |

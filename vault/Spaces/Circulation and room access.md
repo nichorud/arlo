@@ -37,6 +37,11 @@ A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet nee
 - **A stair is not a passage.** You can't walk past a room by going "through" the stair run, and a kitchen is not a passage to a hall either. On the first floor, the stair must open onto a hall, entry or main room.
 - **Halls that touch are one hall,** so each is connected to the entry with an opening, not a wall.
 
+- **Kitchens, living, dining and family rooms stay on the first floor** of a house (flats excepted). Plans whose real version has its kitchen upstairs (the narrow-lot new build) are only used when that style is picked.
+- **No baths or closets standing in the middle of a room.** A bath, closet, pantry or laundry surrounded by one room moves to a corner of that room, against its walls.
+- **Halls are only as big as they need to be.** After every room is reachable, ARLO trims hall ends and extra width, 6 inches at a time, as long as every room stays reachable and the hall stays at least 3.5 ft wide. The space goes to the room next to it. In the test, halls take 1–15% of a floor, mostly under 6%.
+- **Living and family rooms are full size:** a living room is at least 180 sf and a family room at least 150 sf when ARLO picks which room of a plan becomes which.
+
 ## Typical hall arrangements (from the precedents)
 - **Bungalow and ranch:** a short **bedroom hall** off the living or dining room serves two or three bedrooms and the bath (the Sears Columbine, the C-54 ranch).
 - **Two-story (Colonial, Foursquare):** the stair arrives at a **landing or center hall**, and every bedroom and the bath open onto it (Martha Washington, Elmwood).

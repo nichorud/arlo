@@ -147,6 +147,27 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
     if(!ok)continue;const c0=cnt();if([...used.entries()].some(([o,k])=>(c0[o]-k)*g*g<(minA?minA(T(o)):20)))continue;cells.forEach(k=>own[k]=ri);changed=true;done=true;notes.push(`${r.name} widened to ${minS} ft so a tub or shower fits.`);break}
    if(!done)fails.push(`${r.name} is only ${sh.toFixed(1)} ft wide; a full bath needs about 5 ft.`)}
   break}});
+ /* a bath, closet or laundry surrounded by one room moves to a corner of that room, against its walls */
+ const SMALL=['Bathroom','Primary bath','Powder room','Closet','Walk-in closet','Pantry','Laundry'];
+ rooms.forEach((r,ri)=>{if(!SMALL.includes(r.type))return;const cells=[];for(let k=0;k<N;k++)if(own[k]===ri)cells.push(k);if(!cells.length)return;
+  const nb=new Map();let tot=0;cells.forEach(k=>{const i=k%NX,j=(k-i)/NX;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;const o=(a<0||b<0||a>=NX||b>=NY)?-9:own[b*NX+a];if(o===ri)return;tot++;nb.set(o,(nb.get(o)||0)+1)})});
+  const top=[...nb.entries()].sort((x,y)=>y[1]-x[1])[0];if(!top||top[0]<0||top[1]<tot*0.85)return;const h=top[0];
+  const xs=cells.map(k=>k%NX),ys=cells.map(k=>(k-k%NX)/NX),w0=Math.max(...xs)-Math.min(...xs)+1,h0=Math.max(...ys)-Math.min(...ys)+1,cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
+  let best=null;for(const [w,hh] of [[w0,h0],[h0,w0]])for(let py=0;py+hh<=NY;py++)for(let px=0;px+w<=NX;px++){let ok=true;for(let j=py;j<py+hh&&ok;j++)for(let i=px;i<px+w;i++){const o=own[j*NX+i];if(o!==h&&o!==ri){ok=false;break}}if(!ok)continue;
+   const out=(i,j)=>{if(i<0||j<0||i>=NX||j>=NY)return true;const o=own[j*NX+i];return o!==h&&o!==ri};let sides=0;
+   if([...Array(w).keys()].every(t=>out(px+t,py-1)))sides++;if([...Array(w).keys()].every(t=>out(px+t,py+hh)))sides++;if([...Array(hh).keys()].every(t=>out(px-1,py+t)))sides++;if([...Array(hh).keys()].every(t=>out(px+w,py+t)))sides++;
+   if(!sides)continue;const d=Math.hypot(px+w/2-cx,py+hh/2-cy)-(sides>=2?20:0);if(!best||d<best.d)best={d,px,py,w,hh}}
+  if(!best)return;cells.forEach(k=>own[k]=h);for(let j=best.py;j<best.py+best.hh;j++)for(let i=best.px;i<best.px+best.w;i++)own[j*NX+i]=ri;notes.push(`${r.name} moves against a wall of ${rooms[h].name} instead of standing in the middle of it.`)});
+ /* halls only as big as they need to be: trim hall ends and extra width while every room stays reachable, and give the space to the room next door */
+ {const isH=o=>o>=0&&(T(o)==='Hall'||T(o)==='Landing');const thin=()=>{let n=0;for(let k=0;k<N;k++){if(!isH(own[k]))continue;const i=k%NX,j=(k-i)/NX;if(Math.min(runLen(k,1,0),runLen(k,0,1))<7)n++}return n};
+  const accN=s0=>[...s0].filter(i=>rooms[i]&&rooms[i].type!=='Stair').length;let base=reach(),bN=accN(base),given=0,gTo=new Map();
+  rooms.forEach((r,h)=>{if(!isH(h))return;for(let guard=0;guard<300;guard++){let i0=NX,i1=-1,j0=NY,j1=-1;for(let k=0;k<N;k++)if(own[k]===h){const i=k%NX,j=(k-i)/NX;i0=Math.min(i0,i);i1=Math.max(i1,i);j0=Math.min(j0,j);j1=Math.max(j1,j)}if(i1<0)break;
+    let did=false;for(const [ax,v,di,dj] of [['x',i0,-1,0],['x',i1,1,0],['y',j0,0,-1],['y',j1,0,1]]){const sl=[];for(let k=0;k<N;k++){if(own[k]!==h)continue;const i=k%NX,j=(k-i)/NX;if((ax==='x'?i:j)===v)sl.push(k)}
+     const tg=sl.map(k=>{const i=k%NX,j=(k-i)/NX,a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)return -1;const o=own[b*NX+a];return o>=0&&o!==h&&T(o)!=='Stair'&&!BATH_T.includes(T(o))&&!isH(o)?o:-1});if(!sl.length||tg.some(t=>t<0))continue;
+     const th0=thin(),old=sl.map(k=>own[k]);sl.forEach((k,n)=>own[k]=tg[n]);const acc2=reach();const ok=accN(acc2)>=bN&&[...base].every(i=>rooms[i].type==='Stair'||isH(i)||acc2.has(i))&&thin()<=th0;
+     if(ok){did=true;given+=sl.length;tg.forEach(t=>gTo.set(t,(gTo.get(t)||0)+1));changed=true;break}else sl.forEach((k,n)=>own[k]=old[n])}
+    if(!did)break}});
+  if(given*g*g>=8)notes.push(`Halls were trimmed to what the rooms need; ${Math.round(given*g*g)} sf went back to ${[...gTo.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([o])=>rooms[o].name).join(', ')}.`)}
  mergeHalls();
  /* rebuild each room from its cells, largest rectangle first, so its main body stays one piece */
  rooms.forEach(r=>r.parts=[]);

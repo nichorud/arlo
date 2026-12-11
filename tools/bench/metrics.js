@@ -44,5 +44,5 @@ const T={};real.forEach(r=>Object.entries(r.byType).forEach(([t,v])=>(T[t]=T[t]|
 const TR={};Object.entries(T).forEach(([t,v])=>TR[t]=[Math.min(...v),pct(v,0.5),Math.max(...v),v.length]);
 const two=real.filter(r=>r.fl>1);R.fl1BedsReal=two.map(r=>r.id+':'+r.fl1Beds);
 R.kitchenLinked=real.filter(r=>r.kitchenLinked).length+'/'+real.length;R.trapped=real.filter(r=>r.trapped.length).map(r=>r.id+':'+r.trapped);R.livingVsKitchen=real.map(r=>r.livingVsKitchen);
-module.exports={precDoors,unreached,bathShape,measure,fromGen,fromPrec,real,R,TR,P};
+module.exports={share,precDoors,unreached,bathShape,measure,fromGen,fromPrec,real,R,TR,P};
 if(require.main===module){console.log('real unreached:',real.filter(r=>r.unreached.length).length,'/',real.length,' real skinny baths:',real.filter(r=>r.bathBad.length).map(r=>r.id+':'+r.bathBad).join('; '));console.log(JSON.stringify(R,null,0));console.log(JSON.stringify(TR))}

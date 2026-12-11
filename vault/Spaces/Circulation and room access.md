@@ -42,6 +42,11 @@ A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet nee
 - **Halls are only as big as they need to be.** After every room is reachable, ARLO trims hall ends and extra width, 6 inches at a time, as long as every room stays reachable and the hall stays at least 3.5 ft wide. The space goes to the room next to it. In the test, halls take 1–15% of a floor, mostly under 6%.
 - **Living and family rooms are full size:** a living room is at least 180 sf and a family room at least 150 sf when ARLO picks which room of a plan becomes which.
 
+- **No walking through the dining room to the back of the house.** A dining room leads only to the kitchen, and a kitchen only to a rear entry or mudroom. Bedrooms, baths and halls must connect to the front of the house through halls, the entry or the living room.
+- **The front door is the way in.** A rear or side door doesn't count: a mudroom has to connect back to the house through the kitchen or a hall, and bedrooms never open off it. Bedrooms and full baths open only onto a hall, landing or foyer.
+- **A bath with the same room on two opposite sides is floating** and moves to a corner of that room before halls are planned, so the hall reaches it there.
+- **Added passages run straight;** every turn costs as much as several feet of extra hall.
+
 ## Typical hall arrangements (from the precedents)
 - **Bungalow and ranch:** a short **bedroom hall** off the living or dining room serves two or three bedrooms and the bath (the Sears Columbine, the C-54 ranch).
 - **Two-story (Colonial, Foursquare):** the stair arrives at a **landing or center hall**, and every bedroom and the bath open onto it (Martha Washington, Elmwood).

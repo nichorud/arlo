@@ -1,0 +1,52 @@
+---
+type: spaces
+tags: [spaces, rules, circulation]
+---
+# Circulation and room access
+
+How rooms in a house connect, and the rules ARLO uses to check and fix them (`circulate()` in `index.html`). Room sizes are in [[Room standards]]; stairs are in [[Stairs and circulation]].
+
+## The basic pattern
+Every house has a **public side** and a **private side**, joined by circulation:
+
+- **Public rooms** (living, dining, family, kitchen) can open into each other. Wide cased openings are normal, and you may walk through them.
+- **Private rooms** (bedrooms, bathrooms) open onto **circulation**: a hall, landing, entry or foyer. You should never have to walk through one bedroom, bath or the kitchen to reach another bedroom or a shared bath.
+- **Service rooms** hang off the room they serve: a pantry off the kitchen, closets off a bedroom or hall, laundry off a hall, kitchen or mudroom.
+
+## Who may open onto what (ARLO's rules)
+| Room | Opens onto |
+|---|---|
+| Bedroom, primary bedroom | Hall, landing, entry, foyer, vestibule or mudroom |
+| Full bath | Hall-type space only |
+| Primary bath | Primary bedroom, or a hall |
+| Powder room | Hall-type space, or the stair landing |
+| Walk-in closet | Its bedroom or primary bath, or a hall |
+| Reach-in closet | Its bedroom, a hall, or a main room |
+| Pantry | Kitchen, dining or a hall |
+| Laundry | Hall-type space or the kitchen |
+| Office, den, flex | Hall, or living, family or dining room |
+| Living, dining, family, kitchen | Each other and the halls; must connect back to the front door |
+
+A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet needs about 2 ft.
+
+## Typical hall arrangements (from the precedents)
+- **Bungalow and ranch:** a short **bedroom hall** off the living or dining room serves two or three bedrooms and the bath (the Sears Columbine, the C-54 ranch).
+- **Two-story (Colonial, Foursquare):** the stair arrives at a **landing or center hall**, and every bedroom and the bath open onto it (Martha Washington, Elmwood).
+- **Side-hall and railroad plans (two-flats, three-deckers, row houses):** a **side hall** runs front to back beside the rooms (Radford two-flat, three-decker).
+- **Story-and-a-half (Cape, cottage):** a small **landing at the top of the stair** under the ridge, with the knee-wall rooms off it.
+
+Halls are straight, **3.5 ft wide** (3 ft is the code minimum) and run inside the house, not along a window wall. A hall should take no more than about 10–15% of the floor.
+
+## How ARLO fixes a plan
+1. **Unrecorded halls and closets.** Transcribed plans often leave halls and closets blank. A long gap 2.5–5.5 ft wide that links rooms becomes a hall. A gap about 2 ft deep on a bedroom wall becomes a closet.
+2. **Check access.** Starting at the front door (or the stair on upper floors), ARLO walks through public rooms and halls. Every other room must open onto an allowed room from the table above.
+3. **Add a straight hall.** For rooms that can't be reached, ARLO tests every straight 3.5 ft band and picks the one that serves the most rooms. Halls cost least when taken from closets, flex space or a large living room, and most from kitchens and bedrooms. A hall may not cut a room in two, leave a room under 7.5 ft wide or under its minimum size, or run along an outside wall.
+4. **Fallback.** If no straight hall works, ARLO cuts the shortest 3.5 ft passage and reports it.
+5. **Doors** are placed only where the rules allow: a private room gets one door, to its preferred allowed room.
+6. **Door swings never overlap.** A door swings into the room it serves (bedrooms, baths and closets swing in, not into the hall). If its swing would hit another door's, ARLO slides it along the wall, swings it into the other room, or narrows it (2'4", then 2'0" for closets). If none of those works, it becomes a pocket door.
+
+## Sources
+- IRC R311.6 (as adopted, Duluth summary): "The minimum width of a hallway shall not be less than 3 feet." R304: habitable rooms at least 70 sf and 7 ft in any direction. [Duluth residential code summary](https://duluthmn.gov/media/pdepgers/handout-residential-code-requirements-summary-136.pdf)
+- NKBA: passageways at least 36 in wide; doorways 34 in clear (36 in door). [NKBA 2023 guidelines](https://kb.nkba.org/uploads/2023/05/2023-DC-Guidelines-1.pdf)
+- Habitable room minimums, primary room 120 sf: [IRC 2024 R304 summary](https://www.jaspector.com/codes/irc-2024/ch03-building-planning/habitable-room-size-irc-2024/)
+- Hall patterns: ARLO's measured precedents in [[_Rules from precedents]].

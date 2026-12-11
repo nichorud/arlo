@@ -16,17 +16,21 @@ Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typi
 | Family room | 150 sf | 250 sf | 15 × 17 | Often in the basement in Chicago |
 | Office | 70 sf | 100 sf | 10 × 10 | |
 | Primary bedroom | 120 sf | 180 sf | 13 × 14 | Egress window |
-| Bedroom | 70 sf | 120 sf | 10 × 12 | Egress window; 7 ft min |
-| Full bath | 35 sf | 45 sf | 5 × 9 | See [[Bathroom]] |
+| Bedroom | 70 sf | 120 sf | 10 × 12 | Egress window; 7 ft min; older homes about 10 × 10 |
+| Full bath | 35 sf | 45 sf | 5 × 8 | 5 ft min width, no longer than 2× its width; see [[Bathroom]] |
 | Primary bath | 50 sf | 80 sf | 8 × 10 | |
-| Powder room | 18 sf | 24 sf | 4 × 6 | 3 ft min width |
+| Powder room | 18 sf | 24 sf | 4 × 5 | 3 ft min width |
 | Laundry | 25 sf | 40 sf | 6 × 7 | Interior wall OK |
 | Walk-in closet | 24 sf | 40 sf | 6 × 7 | 4 ft min one side, 6.5 ft two sides |
 | Reach-in closet | 8 sf | 12 sf | 2 × 6 | 24 in deep |
 | Pantry | 12 sf | 20 sf | 4 × 5 | Interior only |
 | Stair | – | 45 sf | 3.75 × 12.5 | See [[Illinois residential code basics]] |
-| Hall | – | – | 3.5 wide | 3 ft code minimum |
+| Hall | – | – | 3.5 wide | 3 ft code minimum; straight, interior; see [[Circulation and room access]] |
 | One-car garage | 240 sf | 264 sf | 12 × 22 | |
 | Two-car garage | 400 sf | 484 sf | 22 × 22 | Chicago: off the alley |
+
+Every bedroom and shared bath opens onto a hall or landing; see [[Circulation and room access]].
+
+Sources: [This Old House, average bedroom size](https://www.thisoldhouse.com/foundations/average-square-footage-of-a-bedroom) (about 10 × 12 standard, 10 × 10 in older homes; primary bedrooms 200–400 sf in new homes); [IRC 2024 R304](https://www.jaspector.com/codes/irc-2024/ch03-building-planning/habitable-room-size-irc-2024/) (70 sf and 7 ft; one room of 120 sf).
 
 Related: [[General layout principles]]

@@ -12,10 +12,16 @@ How ARLO lays out the second floor of a single-family house (`upperPlan()` in `i
 - **One straight hall** runs from the landing along the long axis of the house, 3.5 ft wide (3 ft is the IRC minimum), and only as far as the last door.
 - **Rooms line both sides of the hall:** bedrooms on the outside walls for windows and egress. Full baths are about 5 × 8 ft against the hall. The strip beside a narrow bath joins the bedroom next to it or becomes a linen closet.
 - **The stair side keeps at least 7 ft** so a room fits beside the stair.
+- **Bedrooms at the ends of the floor, baths and closets beside the stair.** The ends have outside walls for windows; the strip beside the stair is the natural place for the bath and linen closet. If a bedroom ends up beside the stair while an end of the floor holds only a bath or closets, they trade places. A wide band left with only closets takes a bedroom from a side that has two or more, but only if the bedrooms left behind stay a normal size.
+- **Every floor with bedrooms has a bath.** If the bubbles put bedrooms upstairs without one, ARLO adds a 50 sf bathroom beside the stair.
+- **No blank space.** Every part of the floor is a room, a closet or the hall. A bedroom stretched past its usual size gives the extra to a closet wall (about 2.5 ft deep) or a walk-in closet (up to 60 sf) on its inner side, as real bedrooms have.
 - **Kitchens, dining, living and family rooms are never upstairs** in a single-family house.
 
 ## Story-and-a-half houses
-They are assumed to have dormers, so rooms reach the outside walls. Rooms shrink to fit the floor, down to their minimum sizes. In a half story, space left at the far ends stays as attic.
+They are assumed to have dormers, so rooms reach the outside walls and the whole floor is used: no blank "attic" areas inside the plan. Rooms shrink to fit the floor, down to their minimum sizes.
+
+## Narrow houses (row houses)
+Under about 17.5 ft wide there is no room for bedrooms on both sides of a hall. The hall runs along one side wall, bedrooms span the full width at the front and back, and the space between the stair and the hall (no outside wall) holds only the bath and closets. A 16 ft row house fits two bedrooms and a bath upstairs this way.
 
 ## Flats
 Two-flats, three-deckers and greystones have a full apartment on every floor, so they are not used for single-family houses. They belong in the Multifamily mode.

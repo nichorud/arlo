@@ -23,6 +23,9 @@ They are assumed to have dormers, so rooms reach the outside walls and the whole
 ## Narrow houses (row houses)
 Under about 17.5 ft wide there is no room for bedrooms on both sides of a hall. The hall runs along one side wall, bedrooms span the full width at the front and back, and the space between the stair and the hall (no outside wall) holds only the bath and closets. A 16 ft row house fits two bedrooms and a bath upstairs this way.
 
+## Precedents with the living floor upstairs
+Some narrow-lot new builds put the bedroom or garage on the ground floor and the kitchen and living room above. For a single-family house ARLO re-stacks such a precedent so the floor with the kitchen and living room becomes the ground floor (rules: no kitchen or living room upstairs, no bedroom on the first floor). The entry and mudroom come down with it where they fit, and the old ground floor is laid out fresh as an upper floor. Typical practice, not from a single source. A kitchen well over its usual maximum may give part of its area to a family room that the precedent did not have.
+
 ## Flats
 Two-flats, three-deckers and greystones have a full apartment on every floor, so they are not used for single-family houses. They belong in the Multifamily mode.
 

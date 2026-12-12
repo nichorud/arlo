@@ -14,7 +14,7 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W,D});localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
  await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);
  await p.click('#openplan');await p.waitForTimeout(250);await p.click('#preset');await p.waitForTimeout(250);
- if(style!=='auto'){await p.selectOption('#pstyle',style);await p.waitForTimeout(400)}
+ if(style!=='auto'){await p.selectOption('#pstyle',style,{timeout:2000}).catch(()=>console.log('  (style '+style+' not offered for single-family; auto used)'));await p.waitForTimeout(400)}
  for(const t of add){await p.evaluate(t=>{const PL=__A.PL,up=t==='Bedroom'&&PL.floors.length>1?1:0;PL.floors[up].push({id:9000+Math.random()*1000|0,name:t,type:t,sf:t==='Office'?100:130,x:PL.w*0.5,y:PL.d*0.5})},t)}
  await p.click('#pgen');await p.waitForTimeout(600);
  const d=await p.evaluate(()=>{const S=__A.S,P=S.plan;return {style:S.style,sfst:S.sfst,w:P.w,d:P.d,prec:P.prec,gen:P.gen,note:document.getElementById('pprecn').innerText,fails:[...document.querySelectorAll('#pout .rfail li')].map(x=>x.innerText),pout:document.getElementById('pout').innerText.slice(0,600)}});

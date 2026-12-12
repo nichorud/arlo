@@ -47,6 +47,11 @@ A door needs about **3 ft of shared wall** (a 2'8" door plus trim). A closet nee
 - **A bath with the same room on two opposite sides is floating** and moves to a corner of that room before halls are planned, so the hall reaches it there.
 - **A stair is entered at its foot or head,** not from the side of the run; on upper floors it arrives at a landing (see [[Upper floors]]).
 - **Added passages run straight;** every turn costs as much as several feet of extra hall.
+- **No rooms you did not ask for.** Rooms in the original plan that the bubbles don't use, and leftover gaps, go to the room beside them (public rooms downstairs, bedrooms upstairs). ARLO no longer invents a flex room or office out of spare space.
+- **The house is sized to the bubbles.** The rooms plus about 10% for walls and passages set the floor area; "Fill the buildable area" adds about 10% more, up to the FAR limit, and never makes the house bigger than the precedent-based size.
+- **The dining room is at least 100 sf and sits beside the kitchen.** If it lands elsewhere, it trades places with a family room or den that is next to the kitchen.
+- **A downstairs "bath" under 35 sf is a powder room** when the bedrooms and a full bath are upstairs; small rooms tucked into another room go at the end beside a hall or the stair, so they get a door.
+- **Bubbles start spread out.** Suggested bubbles are pushed apart so they don't overlap (rooms that belong together may touch); "Spread out bubbles" does the same for your own arrangement.
 
 ## Typical hall arrangements (from the precedents)
 - **Bungalow and ranch:** a short **bedroom hall** off the living or dining room serves two or three bedrooms and the bath (the Sears Columbine, the C-54 ranch).

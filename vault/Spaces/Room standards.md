@@ -4,7 +4,7 @@ tags: [spaces, rules]
 ---
 # Room standards
 
-Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typical" is what ARLO's bubbles start at. ARLO's `RT` table in `index.html` should match this note.
+Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typical" is what ARLO's bubbles start at. Suggested bubbles never start below "Min", and a bubble set smaller than "Min" is raised to it when the plan is generated (`MINA` in `index.html`; dining 100 sf). ARLO's `RT` table in `index.html` should match this note.
 
 | Room | Min | Typical | Typical size (ft) | Notes |
 |---|---|---|---|---|

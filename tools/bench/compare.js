@@ -18,6 +18,14 @@ const flags=[];const rows=out.map(o=>{const fl=M.fromGen(o.gen),gd=(o.gen[0].doo
 if(m.unreached.length)f.push('can\'t be reached without passing through another private room: '+m.unreached.join(', '));if(m.bathBad.length)f.push('bath too narrow or too long: '+m.bathBad.join(', '));if(0&&m.trapped.length)f.push((pm&&pm.trapped.length>=m.trapped.length?'(as in the real plan) ':'')+'bedroom reached through another room: '+m.trapped.join(', '));
  if(m.flex)f.push(`${m.flex} leftover flex/storage room(s)`);
  if(m.beds===0)f.push('no bedrooms');
+ {/* review checks 22+: one mudroom, at its own exterior door; exterior doors not side by side; halls are strips; kitchens are compact */
+  const A=r=>r.parts.reduce((a,q)=>a+q.w*q.h,0),W=o.w,D=o.d,ext=(o.gen[0].doors||[]).filter(d=>/front|rear|side/.test(d.kind)).map(d=>({k:d.kind,x:(d.x1+d.x2)/2,y:(d.y1+d.y2)/2}));
+  const inR=(r,x,y)=>r.parts.some(q=>x>=q.x-0.6&&x<=q.x+q.w+0.6&&y>=q.y-0.6&&y<=q.y+q.h+0.6);
+  fl.forEach((F,fi)=>{const mu=F.filter(r=>r.type==='Mudroom');if(mu.length>1)f.push(`floor ${fi+1} has ${mu.length} mudrooms`);
+   if(fi===0)mu.forEach(r=>{if(!ext.some(e=>e.k!=='front'&&inR(r,e.x,e.y)))f.push(`${r.name} has no exterior door of its own (floating)`)});
+   F.filter(r=>r.type==='Hall').forEach(r=>{if(r.parts.some(q=>Math.min(q.w,q.h)>5.5))f.push(`Hall has a part wider than a corridor (${r.parts.map(q=>Math.round(q.w)+'x'+Math.round(q.h)).join(',')})`)});
+   F.filter(r=>r.type==='Kitchen').forEach(r=>{const big=Math.max(...r.parts.map(q=>q.w*q.h));if(r.parts.length>1&&big<0.75*A(r))f.push('Kitchen is broken into pieces (main part '+Math.round(100*big/A(r))+'%)')})});
+  for(let i=0;i<ext.length;i++)for(let j=i+1;j<ext.length;j++){if(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y)<12)f.push(`exterior doors side by side (${ext[i].k} and ${ext[j].k}, ${Math.round(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y))} ft apart)`)}}
  o.fails.forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));
  const hard=f.filter(x=>!x.startsWith('(as in'));return {hard:hard.length,pm,i:o.i,city:o.city,W:o.W,ask:o.styleAsk,style:st,prec:o.prec,fl:m.fl,sf:m.sf,beds:m.beds,baths:m.baths,m,f}});
 rows.forEach(r=>console.log(`#${r.i} ${r.city} ${r.W}ft ${r.ask}->${r.style} [${r.prec}] ${r.fl}fl ${r.sf}sf ${r.beds}bd/${r.baths}ba\n   - `+(r.f.join('\n   - ')||'OK')));

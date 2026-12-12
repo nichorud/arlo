@@ -74,3 +74,11 @@ Halls are straight, **3.5 ft wide** (3 ft is the code minimum) and run inside th
 - NKBA: passageways at least 36 in wide; doorways 34 in clear (36 in door). [NKBA 2023 guidelines](https://kb.nkba.org/uploads/2023/05/2023-DC-Guidelines-1.pdf)
 - Habitable room minimums, primary room 120 sf: [IRC 2024 R304 summary](https://www.jaspector.com/codes/irc-2024/ch03-building-planning/habitable-room-size-irc-2024/)
 - Hall patterns: ARLO's measured precedents in [[_Rules from precedents]].
+
+
+## One mudroom, at the back (review rule 22)
+- A house has one mudroom per floor. It sits at the rear or a side wall, ideally in a corner, with an exterior door of its own.
+- A secondary (side or rear) door is never placed beside the front door; ARLO moves a new side door to the rear corner of its wall (within 3.2 ft of the rear).
+- If the plan already has a mudroom touching an outside wall at the rear or sides, the secondary door moves to it instead of cutting a second one. A mudroom that floats away from any outside wall is dissolved into the rooms around it when a new one is cut.
+- The mudroom never opens into a bedroom (rule 12).
+Typical practice, not from a single source.

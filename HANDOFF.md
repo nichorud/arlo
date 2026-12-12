@@ -45,6 +45,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 11. You never walk through the dining room to reach the back of the house. The dining room leads only to the kitchen.
 12. A mudroom never opens into a bedroom.
 
+**Mudroom (rule 22, added 12 Dec 2026)**
+22. One mudroom per floor, at the rear or side with its own exterior door, never beside the front door and never floating inside a room.
+
 **Room sizes and shapes**
 13. No baths "floating" in the middle of a room; they sit in a corner.
 14. Baths are not long and skinny: at least 5 ft wide and no more than twice as long as wide.

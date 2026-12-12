@@ -1376,8 +1376,8 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
    if(e.kind!=='front'){let bm=null;for(const sd of ['rear','left','right']){const al=sd==='rear',L2=al?NX:NY,fx2=sd==='rear'?0:sd==='right'?NX-1:0,at2=u=>al?fx2*NX+u:u*NX+fx2;for(let s0=0;s0<L2;){const oo=own[at2(s0)];let t=s0;while(t<L2&&own[at2(t)]===oo)t++;if(oo>=0&&T(oo)==='Mudroom'&&(t-s0)*g>=3){const c=(s0+t)/2*g,sc=(sd===e.side?0:100)+(t-s0>=3.5/g?0:50)+(sd==='rear'||e.side==='rear'?0:Math.abs(c-e.a)/10);if(!bm||sc<bm.sc)bm={sd,c,sc}}s0=t}}
     if(bm&&ents.some(o=>o!==e&&o.side===bm.sd&&Math.abs(o.a-bm.c)<8))bm=null;/* another door already serves that wall */
     if(bm){e.side=bm.sd;e.a=bm.c;notes.push('The side door moves to the mudroom so it has a door of its own.');return}
-    /* a new side door goes to the rear corner of its wall, away from the front door */
-    if(e.side==='left'||e.side==='right')e.a=Math.min(e.a,3.2)/* the rear corner, so the room it is cut from stays whole */}
+    /* a new side door stays away from the front door */
+    if(e.side==='left'||e.side==='right'){const fe=ents.find(o=>o.kind==='front');if(fe){const [fx0,fy0]=entPt(fe),[sx0]=entPt(e),dx=Math.abs(sx0-fx0),need=dx<12?Math.sqrt(144-dx*dx):0;if(Math.hypot(sx0-fx0,e.a-fy0)<12)e.a=Math.max(3,Math.min(e.a,fy0-need))}}/* typical: a secondary door stays at least 12 ft from the front door */}
    const nm=e.kind==='front'?'Entry':'Mudroom',c0=cnt();let pick=null;
    for(const [wc,dc] of [[12,12],[10,10],[8,10]])for(let off=0;off<=40&&!pick;off++)for(const sg of off?[1,-1]:[1]){const ci=Math.round(e.a/g)+sg*off,s0=ci-wc/2;if(s0<0||s0+wc>L)continue;const cells=[],hosts=new Map();let ok=true;
     for(let u=s0;u<s0+wc&&ok;u++)for(let v=0;v<dc;v++){const dd=fx===0?v:fx-v,k=along?dd*NX+u:u*NX+dd;const q=own[k];if(q<0||T(q)==='Stair'||BATH_T.includes(T(q))){ok=false;break}cells.push(k);hosts.set(q,(hosts.get(q)||0)+1)}

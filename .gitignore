@@ -3,3 +3,5 @@ vault/.obsidian/workspace*.json
 vault/.obsidian/cache
 node_modules/
 .DS_Store
+tools/bench/m[0-9]*.png
+tools/bench/bench/

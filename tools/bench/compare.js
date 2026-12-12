@@ -25,6 +25,10 @@ if(m.unreached.length)f.push('can\'t be reached without passing through another 
    if(fi===0)mu.forEach(r=>{if(!ext.some(e=>e.k!=='front'&&inR(r,e.x,e.y)))f.push(`${r.name} has no exterior door of its own (floating)`)});
    F.filter(r=>r.type==='Hall').forEach(r=>{if(r.parts.some(q=>Math.min(q.w,q.h)>5.5))f.push(`Hall has a part wider than a corridor (${r.parts.map(q=>Math.round(q.w)+'x'+Math.round(q.h)).join(',')})`)});
    F.filter(r=>r.type==='Kitchen').forEach(r=>{const big=Math.max(...r.parts.map(q=>q.w*q.h));if(r.parts.length>1&&big<0.75*A(r))f.push('Kitchen is broken into pieces (main part '+Math.round(100*big/A(r))+'%)')})});
+  /* placement rules 23-25 (typical practice): kitchen at the back in a compact room; family room apart from the living room */
+  fl.forEach((F,fi)=>{if(fi>0)return;F.filter(r=>r.type==='Kitchen').forEach(r=>{const q=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];if(q.y+q.h/2>D*0.62)f.push(`Kitchen is on the street side (${Math.round(100*(q.y+q.h/2)/D)}% toward the front)`);if(Math.min(q.w,q.h)<7||Math.max(q.w,q.h)/Math.min(q.w,q.h)>2.2)f.push(`Kitchen is a long or narrow shape (${Math.round(q.w)} x ${Math.round(q.h)} ft)`);if(r.parts.length>2)f.push(`Kitchen has ${r.parts.length} parts`)});
+   const L=F.filter(r=>r.type==='Living room'),Fm=F.filter(r=>r.type==='Family room');L.forEach(a=>Fm.forEach(b=>{if(M.share(a,b)>=3)f.push('Family room opens straight onto the living room (separate them)')}));
+   F.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>3).forEach(r=>f.push(`${r.name} is built from ${r.parts.length} pieces`))});
   for(let i=0;i<ext.length;i++)for(let j=i+1;j<ext.length;j++){if(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y)<12)f.push(`exterior doors side by side (${ext[i].k} and ${ext[j].k}, ${Math.round(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y))} ft apart)`)}}
  o.fails.forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));
  const hard=f.filter(x=>!x.startsWith('(as in'));return {hard:hard.length,pm,i:o.i,city:o.city,W:o.W,ask:o.styleAsk,style:st,prec:o.prec,fl:m.fl,sf:m.sf,beds:m.beds,baths:m.baths,m,f}});

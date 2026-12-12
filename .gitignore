@@ -5,3 +5,5 @@ node_modules/
 .DS_Store
 tools/bench/m[0-9]*.png
 tools/bench/bench/
+tools/bench/out.json
+tools/bench/out_cmp.json

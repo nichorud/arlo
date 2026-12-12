@@ -26,6 +26,9 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 - Styles: `STYLE_DATA` → `mkSty()` → `STY`. `calc()` sizes the main box from the style (raise, floor height, width cap, attic). The renderer in `draw()` (`if(b.main){…}`) composes the façade: even bays, windows stacked floor over floor, door per style, raised foundation with basement windows, steps to every raised door, front bay, porch, dormers, cornice. Side windows come from the plan, snapped into shared columns.
 - `buildOBJ()` exports the same massing in feet, z up.
 
+## Status and open work
+See `HANDOFF.md`: what has been done, the user's review rules (don't undo them), and the open issues in order.
+
 ## Working rules
 - Keep `index.html` a single self-contained file that runs from `file://`, GitHub Pages and the Claude artifact preview (where outside fetches are blocked, so the embedded styles matter).
 - Every number added to a style note needs a source and page in the note, or a mention in its `confidence` field that it is a typical value.

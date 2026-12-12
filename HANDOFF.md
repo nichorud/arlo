@@ -1,0 +1,127 @@
+# ARLO handoff: status, plan and open work
+
+Written 12 December 2026, when work moved from a Claude chat session to Claude Code. Read `CLAUDE.md` first for how the app is built. This note covers what has been done, where ARLO is going, and what is still broken.
+
+## The goal
+ARLO sits **between a client's idea and an architect.** It helps a client see what could be built on their lot: pick a real US lot, start from a real precedent house, lay out room bubbles, get floor plans that work as a house, see the mass on real terrain, choose a style, and export OBJ for Rhino.
+
+Nicholas (the owner) is an architecture intern who starts an M.Arch at UIUC. He reviews the plans the way an architect would, from screenshots on his phone, so **every plan has to read as a believable house**, not just pass the code checks.
+
+Longer-term wishes he has stated:
+- Real houses for the whole US, from real homes and plans.
+- Back and side entrances; attached and detached garages.
+- Real site conditions and topography.
+- Choosing lots from listings like Zillow.
+- IBM Plex type.
+
+## How we work
+- **Change the planner, then run the benchmark** (`tools/bench`, see its README):
+  - `node bench.js` generates 20 houses in 18 places.
+  - `node compare.js` checks them against the measured precedents.
+  - Don't let the "no new problems" count drop.
+- **Check in a headless browser** with Playwright: plan → generate → mass → style, screenshot each, and watch the console.
+- **Reproduce what he reports.** When he sends a screenshot, inject his exact bubbles into the page through the `#arlotest` hook (`window.__A`) on a similar lot. `tools/bench/ub.js` does this for a 37×125 Chicago lot. Fix the cause, not the symptom.
+- **Keep the vault in step.** Every rule added to the planner goes into the matching vault note (`vault/Spaces/Circulation and room access.md`, `vault/Layouts/Upper floors.md`, `vault/Spaces/Room standards.md`), with a source or marked as typical.
+- **Commit and push to `main`.** GitHub Pages serves the live site from it. Until now files were uploaded through the GitHub web page; use git from here on.
+
+## His review rules
+These came from his plan reviews. Each one is in the planner and in the vault notes. Don't undo any of them.
+
+**Floors and room placement**
+1. No bedrooms on the first floor of a multi-story house.
+2. No kitchen, dining, living or family room upstairs.
+3. A suggested 2-story house is a single-family house. It is never a two-flat, three-decker or greystone unless the user picks one.
+
+**Doors**
+4. Exterior doors open only into an entry, foyer, vestibule, mudroom or enclosed porch. Only the front door counts as the way in.
+5. Kitchens have no doors (cased openings).
+6. Reach-in closets have sliding doors; walk-ins have swing doors.
+7. Door swings never overlap.
+
+**Circulation**
+8. Every room must be reachable. Private rooms (bedrooms, baths) open onto a hall, landing or foyer, never through another room.
+9. Halls are straight and connect the rooms. They don't soak up spare space that should make the kitchen or living room bigger.
+10. The stair is never a passage. You enter it only at its foot or head, never from the side of the run.
+11. You never walk through the dining room to reach the back of the house. The dining room leads only to the kitchen.
+12. A mudroom never opens into a bedroom.
+
+**Room sizes and shapes**
+13. No baths "floating" in the middle of a room; they sit in a corner.
+14. Baths are not long and skinny: at least 5 ft wide and no more than twice as long as wide.
+15. Living and family rooms are not small next to parlors (living room at least 180 sf, family room at least 150 sf).
+16. No rooms he didn't ask for. Spare space goes to the requested rooms, never to an invented "Flex room" or "Office".
+17. The dining room is at least 100 sf and sits beside the kitchen.
+
+**Upper floors**
+18. No blank areas. Every floor with bedrooms has a bath. Bedrooms go at the ends, by the windows; baths and closets go beside the stair.
+
+**Bubbles**
+19. Bubbles must not pile on top of each other.
+
+**Mass and site**
+20. Roofs never end flat at the top.
+21. Garages follow the alley and the neighbors:
+    - On an alley: a detached rear garage with its door facing the alley.
+    - No alley, and the neighbors have detached garages with side driveways: suggest that.
+    - Otherwise: an attached garage, or one built into the first floor. Either one changes the first-floor plan and how much of the lot the house can use.
+
+## What has been done
+- **Precedent library:** 32 sourced, transcribed real plans. `precScore` picks one automatically from location, lot, bubbles and style.
+- **Circulation:** `circulate()` makes each floor work as a house:
+  - fills unrecorded gaps with halls and closets;
+  - checks every room against the access rules;
+  - adds straight 3.5 ft halls where they are needed;
+  - reshapes baths and trims halls;
+  - resolves door swings.
+- **Floors:**
+  - `bedsUp`/`pubDown` keep rooms on the right floor.
+  - Flats are excluded from single-family houses.
+  - `upperPlan()` lays out upper floors from scratch: stair over the one below, landing, one straight hall, bands of rooms.
+- **Garages:**
+  - `garType` decides from `hasAlley` and `nbrGarages` (the neighbors' OSM garages and driveways).
+  - Garage types: detached, driveway to a rear garage, integral (cut into the plan), attached, or none.
+- **Roofs:** a rear wing on deep side-gabled houses, hips on wide-and-deep ones, and no flat tops.
+- **The last round (11–12 Dec 2026),** from his screenshots of a 2-story house on a 37 ft Chicago lot:
+  - `tidyBubbles` spreads suggested bubbles apart, and the new "Spread out bubbles" button does the same for his own arrangement.
+  - `fixProg` raises bubbles below their minimum sizes, makes a small downstairs bath a powder room, and adds a bath to any bedroom floor that has none.
+  - The house is now sized to the bubbles (`progArea` in `sizeFor`). It can only get smaller than the precedent-based size, never bigger.
+  - Unused precedent rooms and big leftover gaps fold into the requested neighbor room instead of becoming "Flex room" or "Office".
+  - The dining room trades places to sit beside the kitchen.
+  - Small rooms tucked into another room go to the end beside a hall or stair, so they can have a door.
+  - `upperPlan` changes:
+    - narrow bands beside the stair take baths and closets;
+    - bedrooms go to the ends of the floor;
+    - an empty end band takes a bedroom, and a bedroom trades places with a bath that sits at an end;
+    - oversized bedrooms give their extra to a closet wall or walk-in closet;
+    - no blank attic area in dormered half stories;
+    - houses under 17.5 ft wide get a side hall.
+- **Benchmark at handoff:** 8 of 20 houses have no new problems, 7 are fully clean, 25 issues in all. The four "leftover flex room" flags are gone.
+
+## Still open, roughly in order
+1. **Check the test copy.** `tools/bench/upper.js` should match the `upperPlan` slice of `index.html` (from `/* ---------- upper floors:` to `/* ---------- circulation:`). Update it whenever `upperPlan` changes.
+2. **#12 modern house (Austin, 3 floors) is the worst case.**
+   - The kitchen and family room don't fit.
+   - The stair, mudroom, living room and an upstairs laundry can't be reached.
+   - There is a leftover flex room, and the entry is 98 sf.
+3. **#5, #11 and #16 colonials (Martha Washington):** an odd-shaped bedroom upstairs, and the first-floor hall can only be reached through another private room.
+4. **#3 foursquare and #8 cape:** circulation is about 28% of the floor (real houses run 3–24%). #8 also has its stair unreachable, and its kitchen isn't next to the dining room.
+5. **#7 cape (cassens-garage):** the metric says the kitchen isn't next to the dining room, even though the plan looks close. Check whether the metric or the plan is wrong.
+6. **#1 and #6 Vixen cottage:** the family room doesn't fit. #15 pyramidal: the family room is 121 sf and the metric flags rooms as unreachable. The app reports no failures, so the metric and the app may disagree.
+7. **#13 Spanish:** the dining room is 6.5 ft wide.
+8. **First floors:** halls can still jog, and on a nearly square stair the foot can face a room.
+9. **Row house (#17):**
+   - The rear bedroom reaches the landing through a long narrow strip of itself; hall pruning gave it a hall slice.
+   - Front and rear bedroom names are swapped.
+   - A third bedroom doesn't fit on 16 ft.
+10. **Upper floors larger than the program** can still label a leftover band "Office" or "Laundry". Consider making the upper floor smaller, or giving the space to bedrooms and closets.
+11. **Duplicate room names** come from the seeded bubbles (two "Bedroom 3" in #4).
+12. **The bubble box changes size when you press Generate,** because the house is resized to the program. Consider sizing it to the program before the bubbles are shown.
+13. **The comparison report** (`tools/bench/mkreport.js`) wasn't rebuilt this round.
+
+## Where things are
+- `index.html`: the whole app.
+  - Planner: `planFromBubbles` → `bestPrec` → `sizeFor` → `precGen`, which runs `upperPlan` and `circulate`.
+  - Test hook: open the page with `#arlotest`.
+- `tools/bench/`: the benchmark and test scripts.
+- `vault/`: the Obsidian vault, ARLO's knowledge base.
+- Live site: https://nichorud.github.io/arlo/

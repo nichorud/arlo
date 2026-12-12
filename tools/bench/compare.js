@@ -30,7 +30,7 @@ if(m.unreached.length)f.push('can\'t be reached without passing through another 
    const L=F.filter(r=>r.type==='Living room'),Fm=F.filter(r=>r.type==='Family room');L.forEach(a=>Fm.forEach(b=>{if(M.share(a,b)>=3)f.push('Family room opens straight onto the living room (separate them)')}));
    F.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>3).forEach(r=>f.push(`${r.name} is built from ${r.parts.length} pieces`))});
   for(let i=0;i<ext.length;i++)for(let j=i+1;j<ext.length;j++){if(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y)<12)f.push(`exterior doors side by side (${ext[i].k} and ${ext[j].k}, ${Math.round(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y))} ft apart)`)}}
- o.fails.forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));
+ o.fails.filter(x=>!x.startsWith('Not buildable')).forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));
  const hard=f.filter(x=>!x.startsWith('(as in'));return {hard:hard.length,pm,i:o.i,city:o.city,W:o.W,ask:o.styleAsk,style:st,prec:o.prec,fl:m.fl,sf:m.sf,beds:m.beds,baths:m.baths,m,f}});
 rows.forEach(r=>console.log(`#${r.i} ${r.city} ${r.W}ft ${r.ask}->${r.style} [${r.prec}] ${r.fl}fl ${r.sf}sf ${r.beds}bd/${r.baths}ba\n   - `+(r.f.join('\n   - ')||'OK')));
 console.log('\nno new problems:',rows.filter(r=>!r.hard).length,'/',rows.length,' new problems:',rows.reduce((a,r)=>a+r.hard,0));console.log('clean:',rows.filter(r=>!r.f.length).length,'/',rows.length,' total issues:',rows.reduce((a,r)=>a+r.f.length,0));

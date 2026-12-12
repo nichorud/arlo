@@ -1548,6 +1548,19 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
 const MINA={'Bedroom':90,'Primary bedroom':120,'Living room':180,'Dining':100,'Kitchen':80,'Family room':150,'Office':70,'Bathroom':35,'Primary bath':40,'Powder room':18,'Laundry':25,'Mudroom':20,'Entry':20};
 const minA=t=>MINA[t]||20;
 const MAXA={'Closet':40,'Walk-in closet':70,'Pantry':40,'Bedroom':260,'Primary bedroom':300,'Living room':400,'Dining':230,'Kitchen':230,'Family room':400,'Office':200,'Bathroom':75,'Powder room':40,'Entry':80,'Mudroom':80,'Laundry':70};const maxA=t=>MAXA[t]||9999;
+/* ---------- buildable: one set of checks for every generated floor (rules 22-25; typical practice, see vault/Spaces/Circulation and room access.md) ---------- */
+const buildable=(rooms,doors,fi,fails)=>{const A=r=>r.parts.reduce((a,q)=>a+q.w*q.h,0);let x1=0,y1=0;rooms.forEach(r=>r.parts.forEach(q=>{x1=Math.max(x1,q.x+q.w);y1=Math.max(y1,q.y+q.h)}));const D=y1,out=[];
+ const sl=(a,b)=>{let t=0;a.parts.forEach(p=>b.parts.forEach(q=>{if(Math.abs(p.x+p.w-q.x)<0.3||Math.abs(q.x+q.w-p.x)<0.3)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<0.3||Math.abs(q.y+q.h-p.y)<0.3)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))}));return t};
+ const big=r=>r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
+ rooms.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>3).forEach(r=>out.push(`${r.name} is built from ${r.parts.length} separate pieces; a real room is a rectangle or an L.`));
+ rooms.filter(r=>r.type==='Hall'&&r.parts.some(q=>Math.min(q.w,q.h)>5.5)).forEach(r=>out.push('A hall is wider than a corridor (over 5.5 ft); the space belongs to the rooms beside it.'));
+ if(fi===0){rooms.filter(r=>r.type==='Kitchen').forEach(r=>{const q=big(r);if(q.y+q.h/2>D*0.62)out.push('The kitchen is on the street side of the house; it belongs toward the rear.');if(Math.min(q.w,q.h)<7||Math.max(q.w,q.h)/Math.min(q.w,q.h)>2.2)out.push(`The kitchen is a long or narrow room (${Math.round(q.w)} × ${Math.round(q.h)} ft).`)});
+  const ext=(doors||[]).filter(d=>/front|rear|side/.test(d.kind)).map(d=>({k:d.kind,x:(d.x1+d.x2)/2,y:(d.y1+d.y2)/2}));
+  for(let i=0;i<ext.length;i++)for(let j=i+1;j<ext.length;j++)if(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y)<12)out.push(`Two exterior doors are side by side (${ext[i].k} and ${ext[j].k}).`);
+  rooms.filter(r=>r.type==='Mudroom').forEach(r=>{if(!ext.some(e=>e.k!=='front'&&r.parts.some(q=>e.x>=q.x-0.6&&e.x<=q.x+q.w+0.6&&e.y>=q.y-0.6&&e.y<=q.y+q.h+0.6)))out.push(`${r.name} has no exterior door of its own.`)})}
+ if(rooms.filter(r=>r.type==='Mudroom').length>1)out.push('The floor has more than one mudroom.');
+ rooms.filter(r=>r.type==='Living room').forEach(a=>rooms.filter(r=>r.type==='Family room').forEach(b=>{if(sl(a,b)>=3)out.push('The family room opens straight onto the living room; keep them apart.')}));
+ [...new Set(out)].forEach(m=>fails.push('Not buildable: '+m));return out.length};
 /* review rules 1 and 2: a precedent whose ground floor has no kitchen or living room (living floor upstairs over a bedroom or garage) is re-stacked so the living floor is the ground floor; its entry and mudroom come down with it */
 const restack=P=>{const PUB=['Kitchen','Living room','Family room','Dining'],has=f=>f.filter(r=>PUB.includes(r.t)).length;if(P.floors.length<2||has(P.floors[0])>=2)return P;let k=1;P.floors.forEach((f,i)=>{if(has(f)>has(P.floors[k]))k=i});if(k===0||!has(P.floors[k]))return P;
  const G=['Entry','Mudroom'],top=P.floors[k],pub=top.slice(),lo=P.floors[0],mv=lo.filter(r=>G.includes(r.t)&&!pub.some(q=>q.t===r.t));
@@ -1662,6 +1675,7 @@ const precGen=(p,PL,adapt)=>{const P=adapt?restack(p.plan):p.plan,kx=PL.w/P.W,ky
     const ok=cands.find(c=>{const t=d.vert?{x1:d.x1,y1:c.t,w:c.w,into:c.into,vert:1}:{x1:c.t,y1:d.y1,w:c.w,into:c.into,vert:0},b=sq(t);return inRoom(b,c.room)&&!placed.some(p=>hit(p,b))});
     if(ok){d.w=ok.w;d.into=ok.into;if(d.vert){d.y1=ok.t;d.y2=ok.t+ok.w}else{d.x1=ok.t;d.x2=ok.t+ok.w}placed.push(sq(d))}else{d.kind='pocket';notes.push(`The door to ${d._r.name} is a pocket door so it doesn't swing into another door.`)}});
    doors.forEach(d=>{delete d._a0;delete d._a1;delete d._r;delete d._o});rooms.forEach(r=>delete r._nb)}
+  buildable(rooms,doors,fi,fails);
   const circ=rooms.filter(r=>r.type==='Hall'||r.type==='Stair').reduce((a,r)=>a+aR(r),0)/(W*D);
   return {rooms,doors,wins,fails,good,notes,score:100-fails.length*60,circ,alongY:false,orig:true}});
  return {fls,s:0}};
@@ -1773,7 +1787,8 @@ const genOne=(PL,ftf,alongY)=>{
   const circ=sp.filter(x=>x.type!=='Entry').reduce((a,x)=>a+area(x),0)/(U*V);
   const toXY=r=>Object.assign({name:r.name,type:r.type,spine:!!r.spine,win:r.win||null,auto:!!r.auto},{parts:r.parts.map(xy)});
   const dXY=dd=>alongY?(dd.axis==='u'?{x1:dd.at,y1:dd.c-dd.w/2,x2:dd.at,y2:dd.c+dd.w/2,vert:1}:{x1:dd.c-dd.w/2,y1:dd.at,x2:dd.c+dd.w/2,y2:dd.at,vert:0}):(dd.axis==='u'?{x1:dd.c-dd.w/2,y1:dd.at,x2:dd.c+dd.w/2,y2:dd.at,vert:0}:{x1:dd.at,y1:dd.c-dd.w/2,x2:dd.at,y2:dd.c+dd.w/2,vert:1});
-  return {rooms:all.map(toXY),doors:doors.map(dd=>Object.assign(dXY(dd),{into:dd.into,kind:dd.kind,w:dd.w})),wins:wins.map(ww=>Object.assign(dXY(ww),{type:ww.type})),fails,good:[...new Set(good)],notes,score:Math.round(score),circ,alongY}}};
+  const rooms2=all.map(toXY),doors2=doors.map(dd=>Object.assign(dXY(dd),{into:dd.into,kind:dd.kind,w:dd.w}));buildable(rooms2,doors2,fi,fails);
+  return {rooms:rooms2,doors:doors2,wins:wins.map(ww=>Object.assign(dXY(ww),{type:ww.type})),fails,good:[...new Set(good)],notes,score:Math.round(score),circ,alongY}}};
 
 const ABBR={'Closet':'CL','Walk-in closet':'WIC','Pantry':'PAN','Powder room':'PWD','Laundry':'LAU','Mudroom':'MUD'};
 const drawPlan=(g,X,Y,sc)=>{let h='';const kc=t=>(t==='Hall'||t==='Entry'||t==='Stair')?'cir':(RT[t]?RT[t][1]:'pri');

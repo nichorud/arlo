@@ -48,6 +48,13 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 **Mudroom (rule 22, added 12 Dec 2026)**
 22. One mudroom per floor, at the rear or side with its own exterior door, never beside the front door and never floating inside a room.
 
+**Buildable checks (rules 23-26, added 13 Dec 2026)**
+23. Rooms are rectangles or Ls; halls are strips no wider than 5.5 ft.
+24. The kitchen is toward the rear and compact.
+25. The family room is kept apart from the living room.
+26. Exterior doors are 12 ft apart and open into entries or mudrooms.
+`buildable()` in `index.html` enforces them on every floor and lists failures in the plan panel. `TRY_ALT` (off) would try the best four precedents; turn it on only after unreachable rooms and odd shapes are checked in the app too.
+
 **Room sizes and shapes**
 13. No baths "floating" in the middle of a room; they sit in a corner.
 14. Baths are not long and skinny: at least 5 ft wide and no more than twice as long as wide.

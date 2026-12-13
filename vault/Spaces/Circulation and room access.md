@@ -82,3 +82,11 @@ Halls are straight, **3.5 ft wide** (3 ft is the code minimum) and run inside th
 - If the plan already has a mudroom touching an outside wall at the rear or sides, the secondary door moves to it instead of cutting a second one. A mudroom that floats away from any outside wall is dissolved into the rooms around it when a new one is cut.
 - The mudroom never opens into a bedroom (rule 12).
 Typical practice, not from a single source.
+
+
+## Buildable checks on every floor (rules 23-26)
+ARLO runs one validator, `buildable()`, on every generated floor. Each failure is listed in the plan panel as "Not buildable: ..." instead of drawing the plan as if it worked. All thresholds are typical practice, not from a single source.
+- **Room shapes (23):** a room is a rectangle or an L (no more than 3 parts); a hall is a strip no wider than 5.5 ft; a bath is at least 5 ft wide and no more than twice as long as wide; rooms are not far larger than real ones (living room about 400 sf, dining and kitchen about 230 sf) nor below the minimums (living 180 sf, family 150, dining 100).
+- **Kitchen (24):** toward the rear of the first floor, never in the front third, and a compact room at least 7 ft wide with a length no more than 2.2 times its width.
+- **Family and living rooms (25):** a family room does not open straight onto the living room; real houses usually separate them.
+- **Doors (26):** one mudroom per floor, with an exterior door of its own; exterior doors are at least 12 ft apart; an exterior door opens into an entry, foyer, vestibule, mudroom or porch (a hall only for a rear or side door).

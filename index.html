@@ -411,7 +411,7 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 <aside class="pside">
 <h2 id="ptitle">Floor 1</h2>
 <div class="pmeter"><div class="k" id="psumk"></div><div class="bar"><b id="psumb"></b></div></div>
-<div class="pprec"><label for="pstyle">House style</label><select id="pstyle"></select><p class="note" id="pprecn"></p><label class="chk"><input type="checkbox" id="pfill" checked> Fill the buildable area (up to the FAR limit)</label></div>
+<div class="pprec"><label for="pstyle">House style</label><select id="pstyle"></select><p class="note" id="pprecn"></p><label class="chk"><input type="checkbox" id="pfill" checked> Fill the buildable area (up to the FAR limit)</label><label class="chk"><input type="checkbox" id="pbands"> New first-floor layout (beta): rooms follow your bubbles in bands</label></div>
 <div id="prooms"></div>
 <div class="padd"><select id="ptype" aria-label="Room type"></select><button class="btn dark" id="padd" type="button">Add room</button></div>
 <div class="btns"><button class="btn" id="pfadd" type="button">Add floor</button><button class="btn" id="pfdel" type="button">Remove top floor</button><button class="btn" id="ptidy" type="button">Spread out bubbles</button><button class="btn" id="preset" type="button">Reset to suggested</button></div>
@@ -1114,6 +1114,7 @@ $('sform').addEventListener('submit',e=>{e.preventDefault();findLots()});
 /* ---------- single-family planner: bubbles to floor plan ---------- */
 const RT={'Living room':[280,'pub'],'Kitchen':[180,'pub'],'Dining':[140,'pub'],'Family room':[240,'pub'],'Office':[110,'pub'],'Flex room':[150,'pub'],'Entry':[55,'svc'],'Mudroom':[50,'svc'],'Powder room':[35,'svc'],'Primary bedroom':[210,'pri'],'Primary bath':[85,'svc'],'Walk-in closet':[45,'svc'],'Bedroom':[130,'pri'],'Bathroom':[55,'svc'],'Laundry':[45,'svc'],'Pantry':[25,'svc'],'Closet':[20,'svc'],'Stair':[45,'cir'],'Hall':[60,'cir']};
 const ADJ=[['Kitchen','Dining'],['Living room','Dining'],['Entry','Living room'],['Entry','Stair'],['Mudroom','Kitchen'],['Kitchen','Pantry'],['Primary bedroom','Primary bath'],['Primary bedroom','Walk-in closet'],['Stair','Hall'],['Hall','Bathroom'],['Hall','Bedroom'],['Family room','Kitchen']];
+let FIRST_BANDS=(()=>{try{return localStorage.getItem('arloBands')==='1'}catch(e){return false}})();/* beta switch: first-floor planner in bands (checkbox in the plan panel) */
 const PROG={1:[[['Entry',.5,.9],['Living room',.3,.75],['Kitchen',.7,.45],['Dining',.35,.45],['Primary bedroom',.3,.15],['Primary bath',.62,.13],['Bedroom',.82,.2],['Bathroom',.82,.45],['Laundry',.85,.72]]],
  2:[[['Entry',.5,.9],['Living room',.28,.75],['Office',.8,.62],['Stair',.62,.6],['Powder room',.82,.55],['Dining',.3,.4],['Kitchen',.68,.32],['Mudroom',.84,.9],['Pantry',.5,.12]],
     [['Stair',.62,.6],['Primary bedroom',.3,.2],['Primary bath',.62,.15],['Walk-in closet',.85,.16],['Bedroom',.3,.8],['Bedroom',.75,.82],['Bathroom',.82,.5],['Laundry',.2,.5]]],
@@ -1201,6 +1202,7 @@ const planFromBubbles=()=>{PL.floors=PL.floors.map(f=>f.filter(r=>r.type!=='Hall
  else G=genHouse(PL,10);PL.gen=G.fls;PL.spine=G.s;return G};
 const regenPlan=()=>{if(!S.plan||!S.plan.floors)return;PL=S.plan;planFromBubbles();save()};
 $('pstyle').addEventListener('change',e=>{const v=e.target.value;S.styleAuto=v==='auto';if(v!=='auto')S.style=v;if(PL&&PL.seed&&PL.seed===plSig(PL)){const had=!!PL.gen,n=v==='auto'?0:styFloors(v),cand=PREC.filter(q=>v==='auto'||q.style===v||(STYLE_FAM[v]||[]).includes(q.style));const pr=cand.length?(()=>{const keep=PREC;return bestPrec(n?{fl:n,bed:progOf(PL.floors).bed,bath:progOf(PL.floors).bath,types:new Set()}:null)})():null;if(pr){const st=S.style,sa=S.styleAuto;fromPrec(pr);S.style=sa?S.style:st;S.styleAuto=sa;PL=S.plan;if(had){planFromBubbles();pMode='p'}}}else if(PL&&PL.gen){planFromBubbles();pMode='p'}else{const pr=bestPrec(progOf(PL.floors));if(pr){PL.prec=pr.id;PL.precInfo=precInfoOf(pr);if(S.styleAuto&&STY[pr.style])S.style=pr.style}}drawPrec();pDraw();pSide();save()});
+{const pb=$('pbands');if(pb){pb.checked=FIRST_BANDS;pb.addEventListener('change',e=>{FIRST_BANDS=e.target.checked;try{localStorage.setItem('arloBands',FIRST_BANDS?'1':'0')}catch(x){}if(PL&&PL.gen){planFromBubbles();pMode='p'}pDraw();pSide();save()})}}
 $('pfill').addEventListener('change',e=>{S.fill=e.target.checked;if(PL&&PL.gen){planFromBubbles();pMode='p'}drawPrec();pDraw();pSide();save()});
 const closePlanner=()=>{$('planner').hidden=true;save();if(typeof drawSteps==='function')drawSteps()};
 $('ptype').innerHTML=Object.keys(RT).filter(n=>n!=='Hall').map(n=>`<option>${n}</option>`).join('');
@@ -1553,7 +1555,7 @@ const MINA={'Bedroom':90,'Primary bedroom':120,'Living room':180,'Dining':100,'K
 const minA=t=>MINA[t]||20;
 const MAXA={'Closet':40,'Walk-in closet':70,'Pantry':40,'Bedroom':260,'Primary bedroom':300,'Living room':400,'Dining':230,'Kitchen':230,'Family room':400,'Office':200,'Bathroom':75,'Powder room':40,'Entry':80,'Mudroom':80,'Laundry':70};const maxA=t=>MAXA[t]||9999;
 /* ---------- first floor in bands (review rules 22-26): the stair stays where the real house puts it; one straight hall runs beside it from the entry to the back; public rooms fill the bands on each side in a fixed order (living room at the front, dining, kitchen, family room and mudroom at the rear), baths and closets sit against the hall. Typical practice, see vault/Layouts/Upper floors.md ---------- */
-const FIRST_BANDS=false;
+
 const firstPlan=(W,D,rooms,prog,P,kx,ky,notes,fails)=>{
  let st=rooms.find(r=>r.type==='Stair'),S=st?st.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0]:null;if(!S){const s0=(P.floors[0]||[]).find(r=>r.t==='Stair');if(s0)S={x:s0.x*kx,y:s0.y*ky,w:s0.w*kx,h:s0.h*ky}}
  if(!S)return null;S=Object.assign({},S);const HW=3.5,EW=5.5,ED=7,ENT=['Entry','Foyer','Vestibule'];

@@ -232,8 +232,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 #psvg{width:100%;height:100%;min-height:360px;touch-action:none;user-select:none;background:var(--pan);border-radius:16px}
 #psvg text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);pointer-events:none}
 #psvg .bt{font-size:11px;fill:var(--mute)}
-.chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
-#prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,label.chk:has(#pbands){display:none!important}
+.chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:42vh;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
+#prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,.pprec{display:none!important}
 .pside{border-left:1px solid var(--line);padding:16px;overflow:auto}
 .pside h2{font-size:24px;margin:0 0 8px}
 .pmeter .k{font-size:13px;color:var(--mute)}
@@ -1911,6 +1911,7 @@ const chDo=raw=>{
  else if(/(add|another|extra|new)\b.*\b(floor|story|storey|level)/.test(t)){if(PL.floors.length>=3){chSay('ai','Three floors is the most I can do.');return}chHist.push(snap);chAddFloor();did='Added a floor.'}
  else if(/(remove|drop|delete|fewer|lose)\b.*\b(floor|story|storey|level)/.test(t)){if(PL.floors.length<=1){chSay('ai','It is already one story.');return}chHist.push(snap);PL.floors.pop();did='Removed the top floor.'}
  if(did){chRegen();chReport(did);return}
+ if(/\b(hall|hallway|corridor|stairs?)\b/.test(t)&&!/\b(add|remove)\b/.test(t)||/\bhall(way)?s?\b/.test(t)){chSay('ai','Halls are not something you set. ARLO adds only as much hall as the rooms need to be reached. Change the rooms and the halls follow.');return}
  const ty=chKind(t);
  if(!ty){chSay('ai',"I didn't catch that. "+chHelp);return}
  let cnt=1;const cm=t.match(/\b(\d|two|three|four|five|six)\b\s+(more |extra |new )?[a-z -]{0,18}?(bed|bath|closet|office|room|suite)/);if(cm)cnt=NUMW[cm[1]]||+cm[1]||1;cnt=Math.max(1,Math.min(4,cnt));

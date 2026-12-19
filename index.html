@@ -316,7 +316,7 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 <section id="sitec" class="sitec" hidden aria-label="Confirm the lot">
 <div class="sch"><div><b id="sct">Selected lot</b><span id="scs"></span></div><button class="ib" id="scx" type="button" aria-label="Back to site selection" title="Back to site selection">×</button></div>
 <div id="scmap"></div>
-<div class="scf"><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><button class="pill go" id="scgo" type="button">Continue to bubble diagrams</button></div>
+<div class="scf"><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><button class="pill go" id="scgo" type="button">Generate floor plans</button></div>
 </section>
 <section class="band">
 <div class="wrap">
@@ -397,7 +397,7 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 <div id="mul" style="font-size:14px;color:var(--mute);margin-bottom:10px">units</div>
 <div id="rows"></div>
 <ul class="warn" id="warn"></ul>
-<div class="btns"><button class="btn dark" id="copy">Copy as Obsidian note</button><button class="btn" id="obj">Download OBJ for Rhino</button><button class="btn" id="save">Save to shortlist</button><button class="pill go" id="openplan" hidden>Plan the house</button><button class="pill go" id="openstyle" hidden>Choose a style</button></div>
+<div class="btns"><button class="btn dark" id="copy">Copy as Obsidian note</button><button class="btn" id="obj">Download OBJ for Rhino</button><button class="btn" id="save">Save to shortlist</button><button class="pill go" id="openplan" hidden>Generate floor plans</button><button class="pill go" id="openstyle" hidden>Choose a style</button></div>
 <p class="note" id="cst" aria-live="polite"></p>
 </div>
 </div>
@@ -612,7 +612,7 @@ const afterSite=()=>{S.hw=0;if(S.prog==='sf')S.plan=null;openSiteC()};
 let cmap=null,cLay=null,fromStart=false;
 const lotLL=()=>{if(S.parcel&&S.parcel.ll)return S.parcel.ll.map(q=>[q[1],q[0]]);if(S.lat==null)return null;const k=364000,c=Math.cos(S.lat*R);return [[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(([x,y])=>{const w=toWorld(x,y);return [S.lat+w[1]/k,S.lon+w[0]/(k*c)]})};
 const scText=()=>{const a=S.parcel?Math.round(S.parcel.area):S.W*S.D;$('sct').textContent=site&&site.kind==='live'&&site.addr?site.addr:(S.parcel?'Lot '+S.parcel.pin:'Selected lot');$('scs').textContent=`${S.W} × ${S.D} ft · ${a.toLocaleString()} sf${S.parcel&&S.parcel.cls&&typeof CLS!=='undefined'&&CLS[S.parcel.cls]?' · '+CLS[S.parcel.cls]:''}`};
-const openSiteC=()=>{if(typeof L==='undefined'||S.lat==null)return;const el=$('sitec');el.hidden=false;$('scgo').textContent=S.prog==='sf'?'Continue to bubble diagrams':'Continue to massing';scText();
+const openSiteC=()=>{if(typeof L==='undefined'||S.lat==null)return;const el=$('sitec');el.hidden=false;$('scgo').textContent=S.prog==='sf'?'Generate floor plans':'Continue to massing';scText();
  if(!cmap){cmap=L.map('scmap',{zoomControl:true});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(cmap);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.85}).addTo(cmap)}
  setTimeout(()=>{cmap.invalidateSize();if(cLay){cLay.remove();cLay=null}const r=lotLL();if(r){cLay=L.polygon(r,{color:'#ff6a1a',weight:3,fillColor:'#ff6a1a',fillOpacity:.18}).addTo(cmap);cmap.fitBounds(cLay.getBounds(),{padding:[80,80],maxZoom:20})}else cmap.setView([S.lat,S.lon],19)},60);$('scgo').focus()};
 const closeSiteC=()=>{$('sitec').hidden=true};
@@ -1166,7 +1166,7 @@ const tidyBubbles=P=>{const w=P.w,d=P.d,isAdj=(a,b)=>ADJ.some(([x,y])=>(x===a.ty
 const plSig=P=>P.floors.map(f=>f.map(r=>r.type).sort().join(',')).join('|');
 const drawPrec=()=>{const sel=$('pstyle');if(!sel)return;sel.innerHTML='<option value="auto">Auto: typical for this location and lot</option>'+Object.values(STY).filter(st=>!FLATS.includes(st.id)).map(st=>`<option value="${st.id}">${esc(st.n)}</option>`).join('');sel.value=S.styleAuto===false?S.style:'auto';
  const p=S.plan&&S.plan.prec&&precById(S.plan.prec),info=S.plan&&S.plan.precInfo;
- $('pprecn').innerHTML=p?`<b>Based on ${esc(p.name)}</b>${info&&info.why&&info.why.length?' ('+esc(info.why.join(', '))+')':''}. ${p.kind==='measured'?'Measured plan':'Documented type'} from ${esc(p.source.replace(/\*/g,''))}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Original</a>. ARLO picks this again when you generate, using your bubbles.`:'ARLO matches your bubbles, the lot, the location and the style to the precedent library when you generate.';
+ $('pprecn').innerHTML=p?`<b>Based on ${esc(p.name)}</b>${info&&info.why&&info.why.length?' ('+esc(info.why.join(', '))+')':''}. ${p.kind==='measured'?'Measured plan':'Documented type'} from ${esc(p.source.replace(/\*/g,''))}. <a href="${esc(p.url)}" target="_blank" rel="noopener">Original</a>. ARLO picks this again when you generate, using your requests.`:'ARLO matches your requests, the lot, the location and the style to the precedent library when you generate.';
  $('pfill').checked=S.fill!==false};
 const suggest0=()=>{const b=house(),st=Math.max(1,Math.min(3,S.sfst||2)),tpl=PROG[st],A=b.w*b.d;
  const floors=tpl.map(f=>{const rs=f.map(([n,x,y])=>({id:pid++,name:n==='Bedroom'?'Bedroom':n,type:n,sf:RT[n][0],x:x*b.w,y:y*b.d}));const sum=rs.reduce((a,r)=>a+r.sf,0),k=Math.min(1,A*0.9/sum);rs.forEach(r=>r.sf=Math.round(r.sf*k/5)*5);return rs});

@@ -1576,6 +1576,15 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
     const cand=[];for(let k=0;k<N;k++){if(!isH(own[k]))continue;const i=k%NX,j=(k-i)/NX;let t=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;if(a>=0&&b>=0&&a<NX&&b<NY&&own[b*NX+a]===ki)t++});if(!t)continue;const inB=i>=k0.i0&&i<=k0.i1&&j>=k0.j0&&j<=k0.j1;const thinX=k0.w<k0.h;cand.push({k,sc:t*2+(inB?3:0)+((thinX?(i<k0.i0||i>k0.i1):(j<k0.j0||j>k0.j1))?1:0)})}
     cand.sort((a,b)=>b.sc-a.sc);let did=false;for(const c of cand.slice(0,12)){const h=own[c.k];own[c.k]=ki;const a2=reach();if([...base0].every(i=>a2.has(i)||isH(i)||rooms[i].type==='Stair')){did=true;given++;break}own[c.k]=h}
     if(!did)break}
+   /* then make its main body a rectangle at least 8 ft wide: widen the largest kitchen rectangle one cell row at a time into hall, dining, family or living space, as long as the donor keeps its minimum area and every room stays reachable */
+   {const donorOK=o=>o>=0&&o!==ki&&(isH(o)||['Dining','Dining room','Family room','Living room','Pantry'].includes(T(o)));const cnt=o=>{let n=0;for(let k=0;k<N;k++)if(own[k]===o)n++;return n*g*g};
+    const bigRect=()=>{let best=null;for(let j0=0;j0<NY;j0++)for(let i0=0;i0<NX;i0++){if(own[j0*NX+i0]!==ki)continue;let wmax=NX;for(let j=j0;j<NY&&own[j*NX+i0]===ki;j++){let w=0;while(i0+w<NX&&own[j*NX+i0+w]===ki&&w<wmax)w++;wmax=Math.min(wmax,w);const a=wmax*(j-j0+1);if(!best||a>best.a)best={a,i0,j0,w:wmax,h:j-j0+1}}}return best};
+    for(let guard=0;guard<40;guard++){const R=bigRect();if(!R||Math.min(R.w,R.h)*g>=7.95)break;const thinW=R.w<=R.h;let did=false;
+     const sides=thinW?[[-1,0],[1,0]]:[[0,-1],[0,1]];
+     for(const [di,dj] of sides){const cells=[];let ok=true;for(let t=0;t<(thinW?R.h:R.w)&&ok;t++){const i=thinW?(di<0?R.i0-1:R.i0+R.w):R.i0+t,j=thinW?R.j0+t:(dj<0?R.j0-1:R.j0+R.h);if(i<0||j<0||i>=NX||j>=NY){ok=false;break}const o=own[j*NX+i];if(!donorOK(o)&&o!==ki){ok=false;break}if(o!==ki)cells.push([j*NX+i,o])}
+      if(!ok||!cells.length)continue;const don=new Set(cells.map(c=>c[1]));let bad=false;don.forEach(o=>{const left=cnt(o)-cells.filter(c=>c[1]===o).length*g*g;if(!isH(o)&&left<(MINA[T(o)]||20))bad=true});if(bad)continue;
+      cells.forEach(([k])=>own[k]=ki);const a2=reach();if([...base0].every(i=>a2.has(i)||isH(i)||rooms[i].type==='Stair')){did=true;given+=cells.length;break}cells.forEach(([k,o])=>own[k]=o)}
+     if(!did)break}}
    if(given)notes.push(`The kitchen got ${Math.round(given*g*g)} sf back from the hall so it is usable.`)}}
  mergeHalls();
  for(let it=0;it<2;it++)for(let k=0;k<N;k++){const o=own[k];if(o<0||T(o)==='Stair')continue;const i=k%NX,j=(k-i)/NX;

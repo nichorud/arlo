@@ -153,3 +153,8 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - The front facade now draws the plan's front windows and front door by their plan positions, floor by floor (`planFront`, `planDc` in `draw()`); the right side already used plan windows. Floor count, footprint and style come from the generated plan.
 - Stairs: a stair is at least 12.5 ft long (16 risers, 15 treads; IRC R311.7), has a landing at its foot, and the upper stair stands over the lower one (`STAIR0`). Closets are at most 8 ft long; bedroom doors always swing into the bedroom.
 - Open: wide houses (over 34.5 ft), single-story houses and built-in garages still use the precedent path.
+
+## Kitchen and hall rules (latest)
+- Kitchen: at least 80 sf, 8 ft wide, never smaller than any bathroom (`buildable`, `compare.js`, and a `circulate` step that widens it into hall/dining/family space).
+- Open: wide (>34.5 ft) and one-story houses still use the old path, where halls can be blobs or jogs (bench cases 13, 16, 19). Next step is a template for those.
+- Style change no longer regenerates the plan. The mass screen shows all floor plans on the right third.

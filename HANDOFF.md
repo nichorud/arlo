@@ -135,3 +135,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - `tools/bench/`: the benchmark and test scripts.
 - `vault/`: the Obsidian vault, ARLO's knowledge base.
 - Live site: https://nichorud.github.io/arlo/
+
+## Chat replaces the bubble diagram (latest)
+- Opening the planner now generates a plan straight away (`openPlanner`); the bubble board, room list and bubble buttons are hidden by CSS. The flow has four steps: Site, Floor plan, Mass, Style.
+- The side panel has a rule-based chat (`chDo`, no AI, no server): add/remove/resize/move rooms, add or remove a floor, change style, undo, start over, list problems. It edits the hidden room list (`PL.floors`), then clicks `#pgen` to regenerate and reports the "Not buildable" failures.
+- `tools/bench/bench.js` now forces `#pgen` to read "Generate plan" before clicking, because the plan exists already. Bench with the flag off: 89 issues, 21 old checks (unchanged).
+- Open: the chat knows no synonyms beyond its regex lists; a 3-story house on a narrow lot still gives a huge top-floor bath.

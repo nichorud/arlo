@@ -232,6 +232,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 #psvg{width:100%;height:100%;min-height:360px;touch-action:none;user-select:none;background:var(--pan);border-radius:16px}
 #psvg text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);pointer-events:none}
 #psvg .bt{font-size:11px;fill:var(--mute)}
+.chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
+#prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,label.chk:has(#pbands){display:none!important}
 .pside{border-left:1px solid var(--line);padding:16px;overflow:auto}
 .pside h2{font-size:24px;margin:0 0 8px}
 .pmeter .k{font-size:13px;color:var(--mute)}
@@ -412,6 +414,7 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 <h2 id="ptitle">Floor 1</h2>
 <div class="pmeter"><div class="k" id="psumk"></div><div class="bar"><b id="psumb"></b></div></div>
 <div class="pprec"><label for="pstyle">House style</label><select id="pstyle"></select><p class="note" id="pprecn"></p><label class="chk"><input type="checkbox" id="pfill" checked> Fill the buildable area (up to the FAR limit)</label><label class="chk"><input type="checkbox" id="pbands"> New first-floor layout (beta): rooms follow your bubbles in bands</label></div>
+<div class="chat" id="chat"><h3>Tell ARLO what to change</h3><div class="clog" id="clog" role="log" aria-live="polite"></div><div class="cchips" id="cchips"></div><form id="cform" autocomplete="off"><input id="cin" type="text" placeholder="e.g. add a bedroom upstairs" aria-label="Message to ARLO"><button class="btn dark" type="submit">Send</button></form></div>
 <div id="prooms"></div>
 <div class="padd"><select id="ptype" aria-label="Room type"></select><button class="btn dark" id="padd" type="button">Add room</button></div>
 <div class="btns"><button class="btn" id="pfadd" type="button">Add floor</button><button class="btn" id="pfdel" type="button">Remove top floor</button><button class="btn" id="ptidy" type="button">Spread out bubbles</button><button class="btn" id="preset" type="button">Reset to suggested</button></div>
@@ -1172,7 +1175,7 @@ const suggest=()=>{const p=PREC.length?bestPrec(null):null;return p?fromPrec(p):
 const ensurePlan=()=>{const b=house();if(!S.plan||!S.plan.floors||!S.plan.floors.length)S.plan=suggest();PL=S.plan;
  if(Math.abs(PL.w-b.w)>0.5||Math.abs(PL.d-b.d)>0.5){const kx=b.w/PL.w,ky=b.d/PL.d;PL.floors.forEach(f=>f.forEach(r=>{r.x*=kx;r.y*=ky}));PL.w=b.w;PL.d=b.d;PL.gen=null}
  PL.floors.forEach(f=>f.forEach(r=>{if(r.id>=pid)pid=r.id+1}));pFloor=Math.min(pFloor,PL.floors.length-1)};
-const openPlanner=()=>{if(S.prog!=='sf')return;ensurePlan();$('planner').hidden=false;pSel=null;pMode=PL.gen?'p':'b';drawPrec();pDraw();pSide()};
+const openPlanner=()=>{if(S.prog!=='sf')return;ensurePlan();$('planner').hidden=false;pSel=null;pMode='p';drawPrec();pSide();if(!PL.gen){$('pgen').textContent='Generate plan';$('pgen').click()}pDraw();pSide();chatHello()};
 /* generate: pick the precedent that best matches the bubbles, lot, location and style, size the house, then adapt that plan */
 /* move rooms between floors when the matched house has a different number of stories */
 const BEDZ=['Bedroom','Primary bedroom','Primary bath','Walk-in closet'];
@@ -1256,7 +1259,7 @@ $('pfadd').addEventListener('click',()=>{if(PL.floors.length>=3)return;const st=
  PL.floors.push([{id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y},{id:pid++,name:'Bedroom',type:'Bedroom',sf:130,x:PL.w*.3,y:PL.d*.25},{id:pid++,name:'Bathroom',type:'Bathroom',sf:55,x:PL.w*.8,y:PL.d*.4}]);pFloor=PL.floors.length-1;PL.gen=null;pDraw();pSide();save()});
 $('pfdel').addEventListener('click',()=>{if(PL.floors.length<=1)return;PL.floors.pop();pFloor=Math.min(pFloor,PL.floors.length-1);PL.gen=null;pDraw();pSide();save()});
 $('ptidy').addEventListener('click',()=>{if(!PL)return;tidyBubbles(PL);PL.gen=null;pMode='b';pDraw();pSide();save()});
-$('preset').addEventListener('click',()=>{S.plan=null;S.plan=suggest();PL=S.plan;drawPrec();pFloor=0;pSel=null;pMode='b';pDraw();pSide();save()});
+$('preset').addEventListener('click',()=>{S.plan=null;S.plan=suggest();PL=S.plan;drawPrec();pFloor=0;pSel=null;pMode='p';$('pgen').textContent='Generate plan';$('pgen').click()});
 $('pback').addEventListener('click',closePlanner);
 $('openplan').addEventListener('click',openPlanner);
 /* ---------- house rules: code minimums, windows, access, adjacencies ---------- */
@@ -1877,15 +1880,72 @@ const pReport=()=>{if(!PL||!PL.gen||!PL.gen[0]||!PL.gen[0].rooms){$('pout').inne
 $('pgen').addEventListener('click',()=>{if($('pgen').textContent==='Generate mass'){closePlanner();rebuild();setTimeout(()=>{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}},60);return}const ed=S.D-S.fs-S.rs,SP=3.5;
  if(!PREC.length){const b=house(),sideSum=f=>f.filter(r=>r.type!=='Hall'&&r.type!=='Stair'&&r.type!=='Entry').reduce((a,r)=>a+r.sf,0)+f.filter(r=>RULE[r.type]&&RULE[r.type].bed).length*24;const mx=Math.max(...PL.floors.map(sideSum))+(PL.floors.length>1?60:0);let need=mx*1.08/Math.max(4,b.w-SP);if(need<b.w*0.9)need=(mx*1.08+SP*b.w)/b.w;S.hd=Math.max(20,Math.min(ed,Math.round(need)));PL.capped=need>ed+0.5;S.sfst=PL.floors.length;sync();rebuild();const nb=house(),kx=nb.w/PL.w,ky=nb.d/PL.d;PL.floors.forEach(f=>f.forEach(r=>{r.x*=kx;r.y*=ky}));PL.w=nb.w;PL.d=nb.d}
  planFromBubbles();pMode='p';drawPrec();pDraw();pSide();save()});
-/* ---------- 5-step flow: Site, Bubbles, Floor plans, Mass, Style ---------- */
-const STEPS=['Site','Bubbles','Floor plans','Mass','Style'];
-const curStep=()=>!$('stylep').hidden?4:!$('planner').hidden?(pMode==='p'?2:1):(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?3:0);
+
+/* ---------- chat: simple rule-based edits (no AI, no server). Changes the hidden room list, then regenerates ---------- */
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6};
+const CH_TYPES=[[/primary (suite|bath)|master (suite|bath)|ensuite|en-suite/,'Primary bath'],[/primary bed|master bed|master\b|primary\b/,'Primary bedroom'],[/walk[- ]?in/,'Walk-in closet'],[/powder|half[- ]?bath/,'Powder room'],[/bath/,'Bathroom'],[/bed(room)?s?\b|nursery|kids? room/,'Bedroom'],[/kitchen/,'Kitchen'],[/dining/,'Dining'],[/living|front room|parlou?r/,'Living room'],[/family|great room|den\b|rec room/,'Family room'],[/office|study|work ?room/,'Office'],[/flex|play ?room|guest room/,'Flex room'],[/mud ?room/,'Mudroom'],[/laundry|utility/,'Laundry'],[/pantry/,'Pantry'],[/closet/,'Closet'],[/entry|foyer|vestibule/,'Entry']];
+const CH_POS={'Kitchen':[.7,.35],'Dining':[.35,.4],'Living room':[.3,.8],'Family room':[.72,.62],'Office':[.2,.65],'Flex room':[.8,.5],'Mudroom':[.9,.2],'Laundry':[.85,.7],'Pantry':[.8,.3],'Closet':[.5,.5],'Entry':[.5,.95],'Powder room':[.6,.6],'Primary bedroom':[.3,.2],'Primary bath':[.65,.18],'Walk-in closet':[.5,.15],'Bedroom':[.5,.3],'Bathroom':[.8,.4]};
+const chEsc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const chSay=(who,t)=>{const l=$('clog');if(!l)return;const d=document.createElement('div');d.className=who;d.innerHTML=chEsc(t).replace(/\n/g,'<br>');l.appendChild(d);l.scrollTop=l.scrollHeight};
+let chHist=[];
+const chSnap=()=>JSON.stringify({f:PL.floors,s:S.style,sa:S.styleAuto,pf:pFloor});
+const chRegen=()=>{PL.gen=null;$('pgen').textContent='Generate plan';$('pgen').click();pFloor=Math.min(pFloor,PL.floors.length-1);pDraw();pSide()};
+const chIssues=()=>{if(!PL.gen)return[];const out=[];PL.gen.forEach((g,i)=>(g.fails||[]).forEach(x=>out.push((PL.gen.length>1?'Floor '+(i+1)+': ':'')+String(x).replace(/^Not buildable: /,''))));return out};
+const chReport=pre=>{const is=chIssues();chSay('ai',(pre?pre+' ':'')+(is.length?'The new plan has '+is.length+' open '+(is.length>1?'problems':'problem')+':\n• '+is.slice(0,4).join('\n• ')+(is.length>4?'\n…and '+(is.length-4)+' more.':''):'I found nothing that breaks the building rules.'))};
+const chKind=t=>{for(const [re,ty] of CH_TYPES)if(re.test(t))return ty;return null};
+const chFloorOf=(t,ty)=>{const n=PL.floors.length;if(/upstairs|second floor|2nd floor|floor 2|level 2|top floor|upper/.test(t))return Math.min(1,n-1);if(/third floor|3rd floor|floor 3/.test(t))return Math.min(2,n-1);if(/downstairs|first floor|1st floor|main floor|ground|floor 1|level 1/.test(t))return 0;if(n>1&&/Bedroom|Primary|Walk-in|Bathroom/.test(ty))return 1;return 0};
+const chNew=(ty,k)=>{const q=CH_POS[ty]||[.5,.5],j=(k%3)*.12-.1;return{id:pid++,name:ty==='Bedroom'?'Bedroom '+(PL.floors.flat().filter(r=>r.type==='Bedroom').length+1):ty,type:ty,sf:RT[ty][0],x:Math.max(2,Math.min(PL.w-2,PL.w*(q[0]+j))),y:Math.max(2,Math.min(PL.d-2,PL.d*q[1]))}};
+const chAddFloor=()=>{const st=PL.floors[0].find(r=>r.type==='Stair')||{x:PL.w*.62,y:PL.d*.6};PL.floors.forEach(f=>{if(!f.some(r=>r.type==='Stair'))f.push({id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y})});PL.floors.push([{id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y},{id:pid++,name:'Bedroom',type:'Bedroom',sf:130,x:PL.w*.3,y:PL.d*.25},{id:pid++,name:'Bathroom',type:'Bathroom',sf:55,x:PL.w*.8,y:PL.d*.4}])};
+const chHelp='I can change the house for you. Try:\n• add a bedroom upstairs / add two baths\n• remove the office\n• make the kitchen bigger / make the living room 300 sf\n• move the kitchen to the rear / move the office upstairs\n• add a floor, or make it one story\n• make it a craftsman\n• what is wrong with this plan?\n• undo, or start over';
+const chDo=raw=>{
+ const t=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();if(!t)return;chSay('me',raw);if(!PL){chSay('ai','Pick a lot first.');return}
+ if(/^(help|\?|what can you do)/.test(t)||/what can (i|you)/.test(t)){chSay('ai',chHelp);return}
+ if(/^undo|go back|revert/.test(t)){const o=chHist.pop();if(!o){chSay('ai','Nothing to undo.');return}const j=JSON.parse(o);PL.floors=j.f;S.style=j.s;S.styleAuto=j.sa;pFloor=j.pf;chRegen();chReport('Undone.');return}
+ if(/what('s| is)? wrong|problems|issues|rules broken|any errors|is it (ok|buildable)|^check/.test(t)){const is=chIssues();chSay('ai',is.length?'Open problems:\n• '+is.join('\n• '):'Nothing breaks the building rules right now.');return}
+ const snap=chSnap();let did=null;
+ if(/start over|reset|from scratch|suggest/.test(t)){chHist.push(snap);$('preset').click();chReport('Back to the suggested layout.');return}
+ let sk=null;for(const k of Object.keys(STY)){const nm=String(STY[k].name||k).toLowerCase().replace(/[^a-z ]/g,'');if((nm&&new RegExp('\\b'+nm+'\\b').test(t))||new RegExp('\\b'+k+'\\b').test(t)){sk=k;break}}
+ if(sk&&!/\b(add|remove|bigger|smaller|move|delete)\b/.test(t)){chHist.push(snap);S.style=sk;S.styleAuto=false;$('pstyle').value=sk;$('pstyle').dispatchEvent(new Event('change'));chRegen();chReport('Switched to '+(STY[sk].name||sk)+'.');return}
+ const m=t.match(/\b(one|single|1|two|double|2|three|triple|3)[- ]?(story|storey|floor|stories)/);
+ if(m&&!/\b(add|remove)\b/.test(t)){const n={one:1,single:1,1:1,two:2,double:2,2:2,three:3,triple:3,3:3}[m[1]];chHist.push(snap);while(PL.floors.length>n)PL.floors.pop();while(PL.floors.length<n)chAddFloor();did='It is now a '+n+'-story house.'}
+ else if(/(add|another|extra|new)\b.*\b(floor|story|storey|level)/.test(t)){if(PL.floors.length>=3){chSay('ai','Three floors is the most I can do.');return}chHist.push(snap);chAddFloor();did='Added a floor.'}
+ else if(/(remove|drop|delete|fewer|lose)\b.*\b(floor|story|storey|level)/.test(t)){if(PL.floors.length<=1){chSay('ai','It is already one story.');return}chHist.push(snap);PL.floors.pop();did='Removed the top floor.'}
+ if(did){chRegen();chReport(did);return}
+ const ty=chKind(t);
+ if(!ty){chSay('ai',"I didn't catch that. "+chHelp);return}
+ let cnt=1;const cm=t.match(/\b(\d|two|three|four|five|six)\b\s+(more |extra |new )?[a-z -]{0,18}?(bed|bath|closet|office|room|suite)/);if(cm)cnt=NUMW[cm[1]]||+cm[1]||1;cnt=Math.max(1,Math.min(4,cnt));
+ const all=PL.floors.map((f,i)=>f.map(r=>[r,i])).flat(),tgt=/upstairs|downstairs|second floor|first floor|main floor|ground|top floor|floor [123]|third floor|upper/.test(t)?chFloorOf(t,ty):null;
+ const have=all.filter(([r,i])=>r.type===ty&&(tgt==null||i===tgt));
+ if(/\b(move|put|place|shift|relocate)\b/.test(t)&&/front|rear|back|left|right|street|upstairs|downstairs|second floor|first floor|alley/.test(t)){
+  const r0=all.find(([r])=>r.type===ty);if(!r0){chSay('ai',"There is no "+ty.toLowerCase()+" to move.");return}const [r,fi]=r0;
+  const tf=/upstairs|second floor|upper/.test(t)?1:/downstairs|first floor|main floor/.test(t)?0:fi;
+  if(tf>=PL.floors.length){chSay('ai','There is no floor up there. Say "add a floor" first.');return}
+  chHist.push(snap);if(tf!==fi){PL.floors[fi]=PL.floors[fi].filter(q=>q!==r);PL.floors[tf].push(r)}
+  if(/front|street/.test(t))r.y=PL.d*.85;if(/rear|back|alley/.test(t))r.y=PL.d*.18;if(/left/.test(t))r.x=PL.w*.2;if(/right/.test(t))r.x=PL.w*.8;
+  chRegen();chReport('Moved the '+r.name.toLowerCase()+'.');return}
+ const sz=t.match(/(\d{2,4})\s*(sf|sq|square)/),big=/bigger|larger|expand|enlarge|increase|grow|roomier|more space/.test(t),sml=/smaller|shrink|reduce|decrease|tighter|less space/.test(t);
+ if(sz||big||sml){if(!have.length){chSay('ai',"There is no "+ty.toLowerCase()+' yet. Say "add a '+ty.toLowerCase()+'" first.');return}chHist.push(snap);const hit=/\ball\b/.test(t)?have:[have[0]];hit.forEach(([r])=>{r.sf=Math.max(15,Math.min(800,sz?+sz[1]:Math.round(r.sf*(big?1.25:.8)/5)*5))});chRegen();chReport((hit.length>1?'Resized the '+ty.toLowerCase()+'s':'Set the '+hit[0][0].name.toLowerCase()+' to about '+hit[0][0].sf+' sf')+'.');return}
+ if(/\b(remove|delete|drop|get rid|take out|without|lose|no more|cut)\b/.test(t)){if(!have.length){chSay('ai',"There is no "+ty.toLowerCase()+' to remove.');return}const n=/\ball\b/.test(t)?have.length:cnt;chHist.push(snap);have.slice(-n).forEach(([r,i])=>{PL.floors[i]=PL.floors[i].filter(q=>q!==r)});chRegen();chReport('Removed '+Math.min(n,have.length)+' '+ty.toLowerCase()+(Math.min(n,have.length)>1?'s':'')+'.');return}
+ if(/\b(add|need|want|include|put in|give me|more|another|extra|with)\b/.test(t)){
+  if(/suite/.test(t)&&['Primary bath','Primary bedroom'].includes(ty)){chHist.push(snap);const f=PL.floors[chFloorOf(t,'Primary bedroom')];['Primary bedroom','Primary bath','Walk-in closet'].forEach((x,k)=>{if(!PL.floors.flat().some(r=>r.type===x))f.push(chNew(x,k))});chRegen();chReport('Added a primary suite.');return}
+  const fi=chFloorOf(t,ty);if(fi>=PL.floors.length){chSay('ai','There is no floor up there. Say "add a floor" first.');return}
+  const lim=ty==='Kitchen'||ty==='Mudroom'?1:8;if(all.filter(([r])=>r.type===ty).length+cnt>lim){chSay('ai','A house like this only needs '+(lim===1?'one ':'up to '+lim+' ')+ty.toLowerCase()+(lim>1?'s':'')+'.');return}
+  chHist.push(snap);for(let k=0;k<cnt;k++)PL.floors[fi].push(chNew(ty,k+PL.floors[fi].length));
+  chRegen();chReport('Added '+cnt+' '+ty.toLowerCase()+(cnt>1?'s':'')+(PL.floors.length>1?' on floor '+(fi+1):'')+'.');return}
+ chSay('ai',"Do you want to add, remove, resize or move the "+ty.toLowerCase()+"? "+chHelp)};
+let chSaid=false;const chatHello=()=>{if(chSaid||!PL)return;chSaid=true;chSay('ai','Here is a layout suggested for this lot'+(PL.precInfo&&PL.precInfo.name?', based on '+PL.precInfo.name:'')+'. Tell me what to change, for example "add a bedroom upstairs" or "make the kitchen bigger". Say "help" for more.')};
+$('cform').addEventListener('submit',e=>{e.preventDefault();const i=$('cin'),v=i.value;i.value='';try{chDo(v)}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
+$('cchips').innerHTML=['Add a bedroom','Add a bath','Make the kitchen bigger','Add a floor','Remove the office','What is wrong?','Undo'].map(c=>`<button type="button">${c}</button>`).join('');
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)chDo(b.textContent)});
+/* ---------- 4-step flow: Site, Floor plan (with chat), Mass, Style ---------- */
+const STEPS=['Site','Floor plan','Mass','Style'];
+const curStep=()=>!$('stylep').hidden?3:!$('planner').hidden?1:(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?2:0);
 const hasGen=()=>!!(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms);
-const drawSteps=()=>{const c=curStep(),html=STEPS.map((n,i)=>`<button type="button" data-st="${i}" class="${i<c?'done':''}${i===c?' cur':''}" ${(i===2||i===3||i===4)&&!hasGen()&&i>c?'disabled':''}><i>${i+1}</i>${n}</button>`).join('');
+const drawSteps=()=>{const c=curStep(),html=STEPS.map((n,i)=>`<button type="button" data-st="${i}" class="${i<c?'done':''}${i===c?' cur':''}" ${(i===2||i===3)&&!hasGen()&&i>c?'disabled':''}><i>${i+1}</i>${n}</button>`).join('');
  $('stepsP').innerHTML=html;$('stepsM').innerHTML=html;$('stepsM').hidden=S.prog!=='sf';$('openstyle').hidden=!(S.prog==='sf'&&hasGen())};
 const goStep=i=>{if(i===0){closePlanner();$('stylep').hidden=true;document.body.classList.remove('styling');try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}}
- else if(i===1||i===2){$('stylep').hidden=true;document.body.classList.remove('styling');if($('planner').hidden)openPlanner();pMode=i===2&&hasGen()?'p':'b';pDraw();pSide()}
- else if(i===3){closePlanner();$('stylep').hidden=true;document.body.classList.remove('styling');rebuild();setTimeout(()=>{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}},60)}
+ else if(i===1){$('stylep').hidden=true;document.body.classList.remove('styling');if($('planner').hidden)openPlanner();pMode='p';pDraw();pSide()}
+ else if(i===2){closePlanner();$('stylep').hidden=true;document.body.classList.remove('styling');rebuild();setTimeout(()=>{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}},60)}
  else{closePlanner();openStyle()}drawSteps()};
 ['stepsP','stepsM'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)goStep(+b.dataset.st)}));
 const styleSVG=st=>{const wf=Math.min(st.wmax||30,48),k=Math.min(1.9,56/wf),W=wf*k,X=(92-W)/2,G=58,rz=st.raise*k,fl=Math.max(1,Math.floor(st.stories)),wH=(st.half?fl*st.ftf+2:fl*st.ftf)*k,top=G-rz-wH,ov=st.over*k;

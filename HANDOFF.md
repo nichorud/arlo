@@ -158,3 +158,10 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Kitchen: at least 80 sf, 8 ft wide, never smaller than any bathroom (`buildable`, `compare.js`, and a `circulate` step that widens it into hall/dining/family space).
 - Open: wide (>34.5 ft) and one-story houses still use the old path, where halls can be blobs or jogs (bench cases 13, 16, 19). Next step is a template for those.
 - Style change no longer regenerates the plan. The mass screen shows all floor plans on the right third.
+
+## Centre-hall planners and benchmark state (latest)
+- `centerPlan` (one story) and `centerMulti` (2–3 stories, plus a narrow one-column variant under 21.5 ft wide) in `index.html` lay out every floor on one skeleton: a 3.5 ft hall, a stair cell with a hall closet, entry below and landing above, a rear row (kitchen, dining or family room, mudroom). Output arrays carry `tm` and `ctr` flags. They are tried before `tmplPlan`/`firstPlan` and fall back to them when a program does not fit.
+- Closets belong to a bedroom (`owner`) and open only into it; two bedrooms may share a back-to-back closet wall. Closets and pantries are capped (`capSmall`) on the older planner paths; centre-hall output is exempt.
+- An integral garage is never picked automatically (it cuts the ground floor into pieces); it is drawn only when chosen.
+- Benchmark (`tools/bench`): 4 issues left, 17 of 20 cases clean. All four are circulation share (above 24.2%) on narrow or shallow two-story houses: #1 (19 ft wide), #10 (28 × 25 ft) and #17 (16 × 40 ft rowhouse, also a 135 sf living room). Real two-story precedents run 9–16%; a full-depth hall on both floors cannot get there. Needs a band-style planner for these (front and rear rooms span the full width, stair and a short hall in the middle band, as in `nhs-vixen-cottage`). Tried and rejected: smaller stair cell (breaks the fill of the columns), dropping the mudroom and bedrooms for the rowhouse (loses bedrooms, breaks the kitchen).
+- Still to write in the vault: `Layouts/Center hall plan.md`, `Spaces/Primary suite.md`; update `Spaces/Stairs and circulation.md` with IRC R311.7 numbers.

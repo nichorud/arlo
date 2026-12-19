@@ -141,3 +141,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - The side panel has a rule-based chat (`chDo`, no AI, no server): add/remove/resize/move rooms, add or remove a floor, change style, undo, start over, list problems. It edits the hidden room list (`PL.floors`), then clicks `#pgen` to regenerate and reports the "Not buildable" failures.
 - `tools/bench/bench.js` now forces `#pgen` to read "Generate plan" before clicking, because the plan exists already. Bench with the flag off: 89 issues, 21 old checks (unchanged).
 - Open: the chat knows no synonyms beyond its regex lists; a 3-story house on a narrow lot still gives a huge top-floor bath.
+
+## Template first floor (default now)
+- `tmplPlan()` lays out the first floor of multi-story houses in three bands (see `vault/Layouts/First floor template.md`): entry and living at the street, the stair beside one straight hall, dining by the kitchen, mudroom in a rear corner. Every room is a rectangle; the stair has its landing at the foot. Precedents only give the program and the stair side. `circulate` no longer trims halls on these floors (`TMPL_USED`).
+- It steps aside (old band planner, then the precedent) when the house is wider than 34.5 ft, the lot is too shallow, a garage is built into the first floor, or the house is one story. A second bay for wide houses and a single-story template (bedrooms on the same floor) are the next jobs.
+- Bench (template on): 60 issues against 89, old checks 23 against 21; the rest come from the cases that still use the precedent path (#5, #8–#18).
+- `FIRST_BANDS` now defaults to on; `localStorage.arloBands='0'` turns it off.

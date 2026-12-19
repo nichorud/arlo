@@ -147,3 +147,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - It steps aside (old band planner, then the precedent) when the house is wider than 34.5 ft, the lot is too shallow, a garage is built into the first floor, or the house is one story. A second bay for wide houses and a single-story template (bedrooms on the same floor) are the next jobs.
 - Bench (template on): 60 issues against 89, old checks 23 against 21; the rest come from the cases that still use the precedent path (#5, #8–#18).
 - `FIRST_BANDS` now defaults to on; `localStorage.arloBands='0'` turns it off.
+
+## Mass follows the plan (latest)
+- The mass screen shows only the 3D house, with Back to floor plans, Choose a style and Download OBJ (`body.massview`, `setMassView`).
+- The front facade now draws the plan's front windows and front door by their plan positions, floor by floor (`planFront`, `planDc` in `draw()`); the right side already used plan windows. Floor count, footprint and style come from the generated plan.
+- Stairs: a stair is at least 12.5 ft long (16 risers, 15 treads; IRC R311.7), has a landing at its foot, and the upper stair stands over the lower one (`STAIR0`). Closets are at most 8 ft long; bedroom doors always swing into the bedroom.
+- Open: wide houses (over 34.5 ft), single-story houses and built-in garages still use the precedent path.

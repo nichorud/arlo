@@ -18,7 +18,7 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  for(const t of add){await p.evaluate(t=>{const PL=__A.PL,up=t==='Bedroom'&&PL.floors.length>1?1:0;PL.floors[up].push({id:9000+Math.random()*1000|0,name:t,type:t,sf:t==='Office'?100:130,x:PL.w*0.5,y:PL.d*0.5})},t)}
  if(process.env.BANDS)await p.evaluate(()=>{const c=document.getElementById('pbands');c.checked=true;c.dispatchEvent(new Event('change'))});
  await p.evaluate(()=>{const g=document.getElementById('pgen');g.textContent='Generate plan';g.click()});await p.waitForTimeout(600);
- const d=await p.evaluate(()=>{const S=__A.S,P=S.plan;return {style:S.style,sfst:S.sfst,w:P.w,d:P.d,prec:P.prec,gen:P.gen,note:document.getElementById('pprecn').innerText,fails:[...document.querySelectorAll('#pout .rfail li')].map(x=>x.innerText),pout:document.getElementById('pout').innerText.slice(0,600)}});
+ const d=await p.evaluate(()=>{const S=__A.S,P=S.plan;return {style:S.style,sfst:S.sfst,w:P.w,d:P.d,prec:P.prec,gen:P.gen,dbg:window._cmDbg,floorsP:P.floors.map(f=>f.map(r=>r.type+":"+r.sf)),note:document.getElementById('pprecn').innerText,fails:[...document.querySelectorAll('#pout .rfail li')].map(x=>x.innerText),pout:document.getElementById('pout').innerText.slice(0,600)}});
  await p.click('#pback').catch(()=>{});await p.waitForTimeout(300);
  const fig=await p.$('.fig');if(fig)await fig.screenshot({path:`bench/m${i+1}.png`});
  out.push(Object.assign({i:i+1,city,W,D,styleAsk:style,add,errs},d));console.log(i+1,city,W,style,'->',d.prec,d.style,d.sfst+'st','fails',d.fails.length,errs.length?'ERR '+errs[0]:'');await p.close()}

@@ -1780,8 +1780,8 @@ const centerMulti=(W,D,floors,notes)=>{
  const ups=floors.slice(1).map(f=>clean(f).filter(r=>!/closet|Closet|Pantry|Powder/.test(r.type)));
  if(ups.some(u=>u.some(r=>['Kitchen','Living room','Dining'].includes(r.type))))return null;
  const dims=(r,w)=>{const t=r.type;
-  if(t==='Bathroom'){const lo=Math.max(5,w/2+0.05);return {lo,hi:Math.max(lo,85/w),wish:r.half?lo:Math.max(lo,r.sf/w)}}
-  if(t==='Primary bath'){const we=w>13.5?12:w,lo=Math.max(5,we/2+0.05);if(w>13.5&&(w-12<4||(w-12)*lo>72))return {lo:99,hi:99,wish:99};return {lo,hi:Math.max(lo,130/we),wish:Math.max(lo,r.sf/we)}}
+  if(t==='Bathroom'){const lo=Math.max(5,w/2+0.3);return {lo,hi:Math.max(lo,88/w),wish:r.half?lo:Math.max(lo,r.sf/w)}}
+  if(t==='Primary bath'){const we=w>13.5?Math.min(12,w-4):w,lo=Math.max(5,we/2+0.3);if(w>13.5&&(w-we<4||(w-we)*lo>72))return {lo:99,hi:99,wish:99};return {lo,hi:Math.max(lo,130/we),wish:Math.max(lo,r.sf/we)}}
   if(t==='Laundry')return {lo:5,hi:5.8,wish:5.2};
   const lo=Math.max(7,minA(t)/w,w/2.5),hi=Math.max(lo,Math.min(maxA(t)*(['Living room','Bedroom','Primary bedroom','Dining'].includes(t)?1.25:1.2)/w,w*2.4)),wish=Math.max(lo,Math.min(hi,r.sf/w));return {lo,hi,wish}};
  /* a column of cells (some fixed) stacked to depth Hh: returns depths and the cost of straying from each room's wished size */
@@ -1790,26 +1790,47 @@ const centerMulti=(W,D,floors,notes)=>{
   for(let it=0;it<40&&Math.abs(tot-Hh)>0.01;it++){const dir=Hh>tot?1:-1,free=ds.map((v,i)=>dir>0?d[i].hi-v:v-d[i].lo),fs=free.reduce((a,b)=>a+b,0);if(fs<=0.001)break;const f=Math.min(1,Math.abs(Hh-tot)/fs);ds=ds.map((v,i)=>v+dir*free[i]*f);tot=ds.reduce((a,b)=>a+b,0)}
   if(Math.abs(tot-Hh)>0.05)return null;const sn=ds.map(v=>Math.round(v*2)/2);sn[sn.length-1]=Math.round((Hh-sn.slice(0,-1).reduce((a,b)=>a+b,0))*2)/2;if(sn.some((v,i)=>v<d[i].lo-0.26||v>d[i].hi+0.26))return null;
   return {sn,cost:sn.reduce((a,v,i)=>a+(v-d[i].wish)**2,0)}};
- const ORD={'Bathroom':0,'Bedroom':1,'Primary bedroom':2,'Primary bath':3,'Laundry':4};
+ const ORD={'Bathroom':0,'Bedroom':1,'Primary bath':1.5,'Primary bedroom':2,'Laundry':4};
  const order=l=>l.slice().sort((a,b)=>(ORD[a.type]==null?5:ORD[a.type])-(ORD[b.type]==null?5:ORD[b.type]));
  /* best split of a floor's loose rooms between the two columns; the primary suite (bedroom + bath) stays together */
  const best=(loose,fixedL,fixedR,wl,wr,Hh,suiteUnit)=>{const units=suiteUnit?loose.filter(r=>r.type!=='Primary bedroom'&&r.type!=='Primary bath').map(r=>[r]).concat([loose.filter(r=>r.type==='Primary bedroom'||r.type==='Primary bath')]):loose.map(r=>[r]);let bs=null;
-  for(let m=0;m<(1<<units.length);m++){const Lr=[],Rr=[];units.forEach((u,i)=>((m>>i)&1?Rr:Lr).push(...u));if(wr>12.6&&Rr.some(r=>r.type==='Bathroom'||r.type==='Laundry'))continue;
+  for(let m=0;m<(1<<units.length);m++){const Lr=[],Rr=[];units.forEach((u,i)=>((m>>i)&1?Rr:Lr).push(...u));if(wr>13&&Rr.some(r=>r.type==='Bathroom'||r.type==='Laundry'))continue;
    const Lc=[...fixedL,...order(Lr)],Rc=[...fixedR,...order(Rr)],a=stack(Lc,wl,Hh);if(!a)continue;const b=stack(Rc,wr,Hh);if(!b)continue;const c=a.cost+b.cost;if(!bs||c<bs.c)bs={c,Lc,Rc,a:a.sn,b:b.sn}}return bs};
- const rrFor=(dr,wl)=>{const rl=(r,i)=>r.type==='Mudroom'?5:Math.max(r.type==='Kitchen'?8:9,minA(r.type)/dr,i===0?wl+HW:0),rh=(r,i)=>r.type==='Mudroom'?5:Math.max(rl(r,i),maxA(r.type)*1.2/dr);const row=fam?[fam,kit,mud]:[din,kit,mud];
+ const NAR=(W-HW-9)<9;
+ const rrFor=(dr,wl)=>{const rl=(r,i)=>r.type==='Mudroom'?5:Math.max(r.type==='Kitchen'?8:9,minA(r.type)/dr,i===0&&!NAR?wl+HW:0),rh=(r,i)=>r.type==='Mudroom'?5:Math.max(rl(r,i),maxA(r.type)*1.2/dr);const row=NAR?[kit,mud]:fam?[fam,kit,mud]:[din,kit,mud];
   if(row.reduce((a,r,i)=>a+rl(r,i),0)>W+0.05||row.reduce((a,r,i)=>a+rh(r,i),0)<W-0.3)return null;return {row,rl,rh}};
  const hasT=t=>floors.some(f=>f.some(r=>r.type===t)),lowFill=[...(low.some(r=>r.type==='Bathroom')?[]:[{name:'Half bath',type:'Bathroom',sf:50,half:true}]),{name:'Study',type:'Office',sf:110},...(hasT('Laundry')?[]:[{name:'Laundry',type:'Laundry',sf:60}])],upFill=[...(hasT('Laundry')?[]:[{name:'Laundry',type:'Laundry',sf:60}]),{name:'Bathroom',type:'Bathroom',sf:60},{name:'Study',type:'Office',sf:120}];
+
+ /* narrow houses (under 21.5 ft): one column beside the hall. The U-stair stands on the outer wall; the strip between it and the hall is split into two small rooms (powder room and closet below, bath and closet above) that open on the hall */
+ if(NAR){const wc=W-HW;const DN=window._cmDbg={nar:1,wc,H:0,rr:0,low:0,up:0};if(wc<11||wc>16.5)return null;const lowHalf=low.find(r=>r.half)||low.find(r=>r.type==='Bathroom'),lowRest=low.filter(r=>r!==lowHalf&&r.type!=='Primary bath'&&r.type!=='Bathroom');
+  const upLoose=ups.map(u=>u.slice()),upBath=upLoose.map(u=>{const i=u.findIndex(r=>r.type==='Bathroom');return i<0?null:u.splice(i,1)[0]});
+  let sol2=null;for(const dr of [10,10.5,11,11.5,12,9.5,9,12.5,13,13.5,14,14.5,15]){const H=D-dr;if(H<20){DN.H++;continue}const rr=rrFor(dr,0);if(!rr){DN.rr++;continue}
+   let lowS=null,lowC=null;for(const lv of [{fam:true,din:true},{fam:false,din:true},{fam:false,din:false}])for(let k=0;k<=lowFill.length&&!lowS;k++){const ex=lowFill.slice(0,k).filter(r=>!(r.half&&lowHalf));const cells=[{name:'Entry',type:'Entry',fix:[5,5,5]},{name:'Stair',type:'StairCell',fix:[SD,SD,SD]},liv,...(fam?[lv.fam?fam:null].filter(Boolean):[]),...lowRest,...ex,...(din&&lv.din?[din]:[])];
+     if(!lv.fam&&fam&&!lv.f1){liv.sf=Math.round(liv.sf+fam.sf*0.6);lv.f1=1}if(!lv.din&&din&&!lv.d1){liv.sf=Math.round(liv.sf+din.sf*0.7);lv.d1=1}const st=stack(cells,wc,H);if(st){lowS=st;lowC=cells}}
+   if(!lowS){DN.low++;continue}const upR=[];let ok=true;for(const [ui,u] of upLoose.entries()){const fixU=[{name:'Landing',type:'LandingCell',fix:[5,5,5]},{name:'Stair',type:'StairCell',fix:[SD,SD,SD]}];let b=null;for(const uv of [u,u.filter(r=>r.type!=='Office'),u.filter(r=>r.type!=='Office'&&r.type!=='Laundry')])for(let k=0;k<=upFill.length&&!b;k++){const ex=upFill.slice(0,k);const cells=[...fixU,...order([...uv,...ex])];const st=stack(cells,wc,D);if(st)b={cells,sn:st.sn}}if(!b){ok=false;DN.up++;break}upR.push(b)}
+   if(!ok)continue;sol2={dr,H,rr,lowS,lowC,upR};break}
+  if(!sol2)return null;const {dr,H,rr,lowS,lowC,upR}=sol2,res=[],mk=out=>(name,type,x,y,w,h)=>{const o={name,type,spine:false,win:null,auto:false,parts:[{x,y,w,h}]};out.push(o);return o};
+  const col=(out,Rc,cells,sn,ytop,isLow,bathName)=>{let y=ytop;cells.forEach((c,i)=>{y-=sn[i];if(c.type==='StairCell'){const u=wc-7,dh=sn[i]/2,x0=HW,st=Rc('Stair','Stair',x0+u,y,7,sn[i]);st.u=true;st.dir='y';
+     const a=isLow?(lowHalf?{n:lowHalf.name==='Half bath'?'Powder room':lowHalf.name,t:'Powder room'}:{n:'Closet',t:'Closet'}):(bathName?{n:bathName.name,t:'Bathroom'}:{n:'Closet',t:'Closet'});
+     const top=Rc(a.n,a.t,x0,y+dh,u,dh);const bot=Rc('Closet','Closet',x0,y,u,dh);bot.hallCl=true;if(a.t==='Closet')top.hallCl=true}
+    else if(c.type==='LandingCell')Rc('Hall','Hall',HW,y,wc,sn[i]);
+    else if(c.type==='Primary bath'&&wc>13.5){const bw=Math.min(12,wc-4);Rc('Walk-in closet','Walk-in closet',HW,y,wc-bw,sn[i]);Rc(c.name,c.type,HW+wc-bw,y,bw,sn[i])}
+    else Rc(c.name,c.type,HW,y,wc,sn[i])})};
+  {const out=[],Rc=mk(out);rr.row.forEach(()=>{});const wsum=rr.row.map((r,i)=>r.type==='Mudroom'?5:W-5);let x=0;rr.row.forEach((r,i)=>{if(r.type==='Mudroom'&&dr>8.5){Rc(r.name,r.type,W-5,0,5,8);const k=out.find(o=>o.type==='Kitchen');k.parts.push({x:W-5,y:8,w:5,h:dr-8})}else Rc(r.name,r.type,r.type==='Mudroom'?W-5:0,0,wsum[i],dr)});
+   lowC[0].name=(floors[0].find(r=>ENT.includes(r.type))||{}).name||'Entry';col(out,Rc,lowC,lowS.sn,D,true,null);Rc('Hall','Hall',0,dr,HW,H);out.tm=true;{const e=out.find(o=>o.type==='Entry');if(e)out.fd=e.parts[0].x+e.parts[0].w/2}res.push(out)}
+  upR.forEach((b,ui)=>{const out=[],Rc=mk(out);col(out,Rc,b.cells,b.sn,D,false,upBath[ui]);Rc('Hall','Hall',0,0,HW,D);out.tm=true;res.push(out)});
+  notes.push('A narrow house: one straight hall along a side wall, the stair on the far wall with a closet and powder room or bath between it and the hall, every room opening on the hall.');return res}
  let sol=null;const DBG=window._cmDbg={wr:0,H:0,rr:0,low:0,up:0};
  for(const dr of [11,11.5,12,10.5,12.5,10,9.5,9,13,13.5,14,14.5,15,15.5,16])for(let wl=11.5;wl>=9;wl-=0.5){const wr=W-HW-wl;if(wr<9||wr>26){DBG.wr++;continue}const H=D-dr;if(H<15){DBG.H++;continue}const rr=rrFor(dr,wl);if(!rr){DBG.rr++;continue}
   const fixL0=[{name:'Entry',type:'Entry',fix:[5,5,5]},{name:'Stair',type:'StairCell',fix:[SD,SD,SD]}];
   let lowD=null,lowX=[];for(const lv of [low,low.filter(r=>!r.half)])for(let k=0;k<=lowFill.length&&!lowD;k++){lowX=lowFill.slice(0,k);lowD=best([...lv.filter(r=>r.type!=='Primary bath'),...lowX],fixL0,[liv,...(fam&&din?[din]:[])].map(r=>r),wl,wr,H,false)}
   if(!lowD){DBG.low++;if(dr===10&&wl===11.5)DBG.ex={H,wl,wr,L:[...fixL0,...low].map(c=>c.fix?c.fix:dims(c,wl)),R:[liv].map(c=>dims(c,wr))};continue}
   /* the dining room goes last in the right column beside the kitchen when a family room takes the rear corner */
-  const upS=[];let okU=true;for(const [ui,u] of ups.entries()){const fixU=[{name:'Landing',type:'LandingCell',fix:[5,5,5]},{name:'Stair',type:'StairCell',fix:[SD,SD,SD]}];let b=null;for(let k=0;k<=upFill.length&&!b;k++)b=best([...u,...upFill.slice(0,k)],fixU,[],wl,wr,D,true);if(!b){okU=false;DBG.up++;break}upS.push(b)}
+  const upS=[];let okU=true;for(const [ui,u] of ups.entries()){const fixU=[{name:'Landing',type:'LandingCell',fix:[5,5,5]},{name:'Stair',type:'StairCell',fix:[SD,SD,SD]}];let b=null;for(const uv of [u,u.filter(r=>r.type!=='Office'),u.filter(r=>r.type!=='Office'&&r.type!=='Laundry')])for(let k=0;k<=upFill.length&&!b;k++)b=best([...uv,...upFill.slice(0,k)],fixU,[],wl,wr,D,true);if(!b){okU=false;DBG.up++;break}upS.push(b)}
   if(!okU)continue;sol={dr,wl,wr,H,lowD,upS,rr};break}
  if(!sol)return null;
  const {dr,wl,wr,H,lowD,upS,rr}=sol,res=[],mk=(out)=>(name,type,x,y,w,h)=>{const o={name,type,spine:false,win:null,auto:false,parts:[{x,y,w,h}]};out.push(o);return o};
- const colRooms=(out,Rc,cells,sn,x0,w,Ytop)=>{let y=Ytop;cells.forEach((c,i)=>{y-=sn[i];if(c.type==='StairCell'){const sw=Math.min(7,w);const st=Rc('Stair','Stair',x0,y,sw,sn[i]);st.u=true;st.dir='y';if(w-sw>=2)Rc('Closet','Closet',x0+sw,y,w-sw,sn[i]).hallCl=true}else if(c.type==='LandingCell')Rc('Hall','Hall',x0,y,w,sn[i]);else if(c.type==='Primary bath'&&w>13.5){const bw=12;Rc('Walk-in closet','Walk-in closet',x0,y,w-bw,sn[i]);Rc(c.name,c.type,x0+w-bw,y,bw,sn[i])}else Rc(c.name,c.type,x0,y,w,sn[i])})};
+ const colRooms=(out,Rc,cells,sn,x0,w,Ytop)=>{let y=Ytop;cells.forEach((c,i)=>{y-=sn[i];if(c.type==='StairCell'){const sw=Math.min(7,w);const st=Rc('Stair','Stair',x0,y,sw,sn[i]);st.u=true;st.dir='y';if(w-sw>=2)Rc('Closet','Closet',x0+sw,y,w-sw,sn[i]).hallCl=true}else if(c.type==='LandingCell')Rc('Hall','Hall',x0,y,w,sn[i]);else if(c.type==='Primary bath'&&w>13.5){const bw=Math.min(12,w-4);Rc('Walk-in closet','Walk-in closet',x0,y,w-bw,sn[i]);Rc(c.name,c.type,x0+w-bw,y,bw,sn[i])}else Rc(c.name,c.type,x0,y,w,sn[i])})};
  {const out=[],Rc=mk(out);
   /* rear row */
   const wsum=rr.row.map((r,i)=>r.type==='Mudroom'?5:Math.max(rr.rl(r,i),Math.min(rr.rh(r,i),r.sf/dr)));let tot=wsum.reduce((a,b)=>a+b,0);

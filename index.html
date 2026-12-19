@@ -1844,7 +1844,7 @@ const centerMulti0=(W,D,floors,notes)=>{
  return res};
 /* band plan for two-story houses (rooms connect by walking through the public rooms on the ground floor, as in real narrow houses). Bands from the rear: rear band | middle band (stair, short hall, side rooms) | front band. Ground floor: kitchen and mudroom, dining beside the stair, entry and living room at the front. Upper floor: rear bedroom, middle band (stair, 3.5 ft hall, bath or bedroom), front primary suite. Only the middle band has a hall. */
 const bandMulti=(W,D,floors,notes)=>{
- if(floors.length!==2||W<14||W>31)return null;const HW=3.5,SW=6.5;
+ if(floors.length!==2||W<14||W>31)return null;const HW=3.5,SW=7;
  const clean=f=>f.filter(r=>!['Stair','Hall','Landing','Entry','Foyer','Vestibule'].includes(r.type)&&RT[r.type]&&!/closet|Closet|Pantry/.test(r.type)).map(r=>({name:r.name,type:r.type,sf:Math.max(minA(r.type),r.sf||RT[r.type][0])}));
  const g=clean(floors[0]),pick=(a,t)=>{const i=a.findIndex(r=>r.type===t);return i<0?null:a.splice(i,1)[0]};
  let liv=pick(g,'Living room')||pick(g,'Family room');const din0=pick(g,'Dining'),kit=pick(g,'Kitchen'),fam=pick(g,'Family room'),mud=pick(g,'Mudroom')||{name:'Mudroom',type:'Mudroom',sf:50};
@@ -1858,20 +1858,20 @@ const bandMulti=(W,D,floors,notes)=>{
  const ov=(a,t,hiF)=>a>=minA(t)&&a<=maxA(t)*(hiF||1.25);const cost=(a,sf)=>((a-sf)/sf)**2;
  const hbS0=!!(hb&&C0);let best=null,dropC=false;const WY=window._bwhy={};const no=k=>{WY[k]=(WY[k]||0)+1;return true};
  for(const C of (C0?[C0,null]:[null])){if(best)break;if(!C&&C0)dropC=true;
- for(let m=10;m<=15.5;m+=0.5)for(let d1=8;d1<=17;d1+=0.5){const d3=D-m-d1;if((d3<9||d3>20)&&no('d3'))continue;
-  if(m>10&&m<13)continue;
-  const kA=(W-5)*d1,dA=(W-7)*m,lA=(W-SW)*d3+(pw?SW*(d3-13):d3>11?SW*(d3-8):0),aA=W*d1;
+ for(let m=13.5;m<=19;m+=0.5)for(let d1=8;d1<=17;d1+=0.5){const d3=D-m-d1;if((d3<9||d3>20)&&no('d3'))continue;
+  if(m>13.5&&m-13.5<3)continue;
+  const kA=(W-5)*d1,dA=(W-7)*m,lA=(W-SW)*d3+SW*3.5+(pw?SW*(d3-13):d3>11?SW*(d3-8):0),aA=W*d1;
   if(!ov(kA,'Kitchen',1.1)&&no('kit')||Math.max(W-5,d1)/Math.min(W-5,d1)>2.2||(W-5)<8||!ov(dA,'Dining')&&no('din')||!ov(lA,'Living room')&&no('liv')||!ov(aA,A.type)&&no('A')||(W-7)<7)continue;
   /* front-left column: the entry stands against the stair's front end; any depth beyond it is part of the living room */
   const fitCol=(cs,H)=>{let lo=0,hi=0;cs.forEach(c=>{lo+=c.lo;hi+=c.hi});if(H<lo-0.01||H>hi+0.01)return null;let ds=cs.map(c=>c.lo),rest=H-lo;const want=cs.map(c=>Math.max(0,c.w-c.lo));let wt=want.reduce((a,b)=>a+b,0);
    for(let i=0;i<cs.length&&rest>0;i++){const add=Math.min(wt?want[i]*Math.min(1,rest/wt):0,cs[i].hi-ds[i]);ds[i]+=add}
    rest=H-ds.reduce((a,b)=>a+b,0);for(let i=0;i<cs.length&&rest>0.001;i++){const add=Math.min(rest,cs[i].hi-ds[i]);ds[i]+=add;rest-=add}
    if(Math.abs(rest)>0.01)return null;ds=ds.map(v=>Math.round(v*2)/2);ds[ds.length-1]=Math.round((H-ds.slice(0,-1).reduce((a,b)=>a+b,0))*2)/2;if(ds.some((v,i)=>v<cs[i].lo-0.26||v>cs[i].hi+0.26))return null;return ds};
-  if(pw&&d3<17.5)continue;const eD=pw?7.5:(d3<=11?d3:8),lc=pw?[eD,5.5]:[eD];if(hbS0&&(m<15||m>15.5))continue;
+  if(pw&&d3<17.5)continue;const eD=pw?7.5:(d3<=11?d3:8),lc=pw?[eD,5.5]:[eD];
   /* upper */
   let bw=0,bd=0,wic=0;if(pbath){for(let w=5.5;w<=8;w+=0.5){if(W-w<10)break;const mx=2*w-0.5;if(d3<=mx&&w*d3>=60&&w*d3<=135){bw=w;bd=d3;break}const r=d3-mx;if(r>=4.6&&r*w<=70&&mx*w>=60){bw=w;bd=mx;wic=r;break}}if(!bw){no('bath');continue}}
   const pA=(W-bw)*d3;if(!ov(pA,'Primary bedroom')&&no('prim'))continue;
-  const hbS=!!(hb&&C);const sc=[...(hb&&!hbS?[{n:hb.name,t:'Bathroom',lo:Math.max(5,ws/2+0.3),hi:Math.max(5.5,Math.min(88/ws,2*ws-0.5)),w:Math.max(5.5,Math.min(2*ws-0.5,hb.sf/ws))}]:[]),...(lau?[{n:lau.name,t:'Laundry',lo:5,hi:5.8,w:5.2}]:[]),...(C?[{n:C.name,t:C.type,lo:Math.max(7,minA(C.type)/ws,ws/2.5),hi:Math.max(8,maxA(C.type)*1.25/ws),w:Math.max(7,C.sf/ws)}]:[]),{n:'Closet',t:'Closet',lo:Math.max(2.5,17.5/ws),hi:Math.max(3.2,Math.min(5,40/ws)),w:3.5}];
+  const hbS=!!(hb&&C);if(hbS&&m<18.5)continue;const sc=[...(hb&&!hbS?[{n:hb.name,t:'Bathroom',lo:Math.max(5,ws/2+0.3),hi:Math.max(5.5,Math.min(88/ws,2*ws-0.5)),w:Math.max(5.5,Math.min(2*ws-0.5,hb.sf/ws))}]:[]),...(lau?[{n:lau.name,t:'Laundry',lo:5,hi:5.8,w:5.2}]:[]),...(C?[{n:C.name,t:C.type,lo:Math.max(7,minA(C.type)/ws,ws/2.5),hi:Math.max(8,maxA(C.type)*1.25/ws),w:Math.max(7,C.sf/ws)}]:[]),{n:'Closet',t:'Closet',lo:Math.max(2.5,17.5/ws),hi:Math.max(3.2,Math.min(5,40/ws)),w:3.5}];
   /* closets stand in the stair column rear when the band is deeper than the stair */
   let sd=fitCol(sc.slice(0,-1),m);if(sd)sc.pop();else sd=fitCol(sc,m);if(!sd&&no('sd')){WY.si=JSON.stringify([m,ws,sc.map(c=>[c.t,+c.lo.toFixed(1),+c.hi.toFixed(1),+c.w.toFixed(1)])]);continue}
   if(sc.some((c,i)=>c.t==='Closet'&&sd[i]*ws>40))continue;
@@ -1882,13 +1882,13 @@ const bandMulti=(W,D,floors,notes)=>{
  const {m,d1,d3,lc,bw,bd,wic,sc,sd,hbS}=best;const mk=out=>(name,type,x,y,w,h)=>{const o={name,type,spine:false,win:null,auto:false,parts:[{x,y,w,h}]};out.push(o);return o};
  const res=[];
  {const out=[],R=mk(out);R(kit.name,'Kitchen',0,0,W-5,d1);R(mud.name,'Mudroom',W-5,0,5,d1);
-  const st=R('Stair','Stair',0,d1+(m>10?m-10:0),7,10);st.u=true;st.dir='y';if(m>10)R('Closet','Closet',0,d1,7,m-10).hallCl=true
+  const rr=m-13.5,st=R('Stair','Stair',0,d1+rr,7,10);st.u=true;st.dir='y';if(rr>0)R('Closet','Closet',0,d1,7,rr).hallCl=true
   R(din.name,'Dining',7,d1,W-7,m);
   {const ent=(floors[0].find(r=>['Entry','Foyer','Vestibule'].includes(r.type))||{}).name||'Entry';const e=R(ent,'Entry',0,D-lc[0],SW,lc[0]);out.fd=SW/2}
-  {const lv=R(liv.name,'Living room',SW,d1+m,W-SW,d3);if(pw)R(pw.name==='Bathroom'?'Powder room':pw.name,'Powder room',0,D-lc[0]-5.5,SW,5.5);const rest=d3-lc.reduce((a,b)=>a+b,0);if(rest>0.4)lv.parts.push({x:0,y:d1+m,w:SW,h:rest})}out.tm=true;out.ctr=true;res.push(out)}
+  {const lv=R(liv.name,'Living room',SW,d1+m,W-SW,d3);if(pw)R(pw.name==='Bathroom'?'Powder room':pw.name,'Powder room',0,D-lc[0]-5.5,SW,5.5);const rest=d3-lc.reduce((a,b)=>a+b,0);if(rest>0.4)lv.parts.push({x:0,y:d1+m,w:SW,h:rest});lv.parts.push({x:0,y:d1+m-3.5,w:SW,h:3.5})}out.tm=true;out.ctr=true;res.push(out)}
  {const out=[],R=mk(out);R(A.name,A.type,0,0,W,d1);
-  const st=R('Stair','Stair',0,d1+(m>10?m-10:0),7,10);st.u=true;st.dir='y';if(m>10){if(hbS)R(hb.name,'Bathroom',0,d1,7,m-10);else R('Closet','Closet',0,d1,7,m-10).hallCl=true}
-  R('Hall','Hall',7,d1,HW,m);let y=d1+m;sc.forEach((c,i)=>{y-=sd[i];const r=R(c.n,c.t,10.5,y,ws,sd[i]);if(c.t==='Closet')r.hallCl=true});
+  const rr=m-13.5,st=R('Stair','Stair',0,d1+rr,7,10);st.u=true;st.dir='y';if(rr>0){if(hbS)R(hb.name,'Bathroom',0,d1,7,rr);else R('Closet','Closet',0,d1,7,rr).hallCl=true}
+  {const hl=R('Hall','Hall',7,d1,HW,m);hl.parts.push({x:0,y:d1+m-3.5,w:7,h:3.5})}let y=d1+m;sc.forEach((c,i)=>{y-=sd[i];const r=R(c.n,c.t,10.5,y,ws,sd[i]);if(c.t==='Closet')r.hallCl=true});
   R(prim.name,prim.type,0,d1+m,W-bw,d3);if(pbath){R(pbath.name,'Primary bath',W-bw,d1+m,bw,bd);if(wic)R('Walk-in closet','Walk-in closet',W-bw,d1+m+bd,bw,wic)}out.tm=true;out.ctr=true;res.push(out)}
  if(dropC)notes.push('This narrow house has no room upstairs for a third bedroom beside the stair, so it keeps two.');
  notes.push('A band plan: kitchen and mudroom at the rear, dining beside the stair, entry and living room at the front, so the ground floor is walked through room to room. Upstairs one short hall beside the stair serves the bedrooms.');

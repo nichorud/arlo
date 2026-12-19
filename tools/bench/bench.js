@@ -9,7 +9,7 @@ const only=process.argv[2]?process.argv[2].split(',').map(Number):null;
 (async()=>{const b=await chromium.launch();const out=[];
 for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const [city,W,D,style,add]=c;
  const p=await b.newPage({viewport:{width:1600,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());if(process.env.BANDS)await p.addInitScript(()=>localStorage.setItem('arloBands','1'));
  await p.goto('file:///home/claude/arlo/index.html#arlotest');await p.waitForTimeout(300);
  await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W,D});localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
  await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);

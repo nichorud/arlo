@@ -1837,7 +1837,10 @@ const centerMulti0=(W,D,floors,notes)=>{
   for(let it=0;it<10&&Math.abs(tot-W)>0.05;it++){const dir=W>tot?1:-1,fr=wsum.map((v,i)=>dir>0?rr.rh(rr.row[i],i)-v:v-rr.rl(rr.row[i],i)),fs=fr.reduce((a,b)=>a+b,0);if(fs<=0.001)break;const f=Math.min(1,Math.abs(W-tot)/fs);wsum.forEach((v,i)=>wsum[i]=v+dir*fr[i]*f);tot=wsum.reduce((a,b)=>a+b,0)}
   if(Math.abs(tot-W)>0.3)return null;const sn=wsum.map(v=>Math.round(v*2)/2);sn[sn.length-1]=Math.round((W-sn.slice(0,-1).reduce((a,b)=>a+b,0))*2)/2;let x=0;rr.row.forEach((r,i)=>{if(r.type==='Mudroom'&&dr>=11){Rc(r.name,r.type,x,0,sn[i],8);const k=out.find(o=>o.type==='Kitchen');k.parts.push({x,y:8,w:sn[i],h:dr-8})}else Rc(r.name,r.type,x,0,sn[i],dr);x+=sn[i]});
   const ent=(floors[0].find(r=>ENT.includes(r.type))||{}).name||'Entry';lowD.Lc[0].name=ent;
-  colRooms(out,Rc,lowD.Lc,lowD.a,0,wl,D);colRooms(out,Rc,lowD.Rc,lowD.b,wl+HW,wr,D);Rc('Hall','Hall',wl,dr,HW,H);
+  /* when the ground-floor column beside the hall holds only public rooms and the left column only the entry and stair, the hall is not needed: you walk from the entry through the living room (walk-through allowed on the ground floor) */
+  const walk=lowD.Lc.every(c=>['Entry','StairCell'].includes(c.type))&&lowD.Rc.every((c,i)=>['Living room','Dining','Family room','Office'].includes(c.type)&&(wr+HW)*lowD.b[i+lowD.Rc.length-lowD.b.length>=0?i:i]<=maxA(c.type)*1.2);
+  if(walk&&lowD.Rc.length===lowD.b.length){colRooms(out,Rc,lowD.Lc,lowD.a,0,wl,D);colRooms(out,Rc,lowD.Rc,lowD.b,wl,wr+HW,D)}
+  else{colRooms(out,Rc,lowD.Lc,lowD.a,0,wl,D);colRooms(out,Rc,lowD.Rc,lowD.b,wl+HW,wr,D);Rc('Hall','Hall',wl,dr,HW,H)}
   out.tm=true;out.ctr=true;{const e=out.find(o=>o.type==='Entry');if(e)out.fd=e.parts[0].x+e.parts[0].w/2}res.push(out)}
  upS.forEach(b=>{const out=[],Rc=mk(out);colRooms(out,Rc,b.Lc,b.a,0,wl,D);colRooms(out,Rc,b.Rc,b.b,wl+HW,wr,D);Rc('Hall','Hall',wl,0,HW,D);out.tm=true;out.ctr=true;res.push(out)});
  notes.push('The house follows a centre-hall plan on every floor: the stair rises from the entry to a landing that opens on the hall, and every room opens on the hall.');

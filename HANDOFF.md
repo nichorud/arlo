@@ -167,3 +167,6 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Benchmark (`tools/bench`): 0 issues, 20 of 20 clean. The shallow case (#10, 28 x 25 ft) got there with three rules in `centerMulti`: no ground hall when only the entry and stair stand beside it (walk-through), a 5 x 5 ft mudroom with the kitchen wrapping under it when the rear row is 10 ft or deeper, and a 7 ft wide entry or landing with the closet running along the outer wall beside the stair for both depths.
 - Still to write in the vault: `Layouts/Center hall plan.md`, `Layouts/Band plan.md`, `Spaces/Primary suite.md`; update `Spaces/Stairs and circulation.md` with IRC R311.7 numbers.
 
+
+## Lot-coverage growth (latest)
+`sizeFor` grows the house toward a typical footprint when the lot has land to spare: about 25% of the lot (Trulia lot usage research; Zillow puts floor area just under 35% of the lot), up to about 33% on small lots. Growth is capped at 1.15× linear, at 34 ft wide (multi-story) or 44 ft (one story), by the zoning plate, and so no precedent room exceeds 95% of the real maximum for its type. It uses only the selected lot's area and shape. `autoStyle()` resets a saved style on every new lot. `ensureEntries` no longer treats an Entry as a valid home for a side door when a mudroom exists. Benchmark: 20/20, 0 issues.

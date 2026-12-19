@@ -614,7 +614,9 @@ const selectParcel=async(f,src)=>{const ring=ringOf(f.geometry);if(!ring)return 
  S.lat=+lat.toFixed(7);S.lon=+lon.toFixed(7);S.off=c;S.br=Math.round(((Math.atan2(fn[0],fn[1])/R)%360+360)%360);S.W=Math.round(fr.len);S.D=Math.round(fr.h*2);
  S.parcel={ll:ring.map(q=>[+q[0].toFixed(7),+q[1].toFixed(7)]),ring:W0,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),area:areaOf(W0),src:src.name+' parcels ('+src.yr+')',g:{front:fr.g,rear:rear.g,left:left.g,right:right.g},nb:nb.filter(r=>Math.hypot(r[0][0],r[0][1])<450)};
  S.auto=false;reqId++;msg('');sync();loadLive(true);afterSite();return true};
-const afterSite=()=>{S.hw=0;if(S.prog==='sf')S.plan=null;openSiteC()};
+/* a new lot starts from the typical house for its place: a style picked for an earlier lot (saved in the browser) must not carry over */
+const autoStyle=()=>{S.styleAuto=true;try{const ps=$('pstyle');if(ps)ps.value='auto'}catch(e){}};
+const afterSite=()=>{S.hw=0;autoStyle();if(S.prog==='sf')S.plan=null;openSiteC()};
 let cmap=null,cLay=null,fromStart=false;
 const lotLL=()=>{if(S.parcel&&S.parcel.ll)return S.parcel.ll.map(q=>[q[1],q[0]]);if(S.lat==null)return null;const k=364000,c=Math.cos(S.lat*R);return [[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(([x,y])=>{const w=toWorld(x,y);return [S.lat+w[1]/k,S.lon+w[0]/(k*c)]})};
 const scText=()=>{const a=S.parcel?Math.round(S.parcel.area):S.W*S.D;$('sct').textContent=site&&site.kind==='live'&&site.addr?site.addr:(S.parcel?'Lot '+S.parcel.pin:'Selected lot');$('scs').textContent=`${S.W} × ${S.D} ft · ${a.toLocaleString()} sf${S.parcel&&S.parcel.cls&&typeof CLS!=='undefined'&&CLS[S.parcel.cls]?' · '+CLS[S.parcel.cls]:''}`};
@@ -987,8 +989,8 @@ $('garT').addEventListener('change',e=>{S.gt=e.target.value;if(S.plan&&S.plan.pr
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto&&site&&site.kind==='live'&&autoAlign())rebuild();else save()});
 [['prog',v=>{S=defs(S.city,v,Object.assign({},S))}],['typ',v=>{S.typ=v}],['pk',v=>{S.pk=v}]].forEach(([id,fn])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);sync();rebuild()}));
 $('reset').addEventListener('click',()=>{S=defs(S.city,S.prog,Object.assign({},S));sync();rebuild()});
-$('bSample').addEventListener('click',()=>{reqId++;S.mode='sample';S.off=[0,0];S.parcel=null;sync();site={kind:'sample'};msg('Sample hillside loaded. It is made-up terrain and neighbors for trying the tool, not a real place.');rebuild()});
-$('bFlat').addEventListener('click',()=>{reqId++;S.mode='flat';S.off=[0,0];S.parcel=null;sync();site=null;msg('');rebuild()});
+$('bSample').addEventListener('click',()=>{autoStyle();reqId++;S.mode='sample';S.off=[0,0];S.parcel=null;sync();site={kind:'sample'};msg('Sample hillside loaded. It is made-up terrain and neighbors for trying the tool, not a real place.');rebuild()});
+$('bFlat').addEventListener('click',()=>{autoStyle();reqId++;S.mode='flat';S.off=[0,0];S.parcel=null;sync();site=null;msg('');rebuild()});
 $('bReload').addEventListener('click',()=>{if(S.lat==null){msg('Place the lot on the map first.');return}loadLive(true)});
 $('copy').addEventListener('click',()=>{const o=last,s=S,c=o.c;
  const sl=T&&T.ok?`\n- Grade: ${(T.lotHi-T.lotLo).toFixed(1)} ft fall across the lot, about ${(Math.hypot(T.gx,T.gy)*100).toFixed(1)}% slope`:'';
@@ -2270,7 +2272,7 @@ const openStyle=()=>{if(S.prog!=='sf')return;drawStyles();$('stylep').hidden=fal
 $('scards').addEventListener('click',e=>{const b=e.target.closest('.scard');if(!b)return;S.style=b.dataset.sty;S.styleAuto=false;/* a style only changes how the house looks: the plan, footprint and window positions stay as generated */drawStyles();rebuild()});
 const closeStyle=()=>{$('stylep').hidden=true;document.body.classList.remove('styling');rebuild();drawSteps()};$('spx').addEventListener('click',closeStyle);$('spdone').addEventListener('click',closeStyle);
 $('openstyle').addEventListener('click',openStyle);
-$('newsearch').addEventListener('click',()=>{$('land').hidden=true;$('build').hidden=false;showStart(true);window.scrollTo(0,0)});
+$('newsearch').addEventListener('click',()=>{autoStyle();$('land').hidden=true;$('build').hidden=false;showStart(true);window.scrollTo(0,0)});
 
 /* ---------- start ---------- */
 sync();

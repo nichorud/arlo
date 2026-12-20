@@ -170,3 +170,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 
 ## Lot-coverage growth (latest)
 `sizeFor` grows the house toward a typical footprint when the lot has land to spare: about 25% of the lot (Trulia lot usage research; Zillow puts floor area just under 35% of the lot), up to about 33% on small lots. Growth is capped at 1.15× linear, at 34 ft wide (multi-story) or 44 ft (one story), by the zoning plate, and so no precedent room exceeds 95% of the real maximum for its type. It uses only the selected lot's area and shape. `autoStyle()` resets a saved style on every new lot. `ensureEntries` no longer treats an Entry as a valid home for a side door when a mudroom exists. Benchmark: 20/20, 0 issues.
+
+## Chat options and OBJ layers (latest)
+- Chat panel is one third of the screen (floor-plan step). New commands: set bedroom/bath count, swap two rooms, move a room next to another, flip left to right, garage (attached, detached, integral, breezeway, driveway, none), make every room or the whole house bigger or smaller, list rooms. Undo also restores the garage choice.
+- OBJ export (when a plan exists) now writes the building as separate groups, which Rhino imports as layers: `walls` (exterior 6 in, interior 4 in, cut around doors and windows), `doors`, `windows`, `stairs` (treads, U-stairs with landing), `floors`, plus `roof`, `porch_and_bay`, `massing_solid` (the old solid block, hide it), `terrain`, roads, sidewalks, `context_buildings`, `lot_line`, `plan_floor_N`. Not yet checked inside Rhino itself.

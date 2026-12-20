@@ -232,14 +232,14 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 .pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(2vw,14px);border-bottom:1px solid var(--line)}
 .pbar .seg{margin:0}.pbar .seg button{padding:0 14px;font-size:13px;white-space:nowrap}
 .ptl{font-weight:600}.pgrow{flex:1}
-.pwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
+.pwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:0}
 .pboard{position:relative;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:10px}
 #psvg{width:100%;height:100%;min-height:360px;touch-action:none;user-select:none;background:var(--pan);border-radius:16px}
 #psvg text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);pointer-events:none}
 #psvg .bt{font-size:11px;fill:var(--mute)}
 .chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:42vh;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
 #prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,.pprec{display:none!important}
-.pside{border-left:1px solid var(--line);padding:16px;overflow:auto}
+.pside{border-left:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;min-height:0}.pside .chat{flex:1 0 440px;display:flex;flex-direction:column;min-height:0}.pside .clog{flex:1 1 auto;max-height:none;min-height:110px}.pside .cchips{max-height:150px;overflow:auto;flex:none}.pside #cform{flex:none}
 .pside h2{font-size:24px;margin:0 0 8px}
 .pmeter .k{font-size:13px;color:var(--mute)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
@@ -1004,9 +1004,9 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# ARLO export, units: 
  const {X0,Y0,cs,nx,ny,G}=T;F2.push('g terrain');const id=[];for(let j=0;j<=ny;j++){id.push([]);for(let i=0;i<=nx;i++)id[j].push(v(X0+i*cs,Y0+j*cs,G[j][i]))}
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)F2.push(`f ${id[j][i]} ${id[j][i+1]} ${id[j+1][i+1]} ${id[j+1][i]}`);
  const prism=(p,z0,z1)=>{const b=p.map(q=>v(q[0],q[1],z0)),t=p.map(q=>v(q[0],q[1],z1));F2.push('f '+b.slice().reverse().join(' '),'f '+t.join(' '));p.forEach((q,i)=>{const n=(i+1)%p.length;F2.push(`f ${b[i]} ${b[n]} ${t[n]} ${t[i]}`)})};
- F2.push('g proposed_massing');o.b.forEach(b=>{const zb=b.g?T.z(b.x+b.w/2,b.y+b.d/2):pl.zb,zF=(b.main?Math.max(zb,T.z(b.x+b.w/2,b.y+b.d+1)):zb)+(b.raise||0),H=zF+b.h,x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.d;prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],Math.min(pl.base(b),zb),H);
+ const hasPlan=!!(S.prog==='sf'&&S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms);o.b.forEach(b=>{F2.push(b.main&&hasPlan?'g massing_solid':'g proposed_massing');const zb=b.g?T.z(b.x+b.w/2,b.y+b.d/2):pl.zb,zF=(b.main?Math.max(zb,T.z(b.x+b.w/2,b.y+b.d+1)):zb)+(b.raise||0),H=zF+b.h,x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.d;prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],Math.min(pl.base(b),zb),H);
   const tri=(a,c,d)=>F2.push(`f ${a} ${c} ${d}`),quad=(a,c,d,e)=>F2.push(`f ${a} ${c} ${d} ${e}`);
-  if(b.main){const st=b.sty,ov=b.rt==='flat'?0:st.over,pt=st.pitch,He=H-ov*pt,xa=x0-ov,xb=x1+ov,ya=y0-ov,yb=y1+ov,xm=(xa+xb)/2,ym=(ya+yb)/2;
+  if(b.main){F2.push('g roof');const st=b.sty,ov=b.rt==='flat'?0:st.over,pt=st.pitch,He=H-ov*pt,xa=x0-ov,xb=x1+ov,ya=y0-ov,yb=y1+ov,xm=(xa+xb)/2,ym=(ya+yb)/2;
    if(b.rt==='flat'&&b.par)prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],H,H+b.par);
    else if((b.rt==='hip'||(b.rt==='gable'&&b.sty.ridge!=='front'&&(yb-ya)/2>RUN+0.01&&(xb-xa)/2>RUN-1))){const W2=xb-xa,D2=yb-ya,run=Math.min(W2,D2)/2,rh=He+run*pt,a=v(xa,ya,He),c=v(xb,ya,He),d=v(xb,yb,He),e=v(xa,yb,He),i00=v(xa+run,ya+run,rh),i10=v(xb-run,ya+run,rh),i11=v(xb-run,yb-run,rh),i01=v(xa+run,yb-run,rh);
     quad(a,c,i10,i00);quad(c,d,i11,i10);quad(d,e,i01,i11);quad(e,a,i00,i01);if(Math.abs(i10-i00)>0&&W2!==D2)quad(i00,i10,i11,i01)}
@@ -1018,12 +1018,50 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[],out=['# ARLO export, units: 
      if(deep){const wrun=Math.min(run-1,(xb-xa)/2),rw=He+wrun*pt,k0=xa+wrun,k1=xb-wrun,yv=ym0+wrun,r0=v(k0,ya,rw),r1=v(k0,yv,rw),s0=v(k1,ya,rw),s1=v(k1,yv,rw);
       quad(a,m0,r1,r0);if(k1-k0>0.05)quad(r0,r1,s1,s0);quad(s0,s1,m1,c);F2.push(`f ${v(x0,y0,H)} ${v(x0+wrun-ov,y0,rw)} ${v(x1-wrun+ov,y0,rw)} ${v(x1,y0,H)}`)}}}
    const n=Math.max(2,Math.min(st.bays,Math.floor(b.w/5.5))),bw=b.w/n;
-   if(st.fb&&st.door!=='center'){const room=b.w-bw-1.5,w0=Math.min(st.fb.w,room);if(w0>=6){const c0=x0+(b.w-bw)/2,dd=Math.min(st.fb.d,w0/3),zt=st.fb.all?H+(b.par||0):zF+b.fl-0.4;prism([[c0-w0/2,y1],[c0+w0/2,y1],[c0+w0/2-dd,y1+dd],[c0-w0/2+dd,y1+dd]],zb,zt)}}
+   F2.push('g porch_and_bay');if(st.fb&&st.door!=='center'){const room=b.w-bw-1.5,w0=Math.min(st.fb.w,room);if(w0>=6){const c0=x0+(b.w-bw)/2,dd=Math.min(st.fb.d,w0/3),zt=st.fb.all?H+(b.par||0):zF+b.fl-0.4;prism([[c0-w0/2,y1],[c0+w0/2,y1],[c0+w0/2-dd,y1+dd],[c0-w0/2+dd,y1+dd]],zb,zt)}}
    if(st.porch!=='none'&&st.pd>0){const dc=x0+(st.door==='center'?Math.floor(n/2):n-1)*bw+bw/2,p0=st.porch==='full'?x0:Math.max(x0,dc-Math.max(3.5,bw/2+1.5)),p1=st.porch==='full'?x1:Math.min(x1,dc+Math.max(3.5,bw/2+1.5));prism([[p0,y1],[p1,y1],[p1,y1+st.pd],[p0,y1+st.pd]],zb,zF-0.5);prism([[p0-0.4,y1],[p1+0.4,y1],[p1+0.4,y1+st.pd+0.6],[p0-0.4,y1+st.pd+0.6]],zF+8.6,zF+9.2)}}
   if(b.roof){const xm=b.x+b.w/2,r=b.roof,a=v(x0,y0,H),c=v(x1,y0,H),d=v(x1,y1,H),e=v(x0,y1,H),r1=v(xm,y0,H+r),r2=v(xm,y1,H+r);quad(a,e,r2,r1);quad(r1,r2,d,c);tri(a,r1,c);tri(e,d,r2)}});
  F2.push('g context_buildings');neighbors().filter(b=>!b.inside).forEach(b=>{const zs=b.p.map(q=>T.z(...q));prism(b.p,Math.min(...zs),zs.reduce((a,x)=>a+x,0)/zs.length+b.h)});
  if(site&&site.rd){F2.push('g roads');site.rd.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]),Math.abs(b[0]),Math.abs(b[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.1));F2.push('f '+q.join(' '))}})}
  if(site&&site.sw&&site.sw.length){F2.push('g sidewalks');site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.5));F2.push('f '+q.join(' '))}})}
+
+ /* the building itself, one Rhino layer per kind of part: walls, doors, windows, stairs, floors (OBJ group names become layers) */
+ if(hasPlan){const hb=last.b.find(q=>!q.g);if(hb){const gen=S.plan.gen,nF=gen.length,FL=hb.fl||10,WT=0.5,IT=0.33,DH=6.67,W=hb.w,D=hb.d,R2=x=>Math.round(x*100)/100;
+  const box=(x0,y0,x1,y1,z0,z1)=>{if(x1-x0<0.01||y1-y0<0.01||z1-z0<0.01)return;prism([[hb.x+x0,hb.y+y0],[hb.x+x1,hb.y+y0],[hb.x+x1,hb.y+y1],[hb.x+x0,hb.y+y1]],z0,z1)};
+  const cut=(iv,a,b)=>{const out=[];iv.forEach(([p,q])=>{if(b<=p||a>=q){out.push([p,q]);return}if(a>p)out.push([p,a]);if(b<q)out.push([b,q])});return out};
+  const merge=iv=>{iv=iv.slice().sort((a,b)=>a[0]-b[0]);const o=[];iv.forEach(i=>{const l=o[o.length-1];if(l&&i[0]<=l[1]+0.02)l[1]=Math.max(l[1],i[1]);else o.push([i[0],i[1]])});return o};
+  const SILL={high:[5.5,1.5],full:[0.5,6.5],std:[2.5,4.5]};
+  const zOf=fi=>pl.zb+(hb.raise||0)+fi*FL;
+  const layers={floors:[],walls:[],doors:[],windows:[],stairs:[]};
+  gen.forEach((g,fi)=>{if(!g||!g.rooms)return;const z0=zOf(fi);
+   g.rooms.forEach(r=>{if(r.type==='Stair'&&fi>0)return;r.parts.forEach(q=>layers.floors.push([q.x,q.y,q.x+q.w,q.y+q.h,z0-0.55,z0]))});
+   /* room edges, with edges shared by two parts of the same room removed */
+   const E={h:{},v:{}};const add=(ax,c,a,b)=>{const k=R2(c),m=E[ax];(m[k]=m[k]||[]).push([a,b])};
+   g.rooms.forEach(r=>{const own={h:[],v:[]};r.parts.forEach(q=>{own.h.push({c:q.y,a:q.x,b:q.x+q.w,s:-1},{c:q.y+q.h,a:q.x,b:q.x+q.w,s:1});own.v.push({c:q.x,a:q.y,b:q.y+q.h,s:-1},{c:q.x+q.w,a:q.y,b:q.y+q.h,s:1})});
+    ['h','v'].forEach(ax=>own[ax].forEach(e=>{let iv=[[e.a,e.b]];own[ax].forEach(o=>{if(o!==e&&o.s===-e.s&&Math.abs(o.c-e.c)<0.06)iv=cut(iv,o.a,o.b)});iv.forEach(([a,b])=>{if(b-a>0.05)add(ax,e.c,a,b)})}))});
+   /* openings along a wall line (vert: the wall runs along y at x=c) */
+   const opens=(vert,c,a0,a1)=>{const L=[],ext=d=>[Math.min(vert?d.y1:d.x1,vert?d.y2:d.x2),Math.max(vert?d.y1:d.x1,vert?d.y2:d.x2)];
+    (g.doors||[]).forEach(d=>{if(!!d.vert!==vert||Math.abs((vert?d.x1:d.y1)-c)>0.3)return;const [a,b]=ext(d);if(b>a0&&a<a1)L.push({a,b,z0:0,z1:DH,k:'door',d})});
+    (g.wins||[]).forEach(d=>{if(!!d.vert!==vert||Math.abs((vert?d.x1:d.y1)-c)>0.3)return;const [a,b]=ext(d),sh=SILL[d.type]||SILL.std;if(b>a0&&a<a1)L.push({a,b,z0:sh[0],z1:sh[0]+sh[1],k:'win',d})});return L.sort((p,q)=>p.a-q.a)};
+   /* a wall run: full-height pieces between openings, sill and head pieces at them, leaf or glass in them */
+   const wall=(vert,t0,t1,a0,a1,c)=>{vert=!!vert;const L=opens(vert,c,a0,a1),m=(t0+t1)/2;
+    const B=(a,b,za,zb2,arr)=>{if(b-a<0.02||zb2-za<0.02)return;arr.push(vert?[t0,a,t1,b,z0+za,z0+zb2]:[a,t0,b,t1,z0+za,z0+zb2])};
+    let cur=a0;L.forEach(o=>{const a=Math.max(a0,o.a),b=Math.min(a1,o.b);if(a>cur)B(cur,a,0,FL,layers.walls);if(o.z0>0)B(a,b,0,o.z0,layers.walls);B(a,b,o.z1,FL,layers.walls);
+     if(o.k==='win')layers.windows.push(vert?[m-0.06,a+0.1,m+0.06,b-0.1,z0+o.z0+0.1,z0+o.z1-0.1]:[a+0.1,m-0.06,b-0.1,m+0.06,z0+o.z0+0.1,z0+o.z1-0.1]);
+     else if(o.d.kind!=='open')layers.doors.push(vert?[m-0.08,a+0.05,m+0.08,b-0.05,z0,z0+DH-0.1]:[a+0.05,m-0.08,b-0.05,m+0.08,z0,z0+DH-0.1]);
+     cur=Math.max(cur,b)});if(a1>cur)B(cur,a1,0,FL,layers.walls)};
+   wall(0,0,WT,0,W,0);wall(0,D-WT,D,0,W,D);wall(1,0,WT,WT,D-WT,0);wall(1,W-WT,W,WT,D-WT,W);
+   ['h','v'].forEach(ax=>Object.keys(E[ax]).forEach(k=>{const c=+k;if(c<0.3||c>(ax==='h'?D:W)-0.3)return;merge(E[ax][k]).forEach(([a,b])=>{a=Math.max(a,0);b=Math.min(b,ax==='h'?W:D);if(b-a>0.1)wall(ax==='v',c-IT/2,c+IT/2,a,b,c)})}));
+   /* stairs: treads rise one floor from this level, only where a floor above exists */
+   if(fi<nF-1){const n=Math.round(FL/0.625),rise=FL/n;g.rooms.filter(r=>r.type==='Stair').forEach(r=>r.parts.forEach(q=>{
+    if(r.u){const L=q.h-3.5,half=Math.ceil(n/2),mx=q.x+q.w/2,y1=q.y+q.h,td=Math.max(0.5,L/half);
+     for(let i=0;i<half;i++){const ya=Math.max(y1-(i+1)*td,y1-L);layers.stairs.push([q.x,ya,mx,ya+td,z0+i*rise,z0+(i+1)*rise])}
+     layers.stairs.push([q.x,q.y,q.x+q.w,q.y+3.5,z0+half*rise-0.3,z0+half*rise]);
+     for(let i=half;i<n;i++){const ya=q.y+3.5+(i-half)*td;layers.stairs.push([mx,ya,q.x+q.w,Math.min(ya+td,y1),z0+i*rise,z0+(i+1)*rise])}}
+    else{const along=q.h>=q.w,len=along?q.h:q.w,td=len/n;for(let i=0;i<n;i++){const o=i*td;layers.stairs.push(along?[q.x,q.y+q.h-o-td,q.x+q.w,q.y+q.h-o,z0+i*rise,z0+(i+1)*rise]:[q.x+q.w-o-td,q.y,q.x+q.w-o,q.y+q.h,z0+i*rise,z0+(i+1)*rise])}}}))}
+  });
+  Object.keys(layers).forEach(k=>{F2.push('g '+k);layers[k].forEach(b=>box(...b))});
+ }}
  if(S.prog==='sf'&&S.plan&&S.plan.gen){const hb=last.b.find(q=>!q.g);if(hb){S.plan.gen.forEach((g,fi)=>{if(!g.rooms)return;F2.push('g plan_floor_'+(fi+1));g.rooms.forEach(r=>r.parts.forEach(rp=>{const z=pl.zb+(hb.raise||0)+fi*(hb.fl||10)+0.05,q=[[rp.x,rp.y],[rp.x+rp.w,rp.y],[rp.x+rp.w,rp.y+rp.h],[rp.x,rp.y+rp.h]].map(p=>v(hb.x+p[0],hb.y+p[1],z));F2.push('l '+q.join(' ')+' '+q[0])}))})}}
  F2.push('g lot_line');const lp=[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>v(q[0],q[1],T.z(...q)));F2.push('l '+lp.join(' ')+' '+lp[0]);
  return out.concat(V,F2).join('\n')};
@@ -2194,7 +2232,7 @@ const CH_POS={'Kitchen':[.7,.35],'Dining':[.35,.4],'Living room':[.3,.8],'Family
 const chEsc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const chSay=(who,t)=>{const l=$('clog');if(!l)return;const d=document.createElement('div');d.className=who;d.innerHTML=chEsc(t).replace(/\n/g,'<br>');l.appendChild(d);l.scrollTop=l.scrollHeight};
 let chHist=[];
-const chSnap=()=>JSON.stringify({f:PL.floors,s:S.style,sa:S.styleAuto,pf:pFloor});
+const chSnap=()=>JSON.stringify({f:PL.floors,s:S.style,sa:S.styleAuto,pf:pFloor,gt:S.gt});
 const chRegen=()=>{PL.gen=null;$('pgen').textContent='Generate plan';$('pgen').click();pFloor=Math.min(pFloor,PL.floors.length-1);pDraw();pSide()};
 const chIssues=()=>{if(!PL.gen)return[];const out=[];PL.gen.forEach((g,i)=>(g.fails||[]).forEach(x=>out.push((PL.gen.length>1?'Floor '+(i+1)+': ':'')+String(x).replace(/^Not buildable: /,''))));return out};
 const chReport=pre=>{const is=chIssues();chSay('ai',(pre?pre+' ':'')+(is.length?'The new plan has '+is.length+' open '+(is.length>1?'problems':'problem')+':\n• '+is.slice(0,4).join('\n• ')+(is.length>4?'\n…and '+(is.length-4)+' more.':''):'I found nothing that breaks the building rules.'))};
@@ -2202,11 +2240,11 @@ const chKind=t=>{for(const [re,ty] of CH_TYPES)if(re.test(t))return ty;return nu
 const chFloorOf=(t,ty)=>{const n=PL.floors.length;if(/upstairs|second floor|2nd floor|floor 2|level 2|top floor|upper/.test(t))return Math.min(1,n-1);if(/third floor|3rd floor|floor 3/.test(t))return Math.min(2,n-1);if(/downstairs|first floor|1st floor|main floor|ground|floor 1|level 1/.test(t))return 0;if(n>1&&/Bedroom|Primary|Walk-in|Bathroom/.test(ty))return 1;return 0};
 const chNew=(ty,k)=>{const q=CH_POS[ty]||[.5,.5],j=(k%3)*.12-.1;return{id:pid++,name:ty==='Bedroom'?'Bedroom '+(PL.floors.flat().filter(r=>r.type==='Bedroom').length+1):ty,type:ty,sf:RT[ty][0],x:Math.max(2,Math.min(PL.w-2,PL.w*(q[0]+j))),y:Math.max(2,Math.min(PL.d-2,PL.d*q[1]))}};
 const chAddFloor=()=>{const st=PL.floors[0].find(r=>r.type==='Stair')||{x:PL.w*.62,y:PL.d*.6};PL.floors.forEach(f=>{if(!f.some(r=>r.type==='Stair'))f.push({id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y})});PL.floors.push([{id:pid++,name:'Stair',type:'Stair',sf:45,x:st.x,y:st.y},{id:pid++,name:'Bedroom',type:'Bedroom',sf:130,x:PL.w*.3,y:PL.d*.25},{id:pid++,name:'Bathroom',type:'Bathroom',sf:55,x:PL.w*.8,y:PL.d*.4}])};
-const chHelp='I can change the house for you. Try:\n• add a bedroom upstairs / add two baths\n• remove the office\n• make the kitchen bigger / make the living room 300 sf\n• move the kitchen to the rear / move the office upstairs\n• add a floor, or make it one story\n• make it a craftsman\n• what is wrong with this plan?\n• undo, or start over';
+const chHelp='I can change the house for you. Try:\n• add a bedroom upstairs / add two baths\n• make it a 4 bedroom house / 3 baths\n• remove the office\n• make the kitchen bigger / make the living room 300 sf\n• make every room smaller / make the house bigger\n• move the kitchen to the rear / move the office upstairs\n• move the dining room next to the kitchen\n• swap the kitchen and the dining room\n• flip the plan left to right\n• add a floor, or make it one story\n• add an attached garage / no garage\n• make it a craftsman\n• list the rooms\n• what is wrong with this plan?\n• undo, or start over';
 const chDo=raw=>{
  const t=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();if(!t)return;chSay('me',raw);if(!PL){chSay('ai','Pick a lot first.');return}
  if(/^(help|\?|what can you do)/.test(t)||/what can (i|you)/.test(t)){chSay('ai',chHelp);return}
- if(/^undo|go back|revert/.test(t)){const o=chHist.pop();if(!o){chSay('ai','Nothing to undo.');return}const j=JSON.parse(o);PL.floors=j.f;S.style=j.s;S.styleAuto=j.sa;pFloor=j.pf;chRegen();chReport('Undone.');return}
+ if(/^undo|go back|revert/.test(t)){const o=chHist.pop();if(!o){chSay('ai','Nothing to undo.');return}const j=JSON.parse(o);PL.floors=j.f;S.style=j.s;S.styleAuto=j.sa;pFloor=j.pf;S.gt=j.gt;$('garT').value=j.gt||'auto';chRegen();chReport('Undone.');return}
  if(/what('s| is)? wrong|problems|issues|rules broken|any errors|is it (ok|buildable)|^check/.test(t)){const is=chIssues();chSay('ai',is.length?'Open problems:\n• '+is.join('\n• '):'Nothing breaks the building rules right now.');return}
  const snap=chSnap();let did=null;
  if(/start over|reset|from scratch|suggest/.test(t)){chHist.push(snap);$('preset').click();chReport('Back to the suggested layout.');return}
@@ -2218,6 +2256,27 @@ const chDo=raw=>{
  else if(/(remove|drop|delete|fewer|lose)\b.*\b(floor|story|storey|level)/.test(t)){if(PL.floors.length<=1){chSay('ai','It is already one story.');return}chHist.push(snap);PL.floors.pop();did='Removed the top floor.'}
  if(did){chRegen();chReport(did);return}
  if(/\b(hall|hallway|corridor|stairs?)\b/.test(t)&&!/\b(add|remove)\b/.test(t)||/\bhall(way)?s?\b/.test(t)){chSay('ai','Halls are not something you set. ARLO adds only as much hall as the rooms need to be reached. Change the rooms and the halls follow.');return}
+ /* whole-house commands: garage, mirror, swap, room counts, size, listing */
+ const kinds=x=>{const o=[];CH_TYPES.forEach(([re,ty])=>{const m=re.exec(x);if(m&&!o.some(q=>q[1]===ty))o.push([m.index,ty])});return o.sort((a,b)=>a[0]-b[0]).map(q=>q[1])};
+ const gm=t.match(/\b(attached|detached|integral|built[- ]?in|breezeway|driveway|no|without|remove the|get rid of the|drop the)?\s*(garage|carport|parking)\b/);
+ if(gm&&!/\b(bed|bath|kitchen|floor|story)/.test(t)){let g='auto';const w=gm[1]||'';if(/no|without|remove|get rid|drop/.test(w))g='none';else if(/detached/.test(w))g='detached';else if(/attached/.test(w))g='attached';else if(/integral|built/.test(w))g='integral';else if(/breezeway/.test(w))g='breezeway';else if(/driveway/.test(t))g='driveway';else if(/alley|rear|back/.test(t))g='detached';else if(/side/.test(t))g='attached';
+  if(/\b(what|which|do i have|is there)\b/.test(t)){chSay('ai','The garage is set to '+({auto:'automatic (from the lot and the precedent)',none:'none'}[S.gt||'auto']||S.gt)+'.');return}
+  chHist.push(snap);S.gt=g;$('garT').value=g;chRegen();save();chSay('ai',{auto:'Garage back to automatic.',none:'No garage. Parking is on the street.',detached:'Garage detached at the rear.',attached:'Garage attached at the side.',integral:'Garage built into the first floor.',breezeway:'Garage linked by a breezeway.',driveway:'Rear garage with a side driveway.'}[g]+' Open the mass to see it.');return}
+ if(/\b(flip|mirror|reverse)\b/.test(t)){chHist.push(snap);PL.floors.forEach(f=>f.forEach(r=>{r.x=PL.w-r.x}));chRegen();chReport('Flipped the plan left to right.');return}
+ const sw=t.match(/\bswap\b|\bswitch\b|\btrade places\b|\bexchange\b/);
+ if(sw){const k=kinds(t);if(k.length<2){chSay('ai','Tell me two rooms, for example "swap the kitchen and the dining room".');return}const A=PL.floors.flat().find(r=>r.type===k[0]),B=PL.floors.flat().find(r=>r.type===k[1]);if(!A||!B){chSay('ai','I could not find both rooms.');return}
+  const fa=PL.floors.findIndex(f=>f.includes(A)),fb=PL.floors.findIndex(f=>f.includes(B));chHist.push(snap);[A.x,B.x]=[B.x,A.x];[A.y,B.y]=[B.y,A.y];if(fa!==fb){PL.floors[fa]=PL.floors[fa].filter(q=>q!==A);PL.floors[fb]=PL.floors[fb].filter(q=>q!==B);PL.floors[fb].push(A);PL.floors[fa].push(B)}chRegen();chReport('Swapped the '+A.name.toLowerCase()+' and the '+B.name.toLowerCase()+'.');return}
+ const nx=t.match(/\b(move|put|place|shift)\b.*\b(next to|beside|near|by|adjacent to|close to)\b/);
+ if(nx){const k=kinds(t);const A=PL.floors.flat().find(r=>r.type===k[0]),fi2=PL.floors.findIndex(f=>f.some(r=>r.type===k[1])),B=fi2<0?null:PL.floors[fi2].find(r=>r.type===k[1]);if(k.length<2||!A||!B){chSay('ai','Tell me two rooms, for example "move the dining room next to the kitchen".');return}
+  const fa=PL.floors.findIndex(f=>f.includes(A));chHist.push(snap);if(fa!==fi2){PL.floors[fa]=PL.floors[fa].filter(q=>q!==A);PL.floors[fi2].push(A)}const gap=(Math.sqrt(A.sf)+Math.sqrt(B.sf))*0.5;A.y=B.y;A.x=B.x+(B.x+gap<PL.w-2?gap:-gap);chRegen();chReport('Moved the '+A.name.toLowerCase()+' next to the '+B.name.toLowerCase()+'.');return}
+ const cn=t.match(/\b(\d|one|two|three|four|five|six)[- ]?(bed|bedroom|bath|bathroom)s?\b/);
+ if(cn&&/\b(make it|make this|i want|want a|house|home|change (it )?to|set|total|with)\b/.test(t)&&!/\b(add|remove|more|another|extra|delete)\b/.test(t)){const n=NUMW[cn[1]]||+cn[1],bed=/bed/.test(cn[2]),T=bed?['Bedroom','Primary bedroom']:['Bathroom','Primary bath'],cur=PL.floors.flat().filter(r=>T.includes(r.type)).length;
+  if(n<1||n>8){chSay('ai','I can do between 1 and 8.');return}if(n===cur){chSay('ai','It already has '+n+' '+(bed?'bedroom':'bath')+(n>1?'s':'')+'.');return}chHist.push(snap);const base=bed?'Bedroom':'Bathroom',fi=PL.floors.length>1?1:0;
+  if(n>cur)for(let k=0;k<n-cur;k++)PL.floors[fi].push(chNew(base,k+PL.floors[fi].length));else{let d=cur-n;PL.floors.slice().reverse().forEach(f=>{for(let i=f.length-1;i>=0&&d>0;i--)if(f[i].type===base){f.splice(i,1);d--}});}
+  chRegen();chReport('It now has '+n+' '+(bed?'bedroom':'bath')+(n>1?'s':'')+'.');return}
+ if(/\b(list|show|what rooms|how big|sizes|areas|how many|total|square feet|summary)\b/.test(t)&&!kinds(t).length||/\b(list|what rooms|room sizes|how big is the house)\b/.test(t)){if(!PL.gen||!PL.gen[0]||!PL.gen[0].rooms){chSay('ai','Generate a plan first.');return}
+  chSay('ai',PL.gen.map((g,i)=>'Floor '+(i+1)+':\n'+g.rooms.filter(r=>r.type!=='Hall'&&r.type!=='Stair').map(r=>'• '+r.name+' '+Math.round(r.parts.reduce((a,q)=>a+q.w*q.h,0))+' sf').join('\n')).join('\n')+'\nHouse '+Math.round(PL.w)+' × '+Math.round(PL.d)+' ft, '+PL.gen.length+' '+(PL.gen.length>1?'stories':'story')+'.');return}
+ if(/\b(house|home|everything|whole|all the rooms|all rooms|every room|each room)\b/.test(t)&&/bigger|larger|expand|enlarge|smaller|shrink|reduce|compact/.test(t)&&!kinds(t).length){const up=/bigger|larger|expand|enlarge/.test(t);chHist.push(snap);PL.floors.forEach(f=>f.forEach(r=>{if(r.type!=='Stair'&&r.type!=='Hall')r.sf=Math.max(15,Math.min(800,Math.round(r.sf*(up?1.15:0.87)/5)*5))}));chRegen();chReport((up?'Made every room about 15% bigger.':'Made every room about 13% smaller.'));return}
  const ty=chKind(t);
  if(!ty){chSay('ai',"I didn't catch that. "+chHelp);return}
  let cnt=1;const cm=t.match(/\b(\d|two|three|four|five|six)\b\s+(more |extra |new )?[a-z -]{0,18}?(bed|bath|closet|office|room|suite)/);if(cm)cnt=NUMW[cm[1]]||+cm[1]||1;cnt=Math.max(1,Math.min(4,cnt));
@@ -2242,7 +2301,7 @@ const chDo=raw=>{
  chSay('ai',"Do you want to add, remove, resize or move the "+ty.toLowerCase()+"? "+chHelp)};
 let chSaid=false;const chatHello=()=>{if(chSaid||!PL)return;chSaid=true;chSay('ai','Here is a layout suggested for this lot'+(PL.precInfo&&PL.precInfo.name?', based on '+PL.precInfo.name:'')+'. Tell me what to change, for example "add a bedroom upstairs" or "make the kitchen bigger". Say "help" for more.')};
 $('cform').addEventListener('submit',e=>{e.preventDefault();const i=$('cin'),v=i.value;i.value='';try{chDo(v)}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
-$('cchips').innerHTML=['Add a bedroom','Add a bath','Make the kitchen bigger','Add a floor','Remove the office','What is wrong?','Undo'].map(c=>`<button type="button">${c}</button>`).join('');
+$('cchips').innerHTML=['Add a bedroom','Add a bath','Make the kitchen bigger','Make it a 4 bedroom house','Swap kitchen and dining','Flip the plan','Add a garage','No garage','Add a floor','Remove the office','List the rooms','What is wrong?','Undo'].map(c=>`<button type="button">${c}</button>`).join('');
 $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)chDo(b.textContent)});
 /* ---------- 4-step flow: Site, Floor plan (with chat), Mass, Style ---------- */
 const STEPS=['Site','Floor plan','Mass','Style'];

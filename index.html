@@ -1427,18 +1427,18 @@ const isNet=t=>CIRC_T.includes(t)||PUBL_T.includes(t);
 const BATH_T=['Bathroom','Primary bath','Powder room'],ENTRY_T=['Entry','Foyer','Vestibule','Mudroom','Landing','Porch'];
 /* rooms: [{name,type,parts}] in the lot frame; ents: exterior doors [{side,kind,a}] on floor 1 (a in feet along that wall) */
 /* the cover can leave a thin strip or a small nub beside a room's main body: a strip joins the piece it lines up with, a small one goes to the neighbor it shares the longest wall with */
-const tidyParts=rooms=>{const E=0.02,adj=(p,q)=>{let t=0;if(Math.abs(p.x+p.w-q.x)<E||Math.abs(q.x+q.w-p.x)<E)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<E||Math.abs(q.y+q.h-p.y)<E)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x));return t};
+const tidyParts=(rooms,light)=>{const moved=new Set(),E=0.02,adj=(p,q)=>{let t=0;if(Math.abs(p.x+p.w-q.x)<E||Math.abs(q.x+q.w-p.x)<E)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<E||Math.abs(q.y+q.h-p.y)<E)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x));return t};
   rooms.forEach(r=>{if(r.type==='Hall'||r.type==='Stair')return;let go=true;while(go&&r.parts.length>1){go=false;
-   for(const p of r.parts){const thin=Math.min(p.w,p.h)<=1.01,tiny=p.w*p.h<=4.6||(thin&&p.w*p.h<=12);if(!thin&&!tiny)continue;
+   for(const p of r.parts){if(moved.has(p))continue;const thin=Math.min(p.w,p.h)<=1.01,tiny=p.w*p.h<=4.6||(thin&&p.w*p.h<=12);if(!thin&&!tiny)continue;
     const q=r.parts.find(q=>q!==p&&((Math.abs(q.x-p.x)<E&&Math.abs(q.w-p.w)<E&&(Math.abs(q.y+q.h-p.y)<E||Math.abs(p.y+p.h-q.y)<E))||(Math.abs(q.y-p.y)<E&&Math.abs(q.h-p.h)<E&&(Math.abs(q.x+q.w-p.x)<E||Math.abs(p.x+p.w-q.x)<E))));
     if(q){const x0=Math.min(p.x,q.x),y0=Math.min(p.y,q.y),x1=Math.max(p.x+p.w,q.x+q.w),y1=Math.max(p.y+p.h,q.y+q.h);q.x=x0;q.y=y0;q.w=x1-x0;q.h=y1-y0;r.parts=r.parts.filter(z=>z!==p);go=true;break}
     if(!tiny)continue;let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});
-    r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p);go=true;break}}
+    r.parts=r.parts.filter(z=>z!==p);if(bn){bn.parts.push(p);moved.add(p)}go=true;break}}
    /* a piece cut off from the rest of its room (it shares no wall with it) goes to the neighbor it shares the longest wall with */
-   if(r.parts.length>1){const comp=[],seen=new Set();r.parts.forEach(p=>{if(seen.has(p))return;const c=[p],q=[p];seen.add(p);while(q.length){const x=q.pop();r.parts.forEach(y=>{if(!seen.has(y)&&adj(x,y)>=1){seen.add(y);c.push(y);q.push(y)}})}comp.push(c)});
+   if(!light&&r.parts.length>1){const comp=[],seen=new Set();r.parts.forEach(p=>{if(seen.has(p))return;const c=[p],q=[p];seen.add(p);while(q.length){const x=q.pop();r.parts.forEach(y=>{if(!seen.has(y)&&adj(x,y)>=1){seen.add(y);c.push(y);q.push(y)}})}comp.push(c)});
     if(comp.length>1){comp.sort((a,b)=>b.reduce((t,z)=>t+z.w*z.h,0)-a.reduce((t,z)=>t+z.w*z.h,0));comp.slice(1).forEach(c=>c.forEach(p=>{let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p)}))}}
    /* a room that is neither a rectangle nor an L (a step or a zigzag): pieces are trimmed to the span of its largest piece, then the smallest pieces go to the neighbors, until it is one rectangle or L */
-   if(r.parts.length>1&&!rectOrL(r.parts)){const give=p=>{if(p.w<0.2||p.h<0.2)return;let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});if(bn)bn.parts.push(p)};
+   if(!light&&r.parts.length>1&&!rectOrL(r.parts)){const give=p=>{if(p.w<0.2||p.h<0.2)return;let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});if(bn)bn.parts.push(p)};
     const big=()=>r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
     {const L=big();r.parts.slice().forEach(p=>{if(p===L)return;let c=null;if(Math.abs(p.x+p.w-L.x)<E||Math.abs(L.x+L.w-p.x)<E){const y0=Math.max(p.y,L.y),y1=Math.min(p.y+p.h,L.y+L.h);if(y1-y0>0.5){c={x:p.x,y:y0,w:p.w,h:y1-y0};if(y0>p.y+E)give({x:p.x,y:p.y,w:p.w,h:y0-p.y});if(y1<p.y+p.h-E)give({x:p.x,y:y1,w:p.w,h:p.y+p.h-y1})}}
       else if(Math.abs(p.y+p.h-L.y)<E||Math.abs(L.y+L.h-p.y)<E){const x0=Math.max(p.x,L.x),x1=Math.min(p.x+p.w,L.x+L.w);if(x1-x0>0.5){c={x:x0,y:p.y,w:x1-x0,h:p.h};if(x0>p.x+E)give({x:p.x,y:p.y,w:x0-p.x,h:p.h});if(x1<p.x+p.w-E)give({x:x1,y:p.y,w:p.x+p.w-x1,h:p.h})}}
@@ -2128,6 +2128,7 @@ const precGen=(p,PL,adapt)=>{const P=adapt?restack(p.plan):p.plan,kx=PL.w/P.W,ky
     const ok=cands.find(c=>{const t=d.vert?{x1:d.x1,y1:c.t,w:c.w,into:c.into,vert:1}:{x1:c.t,y1:d.y1,w:c.w,into:c.into,vert:0},b=sq(t);return inRoom(b,c.room)&&!placed.some(p=>hit(p,b))});
     if(ok){d.w=ok.w;d.into=ok.into;if(d.vert){d.y1=ok.t;d.y2=ok.t+ok.w}else{d.x1=ok.t;d.x2=ok.t+ok.w}placed.push(sq(d))}else{d.kind='pocket';notes.push(`The door to ${d._r.name} is a pocket door so it doesn't swing into another door.`)}});
    doors.forEach(d=>{delete d._a0;delete d._a1;delete d._r;delete d._o});rooms.forEach(r=>delete r._nb)}
+  tidyParts(rooms,1);
   buildable(rooms,doors,fi,fails);
   const circ=rooms.filter(r=>r.type==='Hall'||r.type==='Stair').reduce((a,r)=>a+aR(r),0)/(W*D);
   return {rooms,doors,wins,fails,good,notes,score:100-fails.length*60,circ,alongY:false,orig:true}});
@@ -2241,7 +2242,7 @@ const genOne=(PL,ftf,alongY)=>{
   const circ=sp.filter(x=>x.type!=='Entry').reduce((a,x)=>a+area(x),0)/(U*V);
   const toXY=r=>Object.assign({name:r.name,type:r.type,spine:!!r.spine,win:r.win||null,auto:!!r.auto},{parts:r.parts.map(xy)});
   const dXY=dd=>alongY?(dd.axis==='u'?{x1:dd.at,y1:dd.c-dd.w/2,x2:dd.at,y2:dd.c+dd.w/2,vert:1}:{x1:dd.c-dd.w/2,y1:dd.at,x2:dd.c+dd.w/2,y2:dd.at,vert:0}):(dd.axis==='u'?{x1:dd.c-dd.w/2,y1:dd.at,x2:dd.c+dd.w/2,y2:dd.at,vert:0}:{x1:dd.at,y1:dd.c-dd.w/2,x2:dd.at,y2:dd.c+dd.w/2,vert:1});
-  const rooms2=all.map(toXY),doors2=doors.map(dd=>Object.assign(dXY(dd),{into:dd.into,kind:dd.kind,w:dd.w}));buildable(rooms2,doors2,fi,fails);
+  const rooms2=all.map(toXY),doors2=doors.map(dd=>Object.assign(dXY(dd),{into:dd.into,kind:dd.kind,w:dd.w}));tidyParts(rooms2,1);buildable(rooms2,doors2,fi,fails);
   return {rooms:rooms2,doors:doors2,wins:wins.map(ww=>Object.assign(dXY(ww),{type:ww.type})),fails,good:[...new Set(good)],notes,score:Math.round(score),circ,alongY}}};
 
 const ABBR={'Closet':'CL','Walk-in closet':'WIC','Pantry':'PAN','Powder room':'PWD','Laundry':'LAU','Mudroom':'MUD'};

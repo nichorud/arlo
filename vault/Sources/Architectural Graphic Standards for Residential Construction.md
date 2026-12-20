@@ -61,6 +61,12 @@ All numbers are in my own words. Some figures in the scan are hard to read (OCR)
 ### Orientation (p. 60)
 - The best orientation lies near south and is better turned a little **east** of south than west; the west side gains the most unwanted summer heat; the north side gets little sun. Useful for window and room placement on lots where the street faces a known side.
 
+### Rafters and roof build-up (p. 214, 263)
+- Maximum rafter spans at 16 in. centres, Douglas fir-larch, 30 psf live load (L/180): **2x4 9 ft 1 in, 2x6 14 ft 4 in, 2x8 18 ft 10 in, 2x10 23 ft 9 in** (p. 214); 2x12 above that. Actual depths are 3.5, 5.5, 7.25, 9.25 and 11.25 in (standard lumber sizes, not from the book).
+- Roof sheathing: panels of 15/32 to 23/32 in. (p. 263). ARLO's orbit and OBJ roof is the rafter plus ½ in. sheathing plus about ⅜ in. of shingles, measured straight down; the rafter is the smallest 2x that spans the run from eave to ridge. Typical value for the shingles.
+- Wall build-up (typical, not from the book): 2x6 frame wall = 5½ in. stud + ½ in. sheathing + ½ in. drywall + ⅝ in. siding, about 0.6 ft; brick adds a 3⅝ in. veneer and 1 in. air space, about 0.93 ft; stucco about 0.67 ft; interior partitions 2x4 + two layers of ½ in. drywall, 4½ in.
+- Rooms in the roof need 7 ft of headroom over at least half their floor (IRC R305), so ARLO raises the knee wall of a story-and-a-half until the slope gives it, never under 4 ft.
+
 ## Not used
 - Accessibility chapters (ramps 1:12, 60 in turning spaces, 32 in clear doors: p. 14–18) apply to accessible dwellings, not to ARLO's single-family plans; see [[International Residential Code 2021]].
 - Furniture clearance diagrams (p. 21) are drawings with values that did not scan cleanly.

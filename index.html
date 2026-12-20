@@ -704,7 +704,7 @@ const calc=s=>{
  const c=city(s.city),W=s.W,D=s.D,xl=FR.left?Math.max(s.ss,s.sss):s.ss,xr=FR.right?Math.max(s.ss,s.sss):s.ss,ew=W-xl-xr,ed=D-s.fs-s.rs,lotA=s.parcel?s.parcel.area:W*D,o={xl,xr,b:[],park:null,warn:[],lotA,c,fp:0,gfa:0,units:0,h:0,sp:0,desc:''};
  if(ew<12||ed<12){o.warn.push('Setbacks leave almost no buildable area. Reduce them or enlarge the lot.');o.req=0;o.farU=0;o.cov=0;o.dua=0;o.tot=0;o.land=0;o.build=0;o.maxG=0;return o}
  if(s.prog==='sf'){
-  const st=stOf(s),gt=garType(s,ew),gw=gt==='attached'||gt==='breezeway'?(ew-22>=26?22:12):0,drv=gt==='driveway'?Math.max(0,11-xr):0,gAll=gt==='attached'?gw:gt==='breezeway'?gw+7:drv,avail=ew-gAll,w=Math.max(12,Math.min(avail,s.hw?s.hw:(st.wmax||50))),d=Math.min(s.hd,ed),x=gAll?xl:xl+(ew-w)/2,y=s.rs+ed-d,ftf=st.ftf,top=st.half&&st.roof!=='flat'&&s.sfst>=2&&s.sfst>Math.floor(st.stories),wallH=top?(s.sfst-1)*ftf+2.5:s.sfst*ftf;
+  const st=stOf(s),gt=garType(s,ew),gw=gt==='attached'||gt==='breezeway'?(ew-22>=26?22:12):0,drv=gt==='driveway'?Math.max(0,11-xr):0,gAll=gt==='attached'?gw:gt==='breezeway'?gw+7:drv,avail=ew-gAll,w=Math.max(12,Math.min(avail,s.hw?s.hw:(st.wmax||50))),d=Math.min(s.hd,ed),x=gAll?xl:xl+(ew-w)/2,y=s.rs+ed-d,ftf=st.ftf,top=st.half&&st.roof!=='flat'&&s.sfst>=2&&s.sfst>Math.floor(st.stories),wallH=top?(s.sfst-1)*ftf+Math.min(ftf-1,Math.max(4,7-st.pitch*(st.ridge==='front'?w:st.roof==='hip'?Math.min(w,d):d)/4)):s.sfst*ftf;/* rooms in the roof need 7 ft of headroom over half their floor (IRC R305): the knee wall is raised until the slope gives it, never under 4 ft */
   const ov=st.over,W2=w+2*ov,D2=d+2*ov,r=st.roof==='flat'?0:(st.roof==='hip'?Math.min(W2,D2)/2:st.ridge==='front'?W2/2:Math.min(RUN,D2/2))*st.pitch;
   o.b.push({x,y,w,d,h:wallH,fl:ftf,raise:st.raise,wallF:top?s.sfst-1:s.sfst,attic:top,rt:st.roof,rise:r-ov*st.pitch,par:st.par,sty:st,main:1});o.fp=w*d;o.gfa=w*d*s.sfst;o.units=1;o.h=st.raise+wallH+(st.roof==='flat'?st.par:r-ov*st.pitch);
   {const lo2=Math.floor(st.stories),hi2=Math.ceil(st.stories);if(s.sfst>hi2||s.sfst<lo2)o.warn.push(`A ${st.n.toLowerCase()} usually has ${st.stories} stor${st.stories===1?'y':'ies'}; this plan has ${s.sfst} floor${s.sfst>1?'s':''}. Change the floors in the bubble step or pick another style.`)}
@@ -1054,7 +1054,7 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[];let zFm=null,zHm=null;const 
   F2.push('g porch_and_bay')};
  const hasPlan=!!(S.prog==='sf'&&S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms);o.b.forEach(b=>{F2.push(b.main&&hasPlan?'g massing_solid':'g proposed_massing');const zb=b.g?T.z(b.x+b.w/2,b.y+b.d/2):pl.zb,zF=(b.main?Math.max(zb,T.z(b.x+b.w/2,b.y+b.d+1)):zb)+(b.raise||0),H=zF+b.h,x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.d;prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],Math.min(pl.base(b),zb),H);
   const tri=(a,c,d)=>F2.push(`f ${a} ${c} ${d}`),quad=(a,c,d,e)=>F2.push(`f ${a} ${c} ${d} ${e}`);
-  if(b.main){F2.push('g roof');const st=b.sty,ov=b.rt==='flat'?0:st.over,pt=st.pitch,He=H-ov*pt,xa=x0-ov,xb=x1+ov,ya=y0-ov,yb=y1+ov,xm=(xa+xb)/2,ym=(ya+yb)/2;
+  if(b.main){F2.push('g roof');const r0=F2.length,st=b.sty,ov=b.rt==='flat'?0:st.over,pt=st.pitch,He=H-ov*pt,xa=x0-ov,xb=x1+ov,ya=y0-ov,yb=y1+ov,xm=(xa+xb)/2,ym=(ya+yb)/2;
    if(b.rt==='flat'&&b.par)prism([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],H,H+b.par);
    else if((b.rt==='hip'||(b.rt==='gable'&&b.sty.ridge!=='front'&&(yb-ya)/2>RUN+0.01&&(xb-xa)/2>RUN-1))){const W2=xb-xa,D2=yb-ya,run=Math.min(W2,D2)/2,rh=He+run*pt,a=v(xa,ya,He),c=v(xb,ya,He),d=v(xb,yb,He),e=v(xa,yb,He),i00=v(xa+run,ya+run,rh),i10=v(xb-run,ya+run,rh),i11=v(xb-run,yb-run,rh),i01=v(xa+run,yb-run,rh);
     quad(a,c,i10,i00);quad(c,d,i11,i10);quad(d,e,i01,i11);quad(e,a,i00,i01);if(Math.abs(i10-i00)>0&&W2!==D2)quad(i00,i10,i11,i01)}
@@ -1066,6 +1066,9 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[];let zFm=null,zHm=null;const 
      if(deep){const wrun=Math.min(run-1,(xb-xa)/2),rw=He+wrun*pt,k0=xa+wrun,k1=xb-wrun,yv=ym0+wrun,r0=v(k0,ya,rw),r1=v(k0,yv,rw),s0=v(k1,ya,rw),s1=v(k1,yv,rw);
       quad(a,m0,r1,r0);if(k1-k0>0.05)quad(r0,r1,s1,s0);quad(s0,s1,m1,c);F2.push(`f ${v(x0,y0,H)} ${v(x0+wrun-ov,y0,rw)} ${v(x1-wrun+ov,y0,rw)} ${v(x1,y0,H)}`)}}}
    const n=Math.max(2,Math.min(st.bays,Math.floor(b.w/5.5))),bw=b.w/n;
+   /* roof thickness: every sloped plane gets an underside 0.45 ft below it and an edge all round (steep gable-end triangles are left as they are) */
+   {/* real build-up (Architectural Graphic Standards p. 214, 263): the rafter is the smallest 2x that spans the run at 16 in. centres (2x6 to 14 ft 4 in, 2x8 to 18 ft 10 in, 2x10 to 23 ft 9 in, else 2x12; actual depths 5.5, 7.25, 9.25, 11.25 in), plus 1/2 in. sheathing and about 3/8 in. of shingles, measured straight down */const rn=st.ridge==='front'?b.w/2:b.rt==='hip'?Math.min(b.w,b.d)/2:Math.min(RUN,b.d/2),rd=rn<=14.33?5.5:rn<=18.83?7.25:rn<=23.75?9.25:11.25,TH=(rd+0.875)/12*Math.sqrt(1+st.pitch*st.pitch),src=F2.slice(r0);F2.length=r0;const co=i=>V[i-1].split(' ').slice(1).map(Number);src.forEach(f=>{F2.push(f);if(f[0]!=='f')return;const ix=f.slice(2).split(' ').map(Number),P=ix.map(co);let nx=0,ny=0,nz=0;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];nx+=(A[1]-B[1])*(A[2]+B[2]);ny+=(A[2]-B[2])*(A[0]+B[0]);nz+=(A[0]-B[0])*(A[1]+B[1])}const nl=Math.hypot(nx,ny,nz)||1;if(Math.abs(nz)/nl<0.3)return;
+    const bt=P.map(q=>v(q[0],q[1],q[2]-TH));F2.push('f '+bt.slice().reverse().join(' '));for(let i=0;i<ix.length;i++){const j=(i+1)%ix.length;F2.push(`f ${ix[i]} ${ix[j]} ${bt[j]} ${bt[i]}`)}})}
    F2.push('g porch_and_bay');if(st.fb&&st.door!=='center'){const room=b.w-bw-1.5,w0=Math.min(st.fb.w,room);if(w0>=6){const c0=x0+(b.w-bw)/2,dd=Math.min(st.fb.d,w0/3),zt=st.fb.all?H+(b.par||0):zF+b.fl-0.4;prism([[c0-w0/2,y1],[c0+w0/2,y1],[c0+w0/2-dd,y1+dd],[c0-w0/2+dd,y1+dd]],zb,zt)}}
    zFm=zF;zHm=H;facade(b,st,{x0,y0,x1,y1,zb,zF,H,n,bw});}
   if(b.roof){const xm=b.x+b.w/2,r=b.roof,a=v(x0,y0,H),c=v(x1,y0,H),d=v(x1,y1,H),e=v(x0,y1,H),r1=v(xm,y0,H+r),r2=v(xm,y1,H+r);quad(a,e,r2,r1);quad(r1,r2,d,c);tri(a,r1,c);tri(e,d,r2)}});
@@ -1074,14 +1077,14 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[];let zFm=null,zHm=null;const 
  if(site&&site.sw&&site.sw.length){F2.push('g sidewalks');site.sw.forEach(r=>{const P=r.p.map(q=>toLocal(...q)),hw=r.w/2;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L||Math.max(Math.abs(a[0]),Math.abs(a[1]))>S.W+S.D+150)continue;const nx=-(b[1]-a[1])/L*hw,ny=(b[0]-a[0])/L*hw;const q=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]].map(p=>v(p[0],p[1],T.z(p[0],p[1])+0.5));F2.push('f '+q.join(' '))}})}
 
  /* the building itself, one Rhino layer per kind of part: walls, doors, windows, stairs, floors (OBJ group names become layers) */
- if(hasPlan){const hb=last.b.find(q=>!q.g);if(hb){const gen=S.plan.gen,nF=gen.length,FL=hb.fl||10,WT=0.5,IT=0.33,DH=6.67,W=hb.w,D=hb.d,R2=x=>Math.round(x*100)/100;
+ if(hasPlan){const hb=last.b.find(q=>!q.g);if(hb){const gen=S.plan.gen,nF=gen.length,FL=hb.fl||10,IT=0.375,WTm=m=>{m=String(m||'');return /brick|lime|stone/.test(m)?0.93:/stucco/.test(m)?0.67:0.6},wtF=WTm(hb.sty.wall),wtS=WTm(hb.sty.wallS||hb.sty.wall),DH=6.67,W=hb.w,D=hb.d,R2=x=>Math.round(x*100)/100;
   const box=(x0,y0,x1,y1,z0,z1)=>{if(x1-x0<0.01||y1-y0<0.01||z1-z0<0.01)return;prism([[hb.x+x0,hb.y+y0],[hb.x+x1,hb.y+y0],[hb.x+x1,hb.y+y1],[hb.x+x0,hb.y+y1]],z0,z1)};
   const cut=(iv,a,b)=>{const out=[];iv.forEach(([p,q])=>{if(b<=p||a>=q){out.push([p,q]);return}if(a>p)out.push([p,a]);if(b<q)out.push([b,q])});return out};
   const merge=iv=>{iv=iv.slice().sort((a,b)=>a[0]-b[0]);const o=[];iv.forEach(i=>{const l=o[o.length-1];if(l&&i[0]<=l[1]+0.02)l[1]=Math.max(l[1],i[1]);else o.push([i[0],i[1]])});return o};
   const SILL={high:[5.5,1.5],full:[0.5,6.5],std:[2.5,4.5]};
   const zOf=fi=>(zFm!=null?zFm:pl.zb+(hb.raise||0))+fi*FL;
-  const layers={floors:[],walls:[],doors:[],windows:[],stairs:[]};let FLx=FL;
-  gen.forEach((g,fi)=>{if(!g||!g.rooms)return;const z0=zOf(fi);FLx=zHm!=null&&(fi===nF-1||z0+FL>zHm)?Math.max(0.5,zHm-z0):FL;
+  const layers={floors:[],walls:[],doors:[],windows:[],window_frames:[],stairs:[]};let FLx=FL;
+  gen.forEach((g,fi)=>{if(!g||!g.rooms)return;const z0=zOf(fi);FLx=zHm!=null&&(fi===nF-1||z0+FL>zHm)?Math.max(0.5,zHm-z0-0.15):FL;
    g.rooms.forEach(r=>{if(r.type==='Stair'&&fi>0)return;r.parts.forEach(q=>layers.floors.push([q.x<0.1?q.x+0.12:q.x,q.y<0.1?q.y+0.12:q.y,q.x+q.w>W-0.1?q.x+q.w-0.12:q.x+q.w,q.y+q.h>D-0.1?q.y+q.h-0.12:q.y+q.h,z0-0.55,z0]))});
    /* room edges, with edges shared by two parts of the same room removed */
    const E={h:{},v:{}};const add=(ax,c,a,b)=>{const k=R2(c),m=E[ax];(m[k]=m[k]||[]).push([a,b])};
@@ -1095,10 +1098,13 @@ const buildOBJ=()=>{const o=last,pl=place(o,1),V=[];let zFm=null,zHm=null;const 
    const wall=(vert,t0,t1,a0,a1,c)=>{vert=!!vert;const L=opens(vert,c,a0,a1),m=(t0+t1)/2;
     const B=(a,b,za,zb2,arr)=>{if(b-a<0.02||zb2-za<0.02)return;arr.push(vert?[t0,a,t1,b,z0+za,z0+zb2]:[a,t0,b,t1,z0+za,z0+zb2])};
     let cur=a0;L.forEach(o=>{const a=Math.max(a0,o.a),b=Math.min(a1,o.b);if(o.z1>FLx+0.01){/* an opening that would stand above the wall (attic floors) stays solid wall */if(b>cur){B(cur,b,0,FLx,layers.walls);cur=b}return}if(a>cur)B(cur,a,0,FLx,layers.walls);if(o.z0>0)B(a,b,0,o.z0,layers.walls);B(a,b,o.z1,FLx,layers.walls);
-     if(o.k==='win')layers.windows.push(vert?[m-0.06,a+0.1,m+0.06,b-0.1,z0+o.z0+0.1,z0+o.z1-0.1]:[a+0.1,m-0.06,b-0.1,m+0.06,z0+o.z0+0.1,z0+o.z1-0.1]);
-     else if(o.d.kind!=='open')layers.doors.push(vert?[m-0.08,a+0.05,m+0.08,b-0.05,z0,z0+DH-0.1]:[a+0.05,m-0.08,b-0.05,m+0.08,z0,z0+DH-0.1]);
+     /* frames: jambs, head, sill (and a rail across the middle of a tall window, a mullion in a wide one) stand proud of the wall; the glass sits behind them */
+     const FR=(aa,bb,za,zc)=>{if(bb-aa<0.02||zc-za<0.02)return;layers.window_frames.push(vert?[t0-0.07,aa,t1+0.07,bb,z0+za,z0+zc]:[aa,t0-0.07,bb,t1+0.07,z0+za,z0+zc])},fw=0.25;
+     if(o.k==='win'){const zl=o.z0,zh=o.z1;layers.windows.push(vert?[m-0.05,a+fw,m+0.05,b-fw,z0+zl+fw,z0+zh-fw]:[a+fw,m-0.05,b-fw,m+0.05,z0+zl+fw,z0+zh-fw]);
+      FR(a,a+fw,zl,zh);FR(b-fw,b,zl,zh);FR(a+fw,b-fw,zh-fw,zh);FR(a-0.12,b+0.12,zl-0.14,zl+0.12);if(zh-zl>3.2)FR(a+fw,b-fw,(zl+zh)/2-0.05,(zl+zh)/2+0.05);if(b-a>4.4)FR((a+b)/2-0.06,(a+b)/2+0.06,zl+fw,zh-fw)}
+     else if(o.d.kind!=='open'){layers.doors.push(vert?[m-0.08,a+fw,m+0.08,b-fw,z0,z0+DH-fw]:[a+fw,m-0.08,b-fw,m+0.08,z0,z0+DH-fw]);FR(a,a+fw,0,DH);FR(b-fw,b,0,DH);FR(a+fw,b-fw,DH-fw,DH)}
      cur=Math.max(cur,b)});if(a1>cur)B(cur,a1,0,FLx,layers.walls)};
-   wall(0,0,WT,0,W,0);wall(0,D-WT,D,0,W,D);wall(1,0,WT,WT,D-WT,0);wall(1,W-WT,W,WT,D-WT,W);
+   wall(0,0,wtS,0,W,0);wall(0,D-wtF,D,0,W,D);wall(1,0,wtS,wtS,D-wtF,0);wall(1,W-wtS,W,wtS,D-wtF,W);
    ['h','v'].forEach(ax=>Object.keys(E[ax]).forEach(k=>{const c=+k;if(c<0.3||c>(ax==='h'?D:W)-0.3)return;merge(E[ax][k]).forEach(([a,b])=>{a=Math.max(a,0);b=Math.min(b,ax==='h'?W:D);if(b-a>0.1)wall(ax==='v',c-IT/2,c+IT/2,a,b,c)})}));
    /* stairs: treads rise one floor from this level, only where a floor above exists */
    if(fi<nF-1){const n=Math.round(FL/0.625),rise=FL/n;g.rooms.filter(r=>r.type==='Stair').forEach(r=>r.parts.forEach(q=>{
@@ -1118,7 +1124,7 @@ window.ORB={on:false,az:215,el:28,zoom:1,px:0,py:0,tris:null,V:null,cx:0,cy:0,cz
 {const cv=$('orb'),box=cv.parentElement,vbar=$('vbar'),ctx=cv.getContext('2d'),col=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();const m=c.match(/[\d.]+/g)||[200,200,200];let k=c.startsWith('color(')?255:1;return [m[0]*k,m[1]*k,m[2]*k]},hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const MATC={brick:'#b4624a',stucco:'#e0d6c1',limestone:'#d8d2c2',panel:'#9aa1a8',frame:'#d3c9b1'};
  const matOf=m=>{m=String(m||'');return hex(MATC[m.includes('brick')?'brick':m.includes('stucco')?'stucco':m.includes('lime')?'limestone':m.includes('panel')?'panel':'frame'])};
- const PAL={terrain:null,roads:hex('#66666b'),sidewalks:hex('#cfcfd2'),roof:hex('#8c6350'),porch_roof:hex('#7d5a49'),porch:hex('#e3dccb'),porch_and_bay:hex('#d9cfba'),foundation:hex('#a7a39b'),steps:hex('#c8c4ba'),context_buildings:null,windows:hex('#7fa5c6'),doors:hex('#7a5a3c'),floors:hex('#ececee'),walls:null,massing_solid:null,proposed_massing:null};
+ const PAL={terrain:null,roads:hex('#66666b'),sidewalks:hex('#cfcfd2'),roof:hex('#8c6350'),porch_roof:hex('#7d5a49'),porch:hex('#e3dccb'),porch_and_bay:hex('#d9cfba'),foundation:hex('#a7a39b'),steps:hex('#c8c4ba'),context_buildings:null,windows:hex('#7fa5c6'),window_frames:hex('#f0ebe0'),doors:hex('#7a5a3c'),floors:hex('#ececee'),walls:null,massing_solid:null,proposed_massing:null};
  const palette=()=>{PAL.lot=col('lot');PAL.ctx=col('ctx');PAL.context_buildings=col('nf');const st=curSty();PAL.wallF=matOf(st.wall);PAL.wallS=matOf(st.wallS||st.wall)};
 const orbBuild=window.orbBuild=()=>{if(!last)return;palette();const lines=buildOBJ().split('\n'),V=[];let tris=[],g='';const lotL=S.parcel?S.parcel.ring.map(q=>toLocal(...q)):[[0,0],[S.W,0],[S.W,S.D],[0,S.D]];
   lines.forEach(l=>{if(l[0]==='v'&&l[1]===' '){const p=l.split(' ');V.push([+p[1],+p[2],+p[3]])}else if(l[0]==='g'){g=l.slice(2).trim()}else if(l[0]==='f'){const ix=l.slice(2).trim().split(/\s+/).map(t=>+t.split('/')[0]-1);for(let i=1;i+1<ix.length;i++)tris.push({a:ix[0],b:ix[i],c:ix[i+1],g})}});
@@ -1140,11 +1146,16 @@ const orbBuild=window.orbBuild=()=>{if(!last)return;palette();const lines=buildO
   const az=ORB.az*R,el=ORB.el*R,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),sc=Math.min(w,h)/(2*ORB.rad)*ORB.zoom,ox=w/2+ORB.px*dpr,oy=h*0.54+ORB.py*dpr;
   const proj=(x,y,z)=>{const dx=x-ORB.cx,dy=y-ORB.cy,dz=z-ORB.cz,x1=ca*dx-sa*dy,y1=sa*dx+ca*dy;return [ox+x1*sc,oy-(dz*ce+y1*se)*sc,dz*se-y1*ce]};
   const P=ORB.V.map(q=>proj(q[0],q[1],q[2]));
-  for(const t of ORB.tris){const a=P[t.a],b=P[t.b],c=P[t.c],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-6)continue;
+  for(const t of ORB.tris){if(t.g==='windows')continue;const a=P[t.a],b=P[t.b],c=P[t.c],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-6)continue;
    const x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])));if(x0>x1||y0>y1)continue;
-   const r=t.rgb[0],g=t.rgb[1],bl=t.rgb[2],ky=({roads:0.05,sidewalks:0.05,walls:-0.4,floors:-0.4,stairs:-0.2,windows:0.35,doors:0.35,roof:0.1})[t.g]||0;
+   const r=t.rgb[0],g=t.rgb[1],bl=t.rgb[2],ky=({roads:0.05,sidewalks:0.05})[t.g]||0;
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+0.5,py=y+0.5,l1=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,l2=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,l3=1-l1-l2;if(l1<-0.002||l2<-0.002||l3<-0.002)continue;
     const z=l1*a[2]+l2*b[2]+l3*c[2]+ky,ix=y*w+x;if(z>Z[ix]){Z[ix]=z;I[ix]=t.pid;const o=ix*4;D[o]=r;D[o+1]=g;D[o+2]=bl}}}
+  /* glass: grey and see-through, blended over whatever lies behind it (inside rooms, floors, the far wall) and never written to the depth buffer */
+  for(const t of ORB.tris){if(t.g!=='windows')continue;const a=P[t.a],b=P[t.b],c=P[t.c],den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-6)continue;
+   const x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0]))),y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+0.5,py=y+0.5,l1=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,l2=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,l3=1-l1-l2;if(l1<-0.002||l2<-0.002||l3<-0.002)continue;
+    const z=l1*a[2]+l2*b[2]+l3*c[2],ix=y*w+x;if(z>=Z[ix]-0.02){const o=ix*4;D[o]=D[o]*0.8+140*0.2;D[o+1]=D[o+1]*0.8+146*0.2;D[o+2]=D[o+2]*0.8+152*0.2}}}
   /* outlines: a pixel next to one on a different plane (a crease, a silhouette, a window in its wall) is inked */
   for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const ix=y*w+x,a=I[ix];if(a!==I[ix+1]||a!==I[ix+w]){const o=ix*4;D[o]=D[o]*0.45;D[o+1]=D[o+1]*0.45;D[o+2]=D[o+2]*0.47}}
   /* the lot line, drawn into the same depth buffer */

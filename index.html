@@ -340,6 +340,10 @@ body.massview .figw{grid-template-columns:minmax(0,1fr);grid-template-rows:minma
 body.styling #mchat{display:none}
 @media(min-width:901px){.stylep{top:65px;width:33.333vw;z-index:15;padding:16px}}
 @media(min-width:901px){body.styling .band:not(.rm){padding-right:calc(33.333vw + 16px)}}
+.mo{display:none}
+body.massview .mbar .mo{display:inline-flex}body.massview #newsearch{display:none}
+body.massview .met .btns{display:none!important}
+body.massview .figw,body.styling .figw{height:calc(100vh - 190px)}
 </style>
 </head>
 <body>
@@ -369,7 +373,7 @@ body.styling #mchat{display:none}
 <div id="scmap"></div>
 <div class="scf"><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><button class="pill go" id="scgo" type="button">Generate floor plans</button></div>
 </section>
-<div class="pbar mbar"><span class="logo"><i></i>ARLO</span><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn" id="newsearch" type="button">New search</button></div>
+<div class="pbar mbar"><span class="logo"><i></i>ARLO</span><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn mo" id="obj2" type="button">Download OBJ for Rhino</button><button class="pill go mo" id="back2" type="button">Back to floor plans</button><button class="btn" id="newsearch" type="button">New search</button></div>
 <section class="band">
 <div class="wrap">
 <div class="top">
@@ -2521,6 +2525,7 @@ const hasGen=()=>!!(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms);
 const drawSteps=()=>{const c=curStep(),html=STEPS.map((n,i)=>`<button type="button" data-st="${i}" class="${i<c?'done':''}${i===c?' cur':''}" ${(i===2||i===3)&&!hasGen()&&i>c?'disabled':''}><i>${i+1}</i>${n}</button>`).join('');
  $('stepsP').innerHTML=html;$('stepsM').innerHTML=html;$('stepsM').hidden=S.prog!=='sf';$('openstyle').hidden=!(S.prog==='sf'&&hasGen())};
 const mPlans=()=>{const el=$('mplans');if(!el)return;if(!PL||!PL.gen||!PL.gen.length||!PL.gen[0].rooms){el.innerHTML='';return}const m=14,sc=10,w=PL.w,d=PL.d,X=x=>m+x*sc,Y=y=>m+y*sc;el.innerHTML=PL.gen.map((g,fi)=>{if(!g||!g.rooms)return'';const h=`<rect class="fp" x="${X(0)}" y="${Y(0)}" width="${w*sc}" height="${d*sc}"/>`+drawPlan(g,X,Y,sc);return`<div><h4>${['First','Second','Third','Fourth'][fi]||('Floor '+(fi+1))} floor</h4><svg viewBox="0 0 ${w*sc+2*m} ${d*sc+2*m}">${h}</svg></div>`}).join('')};
+$('obj2').addEventListener('click',()=>$('obj').click());$('back2').addEventListener('click',()=>$('openplan').click());
 const setMassView=on=>{if(on)try{mPlans();chatHelloMass()}catch(e){}document.body.classList.toggle('massview',!!on);if(on)try{render()}catch(e){}const b=$('openplan');if(b)b.textContent=on?'Back to floor plans':'Generate floor plans';if(on)try{window.scrollTo(0,0)}catch(e){}};
 const goStep=i=>{if(i===0){toSite();drawSteps();return}
  else if(i===1){$('stylep').hidden=true;document.body.classList.remove('styling');if($('planner').hidden)openPlanner();pMode='p';pDraw();pSide()}

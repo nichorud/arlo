@@ -597,8 +597,8 @@ const hull=P=>{const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(
 const mbr=P=>{const H=hull(P);let best=null;H.forEach((a,i)=>{const b=H[(i+1)%H.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.5)return;const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],v=[-u[1],u[0]];let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
  P.forEach(q=>{const x=q[0]*u[0]+q[1]*u[1],y=q[0]*v[0]+q[1]*v[1];a0=Math.min(a0,x);a1=Math.max(a1,x);b0=Math.min(b0,y);b1=Math.max(b1,y)});const A=(a1-a0)*(b1-b0);if(!best||A<best.A)best={A,u,v,a0,a1,b0,b1}});return best};
 const llToF=(la,lo,lat,lon)=>[(lo-lon)*111320*Math.cos(lat*R)*FT,(la-lat)*111320*FT];
-/* a lot "fits a house" when, after the front, rear and side setbacks, the planner's own limit (12 ft each way, see calc) still leaves room */
-const lotFits=geo=>{const r=ringOf(geo);if(!r||r.length<4)return false;const la=r.reduce((t,q)=>t+q[1],0)/r.length,lo=r.reduce((t,q)=>t+q[0],0)/r.length,m=mbr(r.map(q=>llToF(q[1],q[0],la,lo))),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.min(a,b),d=Math.max(a,b);return w-2*S.ss>=12&&d-S.fs-S.rs>=12};
+/* a lot "fits a house" when, after the front, rear and side setbacks, there is room for the planner's smallest house (12 x 16 ft, see sizeFor) plus a hall: 14 ft wide, 18 ft deep. In the Cook County sample every lot with less than that produced a plan that broke the rules */
+const lotFits=geo=>{const r=ringOf(geo);if(!r||r.length<4)return false;const la=r.reduce((t,q)=>t+q[1],0)/r.length,lo=r.reduce((t,q)=>t+q[0],0)/r.length,m=mbr(r.map(q=>llToF(q[1],q[0],la,lo))),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.min(a,b),d=Math.max(a,b);return w-2*S.ss>=14&&d-S.fs-S.rs>=18};
 const pQuery=(src,where,lim=2000)=>getJSON(src.url+'?'+encodeURI(`$where=${where}&$limit=${lim}&$select=pin10,assessorbldgclass,the_geom`),20000);
 /* sides of a lot's rectangle and the gap beyond each: ~5 ft = neighbor, ~16 = alley, 28+ = street */
 const analyze=(F,nb)=>{const m=mbr(F),cu=(m.a0+m.a1)/2,cv=(m.b0+m.b1)/2,c=[cu*m.u[0]+cv*m.v[0],cu*m.u[1]+cv*m.v[1]],lu=m.a1-m.a0,lv=m.b1-m.b0;

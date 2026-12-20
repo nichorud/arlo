@@ -207,3 +207,8 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 
 ### Cook County follow-up
 - parcels 865 with problems 71 console errors 0. Changes since the first run: stray fragments no longer bounce between rooms, `TRY_ALT` is on (next-best precedent when the first leaves rules unmet, stops at the first clean plan), long narrow rooms are flagged (`buildable`), (a 30% cap on stretching a precedent along its length was tried and reverted: the Cook sample got worse, 42 -> 71 lots with problems). Benchmark: original 20 clean; cases 21-32 still fail on 19-20 ft shotgun lots, 53-57 ft shallow lots, and 27-28 ft one-story lots (a one-story precedent on a 21 ft wide house gives a 6-7 ft primary bedroom; narrow deep lots should prefer a two-story precedent, which needs a precScore rule).
+
+### Narrow lots
+- A one-story precedent gets a penalty when the house would be under 24 ft wide (`precScore`), so 25-30 ft lots build up. Cook sample: all 60 failing lots at 26-33 ft pass. A precedent-oversize penalty was tried and removed (it pulled in sears-stone-ridge on 30 ft lots).
+- `lotFits` now needs a 14 ft wide, 18 ft deep envelope after setbacks (lots 19 ft wide or under, and lots about 60 ft deep with Chicago setbacks, are hidden).
+- Benchmark 29/32 clean (cases 23, 27, 28 open: 31 ft vallonia upstairs access, 53-57 ft split-level family room beside the living room).

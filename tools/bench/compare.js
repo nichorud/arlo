@@ -30,6 +30,10 @@ if(m.unreached.length)f.push('can\'t be reached without passing through another 
    const L=F.filter(r=>r.type==='Living room'),Fm=F.filter(r=>r.type==='Family room');L.forEach(a=>Fm.forEach(b=>{if(M.share(a,b)>=3)f.push('Family room opens straight onto the living room (separate them)')}));
    F.filter(r=>r.parts&&!['Hall','Stair'].includes(r.type)&&r.parts.length>3).forEach(r=>f.push(`${r.name} is built from ${r.parts.length} pieces`))});
   for(let i=0;i<ext.length;i++)for(let j=i+1;j<ext.length;j++){if(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y)<12)f.push(`exterior doors side by side (${ext[i].k} and ${ext[j].k}, ${Math.round(Math.hypot(ext[i].x-ext[j].x,ext[i].y-ext[j].y))} ft apart)`)}}
+ /* checks from the Cook County runs: every floor has a front window and one entry; one front door; every bedroom has floor area; every plan rule 'Not buildable' counts */
+ o.gen.forEach((g,fi)=>{if(!(g.wins||[]).some(w=>!w.vert&&Math.abs(w.y1-o.d)<.3))f.push(`floor ${fi+1} has no window on the front`);if(g.rooms.filter(r=>r.type==='Entry').length>1)f.push(`floor ${fi+1} has two entries`);g.rooms.filter(r=>/Bedroom/.test(r.type)&&!r.parts.length).forEach(r=>f.push(`${r.name} has no area`))});
+ if((o.gen[0].doors||[]).filter(d=>d.kind==='front').length!==1)f.push('floor 1 does not have exactly one front door');
+ o.fails.filter(x=>x.startsWith('Not buildable')).forEach(x=>f.push('buildable: '+x.slice(14,110)));
  o.fails.filter(x=>!x.startsWith('Not buildable')).forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));
  const hard=f.filter(x=>!x.startsWith('(as in'));return {hard:hard.length,pm,i:o.i,city:o.city,W:o.W,ask:o.styleAsk,style:st,prec:o.prec,fl:m.fl,sf:m.sf,beds:m.beds,baths:m.baths,m,f}});
 rows.forEach(r=>console.log(`#${r.i} ${r.city} ${r.W}ft ${r.ask}->${r.style} [${r.prec}] ${r.fl}fl ${r.sf}sf ${r.beds}bd/${r.baths}ba\n   - `+(r.f.join('\n   - ')||'OK')));

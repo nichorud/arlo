@@ -1,7 +1,7 @@
 // Runs the planner on every parcel in bench/parcels.json (single-family, flat site, Chicago defaults) and tallies problems.
 // usage: node bench/cook.js [limit]   -> bench/cook-out.json and a summary
 const {chromium}=require('playwright');const fs=require('fs');
-const P=JSON.parse(fs.readFileSync(__dirname+'/parcels.json','utf8')).slice(0,+process.argv[2]||1e9);
+const P=JSON.parse(fs.readFileSync(process.env.PARCELS||__dirname+'/parcels.json','utf8')).slice(0,+process.argv[2]||1e9);
 const bucket=w=>w<20?'<20':w<26?'20-25':w<34?'26-33':w<45?'34-44':w<70?'45-69':'70+';
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await p.goto('file:///home/claude/arlo/index.html#arlotest');await p.waitForTimeout(400);

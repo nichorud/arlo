@@ -1424,6 +1424,17 @@ const parentsOf=t=>PARENT[t]||[...HALLS,'Living room','Family room','Dining'];
 const isNet=t=>CIRC_T.includes(t)||PUBL_T.includes(t);
 const BATH_T=['Bathroom','Primary bath','Powder room'],ENTRY_T=['Entry','Foyer','Vestibule','Mudroom','Landing','Porch'];
 /* rooms: [{name,type,parts}] in the lot frame; ents: exterior doors [{side,kind,a}] on floor 1 (a in feet along that wall) */
+/* the cover can leave a thin strip or a small nub beside a room's main body: a strip joins the piece it lines up with, a small one goes to the neighbor it shares the longest wall with */
+const tidyParts=rooms=>{const E=0.02,adj=(p,q)=>{let t=0;if(Math.abs(p.x+p.w-q.x)<E||Math.abs(q.x+q.w-p.x)<E)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<E||Math.abs(q.y+q.h-p.y)<E)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x));return t};
+  rooms.forEach(r=>{if(r.type==='Hall'||r.type==='Stair')return;let go=true;while(go&&r.parts.length>1){go=false;
+   for(const p of r.parts){const thin=Math.min(p.w,p.h)<=1.01,tiny=p.w*p.h<=4.6||(thin&&p.w*p.h<=12);if(!thin&&!tiny)continue;
+    const q=r.parts.find(q=>q!==p&&((Math.abs(q.x-p.x)<E&&Math.abs(q.w-p.w)<E&&(Math.abs(q.y+q.h-p.y)<E||Math.abs(p.y+p.h-q.y)<E))||(Math.abs(q.y-p.y)<E&&Math.abs(q.h-p.h)<E&&(Math.abs(q.x+q.w-p.x)<E||Math.abs(p.x+p.w-q.x)<E))));
+    if(q){const x0=Math.min(p.x,q.x),y0=Math.min(p.y,q.y),x1=Math.max(p.x+p.w,q.x+q.w),y1=Math.max(p.y+p.h,q.y+q.h);q.x=x0;q.y=y0;q.w=x1-x0;q.h=y1-y0;r.parts=r.parts.filter(z=>z!==p);go=true;break}
+    if(!tiny)continue;let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});
+    r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p);go=true;break}}
+   /* a piece cut off from the rest of its room (it shares no wall with it) goes to the neighbor it shares the longest wall with */
+   if(r.parts.length>1){const comp=[],seen=new Set();r.parts.forEach(p=>{if(seen.has(p))return;const c=[p],q=[p];seen.add(p);while(q.length){const x=q.pop();r.parts.forEach(y=>{if(!seen.has(y)&&adj(x,y)>=1){seen.add(y);c.push(y);q.push(y)}})}comp.push(c)});
+    if(comp.length>1){comp.sort((a,b)=>b.reduce((t,z)=>t+z.w*z.h,0)-a.reduce((t,z)=>t+z.w*z.h,0));comp.slice(1).forEach(c=>c.forEach(p=>{let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p)}))}}})};
 const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  const entPt=e=>e.side==='front'?[e.a,D-0.3]:e.side==='rear'?[e.a,0.3]:e.side==='right'?[W-0.3,e.a]:[0.3,e.a];
  const g=0.5,NX=Math.ceil(W/g-1e-6),NY=Math.ceil(D/g-1e-6),N=NX*NY,own=new Int16Array(N).fill(-1);
@@ -1663,6 +1674,7 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  rooms.forEach((r,o)=>{const [x0,x1,y0,y1]=bb[o];if(x1<0)return;const w=x1-x0+1,h=y1-y0+1,m=new Uint8Array(w*h);let left=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(own[(y0+j)*NX+x0+i]===o){m[j*w+i]=1;left++}
   while(left>0){const H=new Int32Array(w);let best=[0,0,0,0,0];for(let j=0;j<h;j++){for(let i=0;i<w;i++)H[i]=m[j*w+i]?H[i]+1:0;const st=[];for(let i=0;i<=w;i++){const hh=i<w?H[i]:0;let start=i;while(st.length&&st[st.length-1][1]>=hh){const [si,sh]=st.pop();const A=sh*(i-si),ww=i-si,asp=Math.max(ww,sh)/Math.max(1,Math.min(ww,sh)),sc=A*(asp<=2.5?1:0.6);if(sc>(best[5]||0))best=[A,si,j-sh+1,i-si,sh,sc];start=si}st.push([start,hh])}}
    if(!best[0])break;const [A,bi,bj,bw,bh]=best;for(let j=bj;j<bj+bh;j++)for(let i=bi;i<bi+bw;i++)m[j*w+i]=0;left-=A;r.parts.push({x:(x0+bi)*g,y:(y0+bj)*g,w:Math.min(bw*g,W-(x0+bi)*g),h:Math.min(bh*g,D-(y0+bj)*g)})}});
+ tidyParts(rooms);
  hitAll.forEach(o=>{const r=rooms[o];if(!r.parts.length||!HALLS.concat(['Living room','Family room','Dining','Office','Flex room','Closet','Pantry']).includes(r.type)&&!/Bedroom/.test(r.type))return;
   const md=Math.max(...r.parts.map(q=>Math.min(q.w,q.h))),A=r.parts.reduce((a,q)=>a+q.w*q.h,0),hab=(minA?minA(r.type):20)>=70;
   if((hab&&md<7&&A<140)||(!hab&&md<2.5)){const h=[...hallIdx].find(x=>rooms[x].parts.length);if(h!=null&&!/Bedroom/.test(r.type)){rooms[h].parts.push(...r.parts);r.parts=[];notes.push(`What was left of ${r.name} becomes part of the hall.`)}}});
@@ -1954,10 +1966,20 @@ const centerMulti=(W,D,floors,notes)=>{const n1=[],n2=[];let a=null,b=null;try{a
  const useB=b&&(!a||circShare(b)<circShare(a)-0.02);notes.push(...(useB?n2:n1));return useB?b:a};
 window._cm=centerMulti;window._bm=bandMulti;
 /* ---------- buildable: one set of checks for every generated floor (rules 22-25; typical practice, see vault/Spaces/Circulation and room access.md) ---------- */
+/* a room's pieces make one rectangle or one L (a rectangle with a single corner removed), whatever number of rectangles they are cut into */
+const rectOrL=parts=>{const E=0.05,xs=[...new Set(parts.flatMap(q=>[q.x,q.x+q.w]).map(v=>Math.round(v*20)/20))].sort((a,b)=>a-b),ys=[...new Set(parts.flatMap(q=>[q.y,q.y+q.h]).map(v=>Math.round(v*20)/20))].sort((a,b)=>a-b);
+ const nx=xs.length-1,ny=ys.length-1;if(nx<1||ny<1)return false;const f=[];for(let j=0;j<ny;j++){f[j]=[];for(let i=0;i<nx;i++){const cx=(xs[i]+xs[i+1])/2,cy=(ys[j]+ys[j+1])/2;f[j][i]=parts.some(q=>cx>q.x&&cx<q.x+q.w&&cy>q.y&&cy<q.y+q.h)}}
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!f[j][i]&&(xs[i+1]-xs[i]<E||ys[j+1]-ys[j]<E))f[j][i]=true;
+ /* connected, and the empty cells of the bounding box form one rectangle in a corner */
+ let seen=0,st=[[0,0]],mark=f.map(r=>r.map(()=>0));const first=(()=>{for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(f[j][i])return [i,j]})();if(!first)return false;st=[first];mark[first[1]][first[0]]=1;let n=0;while(st.length){const [i,j]=st.pop();n++;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,y=j+b;if(x>=0&&y>=0&&x<nx&&y<ny&&f[y][x]&&!mark[y][x]){mark[y][x]=1;st.push([x,y])}}}
+ let tot=0;f.forEach(r=>r.forEach(v=>{if(v)tot++}));if(n!==tot)return false;
+ const em=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!f[j][i])em.push([i,j]);if(!em.length)return true;
+ const i0=Math.min(...em.map(e=>e[0])),i1=Math.max(...em.map(e=>e[0])),j0=Math.min(...em.map(e=>e[1])),j1=Math.max(...em.map(e=>e[1]));if(em.length!==(i1-i0+1)*(j1-j0+1))return false;
+ return (i0===0||i1===nx-1)&&(j0===0||j1===ny-1)};
 const buildable=(rooms,doors,fi,fails)=>{const A=r=>r.parts.reduce((a,q)=>a+q.w*q.h,0);let x1=0,y1=0;rooms.forEach(r=>r.parts.forEach(q=>{x1=Math.max(x1,q.x+q.w);y1=Math.max(y1,q.y+q.h)}));const D=y1,out=[];
  const sl=(a,b)=>{let t=0;a.parts.forEach(p=>b.parts.forEach(q=>{if(Math.abs(p.x+p.w-q.x)<0.3||Math.abs(q.x+q.w-p.x)<0.3)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<0.3||Math.abs(q.y+q.h-p.y)<0.3)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))}));return t};
  const big=r=>r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
- rooms.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>3).forEach(r=>out.push(`${r.name} is built from ${r.parts.length} separate pieces; a real room is a rectangle or an L.`));
+ rooms.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>1&&!rectOrL(r.parts)).forEach(r=>out.push(`${r.name} is built from ${r.parts.length} separate pieces; a real room is a rectangle or an L.`));
  rooms.filter(r=>r.type==='Hall'&&r.parts.some(q=>Math.min(q.w,q.h)>5.5)).forEach(r=>out.push('A hall is wider than a corridor (over 5.5 ft); the space belongs to the rooms beside it.'));
  if(fi===0){rooms.filter(r=>r.type==='Kitchen').forEach(r=>{const q=big(r);if(q.y+q.h/2>D*0.62)out.push('The kitchen is on the street side of the house; it belongs toward the rear.');if(Math.min(q.w,q.h)<7||Math.max(q.w,q.h)/Math.min(q.w,q.h)>2.2)out.push(`The kitchen is a long or narrow room (${Math.round(q.w)} × ${Math.round(q.h)} ft).`)});
   const ext=(doors||[]).filter(d=>/front|rear|side/.test(d.kind)).map(d=>({k:d.kind,x:(d.x1+d.x2)/2,y:(d.y1+d.y2)/2}));
@@ -2023,7 +2045,12 @@ const precGen=(p,PL,adapt)=>{const P=adapt?restack(p.plan):p.plan,kx=PL.w/P.W,ky
      if(cutLen>1.5&&nb){const piece=alongX?{x:q.x+keep,y:q.y,w:cutLen,h:q.h}:{x:q.x,y:q.y+keep,w:q.w,h:cutLen};if(alongX)q.w=keep;else q.h=keep;
       const tgt=nb[0];tgt.parts.push(piece);notes.push(`${r.name} trimmed to about ${cap} sf${tgt?'; the rest goes to '+tgt.name:''}.`)}}})};capSmall();
   TMPL_USED=false;if(fi===0){STAIR0=null;CFD=null;CH=null;if(FIRST_BANDS&&adapt&&nF>1&&!IG&&!FLATS.includes(S.style)&&USE_CENTER){const nn=[];try{CH=centerMulti(W,D,PL.floors,nn)}catch(e){CH=null;window._chErr=e.message}if(CH)CH.notes=nn}}if(FIRST_BANDS&&fi===0&&adapt&&!IG&&!FLATS.includes(S.style)&&(nF>1||USE_CENTER)){const f0=fails.length,n0=notes.length,fp=nF>1?((CH&&CH[0])||(USE_TMPL&&tmplPlan(W,D,rooms,PL.floors[0]||[],P,kx,ky,notes,fails))||firstPlan(W,D,rooms,PL.floors[0]||[],P,kx,ky,notes,fails)):(!P.garage_box&&centerPlan(W,D,PL.floors[0]||[],notes,fails));if(fp){rooms=fp;TMPL_USED=!!fp.tm;if(fp.fd!=null)CFD=fp.fd;fails.splice(0,f0);const keepN=notes.slice(n0);notes.splice(0,notes.length,...notes.slice(0,n0).filter(t=>!/carved out of|tucked into|does not fit|becomes|folded into|goes to/.test(t)),...keepN)}else{fails.splice(f0);notes.splice(n0)}}
-  if(fi>0&&adapt&&CH&&CH[fi]){rooms=CH[fi];TMPL_USED=true;fails.splice(0);notes.push(...(CH.notes||[]))}else if(fi>0&&adapt&&!FLATS.includes(S.style)&&(PL.floors[fi]||[]).some(r=>/bedroom|bath/i.test(r.type))){const sty=STY[S.style]||{},f0=fails.length,n0=notes.length,up=upperPlan(W,D,rooms,PL.floors[fi]||[],P,kx,ky,!!sty.half,sty.ridge==='front',notes,fails);if(up){rooms=up;fails.splice(0,f0);const keepN=notes.slice(n0);notes.splice(0,notes.length,...notes.slice(0,n0).filter(t=>!/carved out of|tucked into|does not fit|becomes|folded into|goes to/.test(t)),...keepN)}}
+  if(fi>0&&adapt&&CH&&CH[fi]){rooms=CH[fi];TMPL_USED=true;fails.splice(0);notes.push(...(CH.notes||[]))}else if(fi>0&&adapt&&!FLATS.includes(S.style)&&(PL.floors[fi]||[]).some(r=>/bedroom|bath/i.test(r.type))){const sty=STY[S.style]||{},f0=fails.length,n0=notes.length,up=(()=>{/* a floor that cannot hold its program gives up the least needed rooms one at a time (walk-in closet, then the smallest extra bedroom) until it works */
+   const base=PL.floors[fi]||[],run=pg=>{const ff=[],nn=[],u=upperPlan(W,D,rooms,pg,P,kx,ky,!!sty.half,sty.ridge==='front',nn,ff);return {u,ff,nn}},vars=[{pg:base,say:''}],isB=r=>r.type==='Bedroom',extra=()=>base.filter(isB);
+   const noW=base.filter(r=>r.type!=='Walk-in closet');if(noW.length<base.length)vars.push({pg:noW,say:'The walk-in closet was left out: the floor is too small for it.'});
+   const eb=extra().sort((x,y)=>(x.sf||0)-(y.sf||0));for(let k=1;k<=Math.max(0,eb.length-1)&&k<=2;k++){const drop=new Set(eb.slice(0,k));vars.push({pg:noW.filter(r=>!drop.has(r)),say:'The floor is too small for every bedroom, so '+k+' extra bedroom'+(k>1?'s were':' was')+' left out.'})}
+   let pick=null;for(const v of vars){const r=run(v.pg);if(!r.ff.length){pick=Object.assign(r,{say:v.say});break}if(!pick)pick=Object.assign(r,{say:''})}
+   notes.push(...pick.nn);if(pick.say&&!pick.ff.length)notes.push(pick.say);fails.push(...pick.ff);if(pick.u)tidyParts(pick.u);return pick.u})();if(up){rooms=up;fails.splice(0,f0);const keepN=notes.slice(n0);notes.splice(0,notes.length,...notes.slice(0,n0).filter(t=>!/carved out of|tucked into|does not fit|becomes|folded into|goes to/.test(t)),...keepN)}}
   {/* close thin gaps (unrecorded walls) by stretching a room's right/front edge to its neighbor or the outside wall */
    const PS=rooms.flatMap(r=>r.parts),G=1.8,ov=(a0,a1,b0,b1)=>Math.min(a1,b1)-Math.max(a0,b0);
    PS.forEach(q=>{let xr=q.x+q.w,best=W-xr<=G?W:null;PS.forEach(o=>{if(o===q)return;const gp=o.x-xr;if(gp>0.05&&gp<=G&&ov(q.y,q.y+q.h,o.y,o.y+o.h)>1)best=best==null?o.x:Math.min(best,o.x)});if(best!=null&&!PS.some(o=>o!==q&&o.x<best-0.05&&o.x+o.w>xr+0.05&&ov(q.y,q.y+q.h,o.y,o.y+o.h)>0.3))q.w=best-q.x;

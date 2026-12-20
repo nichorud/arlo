@@ -228,7 +228,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 .sel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin:8px 0}.sel select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:62%}
 .pprec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}.pprec label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.pprec select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.pprec .note{margin:6px 0}.pprec .chk{color:var(--ink);margin:4px 0 0}
 .planner{position:fixed;inset:0;z-index:3100;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
-.planner[hidden]{display:none}
+.planner[hidden]{display:none}html:has(#planner:not([hidden])),body:has(#planner:not([hidden])),html:has(#start:not([hidden])),body:has(#start:not([hidden])),html:has(#sitec:not([hidden])),body:has(#sitec:not([hidden])){overflow:hidden}.pwrap{overflow:hidden}.pboard{min-height:0;overflow:hidden}.pside .chat{flex:1 1 0!important;min-height:0}
 .pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(2vw,14px);border-bottom:1px solid var(--line)}
 .pbar .seg{margin:0}.pbar .seg button{padding:0 14px;font-size:13px;white-space:nowrap}
 .ptl{font-weight:600}.pgrow{flex:1}
@@ -239,7 +239,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 #psvg .bt{font-size:11px;fill:var(--mute)}
 .chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:42vh;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
 #prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,.pprec,#pout,.pside>h2,.pside .pmeter,.pside>.btns{display:none!important}.pside .chat{margin:0}
-.pside{border-left:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;min-height:0}.pside .chat{flex:1 0 440px;display:flex;flex-direction:column;min-height:0}.pside .clog{flex:1 1 auto;max-height:none;min-height:110px}.pside .cchips{max-height:150px;overflow:auto;flex:none}.pside #cform{flex:none}
+.pside{border-left:1px solid var(--line);padding:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0}.pside .chat{flex:1 0 440px;display:flex;flex-direction:column;min-height:0}.pside .clog{flex:1 1 auto;max-height:none;min-height:110px}.pside .cchips{max-height:150px;overflow:auto;flex:none}.pside #cform{flex:none}
 .pside h2{font-size:24px;margin:0 0 8px}
 .pmeter .k{font-size:13px;color:var(--mute)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}

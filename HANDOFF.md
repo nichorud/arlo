@@ -225,3 +225,8 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 ### Architectural Graphic Standards (2003) read in full
 - Source note `vault/Sources/Architectural Graphic Standards for Residential Construction.md` (PDF in `Sources/PDFs/`, gitignored). Spaces notes Kitchen, Bathroom, Stairs and circulation updated.
 - Code: a kitchen's windows add up to 10% of its floor (second window on another outside wall if needed). Benchmark checks (`compare.js`): powder room not off living/dining/family, kitchen door at least 32 in, kitchen glazing at least 10%, stair at least 36 in. Four new cases (75 x 100, 100 x 200, 40 x 100 lots; a custom-grade program) from the book's lot types and housing grades.
+
+## Floor-plan wall drawing and orbit windows (latest)
+- Orbit: windows are translucent grey glass with white frames (blended in a separate pass, never in the Z-buffer); roofs and walls have real thickness (`wallT()`, rafter table); top-floor walls stop at the eave; knee walls follow IRC R305 headroom.
+- Plans (`drawPlan`): `wallBands(g)` gives exterior and interior wall rectangles (lines within 0.2 ft merged). Each band is cut at every door, opening and window, then drawn in two passes: black outline (`.pwo`), grey fill (`.pwf`). Openings are therefore real gaps. Doors show leaf plus dashed swing arc. Floors: hardwood plank hatch, bath tile.
+- Open: a few thin wall stubs remain where interior lines are cut near stairs/closets.

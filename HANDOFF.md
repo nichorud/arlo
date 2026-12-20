@@ -230,3 +230,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Orbit: windows are translucent grey glass with white frames (blended in a separate pass, never in the Z-buffer); roofs and walls have real thickness (`wallT()`, rafter table); top-floor walls stop at the eave; knee walls follow IRC R305 headroom.
 - Plans (`drawPlan`): `wallBands(g)` gives exterior and interior wall rectangles (lines within 0.2 ft merged). Each band is cut at every door, opening and window, then drawn in two passes: black outline (`.pwo`), grey fill (`.pwf`). Openings are therefore real gaps. Doors show leaf plus dashed swing arc. Floors: hardwood plank hatch, bath tile.
 - Open: a few thin wall stubs remain where interior lines are cut near stairs/closets.
+
+## Floor finishes (chat)
+- `PL.fin = {all, fl, types, names, plank, tile}`; `finOf(room, floor)` picks the finish (hardwood default, tile in baths); `finDefs` draws the hatches: uniform hardwood planks (7 x plank width, staggered rows), tile squares, carpet dots, concrete speckle. Chat: "carpet in the bedrooms", "tile the kitchen", "hardwood upstairs", "wider planks", "4 inch planks", "24 inch tiles", "reset floors"; undo restores it.
+- Planner: stair is one rectangle on every floor (restored at the end of `circulate`); primary bath is beside the primary bedroom (labels swap, or a leftover closet joins the bath). Bench checks added for both and for a stair end opening onto a hall. 36/36 clean.

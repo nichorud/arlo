@@ -215,3 +215,13 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 
 ### Orbit view (mass screen)
 - `Fixed | Orbit` switch at the top left of the mass figure. Orbit draws the exported OBJ massing (`buildOBJ`) on a canvas with a depth buffer (software rasterizer, flat shading, windows and doors biased toward the viewer so they sit on the walls): drag to turn, shift-drag or right-drag to pan, wheel, pinch or +/- to zoom, Reset, arrow keys. It rebuilds from `render()` when the house changes. The ground is the context colour over the whole rectangle (`body.massview .fig` background).
+
+### Orbit rework (shared with the Rhino export)
+- `buildOBJ` now emits the facade as solids in their own OBJ groups: `foundation`, `porch` (deck and posts), `porch_roof`, `steps` (landing and treads to the front door and to every rear or side door whose sill is above grade). `facadeGeo` takes the porch and step position from the plan's real front door (`kind:'front'`). Steps use risers of 7 in or less and 2 x riser + tread = 25 in.
+- Walls start at the main building's first-floor level (`zFm`, the same as the roof) and the top floor's walls stop at the eave line; windows that would stand above the wall (attic floors) are left out.
+- Orbit drops `massing_solid` when the plan walls exist, colours walls from the style's materials (`S.so.wall`, `S.so.wallS`, so chat material changes show), draws outlines where faces change plane, starts from the street side (`az` 215), stops zooming out where the terrain ends (`zmin`), pans within limits, renders at half resolution while dragging, and shows every mapped building on the ground grid (`allBl`; terrain margin is now 100 ft).
+- Test: `scratchpad/sweep.js` style (headless, stubbed `site.bl`): bungalow, foursquare, rowhouse, ranch, cape, craftsman.
+
+### Architectural Graphic Standards (2003) read in full
+- Source note `vault/Sources/Architectural Graphic Standards for Residential Construction.md` (PDF in `Sources/PDFs/`, gitignored). Spaces notes Kitchen, Bathroom, Stairs and circulation updated.
+- Code: a kitchen's windows add up to 10% of its floor (second window on another outside wall if needed). Benchmark checks (`compare.js`): powder room not off living/dining/family, kitchen door at least 32 in, kitchen glazing at least 10%, stair at least 36 in. Four new cases (75 x 100, 100 x 200, 40 x 100 lots; a custom-grade program) from the book's lot types and housing grades.

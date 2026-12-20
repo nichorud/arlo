@@ -7,7 +7,9 @@ const CASES=[
  ['phl',16,80,'rowhouse',[]],['nola',30,120,'shotgun',[]],['la',50,150,'spanish',['Bedroom']],['msp',40,128,'queenanne',[]],
  /* 21-32: lot sizes taken from the Cook County parcel runs (bench/cook.js): the narrow Chicago lots, shallow and very wide and deep ones, and a wide lot with an added room */
  ['chi',27,109,'auto',[]],['chi',28,120,'auto',[]],['chi',31,133,'auto',[]],['chi',33,125,'auto',[]],['chi',22,120,'auto',[]],['chi',20,100,'auto',[]],
- ['chi',53,79,'auto',[]],['chi',57,78,'auto',[]],['chi',45,140,'auto',['Office']],['chi',80,150,'auto',[]],['chi',34,200,'auto',[]],['den',27,110,'auto',['Bedroom']]];
+ ['chi',53,79,'auto',[]],['chi',57,78,'auto',[]],['chi',45,140,'auto',['Office']],['chi',80,150,'auto',[]],['chi',34,200,'auto',[]],['den',27,110,'auto',['Bedroom']],
+ /* from Architectural Graphic Standards p. 58: its detached-lot types (75 x 100 small lot, 100 x 200 large lot, a 4,000 sf zero-lot-line lot) and p. 10: a custom-grade program with an office and extra bedrooms */
+ ['chi',75,100,'auto',[]],['chi',100,200,'auto',[]],['den',40,100,'auto',[]],['chi',66,150,'auto',['Office','Bedroom','Bedroom']]];
 const only=process.argv[2]?process.argv[2].split(',').map(Number):null;
 (async()=>{const b=await chromium.launch();const out=[];
 for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const [city,W,D,style,add]=c;

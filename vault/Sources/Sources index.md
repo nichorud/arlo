@@ -15,6 +15,7 @@ If you don't use the Dataview plugin, the list is:
 - [[Claremont Cottage District report]] (free PDF)
 - [[Martin Schnitzius Cottage report]] (free PDF)
 - [[Naperville historic district survey]] (free PDF)
+- [[Architectural Graphic Standards for Residential Construction]] (book, read)
 - [[Chicago Bungalow Association]] (web)
 - [[Chicago Landmarks style guide]] (web)
 - [[Chicago Architecture Center two- and three-flats]] (web)

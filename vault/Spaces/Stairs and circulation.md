@@ -10,4 +10,7 @@ tags: [spaces]
 - Chicago two-flats: a front stair hall plus a rear exterior stair (sourced: NHS p. 32).
 - Basement stair stacks under the main stair.
 
+- **From Architectural Graphic Standards** ([[Architectural Graphic Standards for Residential Construction]] p. 36–37, 280): landings at least as wide as the stair; headroom 6 ft 8 in; no flight under three risers; 36 in minimum width; a stair door swings with exit travel and covers no more than half the landing.
+- **Exterior steps** (porch, stoop, rear door): ARLO uses risers of 7 in or less and the comfort rule 2 × riser + tread = 25 in (p. 36).
+
 See [[Illinois residential code basics]].

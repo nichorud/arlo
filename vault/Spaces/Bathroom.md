@@ -25,9 +25,11 @@ tags: [spaces, rules]
 ## Placement
 - **Access:** from a hall, not through a bedroom or the kitchen; a primary bath may open from the primary bedroom. See [[Circulation and room access]].
 - **Windows:** high or standard only, never full-height glass. Use frosted glass or a high sill (60 in+) on street sides.
+- **Powder room:** off the entry hall, the utility area or the bedroom hall, not off the living, dining or family room ([[Architectural Graphic Standards for Residential Construction]] p. 25). The benchmark checks it.
 - **Stacking:** put upstairs baths over downstairs baths or the kitchen to share a wet wall.
 
 ## Sources
+- [[Architectural Graphic Standards for Residential Construction]] p. 25: tub 60 × 30 in standard (72 × 42 liberal), shower 32–36 in, powder room placement, bath doors that don't interrupt another user.
 - [Bob Vila, average bathroom size](https://www.bobvila.com/articles/average-bathroom-size/): half baths 12–30 sf, three-quarter baths 25–40, full baths 40–60, primary baths 75–100.
 - [Duluth residential code summary](https://duluthmn.gov/media/pdepgers/handout-residential-code-requirements-summary-136.pdf): toilet clearances.
 - [NKBA 2023 guidelines](https://kb.nkba.org/uploads/2023/05/2023-DC-Guidelines-1.pdf): clear floor space and walkways.

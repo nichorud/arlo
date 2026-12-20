@@ -1381,7 +1381,7 @@ const planFromBubbles=()=>{PL.floors=PL.floors.map(f=>f.filter(r=>r.type!=='Hall
   return progOf(pr.plan.floors).fl===PL.floors.length?precGen(pr,PL,true):genHouse(PL,10)};
  if(cands.length){const snap=JSON.stringify({f:PL.floors,w:PL.w,d:PL.d}),S0={hw:S.hw,hd:S.hd,sfst:S.sfst,style:S.style},undo=()=>{const o=JSON.parse(snap);PL.floors=o.f;PL.w=o.w;PL.d=o.d;Object.assign(S,S0)},cost=g=>g.fls.reduce((a,f)=>a+f.fails.length*(f.fails.some(x=>/does not fit/.test(x))?1.5:1),0);
   let best=null;for(const [ci,c] of cands.entries()){undo();const g=run(c),k=cost(g)+ci*0.01+(PL.pin&&c.id!==PL.pin?1.5:0);if(!best||k<best.k)best={c,k};if(cost(g)===0)break}undo();G=run(best.c);if(cands[0]!==best.c&&best.k<999)PL.altNote='Started from '+best.c.name+' because the closest precedent could not be made to work with your rooms.'}
- else G=genHouse(PL,10);PL.gen=G.fls;PL.spine=G.s;try{frontWin(PL)}catch(e){console.error(e)}if(typeof chNames==='function')chNames(PL);if(typeof chApply==='function')chApply(PL);return G};
+ else G=genHouse(PL,10);PL.gen=G.fls;PL.spine=G.s;try{frontWin(PL);symFront(PL)}catch(e){console.error(e)}if(typeof chNames==='function')chNames(PL);if(typeof chApply==='function')chApply(PL);return G};
 const regenPlan=()=>{if(!S.plan||!S.plan.floors)return;PL=S.plan;planFromBubbles();save()};
 $('pstyle').addEventListener('change',e=>{const v=e.target.value;S.styleAuto=v==='auto';if(v!=='auto')S.style=v;if(PL&&PL.seed&&PL.seed===plSig(PL)){const had=!!PL.gen,n=v==='auto'?0:styFloors(v),cand=PREC.filter(q=>v==='auto'||q.style===v||(STYLE_FAM[v]||[]).includes(q.style));const pr=cand.length?(()=>{const keep=PREC;return bestPrec(n?{fl:n,bed:progOf(PL.floors).bed,bath:progOf(PL.floors).bath,types:new Set()}:null)})():null;if(pr){const st=S.style,sa=S.styleAuto;fromPrec(pr);S.style=sa?S.style:st;S.styleAuto=sa;PL=S.plan;if(had){planFromBubbles();pMode='p'}}}else if(PL&&PL.gen){planFromBubbles();pMode='p'}else{const pr=bestPrec(progOf(PL.floors));if(pr){PL.prec=pr.id;PL.precInfo=precInfoOf(pr);if(S.styleAuto&&STY[pr.style])S.style=pr.style}}drawPrec();pDraw();pSide();save()});
 {const pb=$('pbands');if(pb){pb.checked=FIRST_BANDS;pb.addEventListener('change',e=>{FIRST_BANDS=e.target.checked;try{localStorage.setItem('arloBands',FIRST_BANDS?'1':'0')}catch(x){}if(PL&&PL.gen){planFromBubbles();pMode='p'}pDraw();pSide();save()})}}
@@ -1472,7 +1472,7 @@ const upperPlan=(W,D,rooms,prog,P,kx,ky,half,ridgeY,notes,fails)=>{
  /* the hall sits beside the stair, on the side toward the middle */
  const left=su+sw/2<(U0+U1)/2,thin=(U1-U0)<17.4,hu=thin?(left?U1-HW:U0):left?(su-U0<1?su+sw:Math.max(su+sw,U0+7)):(U1-su-sw<1?su-HW:Math.min(su-HW,U1-7-HW));/* a narrow house (row house) runs its hall along one side wall, rooms full width front and back *//* the stair side keeps at least 7 ft for rooms beside the stair */if(hu<U0||hu+HW>U1)return null;
  /* landing across the stair's head, joining the hall */
- const headFront=sv+sl+HW<=V1,lv=headFront?sv+sl:sv-HW,lu0=Math.min(su,hu),lu1=Math.max(su+sw,hu+HW);
+ /* the stair is drawn rising toward the rear (or left): that end is where you step off on this floor, so the landing goes there when the house has room behind the stair */const headFront=sv-HW<V0-0.01&&sv+sl+HW<=V1,lv=headFront?sv+sl:sv-HW,lu0=Math.min(su,hu),lu1=Math.max(su+sw,hu+HW);
  const out=[{name:'Stair',type:'Stair',dir:alongY?'y':'x',spine:false,win:null,auto:false,parts:[toXY(su,sv,sw,sl)]},{name:'Hall',type:'Hall',spine:false,win:null,auto:false,parts:[toXY(hu,V0,HW,V1-V0)]}];
  if(lu1-lu0>HW+0.1)out[1].parts.push(toXY(left?su:hu+HW,lv,lu1-lu0-HW,HW));
  /* bands on each side of the hall, broken by the stair and landing */
@@ -2466,6 +2466,19 @@ function frontWin(PL){const D=PL.d,ORD=['Living room','Family room','Office','Pr
   for(const r of cand){let best=null;r.parts.forEach(q=>{if(Math.abs(q.y+q.h-D)>.3)return;let gaps=[[q.x+.8,q.x+q.w-.8]];busy.forEach(([b0,b1])=>{gaps=gaps.flatMap(([a0,a1])=>b1<=a0||b0>=a1?[[a0,a1]]:[[a0,Math.min(a1,b0)],[Math.max(a0,b1),a1]])});gaps.forEach(([a0,a1])=>{if(a1-a0>=(r.type==='Entry'?1.8:3)&&(!best||a1-a0>best[1]-best[0]))best=[a0,a1]})});
    if(best){const gw=best[1]-best[0],w=Math.min(r.type==='Entry'?2:5,r.type==='Living room'?Math.min(7,gw-.6):gw-.6),c=(best[0]+best[1])/2;g.wins.push({x1:c-w/2,y1:D,x2:c+w/2,y2:D,vert:0,type:r.type==='Entry'?'high':'std'});r.win=r.win||'std';return}}
  })}
+/* upper floors: windows on the street wall are mirrored about the centre line, as a street façade is read. A window with a partner near its mirror spot is snapped to it; one without gets a twin in the mirror spot when a room's front wall has room for it, else it moves to the centre if it can */
+function symFront(PL){const D=PL.d,W=PL.w;(PL.gen||[]).forEach((g,fi)=>{if(fi<1||!g||!g.rooms||!g.wins)return;
+ const isF=w=>!w.vert&&Math.abs(w.y1-D)<.3,spans=[];g.rooms.forEach(r=>{if(/^(Closet|Walk-in closet|Pantry|Stair|Laundry)$/.test(r.type))return;r.parts.forEach(q=>{if(Math.abs(q.y+q.h-D)<.3)spans.push([q.x+.6,q.x+q.w-.6,r])})});
+ const doors=(g.doors||[]).filter(d=>!d.vert&&Math.abs(d.y1-D)<.3).map(d=>[Math.min(d.x1,d.x2)-.6,Math.max(d.x1,d.x2)+.6]);
+ const wid=w=>Math.abs(w.x2-w.x1),mid=w=>(w.x1+w.x2)/2,put=(w,c,L)=>{w.x1=c-L/2;w.x2=c+L/2};
+ const fits=(c,L,skip)=>{const lo=c-L/2,hi=c+L/2;if(!spans.some(([a,b])=>lo>=a-.01&&hi<=b+.01))return false;if(doors.some(([a,b])=>hi>a&&lo<b))return false;return !g.wins.some(o=>o!==skip&&isF(o)&&Math.min(o.x1,o.x2)-.5<hi&&Math.max(o.x1,o.x2)+.5>lo)};
+ const F=g.wins.filter(isF).sort((a,b)=>mid(a)-mid(b)),done=new Set();
+ F.forEach(w=>{if(done.has(w))return;const c=mid(w),L=wid(w),m=W-c,p=F.find(o=>o!==w&&!done.has(o)&&Math.abs(mid(o)-m)<1.3);
+  if(Math.abs(c-W/2)<0.05){done.add(w);return}
+  if(p){const Lc=Math.min(L,wid(p)),cc=(c+(W-mid(p)))/2,a=Math.min(cc,W-cc),b=W-a;const sw=[w,p].sort((x,y)=>mid(x)-mid(y));const o0=[sw[0].x1,sw[0].x2,sw[1].x1,sw[1].x2];put(sw[0],a,Lc);put(sw[1],b,Lc);
+   if(!fits(a,Lc,sw[0])||!fits(b,Lc,sw[1])){[sw[0].x1,sw[0].x2,sw[1].x1,sw[1].x2]=o0}done.add(w);done.add(p);return}
+  if(fits(m,L,null)&&Math.abs(m-c)>L){g.wins.push({x1:m-L/2,y1:D,x2:m+L/2,y2:D,vert:0,type:w.type});done.add(w);return}
+  if(fits(W/2,L,w))put(w,W/2,L);done.add(w)})})}
 function chApply(PL){if(!PL||!PL.gen||!PL.ops||!PL.ops.length)return;PL.opMsg=[];const keep=[];
  PL.ops.forEach(op=>{const msg=[];let ok=false;
   PL.gen.forEach((g,fi)=>{if(!g||!g.rooms||(op.fl!=null&&op.fl!==fi))return;

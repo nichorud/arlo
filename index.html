@@ -524,7 +524,7 @@ let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=nul
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
 const save=()=>{try{localStorage.setItem('siteTest3',JSON.stringify(S))}catch(e){}};
-if(/arlotest/.test(location.hash))window.__A={get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
+if(/arlotest/.test(location.hash))window.__A={sty:()=>curSty(),get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
 const U={};
 Object.entries(F).forEach(([g,arr])=>{$('g-'+g).innerHTML=arr.map(([k,l,mn,mx,st,u])=>{U[k]=u;return `<label class="f" for="i-${k}">${l}<output id="o-${k}"></output><input type="range" id="i-${k}" min="${mn}" max="${mx}" step="${st}"></label>`}).join('')});
 const allF=Object.values(F).flat();
@@ -851,7 +851,7 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
     g+=pg([[ix1,iy0,rh],[ix1,iy1,rh],[xb,yb,He],[xb,ya,He]],'rr')+pg([[xa,yb,He],[xb,yb,He],[ix1,iy1,rh],[ix0,iy1,rh]],'rf');
     if(D2>=W2)rightPlane={a0:iy0,a1:iy1};else frontPlane={a0:ix0,a1:ix1};if(!frontPlane&&D2-W2<4)frontPlane={a0:xa+2.5,a1:xb-2.5}}
    else if(st.ridge==='front'){const run=(xb-xa)/2,rh=He+run*pt,i0=xa+run,i1=xb-run,wr=b.w/2,hr=H+wr*pt;
-    g+=pg([[xa,ya,He],[xa,yb,He],[i0,yb,rh],[i0,ya,rh]],'rl');if(i1-i0>0.05)g+=pg([[i0,ya,rh],[i1,ya,rh],[i1,yb,rh],[i0,yb,rh]],'rfl');g+=pg([[i1,ya,rh],[i1,yb,rh],[xb,yb,He],[xb,ya,He]],'rr');
+    rightPlane={a0:ya+1,a1:yb-1};g+=pg([[xa,ya,He],[xa,yb,He],[i0,yb,rh],[i0,ya,rh]],'rl');if(i1-i0>0.05)g+=pg([[i0,ya,rh],[i1,ya,rh],[i1,yb,rh],[i0,yb,rh]],'rfl');g+=pg([[i1,ya,rh],[i1,yb,rh],[xb,yb,He],[xb,ya,He]],'rr');
     g+=pg([[x,y1,H],[x1,y1,H],[x1-wr,y1,hr],[x+wr,y1,hr]].filter((q,i,A)=>i<2||Math.abs(A[2][0]-A[3][0])>0.05||i===2),fcl);
     if(b.attic){const gz=H+0.6,gh=Math.min(4.5,wr*pt-1.8);if(gh>2){const gw=Math.min(st.ww,b.w/5);[b.w/2-gw*0.7,b.w/2+gw*0.7].forEach((c,i)=>{if(b.w<18&&i)return;g+=winF((b.w<18?b.w/2:c)-gw/2,(b.w<18?b.w/2:c)+gw/2,gz,gz+gh,glass)})}}}
    else{const deep=(yb-ya)/2>RUN+0.01,run=Math.min(RUN,(yb-ya)/2),rh=He+run*pt,ym0=deep?yb-2*run:ya,j1=yb-run,hr=He+run*pt;
@@ -872,8 +872,8 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
     else d2+=pg([P(u0-0.4,v0-0.4,z1),P(u1+0.4,v0-0.4,z1),P(u1+0.4,vt+0.4,zt),P(u0-0.4,vt+0.4,zt)],cs==='f'?'rf':'rr');
     return d2};
    let dm='';if(st.dormer!=='none'&&b.rt!=='flat'){
-    if(frontPlane&&(b.rt!=='gable'||st.ridge==='side')){const wD=st.dormer==='gable'?5:Math.min(9,b.w*0.35);const cs=st.dormer==='gable'&&n>=3?[cx(0),cx(n-1)]:[b.w/2];cs.forEach(c=>{const u0=x+c-wD/2,u1=x+c+wD/2;if(u0>=frontPlane.a0-0.01&&u1<=frontPlane.a1+0.01)dm+=dormer('f',u0,u1)})}
-    else if(rightPlane){const len=Math.min(12,(rightPlane.a1-rightPlane.a0)-2),c=Math.min(rightPlane.a1-len/2-1,y1-20-len/2);if(len>5&&c-len/2>rightPlane.a0)dm+=dormer('r',c-len/2,c+len/2)}}
+    if(frontPlane&&(b.rt!=='gable'||st.ridge==='side')){const wD=st.dormer==='gable'?5:Math.min(9,b.w*0.35);const fits=c=>x+c-wD/2>=frontPlane.a0-0.01&&x+c+wD/2<=frontPlane.a1+0.01;let cs=(st.dormer==='gable'&&n>=3?[cx(0),cx(n-1)]:[b.w/2]).filter(fits);if(!cs.length&&fits(b.w/2))cs=[b.w/2];cs.forEach(c=>{dm+=dormer('f',x+c-wD/2,x+c+wD/2)})}
+    else if(rightPlane){const len=Math.min(11,(rightPlane.a1-rightPlane.a0)-2),c=(rightPlane.a0+rightPlane.a1)/2;if(len>=4)dm+=dormer('r',c-len/2,c+len/2)}}
    const roofStart=g.indexOf('<!--roof-->');let gw0=g,gr='';if(roofStart>=0){gw0=g.slice(0,roofStart);gr=g.slice(roofStart)}add(x+b.w/2+y+b.d/2,gw0);
    /* --- front bay window --- */
    let bayK=x+b.w/2+y+b.d/2;if(bay){const bx0=x+bay.a0,bx1=x+bay.a1,dd=bay.dd,yF=y1+dd,zt=bay.top>=nW?Ht:Math.min(zF+ftf-0.4,He-2.6),gl=zA(bx1,y1+dd/2),lo2=Math.min(gl,zF);let q='';
@@ -2473,6 +2473,8 @@ const chDo1=raw=>{
 
  const gm=t.match(/\b(attached|detached|integral|built[- ]?in|breezeway|driveway|no|without|remove the|get rid of the|drop the)?\s*(garage|carport|parking)\b/);
  if(gm&&!/\b(bed|bath|kitchen|floor|story)/.test(t)){let g='auto';const w=gm[1]||'';if(/no|without|remove|get rid|drop/.test(w))g='none';else if(/detached/.test(w))g='detached';else if(/attached/.test(w))g='attached';else if(/integral|built/.test(w))g='integral';else if(/breezeway/.test(w))g='breezeway';else if(/driveway/.test(t))g='driveway';else if(/alley|rear|back/.test(t))g='detached';else if(/side/.test(t))g='attached';
+  if(/\b(automatic|automatically|auto|default)\b/.test(t))g='auto';
+  if(g==='auto'&&/\b(add|want|need|with|give|include|put|have|get|build)\b/.test(t)&&!/\b(back|auto|automatic|default|what|which|is there)\b/.test(t))g=hasAlley(S)?'detached':'attached';
   if(/\b(what|which|do i have|is there)\b/.test(t)){chSay('ai','The garage is set to '+({auto:'automatic (from the lot and the precedent)',none:'none'}[S.gt||'auto']||S.gt)+'.');return}
   chHist.push(snap);S.gt=g;$('garT').value=g;chRegen();save();chSay('ai',{auto:'Garage back to automatic.',none:'No garage. Parking is on the street.',detached:'Garage detached at the rear.',attached:'Garage attached at the side.',integral:'Garage built into the first floor.',breezeway:'Garage linked by a breezeway.',driveway:'Rear garage with a side driveway.'}[g]+' Open the mass to see it.');return}
  if(/\b(flip|mirror|reverse)\b/.test(t)){chHist.push(snap);PL.floors.forEach(f=>f.forEach(r=>{r.x=PL.w-r.x}));chRegen();chReport('Flipped the plan left to right.');return}
@@ -2543,9 +2545,12 @@ $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* the same chat on the mass screen: it changes the floor plans and the mass, and both redraw */
 const chHelpMass='On this screen you can change the house itself and the plans below it. Try:\n• add a porch / a full porch / no porch / porch 8 ft deep / square piers\n• hip roof / flat roof / 8 in 12 roof / deeper eaves / turn the gable to the street / add dormers\n• raise the foundation / 4 ft foundation / add a stoop\n• 4 bays across the front / front brick, sides siding\n• how tall is the house / what is the roof pitch / reset the style\n• add a bay window / a cornice\n• make it brick / stucco / siding / stone\n• taller ceilings / 9 ft ceilings\n• add two windows to the kitchen / bigger windows in the living room\n• add a back door / move the front door to the left\n• add a bedroom upstairs / make the kitchen bigger / add a closet to bedroom 2\n• make it a craftsman / a bungalow\n• add an attached garage / no garage\n• make the house 30 ft wide\n• undo, or start over';
 let mSaid=false;const chatHelloMass=()=>{if(mSaid||!PL)return;mSaid=true;chSayTo($('mlog'),'ai','This is the mass. Ask me to change the roof, porch, dormers, walls or ceilings, or the rooms and windows. The floor plans next to it update too. Say "help" for ideas.')};
-$('mform').addEventListener('submit',e=>{e.preventDefault();const i=$('min'),v=i.value;i.value='';if(!v.trim())return;try{chDo(v);try{rebuild();mPlans()}catch(x){}}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
+const massRun=v=>{const so0=JSON.stringify(S.so||null),h0=$('svg').innerHTML;chDo(v);try{rebuild();mPlans()}catch(x){}
+ /* a style change that left the drawing identical has not shown: say so instead of leaving a silent no-op */
+ if(JSON.stringify(S.so||null)!==so0&&$('svg').innerHTML===h0)chSay('ai','That is set, but it does not show on this house (the roof or the walls leave no room for it). Try a different roof or a wider house.')};
+$('mform').addEventListener('submit',e=>{e.preventDefault();const i=$('min'),v=i.value;i.value='';if(!v.trim())return;try{massRun(v)}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
 $('mchips').innerHTML=[['Porch','add a porch'],['Dormers','add dormers'],['Hip roof','hip roof'],['Undo','undo']].map(c=>`<button type="button" data-c="${c[1]}">${c[0]}</button>`).join('');
-$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){try{chDo(b.dataset.c||b.textContent);try{rebuild();mPlans()}catch(x){}}catch(x){console.error(x)}}});
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){try{massRun(b.dataset.c||b.textContent)}catch(x){console.error(x)}}});
 /* ---------- 4-step flow: Site, Floor plan (with chat), Mass, Style ---------- */
 const STEPS=['Site','Floor plan','Mass','Style'];
 const curStep=()=>!$('stylep').hidden?3:!$('planner').hidden?1:(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?2:0);

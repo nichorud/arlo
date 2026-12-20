@@ -301,6 +301,36 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 .scard{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;margin-bottom:8px;font:14px "IBM Plex Sans",sans-serif}
 .scard[aria-pressed=true]{border-color:var(--red);box-shadow:var(--glow)}.scard b{display:block;font-size:15px}.scard span{color:var(--mute);font-size:13px}
 .scard svg{width:92px;height:64px}.scard svg .o{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}.scard svg .t{stroke:var(--ink);stroke-width:.5;opacity:.45}.scard svg .r{fill:var(--ink)}.scard svg .f{fill:light-dark(#b9b9be,#45454a);stroke:var(--ink);stroke-width:.8}.scard svg .wv{fill:light-dark(#dfe4ea,#2a3138);stroke:var(--ink);stroke-width:.7}
+
+/* ---- one system for every screen: tokens, bar, controls, panels (no glows) ---- */
+:root{--glow:0 0 0 1px var(--red);--r-ctl:10px;--r-pan:16px;--h-ctl:44px;--h-btn:40px}
+.pbar,.mbar{min-height:64px;padding:12px max(2vw,16px);gap:12px;background:var(--bg)}
+.mbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+body.massview .band{padding-top:16px;padding-bottom:12px}
+.logo i,.brand b::before,.st.now::before,.bad .bar b,.seg button[aria-pressed=true]{box-shadow:none}
+.btn,.pill{min-height:var(--h-btn);border-radius:999px;padding:0 18px;font:500 14px "IBM Plex Sans",sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.btn.dark,.pill,.btn.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.dark:hover,.pill:hover,.btn:hover{box-shadow:none;border-color:var(--ink)}
+.btn.dark:hover,.pill:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg))}
+button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px;box-shadow:none}
+input[type=text],input[type=search],input[type=number],input:not([type]),select,textarea{min-height:var(--h-ctl);border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 14px;background:var(--bg);color:var(--ink);font:400 16px "IBM Plex Sans",sans-serif;box-shadow:none}
+input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,select:focus{border-color:var(--ink);outline:none}
+.sq input{border-radius:999px;min-height:56px;padding:0 24px;box-shadow:none;font-size:19px}
+.chat,.fig,#mplans,.pcard,.scard,.lc{border-radius:var(--r-pan)}
+.chat{padding:14px;margin:0}
+.cchips button,.steps button,.seg button{font:500 13px "IBM Plex Sans",sans-serif;min-height:32px}
+.steps button{min-height:36px}
+.steps button.cur,.scard[aria-pressed=true],.pc[aria-pressed=true],.lc:hover{box-shadow:none;border-color:var(--red)}
+.steps button.cur i{background:var(--red);border-color:var(--red)}
+.scard{border:1px solid var(--line)}
+.stylep{box-shadow:none;border-left:1px solid var(--line)}
+#sqlist,.sq input{box-shadow:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em}h1{font-weight:600}
+.sh{font-weight:600}
+.go::after{display:none}.go{min-height:var(--h-btn);padding:0 20px;font-size:14px;margin-top:0}
+.bub.sel circle.c,.hdl{filter:none}
+.mbar .steps,#stepsM{margin:0}
+.pbar .logo{margin-right:4px}
 </style>
 </head>
 <body>
@@ -330,16 +360,14 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 <div id="scmap"></div>
 <div class="scf"><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><button class="pill go" id="scgo" type="button">Generate floor plans</button></div>
 </section>
+<div class="pbar mbar"><span class="logo"><i></i>ARLO</span><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn" id="newsearch" type="button">New search</button></div>
 <section class="band">
 <div class="wrap">
 <div class="top">
-<button class="btn" id="newsearch" style="float:right;margin-left:12px">New search</button>
-<p class="brand"><b>ARLO</b> Automated Residential Lot Optimizer</p>
 <h1 id="hd">ARLO</h1>
 <p class="sub" id="hs">Place a lot anywhere in the US, load its real terrain and surroundings, and test single family or multifamily housing on it.</p>
 </div>
 
-<nav class="steps" id="stepsM" aria-label="Steps" hidden></nav>
 <div class="site">
 <div>
 <form class="srch" id="srch"><input id="q" type="search" placeholder="Search an address or place" aria-label="Search an address or place"><button class="btn dark" type="submit">Find</button></form>
@@ -2475,8 +2503,8 @@ $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 const chHelpMass='On this screen you can change the house itself and the plans below it. Try:\n• add a porch / a full porch / no porch\n• hip roof / flat roof / steeper roof / add dormers\n• add a bay window / a cornice\n• make it brick / stucco / siding / stone\n• taller ceilings / 9 ft ceilings\n• add two windows to the kitchen / bigger windows in the living room\n• add a back door / move the front door to the left\n• add a bedroom upstairs / make the kitchen bigger / add a closet to bedroom 2\n• make it a craftsman / a bungalow\n• add an attached garage / no garage\n• make the house 30 ft wide\n• undo, or start over';
 let mSaid=false;const chatHelloMass=()=>{if(mSaid||!PL)return;mSaid=true;chSayTo($('mlog'),'ai','This is the mass. Ask me to change the roof, porch, dormers, walls or ceilings, or the rooms and windows. The floor plans next to it update too. Say "help" for ideas.')};
 $('mform').addEventListener('submit',e=>{e.preventDefault();const i=$('min'),v=i.value;i.value='';if(!v.trim())return;try{chDo(v);try{rebuild();mPlans()}catch(x){}}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
-$('mchips').innerHTML=['Add a porch','Add dormers','Taller ceilings','Undo'].map(c=>`<button type="button">${c}</button>`).join('');
-$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){try{chDo(b.textContent);try{rebuild();mPlans()}catch(x){}}catch(x){console.error(x)}}});
+$('mchips').innerHTML=[['Porch','add a porch'],['Dormers','add dormers'],['Hip roof','hip roof'],['Undo','undo']].map(c=>`<button type="button" data-c="${c[1]}">${c[0]}</button>`).join('');
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){try{chDo(b.dataset.c||b.textContent);try{rebuild();mPlans()}catch(x){}}catch(x){console.error(x)}}});
 /* ---------- 4-step flow: Site, Floor plan (with chat), Mass, Style ---------- */
 const STEPS=['Site','Floor plan','Mass','Style'];
 const curStep=()=>!$('stylep').hidden?3:!$('planner').hidden?1:(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?2:0);

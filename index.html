@@ -767,24 +767,24 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
    const wwF=Math.min(st.ww,bw-1.4);
    /* the front facade follows the floor plan: windows and the front door stand where the plan puts them, floor by floor */
    const gen0=S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?S.plan.gen:null,px=S.plan&&S.plan.w?b.w/S.plan.w:1,pD=S.plan&&S.plan.d;
+
+   const sideType=(t,fi)=>{const z0=zF+fi*ftf,zt=z0+ftf-0.8;if(t==='high')return [z0+5.2,Math.min(zt,z0+6.9)];if(t==='full')return [z0+0.3,zt];if(t==='egress')return [z0+Math.min(st.sill,3.4),Math.min(zt,z0+Math.min(st.sill,3.4)+st.wh)];return [z0+st.sill,Math.min(zt,z0+st.sill+st.wh)]};
    const planFront=fi=>gen0&&gen0[fi]&&gen0[fi].wins?gen0[fi].wins.filter(wd=>!wd.vert&&Math.abs(wd.y1-pD)<0.25):null;
    const fd0=gen0&&gen0[0].doors?gen0[0].doors.find(d=>d.kind==='front'&&!d.vert):null,planDc=fd0?Math.max(1.6,Math.min(b.w-1.6,(fd0.x1+fd0.x2)/2*px)):null;
    for(let fi=0;fi<nW;fi++){const z1=zF+fi*ftf+st.sill,z2=Math.min(zF+(fi+1)*ftf-0.8,z1+st.wh),pf=planFront(fi);
-    if(pf){pf.forEach(wd=>{const c=(wd.x1+wd.x2)/2*px,hw=Math.max(1.2,Math.min(st.ww+1,(wd.x2-wd.x1)*px)/2);if(fi===0&&planDc!=null&&Math.abs(c-planDc)<hw+1.6)return;if(inBay(c,fi))return;if(fi===0&&inG(c))return;g+=winF(c-hw,c+hw,z1,z2,glass)});continue}
+    if(pf){pf.forEach(wd=>{/* exactly the plan's window: same place, same width, same kind */const c=(wd.x1+wd.x2)/2*px,hw=Math.max(0.8,Math.abs(wd.x2-wd.x1)*px/2),[za,zb2]=sideType(wd.type,fi);if(fi===0&&planDc!=null&&Math.abs(c-planDc)<hw+1.5)return;if(inBay(c,fi))return;if(fi===0&&inG(c))return;g+=winF(c-hw,c+hw,za,zb2,wd.type==='full'&&st.wall==='panel'?'wnd':glass)});continue}
     for(let k=0;k<n;k++){const c=cx(k);if(k===db&&fi===0)continue;if(inBay(c,fi))continue;if(fi===0&&inG(c))continue;
      if(st.id==='prairie'){g+=winF(c-bw/2+0.6,c+bw/2-0.6,z1,z2,glass);continue}g+=winF(c-wwF/2,c+wwF/2,z1,z2,glass)}}
    /* doors */
    const dc=planDc!=null?planDc:cx(db),dz=zF;if(st.door==='two'){g+=pg([[x+dc-3.3,y1+0.06,dz],[x+dc-0.2,y1+0.06,dz],[x+dc-0.2,y1+0.06,dz+7],[x+dc-3.3,y1+0.06,dz+7]],'dr')+pg([[x+dc+0.2,y1+0.06,dz],[x+dc+3.3,y1+0.06,dz],[x+dc+3.3,y1+0.06,dz+7],[x+dc+0.2,y1+0.06,dz+7]],'dr')}
    else g+=pg([[x+dc-1.5,y1+0.06,dz],[x+dc+1.5,y1+0.06,dz],[x+dc+1.5,y1+0.06,dz+7],[x+dc-1.5,y1+0.06,dz+7]],'dr');
    /* basement windows in a raised foundation */
-   if((b.raise||0)>=2.5){const bh=Math.min(b.raise-1,2.2);for(let k=0;k<n;k++){if(k===db)continue;const c=cx(k);if(bay&&c>bay.a0&&c<bay.a1)continue;g+=winF(c-wwF/2,c+wwF/2,zF-0.5-bh,zF-0.5)}
+   if(!gen0&&(b.raise||0)>=2.5){const bh=Math.min(b.raise-1,2.2);for(let k=0;k<n;k++){if(k===db)continue;const c=cx(k);if(bay&&c>bay.a0&&c<bay.a1)continue;g+=winF(c-wwF/2,c+wwF/2,zF-0.5-bh,zF-0.5)}
     if(!st.party){const m=Math.max(1,Math.round(b.d/14));for(let k=0;k<m;k++){const c=(k+0.5)*b.d/m;g+=winR(c-1.4,c+1.4,zF-0.5-bh,zF-0.5)}}}
    /* side windows: plan windows snapped into columns shared by every floor */
    const gen=S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms?S.plan.gen:null,sy=b.d/(S.plan&&S.plan.d||b.d);
-   const sideType=(t,fi)=>{const z0=zF+fi*ftf,zt=z0+ftf-0.8;if(t==='high')return [z0+5.2,Math.min(zt,z0+6.9)];if(t==='full')return [z0+0.3,zt];if(t==='egress')return [z0+Math.min(st.sill,3.4),Math.min(zt,z0+Math.min(st.sill,3.4)+st.wh)];return [z0+st.sill,Math.min(zt,z0+st.sill+st.wh)]};
-   if(st.party){}else if(gen){const W2=[];gen.forEach((G,fi)=>{if(fi>=nW)return;G.wins.forEach(wd=>{if(wd.vert&&Math.abs(wd.x1-S.plan.w)<0.2)W2.push({fi,c:(wd.y1+wd.y2)/2*sy,w:Math.min(st.ww+1,(wd.y2-wd.y1)*sy),t:wd.type})})});
-    const cols=[];W2.slice().sort((a,c)=>a.c-c.c).forEach(q=>{const cl=cols.find(c=>Math.abs(c.c-q.c)<3);if(cl){cl.n++;cl.c+=(q.c-cl.c)/cl.n}else cols.push({c:q.c,n:1})});
-    W2.forEach(q=>{const cl=cols.find(c=>Math.abs(c.c-q.c)<3.01)||q,c=Math.max(1.5,Math.min(b.d-1.5,cl.c)),hw=Math.max(1.2,q.w/2),[z1,z2]=sideType(q.t,q.fi);g+=winR(c-hw,c+hw,z1,z2,q.t==='full'&&st.wall==='panel'?'wnd':glass)})}
+   if(st.party){}else if(gen){const W2=[];gen.forEach((G,fi)=>{if(fi>=nW)return;G.wins.forEach(wd=>{if(wd.vert&&Math.abs(wd.x1-S.plan.w)<0.2)W2.push({fi,c:(wd.y1+wd.y2)/2*sy,w:Math.abs(wd.y2-wd.y1)*sy,t:wd.type})})});
+    W2.forEach(q=>{const c=Math.max(1.5,Math.min(b.d-1.5,q.c)),hw=Math.max(0.8,q.w/2),[z1,z2]=sideType(q.t,q.fi);g+=winR(c-hw,c+hw,z1,z2,q.t==='full'&&st.wall==='panel'?'wnd':glass)})}
    else{const m=Math.max(1,Math.round(b.d/11));for(let fi=0;fi<nW;fi++)for(let k=0;k<m;k++){const c=(k+0.5)*b.d/m,[z1,z2]=sideType('std',fi);g+=winR(c-st.ww/2,c+st.ww/2,z1,z2,glass)}}
    /* --- roof --- */
    g+='<!--roof-->';const He=H-ov*pt,xa=x-ov,xb=x1+ov,ya=y-ov,yb=y1+ov,xm=(xa+xb)/2,ym=(ya+yb)/2;let frontPlane=null,rightPlane=null;

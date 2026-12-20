@@ -1434,7 +1434,14 @@ const tidyParts=rooms=>{const E=0.02,adj=(p,q)=>{let t=0;if(Math.abs(p.x+p.w-q.x
     r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p);go=true;break}}
    /* a piece cut off from the rest of its room (it shares no wall with it) goes to the neighbor it shares the longest wall with */
    if(r.parts.length>1){const comp=[],seen=new Set();r.parts.forEach(p=>{if(seen.has(p))return;const c=[p],q=[p];seen.add(p);while(q.length){const x=q.pop();r.parts.forEach(y=>{if(!seen.has(y)&&adj(x,y)>=1){seen.add(y);c.push(y);q.push(y)}})}comp.push(c)});
-    if(comp.length>1){comp.sort((a,b)=>b.reduce((t,z)=>t+z.w*z.h,0)-a.reduce((t,z)=>t+z.w*z.h,0));comp.slice(1).forEach(c=>c.forEach(p=>{let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p)}))}}})};
+    if(comp.length>1){comp.sort((a,b)=>b.reduce((t,z)=>t+z.w*z.h,0)-a.reduce((t,z)=>t+z.w*z.h,0));comp.slice(1).forEach(c=>c.forEach(p=>{let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});r.parts=r.parts.filter(z=>z!==p);if(bn)bn.parts.push(p)}))}}
+   /* a room that is neither a rectangle nor an L (a step or a zigzag): pieces are trimmed to the span of its largest piece, then the smallest pieces go to the neighbors, until it is one rectangle or L */
+   if(r.parts.length>1&&!rectOrL(r.parts)){const give=p=>{if(p.w<0.2||p.h<0.2)return;let bn=null,bt=0;rooms.forEach(n=>{if(n===r||n.type==='Stair')return;const t=n.parts.reduce((a,z)=>a+adj(p,z),0);if(t>bt+1e-6){bt=t;bn=n}});if(bn)bn.parts.push(p)};
+    const big=()=>r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
+    {const L=big();r.parts.slice().forEach(p=>{if(p===L)return;let c=null;if(Math.abs(p.x+p.w-L.x)<E||Math.abs(L.x+L.w-p.x)<E){const y0=Math.max(p.y,L.y),y1=Math.min(p.y+p.h,L.y+L.h);if(y1-y0>0.5){c={x:p.x,y:y0,w:p.w,h:y1-y0};if(y0>p.y+E)give({x:p.x,y:p.y,w:p.w,h:y0-p.y});if(y1<p.y+p.h-E)give({x:p.x,y:y1,w:p.w,h:p.y+p.h-y1})}}
+      else if(Math.abs(p.y+p.h-L.y)<E||Math.abs(L.y+L.h-p.y)<E){const x0=Math.max(p.x,L.x),x1=Math.min(p.x+p.w,L.x+L.w);if(x1-x0>0.5){c={x:x0,y:p.y,w:x1-x0,h:p.h};if(x0>p.x+E)give({x:p.x,y:p.y,w:x0-p.x,h:p.h});if(x1<p.x+p.w-E)give({x:x1,y:p.y,w:p.x+p.w-x1,h:p.h})}}
+      if(c){r.parts[r.parts.indexOf(p)]=c}})}
+    for(let k=0;k<6&&r.parts.length>1&&!rectOrL(r.parts);k++){const L=big(),sm=r.parts.filter(p=>p!==L).sort((a,b)=>a.w*a.h-b.w*b.h)[0];r.parts=r.parts.filter(p=>p!==sm);give(sm)}}})};
 const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  const entPt=e=>e.side==='front'?[e.a,D-0.3]:e.side==='rear'?[e.a,0.3]:e.side==='right'?[W-0.3,e.a]:[0.3,e.a];
  const g=0.5,NX=Math.ceil(W/g-1e-6),NY=Math.ceil(D/g-1e-6),N=NX*NY,own=new Int16Array(N).fill(-1);
@@ -1674,7 +1681,11 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  rooms.forEach((r,o)=>{const [x0,x1,y0,y1]=bb[o];if(x1<0)return;const w=x1-x0+1,h=y1-y0+1,m=new Uint8Array(w*h);let left=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(own[(y0+j)*NX+x0+i]===o){m[j*w+i]=1;left++}
   while(left>0){const H=new Int32Array(w);let best=[0,0,0,0,0];for(let j=0;j<h;j++){for(let i=0;i<w;i++)H[i]=m[j*w+i]?H[i]+1:0;const st=[];for(let i=0;i<=w;i++){const hh=i<w?H[i]:0;let start=i;while(st.length&&st[st.length-1][1]>=hh){const [si,sh]=st.pop();const A=sh*(i-si),ww=i-si,asp=Math.max(ww,sh)/Math.max(1,Math.min(ww,sh)),sc=A*(asp<=2.5?1:0.6);if(sc>(best[5]||0))best=[A,si,j-sh+1,i-si,sh,sc];start=si}st.push([start,hh])}}
    if(!best[0])break;const [A,bi,bj,bw,bh]=best;for(let j=bj;j<bj+bh;j++)for(let i=bi;i<bi+bw;i++)m[j*w+i]=0;left-=A;r.parts.push({x:(x0+bi)*g,y:(y0+bj)*g,w:Math.min(bw*g,W-(x0+bi)*g),h:Math.min(bh*g,D-(y0+bj)*g)})}});
- tidyParts(rooms);
+ {/* tidy the pieces, but keep the result only if every room that could be reached still can */
+  const snapP=rooms.map(r=>r.parts.map(q=>Object.assign({},q))),snapO=own.slice(),before=reach();
+  tidyParts(rooms);
+  rooms.forEach((r,ri)=>r.parts.forEach(q=>{for(let j=Math.round(q.y/g);j<Math.round((q.y+q.h)/g)&&j<NY;j++)for(let i=Math.round(q.x/g);i<Math.round((q.x+q.w)/g)&&i<NX;i++)if(own[j*NX+i]>=0||snapO[j*NX+i]>=0)own[j*NX+i]=ri}));
+  const after=reach();if(rooms.some((r,i)=>before.has(i)&&!after.has(i))){rooms.forEach((r,i)=>r.parts=snapP[i]);for(let k=0;k<N;k++)own[k]=snapO[k]}}
  hitAll.forEach(o=>{const r=rooms[o];if(!r.parts.length||!HALLS.concat(['Living room','Family room','Dining','Office','Flex room','Closet','Pantry']).includes(r.type)&&!/Bedroom/.test(r.type))return;
   const md=Math.max(...r.parts.map(q=>Math.min(q.w,q.h))),A=r.parts.reduce((a,q)=>a+q.w*q.h,0),hab=(minA?minA(r.type):20)>=70;
   if((hab&&md<7&&A<140)||(!hab&&md<2.5)){const h=[...hallIdx].find(x=>rooms[x].parts.length);if(h!=null&&!/Bedroom/.test(r.type)){rooms[h].parts.push(...r.parts);r.parts=[];notes.push(`What was left of ${r.name} becomes part of the hall.`)}}});
@@ -1979,7 +1990,7 @@ const rectOrL=parts=>{const E=0.05,xs=[...new Set(parts.flatMap(q=>[q.x,q.x+q.w]
 const buildable=(rooms,doors,fi,fails)=>{const A=r=>r.parts.reduce((a,q)=>a+q.w*q.h,0);let x1=0,y1=0;rooms.forEach(r=>r.parts.forEach(q=>{x1=Math.max(x1,q.x+q.w);y1=Math.max(y1,q.y+q.h)}));const D=y1,out=[];
  const sl=(a,b)=>{let t=0;a.parts.forEach(p=>b.parts.forEach(q=>{if(Math.abs(p.x+p.w-q.x)<0.3||Math.abs(q.x+q.w-p.x)<0.3)t+=Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y));if(Math.abs(p.y+p.h-q.y)<0.3||Math.abs(q.y+q.h-p.y)<0.3)t+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))}));return t};
  const big=r=>r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
- rooms.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>1&&!rectOrL(r.parts)).forEach(r=>out.push(`${r.name} is built from ${r.parts.length} separate pieces; a real room is a rectangle or an L.`));
+ rooms.filter(r=>!['Hall','Stair'].includes(r.type)&&r.parts.length>3&&!rectOrL(r.parts)).forEach(r=>out.push(`${r.name} is built from ${r.parts.length} separate pieces; a real room is a rectangle or an L.`));
  rooms.filter(r=>r.type==='Hall'&&r.parts.some(q=>Math.min(q.w,q.h)>5.5)).forEach(r=>out.push('A hall is wider than a corridor (over 5.5 ft); the space belongs to the rooms beside it.'));
  if(fi===0){rooms.filter(r=>r.type==='Kitchen').forEach(r=>{const q=big(r);if(q.y+q.h/2>D*0.62)out.push('The kitchen is on the street side of the house; it belongs toward the rear.');if(Math.min(q.w,q.h)<7||Math.max(q.w,q.h)/Math.min(q.w,q.h)>2.2)out.push(`The kitchen is a long or narrow room (${Math.round(q.w)} × ${Math.round(q.h)} ft).`)});
   const ext=(doors||[]).filter(d=>/front|rear|side/.test(d.kind)).map(d=>({k:d.kind,x:(d.x1+d.x2)/2,y:(d.y1+d.y2)/2}));

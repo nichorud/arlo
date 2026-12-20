@@ -1552,6 +1552,10 @@ const tidyParts=(rooms,light)=>{const moved=new Set(),E=0.02,adj=(p,q)=>{let t=0
       if(c){r.parts[r.parts.indexOf(p)]=c}})}
     for(let k=0;k<6&&r.parts.length>1&&!rectOrL(r.parts);k++){const L=big(),sm=r.parts.filter(p=>p!==L).sort((a,b)=>a.w*a.h-b.w*b.h)[0];r.parts=r.parts.filter(p=>p!==sm);give(sm)}}})};
 const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
+ /* the primary bath belongs to the primary bedroom: when the two do not share a wall, the bedroom that does takes the primary role (the labels trade places) */
+ {const sh=(r,q)=>{let m=0;r.parts.forEach(p=>q.parts.forEach(o=>{const vx=Math.min(p.x+p.w,o.x+o.w)-Math.max(p.x,o.x),vy=Math.min(p.y+p.h,o.y+o.h)-Math.max(p.y,o.y);if(Math.abs(p.x+p.w-o.x)<0.25||Math.abs(o.x+o.w-p.x)<0.25)m=Math.max(m,vy);if(Math.abs(p.y+p.h-o.y)<0.25||Math.abs(o.y+o.h-p.y)<0.25)m=Math.max(m,vx)}));return m},ar=r=>r.parts.reduce((t,p)=>t+p.w*p.h,0);
+  const pb=rooms.find(r=>r.type==='Primary bath'),pr=rooms.find(r=>r.type==='Primary bedroom');
+  if(pb&&pr&&sh(pb,pr)<2.9){const c=rooms.filter(r=>r.type==='Bedroom'&&sh(pb,r)>=2.9).sort((x,y)=>ar(y)-ar(x))[0];if(c){const t=[pr.name,pr.type];pr.name=c.name;pr.type=c.type;c.name=t[0];c.type=t[1]}}}
  const entPt=e=>e.side==='front'?[e.a,D-0.3]:e.side==='rear'?[e.a,0.3]:e.side==='right'?[W-0.3,e.a]:[0.3,e.a];
  const g=0.5,NX=Math.ceil(W/g-1e-6),NY=Math.ceil(D/g-1e-6),N=NX*NY,own=new Int16Array(N).fill(-1);
  rooms.forEach((r,ri)=>r.parts.forEach(q=>{const i0=Math.max(0,Math.round(q.x/g)),i1=Math.min(NX,Math.round((q.x+q.w)/g)),j0=Math.max(0,Math.round(q.y/g)),j1=Math.min(NY,Math.round((q.y+q.h)/g));for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++)own[j*NX+i]=ri}));

@@ -212,3 +212,6 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - A one-story precedent gets a penalty when the house would be under 24 ft wide (`precScore`), so 25-30 ft lots build up. Cook sample: all 60 failing lots at 26-33 ft pass. A precedent-oversize penalty was tried and removed (it pulled in sears-stone-ridge on 30 ft lots).
 - `lotFits` now needs a 14 ft wide, 18 ft deep envelope after setbacks (lots 19 ft wide or under, and lots about 60 ft deep with Chicago setbacks, are hidden).
 - Benchmark 29/32 clean (cases 23, 27, 28 open: 31 ft vallonia upstairs access, 53-57 ft split-level family room beside the living room).
+
+### Orbit view (mass screen)
+- `Fixed | Orbit` switch at the top left of the mass figure. Orbit draws the exported OBJ massing (`buildOBJ`) on a canvas with a depth buffer (software rasterizer, flat shading, windows and doors biased toward the viewer so they sit on the walls): drag to turn, shift-drag or right-drag to pan, wheel, pinch or +/- to zoom, Reset, arrow keys. It rebuilds from `render()` when the house changes. The ground is the context colour over the whole rectangle (`body.massview .fig` background).

@@ -2367,7 +2367,7 @@ const chDo=raw=>{const t0=String(raw).trim();if(!t0)return;chSay('me',t0);if(!PL
  const h0=chHist.length;let ran=0;
  for(let c of cl){const k=chKind(c);if(!k&&/\b(it|that|them|this|those|one)\b/.test(c)&&/\b(bigger|smaller|remove|move|double|half|sf|by|upstairs|downstairs|front|rear|left|right|window|windows|door)\b/.test(c)&&chLast)c+=' '+chLast.toLowerCase();chDo1(c);ran++;const k2=chKind(c);if(k2)chLast=k2}
  if(ran>1&&chHist.length>h0+1)chHist.splice(h0+1)};
-let chSaid=false;const chatHello=()=>{if(chSaid||!PL)return;chSaid=true;chSay('ai','Here is a layout suggested for this lot'+(PL.precInfo&&PL.precInfo.name?', based on '+PL.precInfo.name:'')+'. Tell me what to change, for example "add a bedroom upstairs" or "make the kitchen bigger". Say "help" for more.')};
+let chSaid=false;const chatHello=()=>{if(chSaid||!PL)return;chSaid=true;chSay('ai','Here is a layout suggested for this lot. Tell me what to change, for example "add a bedroom upstairs" or "make the kitchen bigger". Say "help" for more.')};
 $('cform').addEventListener('submit',e=>{e.preventDefault();const i=$('cin'),v=i.value;i.value='';try{chDo(v)}catch(x){chSay('ai','Sorry, that one did not work ('+x.message+').');console.error(x)}});
 $('cchips').innerHTML=['Add a bedroom','Bigger windows','Add a porch','Undo'].map(c=>`<button type="button">${c}</button>`).join('');
 $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)chDo(b.textContent)});

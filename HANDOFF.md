@@ -174,3 +174,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 ## Chat options and OBJ layers (latest)
 - Chat panel is one third of the screen (floor-plan step). New commands: set bedroom/bath count, swap two rooms, move a room next to another, flip left to right, garage (attached, detached, integral, breezeway, driveway, none), make every room or the whole house bigger or smaller, list rooms. Undo also restores the garage choice.
 - OBJ export (when a plan exists) now writes the building as separate groups, which Rhino imports as layers: `walls` (exterior 6 in, interior 4 in, cut around doors and windows), `doors`, `windows`, `stairs` (treads, U-stairs with landing), `floors`, plus `roof`, `porch_and_bay`, `massing_solid` (the old solid block, hide it), `terrain`, roads, sidewalks, `context_buildings`, `lot_line`, `plan_floor_N`. Not yet checked inside Rhino itself.
+
+## Smarter chat (latest)
+- Front end: polite words stripped, synonyms and typos fixed (`chNorm`, `chFix`), several requests in one message (`chSplit`), "it/that" refers to the last room named, dimensions ("12 by 14"), amounts ("a bit", "twice"). Questions: where, how big, how many, why, "fix it" (drops rooms that do not fit).
+- Edits laid over the generated plan (`PL.ops`, applied by `chApply` after every generation, so they survive later changes and flow to the plan, the mass and the OBJ): window size/type/add/remove per room and side, front door position, cased openings between living spaces. Habitable rooms always keep a window; high windows only for baths and laundry.
+- Style tweaks (`S.so`, laid over the chosen style by `stOf`): porch, roof shape and pitch, dormers, bay window, cornice. House width/depth (`S.uw`, `S.ud`, read in `sizeFor`). All reset on a new lot; picking a style card clears `S.so`. Undo restores all of it.
+- One row of suggestion chips only.

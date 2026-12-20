@@ -180,3 +180,8 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Edits laid over the generated plan (`PL.ops`, applied by `chApply` after every generation, so they survive later changes and flow to the plan, the mass and the OBJ): window size/type/add/remove per room and side, front door position, cased openings between living spaces. Habitable rooms always keep a window; high windows only for baths and laundry.
 - Style tweaks (`S.so`, laid over the chosen style by `stOf`): porch, roof shape and pitch, dormers, bay window, cornice. House width/depth (`S.uw`, `S.ud`, read in `sizeFor`). All reset on a new lot; picking a style card clears `S.so`. Undo restores all of it.
 - One row of suggestion chips only.
+
+## Chat edits that stay local (latest)
+- Every bedroom has its own label: Primary bedroom, Bedroom 2, 3 … (`chNames`, run after every generation; other repeated room types are numbered too).
+- After the first chat edit the plan keeps its precedent (`PL.pin`, preferred unless it has two or more extra rule failures), so a small change does not swap the layout. Cleared by "start over".
+- "Add a closet to the top bedroom" (`closet` op, `chCarve`): cuts a closet into that one room, against an inside wall, off the outside walls, out of the door swings, leaving the room at 70 sf or more; nothing else moves. The room is picked by name ("bedroom 3"), floor, or position ("top" = rear on the drawing, "bottom" = front); if more than one fits ARLO asks which.

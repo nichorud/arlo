@@ -1,6 +1,6 @@
 # ARLO
 
-**Automated Residential Lot Optimizer.** Pick a real lot in Illinois, sketch room bubbles, generate floor plans, see the house on the real terrain in a typical Illinois style, and export it to Rhino.
+**Automated Residential Lot Optimizer.** Pick a real lot in Illinois, get a suggested floor plan and edit it in a chat box, see the house on the real terrain in a typical Illinois style, and export it to Rhino.
 
 **Use it:** https://nichorud.github.io/arlo/
 

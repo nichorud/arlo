@@ -72,7 +72,7 @@ h3{font-size:19px;margin:0 0 6px}
 .ctl{grid-area:ctl}.figw{grid-area:fig}.met{grid-area:met}
 @media(min-width:1061px){.figw,.met{position:sticky;top:12px}}
 /* massing view: just the 3D house with the way back to the floor plans */
-body.massview .top,body.massview .site,body.massview .ctl,body.massview #slw,body.massview .fine,body.massview #roadmap,body.massview .met>*:not(.btns),body.massview #copy,body.massview #save,body.massview #obj{display:none!important}
+body.massview .top,body.massview .site,body.massview .ctl,body.massview #slw,body.massview .fine,body.massview .met>*:not(.btns),body.massview #copy,body.massview #save,body.massview #obj{display:none!important}
 body.massview .app{display:block}body.massview .figw,body.massview .met{position:static}body.massview .met{margin-top:14px}body.massview .met .btns{display:flex;gap:10px;flex-wrap:wrap}
 body.massview #obj{display:inline-flex!important;align-items:center}
 #mplans{display:none}body.massview .figw{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:0 18px;align-items:stretch}body.massview .figw .fig{grid-column:1;grid-row:1}body.massview .figw .cap{grid-column:1;grid-row:2}body.massview #mplans{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:1/3;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:16px;height:clamp(380px,62vh,640px);box-sizing:border-box}#mplans>div{flex:1 1 0;min-height:0;display:flex;flex-direction:column}#mplans text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);stroke:none}#mplans .bt{font-size:11px;fill:var(--mute)}#mplans h4{margin:0 0 4px;font-size:13px;font-weight:600}#mplans svg{width:100%;flex:1 1 0;min-height:0;display:block}@media(max-width:900px){body.massview .figw{display:block}body.massview #mplans{margin-top:14px}}
@@ -429,60 +429,6 @@ body.styling .nt,body.styling .nf,body.styling .nr{fill-opacity:.12;stroke-opaci
 </div>
 </section>
 <aside id="stylep" class="stylep" hidden aria-label="Choose a style"><div class="sph"><b>Choose a style</b><button class="ib" id="spx" type="button" aria-label="Close">×</button></div><div id="scards"></div><p class="note">Styles change the roof, wall texture, porch and window proportions on the 3D mass and in the Rhino export. Windows and the front door come from your floor plan.</p><button class="pill go" id="spdone" type="button">Done</button></aside>
-<section class="band rm" id="roadmap">
-<div class="wrap">
-<h2>Roadmap: growing ARLO into a real site-capacity tool</h2>
-<p class="lead">Use each tool for the job it does best: Obsidian is where you think, GitHub is where the code lives and gets published, Claude Code builds and changes the code, and Claude in this app does research, writing and quick prototypes like this one.</p>
-<div class="tw">
-<table class="stack">
-<thead><tr><th>Tool</th><th>Its job in this project</th><th>What lives there</th><th>Reach for it when</th></tr></thead>
-<tbody>
-<tr><td>Obsidian</td><td>Research notebook and decision log</td><td>One note per city's zoning rules, precedent projects, site tests pasted from the Copy button, a running log of design decisions</td><td>You're reading a zoning code, sketching an idea, or deciding what to build next</td></tr>
-<tr><td>GitHub</td><td>Version history, backlog and free hosting</td><td>The code, Issues as your to-do list, GitHub Pages for a live public link where the live site data works</td><td>You want to save a working version, track a feature, or share a link</td></tr>
-<tr><td>Claude Code</td><td>The builder</td><td>Runs in your repo folder: splits the page into modules, adds data sources, writes tests, commits and opens pull requests</td><td>The change touches code, more than one file, or needs testing</td></tr>
-<tr><td>Claude (this app)</td><td>Researcher, writer and quick prototyper</td><td>Zoning research with web search, written specs, one-page prototypes, scheduled tasks such as a weekly zoning-reform news check</td><td>You need an answer, a document, or a fast mockup before committing to code</td></tr>
-</tbody>
-</table>
-</div>
-<div class="route">
-<div class="st now"><p class="when">Now through winter break</p><h3>1. Capture and publish</h3>
-<ul>
-<li><span class="tool">Obsidian:</span> make a vault folder <code>ARLO/</code> with <code>Cities/</code>, <code>Precedents/</code>, <code>Tests/</code> and a <code>Decisions.md</code> log. Paste site tests from the Copy button into <code>Tests/</code>; their front matter works with the Dataview plugin.</li>
-<li><span class="tool">GitHub:</span> create a repo <code>arlo</code>, add this file as <code>index.html</code>, turn on GitHub Pages. Live terrain, buildings and flood data work there.</li>
-<li>Write a one-page spec in Obsidian: who it's for, what a good test answers, what's out of scope.</li>
-</ul></div>
-<div class="st"><p class="when">Spring semester</p><h3>2. Real parcels, real codes</h3>
-<ul>
-<li><span class="tool">Claude Code:</span> move to Vite + TypeScript with separate <code>site</code>, <code>zoning</code>, <code>massing</code> and <code>render</code> modules, and add tests for the zoning math.</li>
-<li>Click-to-parcel: pull true lot lines from county data (Cook County parcels first) instead of a rectangle, and handle irregular lots.</li>
-<li>Look up the zoning district at the point from the city's zoning map and apply real bulk rules, starting with Chicago.</li>
-<li>Upgrade terrain to 1 m USGS 3DEP lidar where available.</li>
-</ul></div>
-<div class="st"><p class="when">Summer 2027 at Manica</p><h3>3. 3D and export</h3>
-<ul>
-<li>three.js view with sun studies on the real neighbors already loaded here.</li>
-<li>Export native Rhino files with rhino3dm.js, with layers for terrain, context and massing.</li>
-<li>Add a simple pro forma: rent per square foot, operating costs, yield on cost.</li>
-<li>Typical unit plans that tile the floor plate instead of an average unit size.</li>
-</ul></div>
-<div class="st"><p class="when">Fall 2027, M.Arch</p><h3>4. Research and portfolio</h3>
-<ul>
-<li>Run the same lot through many cities to compare how much housing each code allows: a strong research or thesis angle on zoning reform.</li>
-<li><span class="tool">Claude (this app):</span> turn the findings into a write-up and presentation.</li>
-<li>Embed the live GitHub Pages tool on your Cargo portfolio with a short case study.</li>
-</ul></div>
-</div>
-<div class="two">
-<div><h3>How the tools connect</h3>
-<p>Keep the Obsidian vault and the code repo side by side on your computer. Put a <code>CLAUDE.md</code> in the repo describing the project, units (feet, square feet), the data sources above and coding rules; Claude Code reads it every session.</p>
-<p>Each work session: decide in Obsidian, build with Claude Code, commit to GitHub, then log what changed back in Obsidian.</p></div>
-<div><h3>First three things to do this week</h3>
-<p>1. Install Obsidian and Git; create the vault folders above.</p>
-<p>2. Make the GitHub repo, upload this page, turn on Pages, and test live data on a site you know.</p>
-<p>3. Install Claude Code, open it in the repo folder, and ask it to "split index.html into modules and add tests for the unit and FAR calculations."</p></div>
-</div>
-</div>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>

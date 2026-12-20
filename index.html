@@ -1804,6 +1804,8 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
  hitAll.forEach(o=>{const r=rooms[o];if(!r.parts.length||!HALLS.concat(['Living room','Family room','Dining','Office','Flex room','Closet','Pantry']).includes(r.type)&&!/Bedroom/.test(r.type))return;
   const md=Math.max(...r.parts.map(q=>Math.min(q.w,q.h))),A=r.parts.reduce((a,q)=>a+q.w*q.h,0),hab=(minA?minA(r.type):20)>=70;
   if((hab&&md<7&&A<140)||(!hab&&md<2.5)){const h=[...hallIdx].find(x=>rooms[x].parts.length);if(h!=null&&!/Bedroom/.test(r.type)){rooms[h].parts.push(...r.parts);r.parts=[];notes.push(`What was left of ${r.name} becomes part of the hall.`)}}});
+ /* a stair drawn in two touching pieces is one rectangle (one arrow, one run) */
+ rooms.forEach(r=>{if(r.type!=='Stair'||r.parts.length<2)return;const x0=Math.min(...r.parts.map(q=>q.x)),y0=Math.min(...r.parts.map(q=>q.y)),x1=Math.max(...r.parts.map(q=>q.x+q.w)),y1=Math.max(...r.parts.map(q=>q.y+q.h)),A=r.parts.reduce((t,q)=>t+q.w*q.h,0);if(Math.abs(A-(x1-x0)*(y1-y0))<0.5)r.parts=[{x:x0,y:y0,w:x1-x0,h:y1-y0}]});
  /* the stair is the same rectangle on every floor: whatever grew or shrank it is carved back, and the cells it gave up go to the hall */
  if(fi>0&&STAIR0){const R=STAIR0,st=rooms.find(r=>r.type==='Stair');if(st){const sub=(p,c)=>{const x0=Math.max(p.x,c.x),y0=Math.max(p.y,c.y),x1=Math.min(p.x+p.w,c.x+c.w),y1=Math.min(p.y+p.h,c.y+c.h);if(x1-x0<=0.01||y1-y0<=0.01)return [p];const o=[];if(y0-p.y>0.01)o.push({x:p.x,y:p.y,w:p.w,h:y0-p.y});if(p.y+p.h-y1>0.01)o.push({x:p.x,y:y1,w:p.w,h:p.y+p.h-y1});if(x0-p.x>0.01)o.push({x:p.x,y:y0,w:x0-p.x,h:y1-y0});if(p.x+p.w-x1>0.01)o.push({x:x1,y:y0,w:p.x+p.w-x1,h:y1-y0});return o},old=st.parts;
   rooms.forEach(r=>{if(r!==st)r.parts=r.parts.flatMap(p=>sub(p,R))});

@@ -191,3 +191,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Chat "add a closet to bedroom 2 / the left side of bedroom 2": long side runs along the wall it leans on, 2 ft out, flush to a corner, never on an outside wall or in a door swing; says so when no wall qualifies.
 - Primary bedrooms are always labelled "Primary bedroom".
 - tools/bench/bench.js clicks #preset through the page (the button is hidden now). It had been timing out silently since the chat-only screen, so earlier "20/20" readings after that point came from an old out.json; the fresh run is 20/20.
+
+## Chat, round 3 (latest)
+- Chat can add N windows (spread in free wall gaps, says how many fit), add/remove outside doors, set door type (pocket/slide/swing, by room name), rename rooms, change wall material, ceiling height, street direction, and answer lot coverage/FAR and styles questions. Notes from earlier ops are only repeated while their op is in the message.
+- Mass screen: mass on the left top, floor plans under it, a second chat (`#mchat`, `#mlog`, `#min`) on the right third. `chSay` writes to the log of the screen shown. Each command redraws the mass and the plans. Fits 900 px tall without a page scroll (`.figw` height is `100vh - 235px`).

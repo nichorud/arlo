@@ -185,3 +185,9 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - Every bedroom has its own label: Primary bedroom, Bedroom 2, 3 … (`chNames`, run after every generation; other repeated room types are numbered too).
 - After the first chat edit the plan keeps its precedent (`PL.pin`, preferred unless it has two or more extra rule failures), so a small change does not swap the layout. Cleared by "start over".
 - "Add a closet to the top bedroom" (`closet` op, `chCarve`): cuts a closet into that one room, against an inside wall, off the outside walls, out of the door swings, leaving the room at 70 sf or more; nothing else moves. The room is picked by name ("bedroom 3"), floor, or position ("top" = rear on the drawing, "bottom" = front); if more than one fits ARLO asks which.
+
+## Closets (latest)
+- Generation: every bedroom gets a closet unless it cannot keep 70 sf and 7 ft width (8 of 39 benchmark bedrooms were missing one because a neighbour's walk-in or loose closet was counted as theirs; now a walk-in serves only the primary bedroom and a loose closet only the first bedroom beside it). The closet goes flush to a room corner so the room stays a rectangle or an L; only a room with no such corner gets one set in from the end. Back to back, a second closet avoids standing behind the first (staggered along the shared wall, each opening into its own room). 3 of 39 bedrooms still have none: they are 8–9 ft deep.
+- Chat "add a closet to bedroom 2 / the left side of bedroom 2": long side runs along the wall it leans on, 2 ft out, flush to a corner, never on an outside wall or in a door swing; says so when no wall qualifies.
+- Primary bedrooms are always labelled "Primary bedroom".
+- tools/bench/bench.js clicks #preset through the page (the button is hidden now). It had been timing out silently since the chat-only screen, so earlier "20/20" readings after that point came from an old out.json; the fresh run is 20/20.

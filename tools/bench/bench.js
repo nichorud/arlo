@@ -13,7 +13,7 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  await p.goto('file:///home/claude/arlo/index.html#arlotest');await p.waitForTimeout(300);
  await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W,D});localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
  await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);
- await p.click('#openplan');await p.waitForTimeout(250);await p.click('#preset');await p.waitForTimeout(250);
+ await p.click('#openplan');await p.waitForTimeout(250);await p.evaluate(()=>document.getElementById('preset').click());await p.waitForTimeout(250);
  if(style!=='auto'){await p.selectOption('#pstyle',style,{timeout:2000}).catch(()=>console.log('  (style '+style+' not offered for single-family; auto used)'));await p.waitForTimeout(400)}
  for(const t of add){await p.evaluate(t=>{const PL=__A.PL,up=t==='Bedroom'&&PL.floors.length>1?1:0;PL.floors[up].push({id:9000+Math.random()*1000|0,name:t,type:t,sf:t==='Office'?100:130,x:PL.w*0.5,y:PL.d*0.5})},t)}
  if(process.env.BANDS)await p.evaluate(()=>{const c=document.getElementById('pbands');c.checked=true;c.dispatchEvent(new Event('change'))});

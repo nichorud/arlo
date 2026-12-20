@@ -1585,16 +1585,19 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
   for(const [di,dj] of [[1,0],[0,1]]){if(runLen(k,di,dj)>1)continue;const c=[];for(const sg of [1,-1]){const a=i+di*sg,b=j+dj*sg;if(a>=0&&b>=0&&a<NX&&b<NY){const n=own[b*NX+a];if(n>=0&&n!==o&&T(n)!=='Stair'&&!BATH_T.includes(T(n)))c.push(n)}}if(c.length){own[k]=c[0];break}}}
  /* every bedroom has a closet: a reach-in 2.5 ft deep and up to 8 ft wide on an interior wall, kept at least 3 ft from the wall's ends for the door and bed; walk-in closets and baths of a primary suite count. A bedroom that cannot spare the floor (it must stay 70 sf and 7 ft wide) goes without. */
  {const isBed=t=>/Bedroom/.test(t),CL=['Closet','Walk-in closet'];
+  /* a walk-in belongs to the primary bedroom only, and a loose closet to the first bedroom beside it: another bedroom touching it still needs a closet of its own */
+  const srv=new Map();rooms.forEach((o,oi)=>{if(T(oi)!=='Closet'||o.owner)return;const adj=[];for(let k=0;k<N;k++){if(own[k]!==oi)continue;const i=k%NX,j=(k-i)/NX;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)return;const q=own[b*NX+a];if(q>=0&&q!==oi&&isBed(T(q))&&!adj.includes(q))adj.push(q)})}if(adj.length)srv.set(oi,rooms[Math.min(...adj)])});
   rooms.slice().forEach((r,ri)=>{if(!isBed(r.type))return;let i0=NX,i1=-1,j0=NY,j1=-1,n=0;for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)if(own[j*NX+i]===ri){n++;i0=Math.min(i0,i);i1=Math.max(i1,i);j0=Math.min(j0,j);j1=Math.max(j1,j)}
-   if(!n)return;const has=new Set();for(let j=j0-1;j<=j1+1;j++)for(let i=i0-1;i<=i1+1;i++){if(i<0||j<0||i>=NX||j>=NY||own[j*NX+i]!==ri)continue;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)return;const o=own[b*NX+a];if(o>=0&&o!==ri&&CL.includes(T(o))&&(!rooms[o].owner||rooms[o].owner===r))has.add(o)})}
+   if(!n)return;const has=new Set();for(let j=j0-1;j<=j1+1;j++)for(let i=i0-1;i<=i1+1;i++){if(i<0||j<0||i>=NX||j>=NY||own[j*NX+i]!==ri)continue;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([di,dj])=>{const a=i+di,b=j+dj;if(a<0||b<0||a>=NX||b>=NY)return;const o=own[b*NX+a];if(o>=0&&o!==ri&&CL.includes(T(o))&&(rooms[o].owner===r||(!rooms[o].owner&&(T(o)==='Walk-in closet'?r.type==='Primary bedroom':srv.get(o)===r))))has.add(o)})}
    if(has.size)return;
    const bw=(i1-i0+1),bh=(j1-j0+1),D5=5,wall=(side)=>{/* side: 0 top (y small), 1 bottom, 2 left, 3 right */const along=side<2?bw:bh,cells=[];return along};
-   let best=null;for(let side=0;side<4;side++){const horiz=side<2,along=horiz?bw:bh,across=horiz?bh:bw;if(along<12||across-D5<14)continue;/* at least 6 ft of wall and the room stays 7 ft wide */
+   let best=null;for(const pass of [0,1])for(let side=0;side<4;side++){if(pass&&best)break;const horiz=side<2,along=horiz?bw:bh,across=horiz?bh:bw;if(along<12||across-D5<14)continue;/* at least 6 ft of wall and the room stays 7 ft wide */
     const L=Math.min(16,along-6);if(L<14)continue;/* 7 ft x 2.5 ft = 17 sf, the smallest reach-in seen in the precedents */
-    for(const end of [0,1]){const cs=[];let ok=true,ext=0;for(let t=0;t<L&&ok;t++)for(let d=0;d<D5;d++){const u=end?(horiz?i1-t:j1-t):(horiz?i0+t:j0+t),v=side===0?j0+d:side===1?j1-d:side===2?i0+d:i1-d,i=horiz?u:v,j=horiz?v:u;if(own[j*NX+i]!==ri){ok=false;break}cs.push(j*NX+i)}
+    for(const end of [0,1])for(let off=pass?1:0;off<=(pass?along-L-2:0);off++){/* first choice: flush to a corner of the room, so it stays a rectangle or an L; only a room with no such corner gets a closet set in from the end */const cs=[];let ok=true,ext=0,ov=0;for(let t=0;t<L&&ok;t++)for(let d=0;d<D5;d++){const u=end?(horiz?i1-t-off:j1-t-off):(horiz?i0+t+off:j0+t+off),v=side===0?j0+d:side===1?j1-d:side===2?i0+d:i1-d,i=horiz?u:v,j=horiz?v:u;if(own[j*NX+i]!==ri){ok=false;break}cs.push(j*NX+i)}
      if(!ok)continue;if(cs.some(k=>{const i=k%NX,j=(k-i)/NX;return [[1,0],[-1,0],[0,1],[0,-1]].some(([di,dj])=>{const a=i+di,b=j+dj;return a<0||b<0||a>=NX||b>=NY||own[b*NX+a]<0})}))continue;/* a closet never touches an outside wall; the wall behind it must be interior (a room, not outside) so no window is lost */
-     let bh=0;for(let t=0;t<L;t++){const u=end?(horiz?i1-t:j1-t):(horiz?i0+t:j0+t),v=side===0?j0-1:side===1?j1+1:side===2?i0-1:i1+1,i=horiz?u:v,j=horiz?v:u;if(i<0||j<0||i>=NX||j>=NY){ext++;continue}const o=own[j*NX+i];if(o<0||o===ri)ext+=0.5;else if(/Bedroom/.test(T(o)))bh++}
-     const score=ext*2+(end?0:0.1)-bh*0.3;/* closets back to back between two bedrooms, each opening into its own room */if(!ext||ext<L*0.3){if(!best||score<best.score)best={score,cs,side,L}}}}
+     let bh=0;for(let t=0;t<L;t++){const u=end?(horiz?i1-t-off:j1-t-off):(horiz?i0+t+off:j0+t+off),v=side===0?j0-1:side===1?j1+1:side===2?i0-1:i1+1,i=horiz?u:v,j=horiz?v:u;if(i<0||j<0||i>=NX||j>=NY){ext++;continue}const o=own[j*NX+i];if(o<0||o===ri)ext+=0.5;else if(/Bedroom/.test(T(o)))bh++;else if(CL.includes(T(o)))ov++}
+     /* back to back with another bedroom the two closets stagger along the shared wall, each opening into its own room: never stack them */
+     const score=ext*2+off*0.04+(end?0:0.1)-bh*0.3+ov*1.5;if(!ext||ext<L*0.3){if(!best||score<best.score)best={score,cs,side,L}}}}
    if(!best)return;if(n*g*g-best.cs.length*g*g<70)return;
    const ci=rooms.length;rooms.push({name:'Closet',type:'Closet',spine:false,win:null,auto:false,parts:[],made:true,owner:r});best.cs.forEach(k=>own[k]=ci);notes.push(`${r.name} gets a ${(best.L*g).toFixed(0)} ft closet on an inside wall.`)})}
  /* rebuild each room from its cells, largest rectangle first, so its main body stays one piece */
@@ -2213,7 +2216,7 @@ function chApply(PL){if(!PL||!PL.gen||!PL.ops||!PL.ops.length)return;PL.opMsg=[]
       if(op.act==='high'){if(CH_HAB.includes(r.type)){msg.push('A high window is only for baths, laundry and storage; the '+r.name.toLowerCase()+' needs a normal one.');return}wd.type='high';len=Math.min(len,2.5)}
       else if(op.act==='full')wd.type='full';else if(op.act==='std')wd.type='std';
       const [lo,hi]=chRoomAt(g,wd,c),maxL=Math.min(span[1]-span[0]-1.2,2*(c-Math.max(lo,span[0])-.4),2*(Math.min(hi,span[1])-c-.4));len=Math.max(1.6,Math.min(len,maxL));chSet(wd,c,len);ok=true})})}
-   if(op.k==='closet'){if(op.done)return;const r=g.rooms.find(q=>q.name===op.room);if(!r)return;const res=chCarve(g,r,op.t||'Closet');op.done=1;if(res===true)ok=true;else msg.push(res)}
+   if(op.k==='closet'){if(op.done)return;const r=g.rooms.find(q=>q.name===op.room);if(!r)return;const res=chCarve(g,r,op.t||'Closet',op.wall);op.done=1;if(res===true)ok=true;else msg.push(res)}
    if(op.k==='door'){const en=g.rooms.find(r=>r.type==='Entry')||g.rooms.find(r=>r.parts.some(p=>Math.abs(p.y+p.h-PL.d)<.3)),d=g.doors.find(x=>x.kind==='front'&&!x.vert);if(fi!==0||!d||!en)return;const e=chEdge(en,'front');if(!e.length)return;const [a,b]=e[0];if(b-a<3.6){msg.push('The entry is too narrow to move the front door.');return}
     const c=op.act==='left'?a+1.9:op.act==='right'?b-1.9:(a+b)/2;d.x1=c-1.5;d.x2=c+1.5;ok=true}
    if(op.k==='open'){const A=g.rooms.filter(r=>r.type===op.a),B=g.rooms.filter(r=>r.type===op.b);let hit=null;
@@ -2232,24 +2235,25 @@ function chApply(PL){if(!PL||!PL.gen||!PL.ops||!PL.ops.length)return;PL.opMsg=[]
 function chNames(PL){if(!PL||!PL.gen)return;const all=[];PL.gen.forEach((g,fi)=>g&&g.rooms&&g.rooms.forEach(r=>all.push([r,fi])));
  const pos=r=>{const p=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];return [p.y,p.x]},ren={},setN=(r,n)=>{if(r.name!==n){(ren[r.name]=ren[r.name]||[]).push(n);r.name=n}};
  const order=a=>a.sort((u,v)=>u[1]-v[1]||pos(u[0])[0]-pos(v[0])[0]||pos(u[0])[1]-pos(v[0])[1]);
- const beds=order(all.filter(([r])=>r.type==='Bedroom')),hasP=all.some(([r])=>r.type==='Primary bedroom');
+ const prim=order(all.filter(([r])=>r.type==='Primary bedroom'));prim.forEach(([r],i)=>setN(r,prim.length>1?'Primary bedroom '+(i+1):'Primary bedroom'));
+ const beds=order(all.filter(([r])=>r.type==='Bedroom')),hasP=prim.length>0;
  if(beds.length+(hasP?1:0)>1)beds.forEach(([r],i)=>setN(r,'Bedroom '+(i+(hasP?2:1))));else beds.forEach(([r])=>setN(r,'Bedroom'));
  ['Bathroom','Powder room','Office','Flex room','Family room','Living room','Dining','Laundry'].forEach(ty=>{const rs=order(all.filter(([r])=>r.type===ty));if(rs.length>1){const base={Bathroom:'Bath','Powder room':'Powder room',Dining:'Dining room'}[ty]||ty;rs.forEach(([r],i)=>setN(r,base+' '+(i+1)))}});
  Object.keys(ren).forEach(o=>{if(ren[o].length!==1)return;const re=new RegExp('\\b'+o.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b(?! \\d)','g');PL.gen.forEach(g=>{['fails','good','notes'].forEach(k=>{if(g&&g[k])g[k]=g[k].map(x=>String(x).replace(re,ren[o][0]))})})})}
 /* a closet cut into the corner of one room, away from its doors and never on an outside wall; nothing else in the plan moves */
-function chCarve(g,r,t){const W=PL.w,D=PL.d,E=.3,dims=t==='Walk-in closet'?[5,7]:[2.2,6],P=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0],area=r.parts.reduce((a,q)=>a+q.w*q.h,0);let best=null;
+function chCarve(g,r,t,want){const W=PL.w,D=PL.d,E=.3,dims=t==='Walk-in closet'?[5,7]:[2.2,6],P=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0],area=r.parts.reduce((a,q)=>a+q.w*q.h,0);let best=null;
  const near=g.doors.filter(d=>{const a=Math.min(d.x1,d.x2),b=Math.max(d.x1,d.x2),c=Math.min(d.y1,d.y2),e=Math.max(d.y1,d.y2);return a<=P.x+P.w+.6&&b>=P.x-.6&&c<=P.y+P.h+.6&&e>=P.y-.6});
  /* the strip in front of every door is kept clear for its swing */
  const zone=near.map(d=>{const a=Math.min(d.x1,d.x2),b=Math.max(d.x1,d.x2),c=Math.min(d.y1,d.y2),e=Math.max(d.y1,d.y2);return d.vert?[a-3,c-.6,b+3,e+.6]:[a-.6,c-3,b+.6,e+3]});
- const tryC=(x0,y0,cw,ch,wall)=>{const x1=x0+cw,y1=y0+ch;if(x0<E||y0<E||x1>W-E||y1>D-E)return;
+ const tryC=(x0,y0,cw,ch,wall)=>{if(want&&wall!==want)return;const x1=x0+cw,y1=y0+ch;if(x0<E||y0<E||x1>W-E||y1>D-E)return;
   const gl=x0-P.x,gr=P.x+P.w-x1,gt=y0-P.y,gb=P.y+P.h-y1;if([gl,gr,gt,gb].some(v=>v>.05&&v<3))return;
   if(zone.some(([a,c,b,e])=>a<x1&&b>x0&&c<y1&&e>y0))return;
   const mx=(x0+x1)/2,my=(y0+y1)/2,dist=near.length?Math.min(...near.map(d=>Math.hypot((d.x1+d.x2)/2-mx,(d.y1+d.y2)/2-my))):99,corner=([gl,gr].some(v=>v<.05)&&[gt,gb].some(v=>v<.05))?1:0;
   const sc=Math.min(dist,12)+corner*3;if(!best||sc>best.sc)best={x0,y0,x1,y1,cw,ch,wall,sc,gl,gr,gt,gb}};
- [[dims[1],dims[0]],[dims[0],dims[1]]].forEach(([cw,ch])=>{if(cw>P.w-3||ch>P.h-3)return;
-  for(let t2=0;t2<=P.w-cw+.01;t2+=.5){tryC(P.x+t2,P.y,cw,ch,'t');tryC(P.x+t2,P.y+P.h-ch,cw,ch,'b')}
-  for(let t2=0;t2<=P.h-ch+.01;t2+=.5){tryC(P.x,P.y+t2,cw,ch,'l');tryC(P.x+P.w-cw,P.y+t2,cw,ch,'r')}});
- if(!best)return 'There is no spot in the '+r.name.toLowerCase()+' for a closet: it has to lean on an inside wall, stay off the outside walls and keep clear of the door swings.';
+ /* the long side runs along the wall it leans on, 2 ft out into the room, and it sits flush to a corner so the room stays a rectangle or an L */
+ {let cw=dims[1],ch=dims[0];if(cw<=P.w-3&&ch<=P.h-3){for(const t2 of [0,P.w-cw]){tryC(P.x+t2,P.y,cw,ch,'t');tryC(P.x+t2,P.y+P.h-ch,cw,ch,'b')}}
+  cw=dims[0];ch=dims[1];if(cw<=P.w-3&&ch<=P.h-3){for(const t2 of [0,P.h-ch]){tryC(P.x,P.y+t2,cw,ch,'l');tryC(P.x+P.w-cw,P.y+t2,cw,ch,'r')}}}
+ if(!best)return 'There is no spot in the '+r.name.toLowerCase()+' for a closet'+(want?' on that wall':'')+': it has to lean on an inside wall, stay off the outside walls and keep clear of the door swings.';
  const {x0,y0,x1,y1,cw,ch,wall}=best,rest=[{x:P.x,y:P.y,w:P.w,h:y0-P.y},{x:P.x,y:y1,w:P.w,h:P.y+P.h-y1},{x:P.x,y:y0,w:x0-P.x,h:ch},{x:x1,y:y0,w:P.x+P.w-x1,h:ch}].filter(q=>q.w>.3&&q.h>.3),left=rest.reduce((a,q)=>a+q.w*q.h,0)+(area-P.w*P.h);
  if(left<70)return 'The '+r.name.toLowerCase()+' is too small to give up a closet and stay at 70 sf.';
  r.parts=r.parts.filter(q=>q!==P).concat(rest);
@@ -2296,14 +2300,15 @@ const chDo1=raw=>{
    if(kc&&kc!=='Closet'){const all=[];PL.gen.forEach((g,fi)=>g.rooms.forEach(r=>{if(r.type===kc||(kc==='Bedroom'&&r.type==='Primary bedroom'&&!/\b(top|bottom|front|rear|back|left|right|first|second|third|\d)\b/.test(rest)&&false))all.push([r,fi])}));
     if(!all.length){chSay('ai','There is no '+kc.toLowerCase()+' in the plan.');return}
     const cen=r=>{const p=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];return [p.x+p.w/2,p.y+p.h/2]};let c=all.slice();
+    const wm=rest.match(/\b(left|right|front|rear|back|top|bottom|street)\s+(side|wall|corner|end)\b/),wantW=wm?{left:'l',right:'r',front:'b',street:'b',bottom:'b',rear:'t',back:'t',top:'t'}[wm[1]]:null,restR=wm?rest.replace(wm[0],' '):rest;
     const nm=rest.match(/\b(\d)\b/),floorSaid=/upstairs|downstairs|second floor|first floor|ground|upper|third floor|main floor/.test(rest);
     if(nm){const f=c.filter(([r])=>new RegExp('\\b'+nm[1]+'$').test(r.name));if(f.length)c=f}
     if(floorSaid){const fl=/upstairs|second floor|upper/.test(rest)?1:/third floor/.test(rest)?2:0;const f=c.filter(([,i])=>i===Math.min(fl,PL.gen.length-1));if(f.length)c=f}
-    else if(c.length>1&&c.some(([,i])=>i===pFloor)&&/\b(top|bottom|front|rear|back|left|right|street)\b/.test(rest))c=c.filter(([,i])=>i===pFloor);
+    else if(c.length>1&&c.some(([,i])=>i===pFloor)&&/\b(top|bottom|front|rear|back|left|right|street)\b/.test(restR))c=c.filter(([,i])=>i===pFloor);
     const pick=(f,cmp)=>{if(c.length>1&&f){const v=c.map(([r])=>cmp(cen(r)));const b=Math.max(...v);c=c.filter((_,i)=>v[i]===b)}};
-    pick(/\b(top|rear|back)\b/.test(rest),q=>-q[1]);pick(/\b(bottom|front|street)\b/.test(rest),q=>q[1]);pick(/\bleft\b/.test(rest),q=>-q[0]);pick(/\bright\b/.test(rest),q=>q[0]);
+    pick(/\b(top|rear|back)\b/.test(restR),q=>-q[1]);pick(/\b(bottom|front|street)\b/.test(restR),q=>q[1]);pick(/\bleft\b/.test(restR),q=>-q[0]);pick(/\bright\b/.test(restR),q=>q[0]);
     if(c.length>1){chSay('ai','Which one? '+c.map(([r,i])=>r.name+(PL.gen.length>1?' (floor '+(i+1)+')':'')).join(', ')+'. Say, for example, "add a closet to '+c[0][0].name.toLowerCase()+'".');return}
-    const [r]=c[0];chHist.push(chSnap());PL.ops=PL.ops||[];PL.ops.push({k:'closet',room:r.name,t:walk?'Walk-in closet':'Closet'});PL.opMsg=[];chRegen();const bad=(PL.opMsg||[]).slice();
+    const [r]=c[0];chHist.push(chSnap());PL.ops=PL.ops||[];PL.ops.push({k:'closet',room:r.name,t:walk?'Walk-in closet':'Closet',wall:wantW});PL.opMsg=[];chRegen();const bad=(PL.opMsg||[]).slice();
     if(bad.length){chHist.pop();chSay('ai',bad[0]+' Nothing was changed.')}else chReport('Cut a '+(walk?'walk-in closet':'closet')+' into '+r.name.toLowerCase()+'. The rest of the plan stayed as it was.');return}}
   if(/\b(windows?|glazing|daylight)\b/.test(t)){const act=/\b(remove|delete|drop|no|without|fewer|less|eliminate|block)\b/.test(t)?'remove':/\b(add|more|another|extra|new|install|put|need|want|include|with)\b/.test(t)?'add':/\b(floor to ceiling|full height|full-height|picture|large|huge|wall of)\b/.test(t)&&!/bigger|larger/.test(t)?'full':/\b(high|clerestory|privacy|small high)\b/.test(t)?'high':/\b(standard|normal|regular|ordinary)\b/.test(t)?'std':/bigger|larger/.test(t)?'bigger':/smaller|shrink|reduce/.test(t)?'smaller':null;
    if(!act){chSay('ai','What should I do with the windows? For example: "bigger windows in the living room", "add a window to the kitchen on the left", "no windows in the bath", "floor to ceiling windows in the living room".');return}

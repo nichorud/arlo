@@ -238,7 +238,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 #psvg text{font:500 12px "IBM Plex Sans",sans-serif;fill:var(--ink);pointer-events:none}
 #psvg .bt{font-size:11px;fill:var(--mute)}
 .chat{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.chat h3{margin:0 0 6px;font-size:14px}.clog{max-height:42vh;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}.clog div{padding:6px 9px;border-radius:9px;max-width:92%;line-height:1.35}.clog .me{align-self:flex-end;background:#1f2a37;color:#fff}.clog .ai{align-self:flex-start;background:#f0ede6}.cchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.cchips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 9px;cursor:pointer}#cform{display:flex;gap:6px}#cin{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px}
-#prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,.pprec{display:none!important}
+#prooms,.padd,#ptidy,#phint,#pfadd,#pfdel,.pprec,#pout,.pside>h2,.pside .pmeter,.pside>.btns{display:none!important}.pside .chat{margin:0}
 .pside{border-left:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;min-height:0}.pside .chat{flex:1 0 440px;display:flex;flex-direction:column;min-height:0}.pside .clog{flex:1 1 auto;max-height:none;min-height:110px}.pside .cchips{max-height:150px;overflow:auto;flex:none}.pside #cform{flex:none}
 .pside h2{font-size:24px;margin:0 0 8px}
 .pmeter .k{font-size:13px;color:var(--mute)}
@@ -624,7 +624,7 @@ const openSiteC=()=>{if(typeof L==='undefined'||S.lat==null)return;const el=$('s
  if(!cmap){cmap=L.map('scmap',{zoomControl:true});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(cmap);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.85}).addTo(cmap)}
  setTimeout(()=>{cmap.invalidateSize();if(cLay){cLay.remove();cLay=null}const r=lotLL();if(r){cLay=L.polygon(r,{color:'#ff6a1a',weight:3,fillColor:'#ff6a1a',fillOpacity:.18}).addTo(cmap);cmap.fitBounds(cLay.getBounds(),{padding:[80,80],maxZoom:20})}else cmap.setView([S.lat,S.lon],19)},60);$('scgo').focus()};
 const closeSiteC=()=>{$('sitec').hidden=true};
-$('scx').addEventListener('click',()=>{closeSiteC();if(fromStart){showStart(true);window.scrollTo(0,0)}});
+$('scx').addEventListener('click',()=>{closeSiteC();showStart(true);window.scrollTo(0,0)});
 $('scgo').addEventListener('click',()=>{closeSiteC();if(S.prog==='sf'){if(typeof openPlanner==='function')openPlanner()}else{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sitec').hidden)$('scx').click()});
 const tryParcel=async(la,lo)=>{const src=pSrc(la,lo);if(!src)return false;try{const j=await pQuery(src,`intersects(the_geom,'POINT(${lo} ${la})')`,5);const f=(j.features||[])[0];if(!f)return false;return await selectParcel(f,src)}catch(e){return false}};
@@ -1324,7 +1324,8 @@ $('pfadd').addEventListener('click',()=>{if(PL.floors.length>=3)return;const st=
 $('pfdel').addEventListener('click',()=>{if(PL.floors.length<=1)return;PL.floors.pop();pFloor=Math.min(pFloor,PL.floors.length-1);PL.gen=null;pDraw();pSide();save()});
 $('ptidy').addEventListener('click',()=>{if(!PL)return;tidyBubbles(PL);PL.gen=null;pMode='b';pDraw();pSide();save()});
 $('preset').addEventListener('click',()=>{S.plan=null;S.plan=suggest();PL=S.plan;drawPrec();pFloor=0;pSel=null;pMode='p';$('pgen').textContent='Generate plan';$('pgen').click()});
-$('pback').addEventListener('click',closePlanner);
+const toSite=()=>{closePlanner();$('stylep').hidden=true;try{setMassView(false)}catch(e){}document.body.classList.remove('styling','massview');if(S.lat!=null&&typeof L!=='undefined'){openSiteC()}else{showStart(true);window.scrollTo(0,0)}drawSteps()};
+$('pback').addEventListener('click',toSite);
 $('openplan').addEventListener('click',openPlanner);
 /* ---------- house rules: code minimums, windows, access, adjacencies ---------- */
 const RULE={'Garage':{win:'none',nodim:1},'Porch':{win:'std',nodim:1},'Living room':{h:1,win:'full',zone:'front'},'Family room':{h:1,win:'full'},'Dining':{h:1,win:'full'},'Kitchen':{h:1,win:'std',nodim:1,zone:'rear',open:1},
@@ -2311,7 +2312,7 @@ const drawSteps=()=>{const c=curStep(),html=STEPS.map((n,i)=>`<button type="butt
  $('stepsP').innerHTML=html;$('stepsM').innerHTML=html;$('stepsM').hidden=S.prog!=='sf';$('openstyle').hidden=!(S.prog==='sf'&&hasGen())};
 const mPlans=()=>{const el=$('mplans');if(!el)return;if(!PL||!PL.gen||!PL.gen.length||!PL.gen[0].rooms){el.innerHTML='';return}const m=14,sc=10,w=PL.w,d=PL.d,X=x=>m+x*sc,Y=y=>m+y*sc;el.innerHTML=PL.gen.map((g,fi)=>{if(!g||!g.rooms)return'';const h=`<rect class="fp" x="${X(0)}" y="${Y(0)}" width="${w*sc}" height="${d*sc}"/>`+drawPlan(g,X,Y,sc);return`<div><h4>${['First','Second','Third','Fourth'][fi]||('Floor '+(fi+1))} floor</h4><svg viewBox="0 0 ${w*sc+2*m} ${d*sc+2*m}">${h}</svg></div>`}).join('')};
 const setMassView=on=>{if(on)try{mPlans()}catch(e){}document.body.classList.toggle('massview',!!on);if(on)try{render()}catch(e){}const b=$('openplan');if(b)b.textContent=on?'Back to floor plans':'Generate floor plans';if(on)try{window.scrollTo(0,0)}catch(e){}};
-const goStep=i=>{if(i===0){closePlanner();$('stylep').hidden=true;document.body.classList.remove('styling');try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}}
+const goStep=i=>{if(i===0){toSite();drawSteps();return}
  else if(i===1){$('stylep').hidden=true;document.body.classList.remove('styling');if($('planner').hidden)openPlanner();pMode='p';pDraw();pSide()}
  else if(i===2){closePlanner();$('stylep').hidden=true;document.body.classList.remove('styling');rebuild();setTimeout(()=>{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}},60)}
  else{closePlanner();openStyle()}setMassView(i===2||i===3);drawSteps()};

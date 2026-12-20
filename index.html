@@ -1809,6 +1809,9 @@ const circulate=(rooms,W,D,fi,ents,notes,fails,minA)=>{
   rooms.forEach(r=>{if(r!==st)r.parts=r.parts.flatMap(p=>sub(p,R))});
   const hall=rooms.find(r=>r.type==='Hall'&&r.parts.length)||rooms.find(r=>r.type==='Landing'&&r.parts.length);
   const left=old.flatMap(p=>sub(p,R));if(hall)hall.parts.push(...left.filter(p=>p.w>0.01&&p.h>0.01));st.parts=[Object.assign({},R)]}}
+ /* a pantry or closet that grew past its size gives its smallest piece to the neighbor it shares the most wall with */
+ rooms.forEach(r=>{if(!/^(Pantry|Closet)$/.test(r.type)||r.parts.length<2)return;const A=r.parts.reduce((t,q)=>t+q.w*q.h,0);if(A<=42)return;const sm=r.parts.slice().sort((a,b)=>a.w*a.h-b.w*b.h)[0],ov=(p,q)=>{const vx=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x),vy=Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y);return (Math.abs(p.x+p.w-q.x)<0.25||Math.abs(q.x+q.w-p.x)<0.25)&&vy>0?vy:(Math.abs(p.y+p.h-q.y)<0.25||Math.abs(q.y+q.h-p.y)<0.25)&&vx>0?vx:0};
+  const nb=rooms.filter(o=>o!==r&&!/^(Pantry|Closet|Walk-in closet|Stair|Hall|Landing|Entry|Foyer|Mudroom|Bathroom|Primary bath|Powder room|Laundry)$/.test(o.type)).map(o=>[o,Math.max(0,...o.parts.map(q=>ov(sm,q)))]).filter(x=>x[1]>=1).sort((x,y)=>y[1]-x[1])[0];if(nb&&A-sm.w*sm.h>=20){r.parts.splice(r.parts.indexOf(sm),1);nb[0].parts.push(sm)}});
  {const M=segs();rooms.forEach(r=>r._nb=new Map());M.forEach((c,k)=>{if(k.includes('v'))return;const [a,b]=k.split('|').map(Number);rooms[a]._nb.set(rooms[b],c);rooms[b]._nb.set(rooms[a],c)})}
  const gone=rooms.filter(r=>!r.parts.length&&!r.made);gone.forEach(r=>notes.push(`${r.name} was absorbed into the new hall.`));
  return rooms.filter(r=>r.parts.length)};

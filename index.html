@@ -1272,7 +1272,7 @@ const planFromBubbles=()=>{PL.floors=PL.floors.map(f=>f.filter(r=>r.type!=='Hall
   return progOf(pr.plan.floors).fl===PL.floors.length?precGen(pr,PL,true):genHouse(PL,10)};
  if(cands.length){const snap=JSON.stringify({f:PL.floors,w:PL.w,d:PL.d}),S0={hw:S.hw,hd:S.hd,sfst:S.sfst,style:S.style},undo=()=>{const o=JSON.parse(snap);PL.floors=o.f;PL.w=o.w;PL.d=o.d;Object.assign(S,S0)},cost=g=>g.fls.reduce((a,f)=>a+f.fails.length*(f.fails.some(x=>/does not fit/.test(x))?1.5:1),0);
   let best=null;cands.forEach((c,ci)=>{undo();const g=run(c),k=cost(g)+ci*0.01+(PL.pin&&c.id!==PL.pin?1.5:0);if(!best||k<best.k)best={c,k}});undo();G=run(best.c);if(cands[0]!==best.c&&best.k<999)PL.altNote='Started from '+best.c.name+' because the closest precedent could not be made to work with your rooms.'}
- else G=genHouse(PL,10);PL.gen=G.fls;PL.spine=G.s;if(typeof chNames==='function')chNames(PL);if(typeof chApply==='function')chApply(PL);return G};
+ else G=genHouse(PL,10);PL.gen=G.fls;PL.spine=G.s;try{frontWin(PL)}catch(e){console.error(e)}if(typeof chNames==='function')chNames(PL);if(typeof chApply==='function')chApply(PL);return G};
 const regenPlan=()=>{if(!S.plan||!S.plan.floors)return;PL=S.plan;planFromBubbles();save()};
 $('pstyle').addEventListener('change',e=>{const v=e.target.value;S.styleAuto=v==='auto';if(v!=='auto')S.style=v;if(PL&&PL.seed&&PL.seed===plSig(PL)){const had=!!PL.gen,n=v==='auto'?0:styFloors(v),cand=PREC.filter(q=>v==='auto'||q.style===v||(STYLE_FAM[v]||[]).includes(q.style));const pr=cand.length?(()=>{const keep=PREC;return bestPrec(n?{fl:n,bed:progOf(PL.floors).bed,bath:progOf(PL.floors).bath,types:new Set()}:null)})():null;if(pr){const st=S.style,sa=S.styleAuto;fromPrec(pr);S.style=sa?S.style:st;S.styleAuto=sa;PL=S.plan;if(had){planFromBubbles();pMode='p'}}}else if(PL&&PL.gen){planFromBubbles();pMode='p'}else{const pr=bestPrec(progOf(PL.floors));if(pr){PL.prec=pr.id;PL.precInfo=precInfoOf(pr);if(S.styleAuto&&STY[pr.style])S.style=pr.style}}drawPrec();pDraw();pSide();save()});
 {const pb=$('pbands');if(pb){pb.checked=FIRST_BANDS;pb.addEventListener('change',e=>{FIRST_BANDS=e.target.checked;try{localStorage.setItem('arloBands',FIRST_BANDS?'1':'0')}catch(x){}if(PL&&PL.gen){planFromBubbles();pMode='p'}pDraw();pSide();save()})}}
@@ -2256,6 +2256,14 @@ function chMid(wd){return wd.vert?(wd.y1+wd.y2)/2:(wd.x1+wd.x2)/2}
 function chLen(wd){return wd.vert?Math.abs(wd.y2-wd.y1):Math.abs(wd.x2-wd.x1)}
 /* free run along a wall line around c, between the neighbouring windows and doors */
 function chRoomAt(g,wd,c){const sd=chSideOf(wd),line=wd.vert?wd.x1:wd.y1;let lo=-1e9,hi=1e9;[...g.wins,...g.doors].forEach(o=>{if(o===wd||!!o.vert!==!!wd.vert||Math.abs((o.vert?o.x1:o.y1)-line)>0.3)return;const a=Math.min(o.vert?o.y1:o.x1,o.vert?o.y2:o.x2),b=Math.max(o.vert?o.y1:o.x1,o.vert?o.y2:o.x2);if(b<=c)lo=Math.max(lo,b);else if(a>=c)hi=Math.min(hi,a)});return [lo,hi]}
+/* every floor of every house has a window on the street wall: the living room, a bedroom or another habitable room that touches the front wall gets one in a free stretch away from the door */
+function frontWin(PL){const D=PL.d,ORD=['Living room','Family room','Office','Primary bedroom','Bedroom','Dining','Flex room','Kitchen','Entry'];
+ PL.gen.forEach(g=>{if(!g||!g.rooms)return;const isF=w=>!w.vert&&Math.abs(w.y1-D)<.3;if((g.wins||[]).some(isF))return;
+  const busy=[...(g.doors||[]).filter(d=>!d.vert&&Math.abs(d.y1-D)<.3).map(d=>[Math.min(d.x1,d.x2)-.8,Math.max(d.x1,d.x2)+.8]),...(g.wins||[]).filter(isF).map(w=>[Math.min(w.x1,w.x2)-.5,Math.max(w.x1,w.x2)+.5])];
+  const cand=g.rooms.filter(r=>ORD.includes(r.type)).sort((a,b)=>ORD.indexOf(a.type)-ORD.indexOf(b.type));
+  for(const r of cand){let best=null;r.parts.forEach(q=>{if(Math.abs(q.y+q.h-D)>.3)return;let gaps=[[q.x+.8,q.x+q.w-.8]];busy.forEach(([b0,b1])=>{gaps=gaps.flatMap(([a0,a1])=>b1<=a0||b0>=a1?[[a0,a1]]:[[a0,Math.min(a1,b0)],[Math.max(a0,b1),a1]])});gaps.forEach(([a0,a1])=>{if(a1-a0>=(r.type==='Entry'?1.8:3)&&(!best||a1-a0>best[1]-best[0]))best=[a0,a1]})});
+   if(best){const gw=best[1]-best[0],w=Math.min(r.type==='Entry'?2:5,r.type==='Living room'?Math.min(7,gw-.6):gw-.6),c=(best[0]+best[1])/2;g.wins.push({x1:c-w/2,y1:D,x2:c+w/2,y2:D,vert:0,type:r.type==='Entry'?'high':'std'});r.win=r.win||'std';return}}
+ })}
 function chApply(PL){if(!PL||!PL.gen||!PL.ops||!PL.ops.length)return;PL.opMsg=[];const keep=[];
  PL.ops.forEach(op=>{const msg=[];let ok=false;
   PL.gen.forEach((g,fi)=>{if(!g||!g.rooms||(op.fl!=null&&op.fl!==fi))return;

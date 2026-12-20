@@ -1472,7 +1472,7 @@ const upperPlan=(W,D,rooms,prog,P,kx,ky,half,ridgeY,notes,fails)=>{
  /* the hall sits beside the stair, on the side toward the middle */
  const left=su+sw/2<(U0+U1)/2,thin=(U1-U0)<17.4,hu=thin?(left?U1-HW:U0):left?(su-U0<1?su+sw:Math.max(su+sw,U0+7)):(U1-su-sw<1?su-HW:Math.min(su-HW,U1-7-HW));/* a narrow house (row house) runs its hall along one side wall, rooms full width front and back *//* the stair side keeps at least 7 ft for rooms beside the stair */if(hu<U0||hu+HW>U1)return null;
  /* landing across the stair's head, joining the hall */
- /* the stair is drawn rising toward the rear (or left): that end is where you step off on this floor, so the landing goes there when the house has room behind the stair */const headFront=sv-HW<V0-0.01&&sv+sl+HW<=V1,lv=headFront?sv+sl:sv-HW,lu0=Math.min(su,hu),lu1=Math.max(su+sw,hu+HW);
+ const headFront=sv+sl+HW<=V1,lv=headFront?sv+sl:sv-HW,lu0=Math.min(su,hu),lu1=Math.max(su+sw,hu+HW);
  const out=[{name:'Stair',type:'Stair',dir:alongY?'y':'x',spine:false,win:null,auto:false,parts:[toXY(su,sv,sw,sl)]},{name:'Hall',type:'Hall',spine:false,win:null,auto:false,parts:[toXY(hu,V0,HW,V1-V0)]}];
  if(lu1-lu0>HW+0.1)out[1].parts.push(toXY(left?su:hu+HW,lv,lu1-lu0-HW,HW));
  /* bands on each side of the hall, broken by the stair and landing */

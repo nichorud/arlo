@@ -260,3 +260,10 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Meaning before commands:** `chMean` turns wishes and complaints ("the roof is too steep", "I have 4 kids", "beach house") into commands or a plain answer, before the parser. Add new phrasings there, and a case to `bench/chat.js`. The spell-fixer `chFix` changes unknown words of five letters or more to the nearest word in `CH_VOC`, so add any word a rule depends on to that list.
 - **Floors:** `PL.nf` holds a floor count the user asked for, so the style does not change it back. A third floor keeps the house's own two-floor precedent and fills up with bedrooms (`chAddFloor`, `plFits`, `topAlt`). `chDropFloor` moves bedrooms and baths down when a floor comes off, and a one-story plan that breaks a rule is retried narrower and longer.
 - Open: balconies can't be drawn; one-story houses on 25 and 30 ft lots still break one or two rules; "make it a colonial" followed by "add a third floor" on a 25 ft lot leaves seven.
+
+### One-story houses (rules, all lots)
+- `centerPlan` (centre hall) lays out every one-story house from 21.5 to 41.5 ft wide, whatever precedent it starts from, including precedents with a garage or two floors. `sidePlan` (one hall along the side wall, rooms in a row) takes houses 16 to 22.5 ft wide.
+- On wide houses the primary suite is one band of the wide column: bath in the outside corner, bedroom wrapped around it. Bedrooms are at least 9.5 ft deep so a closet fits; if that fails they may be 7 ft (`CP_TIGHT`), and `planFromBubbles0` then tries other proportions first.
+- `chDropFloor` brings room sizes back to normal when a floor goes away (primary bedroom 230 sf, living 280, dining 160, kitchen 170, other bedrooms 120 to 190; typical values).
+- The closet rule now covers the primary bedroom too (it had skipped it because of a capital letter), and a closet never leaves less than 3.5 ft of wall between the primary bedroom and its bath.
+- A bedroom with closets in its corners counts as one plain room in `buildable`. `bench/compare.js` measures the whole shared wall between primary bath and bedroom, not its longest drawn piece.

@@ -18,7 +18,8 @@ const C = [
   ['make the kitchen 300 sf', '*', /sf/], ['make bedroom 2 bigger', '*', /bedroom 2|bedroom/i], ['make the dining room smaller', '*', /dining/i],
   ['another layout', '*', /layout/], ['turn bedroom 2 into an office', '*', /office|bedroom/i], ['add a bedroom upstairs', '*', /bedroom/i], ['add a half bath downstairs', '*', /powder/i],
   ['full porch', 'S', /porch/], ['hip roof', '*', /hip|not show/], ['flat roof', '*', /flat/], ['add dormers', '*', /dormer|not show/], ['make the ceilings 10 feet', 'S', /10 ft/], ['make the house narrower', '*', /wide/],
-  ['add a deck', '-', /can't draw/], ['how much will it cost', '-', /price/], ['is it legal', '-', /permit/], ['how many square feet is it', '-', /sf/], ['what style is this', '-', /drawn as/],
+  ['add a deck', 'S', /deck behind the house/], ['add a 20 x 10 patio', 'S', /patio behind/], ['double front door', '*', /pair of doors|can't fit/], ['add sidelights', '*', /sidelight|can't fit/], ['how much will it cost', '-', /price/], ['is it legal', '-', /permit/], ['how many square feet is it', '-', /sf/], ['what style is this', '-', /drawn as/],
+  ['add a pantry', '*', /pantry/i], ['add an office downstairs', '*', /office/i], ['remove the walk-in closet', '*', /closet/i], ['make the family room bigger', '*', /family|no family/i], ['make the entry bigger', '*', /entry|vestibule|foyer/i], ['add a third floor', '*', /floor/i], ['make it one story', '*', /floor|stor/i],
   ['thanks', '-', /./], ['hello', '-', /Hello/], ['what can you do', '-', /Try/], ['make the hallway wider', '-', /3\.5 ft/], ['white kitchen', '-', /floors/], ['paint the house white and add a bedroom upstairs', '*', /white/],
 ];
 (async () => {

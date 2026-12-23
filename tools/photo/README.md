@@ -1,0 +1,27 @@
+# The photo reader
+
+Reads the style, walls, roof, porch and colors of a house from a photo, inside `index.html`. Nothing is sent anywhere.
+
+- `net.js` runs the network in plain JavaScript. `model.json` holds its weights (about 0.9 MB as 8-bit numbers, 1.2 MB as text).
+- `embed.mjs` copies both into `index.html`. Run it after changing either: `node tools/photo/embed.mjs`.
+- `eval.js` measures it with the code that ships.
+- `train/` holds the training scripts and the labels. The photos are not in the repo: `dl.py` fetches them by id from Open Images. The scripts were run by hand in a scratch folder and expect their files beside them.
+
+## How it was made
+A small network (MobileNetV2, half width, 192 px) learned from the answers of a much larger one (CLIP ViT-L/14), which had first been taught ARLO's styles from about 1,400 photos labeled by eye. It also learned where the roof, wall, windows, door, sky and plants are, from the point labels of Open Images; `photoRead` uses that to take each color from the right part. One pair of eyes made the labels (Claude's, not an architect's).
+
+## How good it is
+219 photos of houses it never saw in training, and 150 random pictures that are mostly not houses (`eval.js`, December 2026):
+
+| | |
+|---|---|
+| First guess right | 67% |
+| Right one among its first three guesses | 89% |
+| Switches the style by itself | 48% of houses, right 87% of those |
+| Declines a picture of a house | 8% |
+| Declines a picture without one | 83% |
+| Switches the style on a picture without a house | 7% |
+
+On 96 of those photos, when it names a feature (over 65% sure): roof right about 9 times in 10, wall material 9 in 10, porch 9 in 10. It stays quiet on the rest. The limits in `PHC` (`index.html`) were chosen on these same photos, so expect slightly lower numbers on new ones.
+
+It does not report floors, dormers, shutters or garages: tests showed those guesses were little or no better than always giving the usual answer, or the plan decides them. Tudor and newer suburban houses are recognised, but ARLO has no style for them and offers the closest it has.

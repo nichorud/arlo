@@ -33,3 +33,4 @@ If you don't use the Dataview plugin, the list is:
 - [[Building Construction Illustrated]] (book)
 - [[Missing Middle Housing]] (book)
 - [[The Chicago Bungalow]] (book)
+- [[Open Images house photos]] (dataset, used to teach the photo reader)

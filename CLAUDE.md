@@ -25,7 +25,7 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 - Planner: `RT` room types, `PROG` default bubbles, `RULE` hard rules, `ADJR` adjacencies, `genHouse` → `S.plan.gen` (rooms, doors, windows per floor).
 - Styles: `STYLE_DATA` → `mkSty()` → `STY`. `calc()` sizes the main box from the style (raise, floor height, width cap, attic). The renderer in `draw()` (`if(b.main){…}`) composes the façade: even bays, windows stacked floor over floor, door per style, raised foundation with basement windows, steps to every raised door, front bay, porch, dormers, cornice. Side windows come from the plan, snapped into shared columns.
 - `buildOBJ()` builds the full model in feet, z up (one group per Rhino layer); the orbit view (WebGL2) draws that same model. Every window in the plan must appear in it, under any roof: walls are raised to fit windows, never the reverse.
-- After planner or model changes run `tools/bench/all.sh` (36 cases, must be clean) and `node bench/windows.js <0-5>` from `tools/`.
+- After planner or model changes run `tools/bench/all.sh` (36 cases, must be clean) and `node bench/windows.js <0-5>` from `tools/`. After chat changes run `node bench/chat.js <0-2>`.
 
 ## Status and open work
 See `HANDOFF.md`: what has been done, the user's review rules (don't undo them), and the open issues in order.

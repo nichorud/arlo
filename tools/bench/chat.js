@@ -1,0 +1,47 @@
+// Types requests into the chat on the mass screen and checks what changed.
+//   node bench/chat.js [lot 0-2]      (from tools/, NODE_PATH = global node_modules)
+// Each case: [request, what must change, words the answer must contain]
+//   P the plan   S the look or size   - nothing   * any of these (the lot decides), but the answer must be true
+// After every request: no script error, the mass is the size of the plan, a reply was given, a plan change breaks no
+// more rules than before when a room was only moved, and "undo" restores the plan and the look exactly.
+const { chromium } = require('playwright'); const path = require('path');
+const LOTS = [[50, 125], [25, 125], [37, 125]];
+const C = [
+  ['paint the house white', 'S', /walls white/], ['gray house with black trim and a red door', 'S', /walls gray, the trim black and the front door red/],
+  ['paint the walls sage green and the trim cream', 'S', /walls sage/], ['black windows', 'S', /window frames black/], ['make the garage door brown', 'S', /garage door brown/],
+  ['red brick', 'S', /walls red/], ['cedar siding', 'S', /cedar/], ['make it stucco', 'S', /stucco/], ['use stone on the front', 'S', /front is now/], ['metal roof', '*', /metal|flat/], ['make the porch roof metal', '*', /metal|not show/],
+  ['make the walls darker', 'S', /darker/], ['add shutters', 'S', /shutters/i], ['no chimney', '*', /chimney/], ['chimney on the left', '*', /chimney/], ['modern farmhouse look', 'S', /farmhouse/],
+  ['add a window to the front', '*', /street side/], ['bigger windows on the street side', '*', /window/], ['add two windows to the kitchen', '*', /window|kitchen/i],
+  ['flip the plan', 'P', /Flipped/], ['move the primary bedroom to the front', '*', /primary/i], ['move the primary bedroom to the rear', '*', /primary/i], ['move the kitchen to the left', '*', /kitchen/i], ['move the kitchen to the front', '*', /kitchen/i],
+  ['move the living room to the rear', '*', /living|parlor/i], ['move the stairs to the left', '*', /stair/i], ['move the stairs to the right', '*', /stair/i], ['move the office upstairs', '*', /office/i],
+  ['swap the living room and the dining room', '*', /living|rooms/i], ['swap bedroom 2 and the primary bedroom', '*', /bedroom/i], ['swap bedroom 2 and bedroom 3', '-', /same kind|both rooms|two rooms|primary/i],
+  ['make the kitchen 300 sf', '*', /sf/], ['make bedroom 2 bigger', '*', /bedroom 2|bedroom/i], ['make the dining room smaller', '*', /dining/i],
+  ['another layout', '*', /layout/], ['turn bedroom 2 into an office', '*', /office|bedroom/i], ['add a bedroom upstairs', '*', /bedroom/i], ['add a half bath downstairs', '*', /powder/i],
+  ['full porch', 'S', /porch/], ['hip roof', '*', /hip|not show/], ['flat roof', '*', /flat/], ['add dormers', '*', /dormer|not show/], ['make the ceilings 10 feet', 'S', /10 ft/], ['make the house narrower', '*', /wide/],
+  ['add a deck', '-', /can't draw/], ['how much will it cost', '-', /price/], ['is it legal', '-', /permit/], ['how many square feet is it', '-', /sf/], ['what style is this', '-', /drawn as/],
+  ['thanks', '-', /./], ['hello', '-', /Hello/], ['what can you do', '-', /Try/], ['make the hallway wider', '-', /3\.5 ft/], ['white kitchen', '-', /floors/], ['paint the house white and add a bedroom upstairs', '*', /white/],
+];
+(async () => {
+  const [W, D] = LOTS[+(process.argv[2] || 0)], b = await chromium.launch(), bad = []; let n = 0;
+  const work = async k => {
+    const p = await b.newPage({ viewport: { width: 1000, height: 760 } }), er = []; p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && er.push(m.text().slice(0, 160)));
+    await p.route(/^https?:/, r => r.abort()); await p.goto('file://' + path.resolve(__dirname, '../../index.html') + '#arlotest');
+    await p.evaluate(([W, D]) => { __A.reset('chi', 'sf'); Object.assign(__A.S, { W, D }); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [W, D]); await p.reload(); await p.waitForTimeout(150);
+    await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.click('#openplan'); await p.waitForTimeout(200);
+    await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(400); await p.click('#pback', { timeout: 300 }).catch(() => {});
+    const say = t => p.evaluate(t => { const L = document.getElementById('mlog'), n = L.children.length, i = document.getElementById('min'); i.value = t; document.getElementById('mform').requestSubmit(); return [...L.children].slice(n).filter(d => /ai/.test(d.className)).map(d => d.textContent).join(' | ') }, t);
+    const st = () => p.evaluate(() => { const s = __A.S, m = __A.calc().b.find(q => q.main); return { plan: JSON.stringify(s.plan.gen.map(g => [g.rooms.map(r => [r.name, r.type, r.parts]), g.wins, g.doors])), look: JSON.stringify(s.so || {}) + s.style + (s.uw || 0) + (s.ud || 0), fails: s.plan.gen.reduce((a, g) => a + (g.fails || []).length, 0), fit: Math.abs(m.w - s.plan.w) < .01 && Math.abs(m.d - s.plan.d) < .01 } });
+    await say('add a window to the kitchen'); await say('undo'); /* the first request pins the house plan the layout came from */
+    for (let i = k; i < C.length; i += 3) {
+      const [t, want, re] = C[i], a = await st(), r = await say(t); await p.waitForTimeout(30); const z = await st(), ch = (a.plan !== z.plan ? 'P' : '') + (a.look !== z.look ? 'S' : ''), f = x => bad.push(`${W}x${D} "${t}": ${x} (${r.slice(0, 140)})`); n++;
+      if (er.length) f('script error ' + er.splice(0).join('; ')); if (!r) f('no answer'); else if (!re.test(r)) f('the answer does not fit');
+      if (want === '-' && ch) f('changed ' + ch); if (want === 'S' && !ch.includes('S')) f('the look did not change'); if (want === 'P' && !ch.includes('P')) f('the plan did not change');
+      if (!z.fit) f('the mass is not the size of the plan'); if (/^(move|swap|flip)/.test(t) && z.fails > a.fails) f('breaks ' + (z.fails - a.fails) + ' more rules');
+      if (/^(Moved|Swapped|Flipped|Mirrored|Set the|Added an? )/.test(r) && !ch && !/came out the same/.test(r)) f('claims a change that is not there');
+      if (/did not understand|did not work/.test(r)) f('not understood');
+      if (ch) { await say('undo'); const u = await st(); if (u.plan !== a.plan) f('undo did not restore the plan'); if (u.look !== a.look) f('undo did not restore the look') }
+    }
+    await p.close();
+  };
+  await Promise.all([0, 1, 2].map(work)); console.log(`${W}x${D} chat requests: ${n}, problems: ${bad.length}`); bad.forEach(x => console.log('   - ' + x)); await b.close(); process.exit(bad.length ? 1 : 0);
+})();

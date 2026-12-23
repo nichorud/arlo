@@ -243,3 +243,15 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Orbit** (WebGL2, no library; `soft()` is the fallback without WebGL): materials drawn in real feet by the shader, shadows, neighbours that fade when they stand in the way. `polygonOffset(1,0)` and dropping faces seen from behind stop inside walls bleeding through; keep both.
 - **Benchmark:** `tools/bench/all.sh` runs it in four parallel parts (about 45 s) and compares. New check: no window stands on a door.
 - Open: furniture blocks (waiting for the user's DXF/SVG), the 30x100 one-storey lot with an unreachable Bedroom 2, Cook County sample not rerun since this change.
+
+
+## Façade controls, photos, and chat moves that work (latest)
+- **Mass = plan, always:** the plan locks the house size and garage type (`PL.lock`, `planLock`). When street data loads after the plan, `resync()` redraws the plan with the same precedent and rooms, and says so in the chat. `dormersOf()` is the one dormer rule for the fixed view, orbit and OBJ.
+- **Street windows:** `gapWin` allows at most 7 ft of blank wall between openings and 8 ft to a corner; connected halls count as one wall, the end of a hall takes a slimmer sash, and upstairs the lone window near the mirrored spot moves to make a pair. `bathFront` gives street baths a full-height frosted sash. Sources in `vault/Layouts/Facade composition.md`.
+- **Shutters:** all the street windows of a floor or none, one width per floor.
+- **Façade settings** in `S.so`, laid over the style, never touching the plan: `cW cT cR cD cS cF cG` (wall, trim, roof, door, shutter, window frame, garage door colours), `rm`/`prm` (roof and porch roof: metal, tile, shingle), `shut`, `chim` (false, true, 'l', 'r'). `facOf` and `matFor` read them.
+- **Photos (mass screen):** the Photo button, drag and drop, or paste. Everything happens in the browser; nothing is uploaded. `photoRead` finds wall, roof and trim colours; the user corrects a part by choosing it and clicking the picture, and taps what ARLO cannot read (materials, roof shape, porch). Tested on drawn houses and on ARLO's own renders, not on real photographs.
+- **Chat:** `chTalk` (questions, things ARLO can't draw, another layout, turn a room into another) and `chFace` (colours, materials, shutters, chimney, fuller front) run before the older commands. Rooms are matched by the name on the plan (`chNamed`, `chBubble`).
+- **Moving rooms:** the planner ignored positions, so "move" and "swap" used to change nothing. `mvApply` now runs after a floor is laid out and before doors and windows: reorder a column, trade two rooms, or mirror the house (`mvMirror`). `chTry` keeps the first way that really moved the room and breaks no rule, else it gives the reason and changes nothing. Kept in `PL.mv` and `PL.mir`.
+- **Test:** `node bench/chat.js <0-2>` from `tools/`: 55 requests on three lots, with undo and mass-equals-plan checked after each. `bench/windows.js` also checks the size after late street data.
+- Open: balcony, deck, sidelights and double doors can't be drawn; the "add a third floor" request still leaves several rule problems.

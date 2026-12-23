@@ -213,7 +213,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - `lotFits` now needs a 14 ft wide, 18 ft deep envelope after setbacks (lots 19 ft wide or under, and lots about 60 ft deep with Chicago setbacks, are hidden).
 - Benchmark 29/32 clean (cases 23, 27, 28 open: 31 ft vallonia upstairs access, 53-57 ft split-level family room beside the living room).
 
-### Orbit view (mass screen)
+### Orbit view (mass screen) (old: replaced by "Orbit model and street windows, rebuilt" at the end)
 - `Fixed | Orbit` switch at the top left of the mass figure. Orbit draws the exported OBJ massing (`buildOBJ`) on a canvas with a depth buffer (software rasterizer, flat shading, windows and doors biased toward the viewer so they sit on the walls): drag to turn, shift-drag or right-drag to pan, wheel, pinch or +/- to zoom, Reset, arrow keys. It rebuilds from `render()` when the house changes. The ground is the context colour over the whole rectangle (`body.massview .fig` background).
 
 ### Orbit rework (shared with the Rhino export)
@@ -234,3 +234,12 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 ## Floor finishes (chat)
 - `PL.fin = {all, fl, types, names, plank, tile}`; `finOf(room, floor)` picks the finish (hardwood default, tile in baths); `finDefs` draws the hatches: uniform hardwood planks (7 x plank width, staggered rows), tile squares, carpet dots, concrete speckle. Chat: "carpet in the bedrooms", "tile the kitchen", "hardwood upstairs", "wider planks", "4 inch planks", "24 inch tiles", "reset floors"; undo restores it.
 - Planner: stair is one rectangle on every floor (restored at the end of `circulate`); primary bath is beside the primary bedroom (labels swap, or a leftover closet joins the bath). Bench checks added for both and for a stair end opening onto a hall. 36/36 clean.
+
+## Orbit model and street windows, rebuilt (latest; replaces the earlier orbit notes)
+- **Left and right:** the lot frame used to be mirrored against the plans. Local x now runs left to right as seen from the street, as drawn (`axes()`, `selectParcel`); the OBJ writer flips x so Rhino and orbit match the plan. Older saved parcels are converted by `v2`.
+- **Rule: a window in the plan is always in the model.** `calc()` raises the walls to full height on every floor under any roof (no knee walls), so roof type never hides a window. `tools/bench/windows.js` checks every plan window in 21 styles under 4 roofs, that nothing covers it, that the front door is at its plan place, and that style never changes the plan's windows.
+- **Street windows** (`planFromBubbles`, in order): `frontWin` (one per floor), `sashWin` (widths in 3 ft sashes), `streetWin` (a room with 13 ft or more of street wall gets two evenly spaced windows), `symFront` (mirrored pairs from the outside in; stairs, halls and baths may take the twin), `stackWin` (lines up floors within 5 ft), `garWin` (none into an attached garage), `doorWin` (none on a door).
+- **Model** (`buildOBJ`): outside walls are one mesh with the openings cut through; roof slabs with eaves, gables, trim, sills and lintels, shutters, bay round the real plan window (`bayOf`), porches with posts and 36 in railings, dormers, chimney, garage. One Rhino layer per kind of part. `FAC` holds the colours per style (typical choices).
+- **Orbit** (WebGL2, no library; `soft()` is the fallback without WebGL): materials drawn in real feet by the shader, shadows, neighbours that fade when they stand in the way. `polygonOffset(1,0)` and dropping faces seen from behind stop inside walls bleeding through; keep both.
+- **Benchmark:** `tools/bench/all.sh` runs it in four parallel parts (about 45 s) and compares. New check: no window stands on a door.
+- Open: furniture blocks (waiting for the user's DXF/SVG), the 30x100 one-storey lot with an unreachable Bedroom 2, Cook County sample not rerun since this change.

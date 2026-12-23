@@ -49,6 +49,7 @@ if(m.unreached.length)f.push('can\'t be reached without passing through another 
    R.filter(r=>r.type==='Stair').forEach(r=>{const wd=Math.max(...r.parts.map(q=>Math.min(q.w,q.h)));if(wd<3-0.01)f.push(`floor ${fi+1}: the stair is only ${Math.round(wd*12)} in wide (AGS p. 290: 36 in)`)})})}
  /* checks from the Cook County runs: every floor has a front window and one entry; one front door; every bedroom has floor area; every plan rule 'Not buildable' counts */
  o.gen.forEach((g,fi)=>{if(!(g.wins||[]).some(w=>!w.vert&&Math.abs(w.y1-o.d)<.3))f.push(`floor ${fi+1} has no window on the front`);if(g.rooms.filter(r=>r.type==='Entry').length>1)f.push(`floor ${fi+1} has two entries`);g.rooms.filter(r=>/Bedroom/.test(r.type)&&!r.parts.length).forEach(r=>f.push(`${r.name} has no area`))});
+ /* no window stands on a door */o.gen.forEach((g,fi)=>(g.wins||[]).forEach(w=>{const v=!!w.vert,sp=o=>v?[Math.min(o.y1,o.y2),Math.max(o.y1,o.y2)]:[Math.min(o.x1,o.x2),Math.max(o.x1,o.x2)],[a,b]=sp(w);if((g.doors||[]).some(d=>!!d.vert===v&&Math.abs(v?d.x1-w.x1:d.y1-w.y1)<.3&&sp(d)[0]<b-.05&&sp(d)[1]>a+.05))f.push(`floor ${fi+1}: a window stands on a door`)}));
  if((o.gen[0].doors||[]).filter(d=>d.kind==='front').length!==1)f.push('floor 1 does not have exactly one front door');
  o.fails.filter(x=>x.startsWith('Not buildable')).forEach(x=>f.push('buildable: '+x.slice(14,110)));
  o.fails.filter(x=>!x.startsWith('Not buildable')).forEach(x=>f.push('rule: '+x.slice(0,90)));o.errs.forEach(x=>f.push('JS error '+x));

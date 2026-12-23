@@ -75,3 +75,10 @@ All numbers are in my own words. Some figures in the scan are hard to read (OCR)
 ## Where it changed ARLO
 - `index.html`: kitchens get 10% window area; exterior steps follow 2 × riser + tread = 25 in with risers no taller than 7 in; see [[Kitchen]], [[Stairs and circulation]], [[Bathroom]].
 - `tools/bench/compare.js`: new checks for each rule marked above, written as "AGS p. N".
+
+## Outside parts of the orbit model
+- Porch and stair guards: 36 in. (p. 36).
+- Chimney: at least 3 ft above the roof where it passes through, and 2 ft above anything within 10 ft (pp. 383, 388).
+- Double-hung windows: stone or brick sill in masonry walls, wood casing in frame walls (p. 409). Mullions divide windows, muntins divide panes (p. 401).
+- Corner boards end the siding at outside corners (pp. 428, 458).
+- Typical values, not from this book: 5 in. siding exposure, 4 to 5 in. casings, 3 ft sash width, wall and trim colours.

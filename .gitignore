@@ -7,3 +7,5 @@ tools/bench/m[0-9]*.png
 tools/bench/bench/
 tools/bench/out.json
 tools/bench/out_cmp.json
+tools/bench/mass-out.json
+tools/bench/mass-out_cmp.json

@@ -268,3 +268,14 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - `chDropFloor` brings room sizes back to normal when a floor goes away (primary bedroom 230 sf, living 280, dining 160, kitchen 170, other bedrooms 120 to 190; typical values).
 - The closet rule now covers the primary bedroom too (it had skipped it because of a capital letter), and a closet never leaves less than 3.5 ft of wall between the primary bedroom and its bath.
 - A bedroom with closets in its corners counts as one plain room in `buildable`. `bench/compare.js` measures the whole shared wall between primary bath and bedroom, not its longest drawn piece.
+
+## Photos change the massing, and the plan still works (latest)
+- **What a photo changes:** floors, front width, a front garage where the lot allows one, roof type and gable direction, a second gable toward the street, porch, walls, colors and style. Style cards and chat looks still never change the plan; only a photo (and the floor and width buttons on its card) does.
+- **`massTo({fl,w,gt})`** plans the house again quietly in several sizes near the wish (`massFind`, rooms chosen by `massFit`) and keeps the first plan with an empty `planBad()`. If none works, the house stays exactly as it was and the card says so. A house with two or more bedrooms keeps at least two. Asking for other floors right after a massing change starts from the plan before that change (`MB`).
+- **`planBad()`** is the in-app list plus the benchmark's own rules. Those now live in one file, `tools/bench/rules.js`; after editing it run `node tools/bench/embed-rules.mjs`.
+- **One Undo** brings back the exact plan, size, garage and look from before the photo.
+- **New plan rule, for every house:** no room may have its only window facing into an attached garage. The planner turns the plan around; if that doesn't help, the garage goes behind the house on a side driveway (`PL.mg`, `PL.gd`). The benchmark checks it.
+- **Kitchen windows:** a room set back behind a hall no longer counts as standing on the outside wall (it lost its window).
+- **`crossGable(b,st)`** is the second front gable, one rule for the fixed drawing, orbit and OBJ. In chat: "add a second gable".
+- **Tests:** `bash tools/bench/mass.sh` asks 10 massings on the 36 lots (about 3 min; `MASS_T` for fewer). `node bench/photo.js [pictures]` runs photos on four lots. `MASS='{"fl":1}' node bench/windows.js 0` checks windows after a massing change.
+- **Limits:** the floors asked for are reached in 313 of 360 requests. The misses are mostly one story on small lots and three stories on shallow or narrow ones. The house stays a rectangle: L-shaped plans, turrets and projecting wings in a photo are not copied.

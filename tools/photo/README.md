@@ -1,6 +1,6 @@
 # The photo reader
 
-Reads the style, walls, roof, porch and colors of a house from a photo, inside `index.html`. Nothing is sent anywhere.
+Reads the style, floors, front width, front garage, walls, roof, porch and colors of a house from a photo, inside `index.html`. Nothing is sent anywhere.
 
 - `net.js` runs the network in plain JavaScript. `model.json` holds its weights (about 0.9 MB as 8-bit numbers, 1.2 MB as text).
 - `embed.mjs` copies both into `index.html`. Run it after changing either: `node tools/photo/embed.mjs`.
@@ -24,4 +24,12 @@ A small network (MobileNetV2, half width, 192 px) learned from the answers of a 
 
 On 96 of those photos, when it names a feature (over 65% sure): roof right about 9 times in 10, wall material 9 in 10, porch 9 in 10. It stays quiet on the rest. The limits in `PHC` (`index.html`) were chosen on these same photos, so expect slightly lower numbers on new ones.
 
-It does not report floors, dormers, shutters or garages: tests showed those guesses were little or no better than always giving the usual answer, or the plan decides them. Tudor and newer suburban houses are recognised, but ARLO has no style for them and offers the closest it has.
+## Massing
+`photoMassing` turns the reading into a wish and `massTo` finds a plan for it.
+
+- **Floors:** the network's guess weighed with what is usual for the style (typical shares in `PHF`). On 83 of those photos, counted by eye, the best guess is right 84% of the time. ARLO only uses it when it is 75% sure: 57% of photos, right 91% of those.
+- **Front width:** from the width and height of the house in the picture, with 10 ft a floor (typical). It is a rough figure, good to perhaps a quarter either way, because most photos show some of the side. It is not used when the house runs off both edges of the picture.
+- **Garage at the front:** only when 80% sure. The test photos held just three clear ones, so this is hardly tested. A lot with an alley keeps its garage at the back.
+- **Gable direction and a second front gable:** from the same network, not measured on their own.
+
+ARLO does not report dormers or shutters: tests showed those guesses were little or no better than always giving the usual answer. Tudor and newer suburban houses are recognised, but ARLO has no style for them and offers the closest it has.

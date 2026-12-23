@@ -39,8 +39,8 @@ rn=np.random.RandomState(3).permutation(open('held.txt').read().split())[:300]
 a=np.stack([np.asarray(Image.open(f'im/{i}.jpg').convert('RGB').resize((208,208),Image.BICUBIC)) for i in rn]).astype(np.float32)/127.5-1
 nt=np.concatenate([tf.nn.softmax(M(tf.image.resize(a[k:k+50],(S,S)),training=False)['style']).numpy()[:,17:].sum(1) for k in range(0,300,50)]);print('non-houses turned away',[(c,(nt>c).mean().round(3)) for c in(.4,.5,.6,.7)])
 P,_=run(np.sort(tn));nh=P['style'][:,17:].sum(1);print('real houses turned away',[(c,(nh>c).mean().round(3)) for c in(.4,.5,.6,.7)])
-KEEP=['style','roof','wall','porch'];H,B,f=pack(M,KEEP,True)
-json.dump({'h':{'style':C,'roof':['g','g','h','g','t'],'wall':list('bwuo'),'porch':list('nep')},'f':f,'l':H,'b':base64.b64encode(B).decode()},open('/home/user/arlo/tools/photo/model.json','w'),separators=(',',':'));print(os.path.getsize('/home/user/arlo/tools/photo/model.json'))
+KEEP=['style','roof','wall','porch','stories','garage'];H,B,f=pack(M,KEEP,True)
+json.dump({'h':{'style':C,'roof':list('fshxt'),'wall':list('bwuo'),'porch':list('nep'),'stories':list('1223'),'garage':['-','g']},'f':f,'l':H,'b':base64.b64encode(B).decode()},open('/home/user/arlo/tools/photo/model.json','w'),separators=(',',':'));print(os.path.getsize('/home/user/arlo/tools/photo/model.json'))
 gr={}
 T_=json.load(open('col/m.json'));_,sg=run(np.array([ix[i] for i,_,_ in T_]))
 json.dump({i:{'x':sg[k].transpose(2,0,1).reshape(-1).round(3).tolist(),'n':24,'ch':8} for k,(i,_,_) in enumerate(T_)},open('col/grid.json','w'))

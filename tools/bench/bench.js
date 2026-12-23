@@ -27,4 +27,4 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  await p.click('#pback').catch(()=>{});await p.waitForTimeout(300);
  const fig=await p.$('.fig');if(fig)await fig.screenshot({path:`bench/m${i+1}.png`});
  out.push(Object.assign({i:i+1,city,W,D,styleAsk:style,add,errs},d));console.log(i+1,city,W,style,'->',d.prec,d.style,d.sfst+'st','fails',d.fails.length,errs.length?'ERR '+errs[0]:'');await p.close()}
-fs.writeFileSync('bench/out.json',JSON.stringify(out));await b.close()})();
+fs.writeFileSync(process.env.BENCH_OUT||'bench/out.json',JSON.stringify(out));await b.close()})();

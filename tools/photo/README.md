@@ -36,3 +36,7 @@ ARLO does not report dormers or shutters: tests showed those guesses were little
 
 ## Parts of the house
 `photoParts` measures the pixels inside the box the network found: thick flat roof edge, two heights, balcony, glass, dark frames, outside chimney, front deck, white walls in shade. It was tuned by eye on Open Images houses, not scored, so expect some misses. When the network sees brick, `photoRead` takes the wall color from the red-brown pixels, so a white porch no longer hides the brick.
+
+## The front (`photoFront`)
+Reads the front without the network: small squares are sorted by color and by the network's roof, wall and glass maps, then joined into rectangles. A strong blue far from the light on the other walls counts as paint, because gable walls are often taken for roof. Where this color and the one from `photoRead` differ in hue, the stronger color is used. Three stories are only accepted when the front is less than 1.3 times as wide as it is tall. On modern houses, wood that forms no clean rectangle becomes one flat panel on the story where most of it is.
+Known weak points: fronts seen at a steep angle, houses with close neighbors in the same picture, night photos, and roofs with several gables (ARLO draws one or two).

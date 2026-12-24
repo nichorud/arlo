@@ -318,3 +318,12 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Logo ideas** are in `docs/logo`; A3 with the orange door is in the header and the browser tab.
 - **Closets and windows:** a closet cut from a long bedroom leaves at least 4.5 ft of outside wall for the window. A loose closet goes to the neighboring bedroom with the fewest closets, and its door opens there.
 - **Benchmark:** `bench.js` had been missing the faults a plan records about itself (`gen[].fails`), so bedrooms without a window passed. It reads them now.
+
+## Floors, photo fronts, drawings page (24 December 2026, latest; replaces older notes where they differ)
+- **Taking a floor off keeps the plan** (`keptPlan`, `chDropFloor`): the floors that stay keep their rooms, and only what must move down is moved. On houses under 27 ft wide there is often no room for bedrooms beside the hall, so more is redrawn. Check: `node bench/floors.js <0-1>`.
+- **The front in a photo** (`photoFrOf`, `photoFront`): the front is split into small squares and each is sorted as wall, glass, roof, sky or planting. It gives the wall color, a band of flat roof, wood or other panels, and boxes that stand out. They are saved as `S.so.fr` and drawn by `frontOf()` in every view. Windows never move for a panel; panel edges move instead.
+- **Best guess always applied:** when the reader is unsure of the style, ARLO still uses the likeliest one and says it is a guess. "A newer suburban house" has no style note; it uses the farmhouse with a front gable, a 0.67 roof slope and a small entry porch (typical values, no source).
+- **Flat-roofed house, flat-roofed garage.**
+- **Test photos** are ordinary houses from Pexels, not landmarks (owner's request). They are not in the repo.
+- **Drawings:** one page that scrolls, one scale for each drawing type, no separate stair section. The people are traced from public domain (CC0) silhouettes at freesvg.org; the page names are in the comment above `MAN`.
+- **Logo:** goes to the start page and asks first.

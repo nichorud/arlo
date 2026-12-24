@@ -14,7 +14,7 @@ const C = [
   ['add a window to the front', '*', /street side/], ['bigger windows on the street side', '*', /window/], ['add two windows to the kitchen', '*', /window|kitchen/i],
   ['flip the plan', 'P', /Flipped/], ['move the primary bedroom to the front', '*', /primary/i], ['move the primary bedroom to the rear', '*', /primary/i], ['move the kitchen to the left', '*', /kitchen/i], ['move the kitchen to the front', '*', /kitchen/i],
   ['move the living room to the rear', '*', /living|parlor/i], ['move the stairs to the left', '*', /stair/i], ['move the stairs to the right', '*', /stair/i], ['move the office upstairs', '*', /office/i],
-  ['swap the living room and the dining room', '*', /living|rooms/i], ['swap bedroom 2 and the primary bedroom', '*', /bedroom/i], ['swap bedroom 2 and bedroom 3', '-', /same kind|both rooms|two rooms|primary/i],
+  ['swap the living room and the dining room', '*', /living|rooms|could not swap the parlor/i], ['swap bedroom 2 and the primary bedroom', '*', /bedroom/i], ['swap bedroom 2 and bedroom 3', '-', /same kind|both rooms|two rooms|primary/i],
   ['make the kitchen 300 sf', '*', /sf/], ['make bedroom 2 bigger', '*', /bedroom 2|bedroom/i], ['make the dining room smaller', '*', /dining/i],
   ['another layout', '*', /layout/], ['turn bedroom 2 into an office', '*', /office|bedroom/i], ['add a bedroom upstairs', '*', /bedroom/i], ['add a half bath downstairs', '*', /powder/i],
   ['full porch', 'S', /porch/], ['hip roof', '*', /hip|not show/], ['flat roof', '*', /flat/], ['add dormers', '*', /dormer|not show/], ['make the ceilings 10 feet', 'S', /10 ft/], ['make the house narrower', '*', /wide/],

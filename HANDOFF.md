@@ -279,3 +279,21 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **`crossGable(b,st)`** is the second front gable, one rule for the fixed drawing, orbit and OBJ. In chat: "add a second gable".
 - **Tests:** `bash tools/bench/mass.sh` asks 10 massings on the 36 lots (about 3 min; `MASS_T` for fewer). `node bench/photo.js [pictures]` runs photos on four lots. `MASS='{"fl":1}' node bench/windows.js 0` checks windows after a massing change.
 - **Limits:** the floors asked for are reached in 313 of 360 requests. The misses are mostly one story on small lots and three stories on shallow or narrow ones. The house stays a rectangle: L-shaped plans, turrets and projecting wings in a photo are not copied.
+
+## Drawings, stairs that can be built, and the build check (latest)
+**Drawings** come after Style (there is also a button on the mass screen): site plan, floor plans, elevations, sections A and B, stair section, axon and street perspective on 17 × 11 sheets, exported as SVG, PDF and DXF.
+- `window.DWG` cuts and projects the same model as `buildOBJ()`. `d.L` holds lines per pen, `d.F` fills, `d.T` texts; `d.top={L,F,O}` is drawn over the view (cut framing, notes, and the orange figure last).
+- Sheet `s-S` (A-303) is the stair section at 1/2 in or 3/8 in = 1 ft. Sheet order and conventions follow `vault/Sources/Grandview construction set.md`.
+- `stairGeo()` is the only stair geometry: plans, model and sections all read it. A stair has three notched 2 × 12 carriages, treads with a nosing, risers, soffit and rails. Framing sizes and the 42 in frost depth are typical values.
+
+**Rules added (all houses)**
+27. A stair is 36 in clear between the finished walls: `SWU` 7.5 ft on center for a U stair, `SWS` 4.5 ft for a straight one beside an outside wall, 3.5 ft between partitions.
+28. At least 3 ft of clear floor at the foot and the head of a stair. On an upper floor the hall meets a straight stair at its head.
+29. Doors, their swings and closet doors stay clear of the outside wall's thickness (`OWT` 0.95 ft, the thickest wall, so the plan holds in every style). A closet never takes the wall a bedroom door needs.
+30. A hall is one connected space. In houses under 17.4 ft wide the primary suite is at the far end of the strip beside the stair.
+31. Under 18.5 ft wide the ground-floor hall ends at the foot of the stair and the living room takes the full width.
+32. Outside steps that would cross the lot line turn at a landing and run along the wall; a house built up to the sidewalk keeps a 3.5 ft stoop on it.
+
+**Checks:** `node bench/build.js <0-3> [picture folder]` runs the 36 benchmark cases through the drawings and checks clear widths, landings, doors, windows against walls, risers, treads, headroom and outside steps. `bench/drawings.js <0-3>` checks the sheets. `bench/rules.js` now also fails a hall in two pieces.
+
+**Narrow U-stair houses (about 19 ft wide):** when the strip beside the hall is just short of a bedroom, the walls beside the stair and the hall move 3 in toward the stair (`shift3`), which leaves 36 in clear runs and hall and a 7 ft bedroom. That bedroom gets its own closet. On a 25 ft lot the chat refuses "swap the living room and the dining room" and says why; `bench/chat.js` accepts that refusal.

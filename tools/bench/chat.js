@@ -23,6 +23,13 @@ const C = [
   ['the roof is too steep', 'S', /lower/], ['the living room feels too small', '*', /went from|could not make|bigger/], ['can we get another bathroom on the second floor', '*', /bath/i], ['i have 3 kids', '*', /4 bedrooms/], ['4 bed 3 bath', '*', /4 bedrooms/], ['i want lots of natural light', 'P', /windows bigger/],
   ['put a wall between the kitchen and the dining room', '*', /wall/], ['combine the kitchen and dining room', '*', /Opened|share a wall/], ['make the living room 300 sf and paint the house blue', '*', /blue/], ['floor to ceiling windows in the living room', '*', /window/], ['stucco with a flat roof', 'S', /flat/],
   ['raise the house 3 feet', 'S', /3 ft/], ['make it look like a beach house', 'S', /white/], ['what are the setbacks', '-', /setbacks are/], ['is the primary bath next to the primary bedroom', '-', /^(Yes|No)/], ['turn the garage into a room', '-', /can't/], ['how wide is the lot', '-', /ft wide/], ['my mom can\'t climb stairs', '-', /one/],
+  ['make it a victorian', 'S', /Queen Anne/], ['i want a black and white farmhouse', 'S', /farmhouse/], ['make it 2000 square feet', '*', /sf on/], ['cut the size by 10%', '*', /sf on/], ['make the house 5,000 sf', '*', /sf/], ['i have a family of six', '*', /5 bedrooms/],
+  ['move the house back 5 feet', '*', /street|garage|rear/], ['move the house closer to the street', '-', /setback/], ['how far is the house from the street', '-', /at the front/], ['which way does the house face', '-', /faces/],
+  ['how wide is the living room', '-', /wide|no living/i], ['how many windows does it have', '-', /windows/], ['which rooms are upstairs', '-', /Floor 2|has 1 floor/], ['do i have a pantry', '-', /Yes|No/], ['how long is the hall', '-', /hall/], ['why did you put the bath there', '-', /bath/i], ['how old is this style', '-', /19|18/],
+  ['fewer windows on the left side', '*', /window/], ['bigger windows on the second floor', '*', /floor 2|no/], ['i like big front windows', '*', /window/], ['put the laundry upstairs next to the bedrooms', '*', /laundry/i], ['combine bedroom 2 and bedroom 3', '*', /bedroom/i], ['make bedroom 2 and bedroom 3 the same size', '*', /bedroom/i],
+  ['add french doors to the family room', '*', /door|family/i], ['add a guest suite on the first floor', '*', /./], ['take the porch off and make the roof flat', 'S', /flat/], ['dark roof', '*', /roof/], ['make it all white', 'S', /white/], ['where do i park', '-', /garage|street/],
+  ['show the rear elevation', '-', /rear elevation/], ['cut the section through the kitchen', '*', /cuts through the kitchen/], ['section 12 ft from the left', '*', /12 ft from the left|miss/], ['axon from the other side', '*', /axonometric/], ['street view from the right', '*', /right of the house/], ['show me the site plan', '-', /site plan/], ['color the drawings', '*', /colors/], ['add a window to the front elevation', '*', /street side/],
+  ['what drawings are there', '-', /four elevations/], ['show the front elevation and add a porch', '*', /porch/],
   ['thanks', '-', /./], ['hello', '-', /Hello/], ['what can you do', '-', /Try/], ['make the hallway wider', '-', /3\.5 ft/], ['white kitchen', '-', /floors/], ['paint the house white and add a bedroom upstairs', '*', /white/],
 ];
 (async () => {
@@ -34,7 +41,7 @@ const C = [
     await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.click('#openplan'); await p.waitForTimeout(200);
     await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(400); await p.click('#pback', { timeout: 300 }).catch(() => {});
     const say = t => p.evaluate(t => { const L = document.getElementById('mlog'), n = L.children.length, i = document.getElementById('min'); i.value = t; document.getElementById('mform').requestSubmit(); return [...L.children].slice(n).filter(d => /ai/.test(d.className)).map(d => d.textContent).join(' | ') }, t);
-    const st = () => p.evaluate(() => { const s = __A.S, m = __A.calc().b.find(q => q.main); return { plan: JSON.stringify(s.plan.gen.map(g => [g.rooms.map(r => [r.name, r.type, r.parts]), g.wins, g.doors])), look: JSON.stringify(s.so || {}) + s.style + (s.uw || 0) + (s.ud || 0), fails: s.plan.gen.reduce((a, g) => a + (g.fails || []).length, 0), fit: Math.abs(m.w - s.plan.w) < .01 && Math.abs(m.d - s.plan.d) < .01 } });
+    const st = () => p.evaluate(() => { const s = __A.S, m = __A.calc().b.find(q => q.main); return { plan: JSON.stringify(s.plan.gen.map(g => [g.rooms.map(r => [r.name, r.type, r.parts]), g.wins, g.doors])), look: JSON.stringify(s.so || {}) + s.style + (s.uw || 0) + (s.ud || 0) + [s.fs, JSON.stringify(s.dw || {})], fails: s.plan.gen.reduce((a, g) => a + (g.fails || []).length, 0), fit: Math.abs(m.w - s.plan.w) < .01 && Math.abs(m.d - s.plan.d) < .01 } });
     await say('add a window to the kitchen'); await say('undo'); /* the first request pins the house plan the layout came from */
     for (let i = k; i < C.length; i += 3) {
       const [t, want, re] = C[i], a = await st(), r = await say(t); await p.waitForTimeout(30); const z = await st(), ch = (a.plan !== z.plan ? 'P' : '') + (a.look !== z.look ? 'S' : ''), f = x => bad.push(`${W}x${D} "${t}": ${x} (${r.slice(0, 140)})`); n++;
@@ -43,6 +50,7 @@ const C = [
       if (!z.fit) f('the mass is not the size of the plan'); if (/^(move|swap|flip)/.test(t) && z.fails > a.fails) f('breaks ' + (z.fails - a.fails) + ' more rules');
       if (/^(Moved|Swapped|Flipped|Mirrored|Set the|Added an? )/.test(r) && !ch && !/came out the same/.test(r)) f('claims a change that is not there');
       if (/did not understand|did not work/.test(r)) f('not understood');
+      await p.evaluate(() => { if (document.body.classList.contains('drawview')) document.getElementById('mass2').click() });
       if (ch) { await say('undo'); const u = await st(); if (u.plan !== a.plan) f('undo did not restore the plan'); if (u.look !== a.look) f('undo did not restore the look') }
     }
     await p.close();

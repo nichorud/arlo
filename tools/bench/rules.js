@@ -45,7 +45,7 @@ const TR={};Object.entries(T).forEach(([t,v])=>TR[t]=[Math.min(...v),pct(v,0.5),
 const two=real.filter(r=>r.fl>1);R.fl1BedsReal=two.map(r=>r.id+':'+r.fl1Beds);
 R.kitchenLinked=real.filter(r=>r.kitchenLinked).length+'/'+real.length;R.trapped=real.filter(r=>r.trapped.length).map(r=>r.id+':'+r.trapped);R.livingVsKitchen=real.map(r=>r.livingVsKitchen);
 const M={share,precDoors,unreached,bathShape,measure,fromGen,fromPrec,real,R,TR,P};
-const check=o=>{const fl=M.fromGen(o.gen),gd=(o.gen[0].doors||[]).filter(d=>d.kind==='front').map(d=>[(d.x1+d.x2)/2,(d.y1+d.y2)/2]),m=M.measure(fl,null,gd);const f=[];const pr=M.P.find(q=>q.id===o.prec),pm=pr?M.measure(M.fromPrec(pr.plan)):null;
+const check=o0=>{/* the upper part of a double-height room is not a room */const o=Object.assign({},o0,{gen:o0.gen.map(g=>g&&g.rooms&&g.rooms.some(r=>r.type==='Open to below')?Object.assign({},g,{rooms:g.rooms.filter(r=>r.type!=='Open to below')}):g)});const fl=M.fromGen(o.gen),gd=(o.gen[0].doors||[]).filter(d=>d.kind==='front').map(d=>[(d.x1+d.x2)/2,(d.y1+d.y2)/2]),m=M.measure(fl,null,gd);const f=[];const pr=M.P.find(q=>q.id===o.prec),pm=pr?M.measure(M.fromPrec(pr.plan)):null;
  const ent=(o.gen[0].doors||[]).filter(d=>/front|rear|side/.test(d.kind));m.entries=ent.length;if(!ent.some(d=>d.kind!=='front'))f.push('only one entrance');
  const st=o.style;const FULL2=['colonial','foursquare','ihouse','queenanne','prairie','greystone','brownstone','charleston','modern','tripledecker','rowhouse','twoflat'];
  if(m.fl>=2&&m.fl1Beds>0&&!['twoflat','tripledecker','greystone'].includes(st))f.push(`${m.fl1Beds} bedroom(s) on floor 1 of a ${m.fl}-story ${st}`);

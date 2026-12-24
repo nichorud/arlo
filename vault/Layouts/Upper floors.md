@@ -30,3 +30,6 @@ Some narrow-lot new builds put the bedroom or garage on the ground floor and the
 Two-flats, three-deckers and greystones have a full apartment on every floor, so they are not used for single-family houses. They belong in the Multifamily mode.
 
 Related: [[Circulation and room access]], [[Stairs and circulation]]
+
+## The primary suite
+The primary bedroom should be the largest bedroom, with its bath directly beside it and the hall bath next to that, so the two baths share plumbing (typical practice, not a code rule). ARLO tries the suite at the rear end of its side of the hall, then at the front end, and keeps either only when no plan rule breaks. A primary over 240 sf gives space to bedrooms less than 11 ft long (typical values).

@@ -1,0 +1,64 @@
+---
+type: style
+id: tudor
+order: 22
+name: Tudor Revival
+state: US
+era: 1915–1940
+region: Streetcar and early car suburbs nationwide; Chicago's North Shore and west suburbs
+program: sf
+stories: 2
+width_ft: [26, 44]
+depth_ft: [28, 48]
+lot_width_ft: [40, 75]
+first_floor_raise_ft: 1.5
+floor_to_floor_ft: 9.5
+roof: gable
+roof_pitch_in_12: 12
+ridge: side
+eave_ft: 0.75
+parapet_ft: 0
+cornice: false
+wall: brick
+wall_sides: brick
+party_walls: false
+front_bays: 3
+window_w_ft: 3.5
+window_h_ft: 5
+sill_ft: 2.5
+door: offset
+stoop: true
+porch: none
+porch_depth_ft: 0
+porch_piers: none
+front_bay: none
+dormer: none
+front_gable: true
+half_timber: true
+side_chimney: true
+confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan."
+sources: "[[A Field Guide to American Houses]]"
+tags: [style, us]
+---
+# Tudor Revival
+
+**Era:** 1915–1940 · **Where:** Streetcar and early car suburbs nationwide; Chicago's North Shore and west suburbs
+
+Brick below, stucco and dark timber above, a steep roof with a front gable, and a large outside chimney.
+
+## Signature parts
+- Steep side gable with a steeper gable facing the street.
+- Half-timbering: dark boards over light stucco, on the top floor of the front and in the gables.
+- A heavy brick chimney on an outside wall.
+- Windows in small panes, in groups.
+
+## Composition rules
+- The front gable stands away from the front door, over a top-floor window.
+- Timbers frame every opening; between openings the posts are evenly spaced, about 3 ft apart (typical).
+- The boards follow the windows of the plan. The windows never move for them.
+
+## Typical plan
+See [[Center-hall plan]].
+
+## Sources
+- [[A Field Guide to American Houses]]

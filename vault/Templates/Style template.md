@@ -33,6 +33,9 @@ porch_depth_ft: 0
 porch_piers: none    # none | brick | stone | columns
 front_bay: none      # or {type: angled, width_ft: 12, depth_ft: 3, floors: 1}
 dormer: none         # none | hip | gable
+front_gable: false   # true: a second gable toward the street
+half_timber: false   # true: stucco and dark boards on the top floor of the front and in the gables
+side_chimney: false  # true: a brick chimney outside a side wall
 confidence: ""
 sources: ""
 tags: [style, illinois]

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T01:19:52.566Z",
+  "generated": "2026-12-24T05:03:23.940Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -1034,6 +1034,57 @@
       "sources": "[[A Field Guide to American Houses]]",
       "summary": "Stucco walls, low red-tile roofs, arched openings, small entry porch or courtyard.",
       "note": "vault/Styles/Spanish Revival.md"
+    },
+    "tudor": {
+      "id": "tudor",
+      "order": 22,
+      "name": "Tudor Revival",
+      "state": "US",
+      "era": "1915–1940",
+      "region": "Streetcar and early car suburbs nationwide; Chicago's North Shore and west suburbs",
+      "program": "sf",
+      "stories": 2,
+      "width_ft": [
+        26,
+        44
+      ],
+      "depth_ft": [
+        28,
+        48
+      ],
+      "lot_width_ft": [
+        40,
+        75
+      ],
+      "first_floor_raise_ft": 1.5,
+      "floor_to_floor_ft": 9.5,
+      "roof": "gable",
+      "roof_pitch_in_12": 12,
+      "ridge": "side",
+      "eave_ft": 0.75,
+      "parapet_ft": 0,
+      "cornice": false,
+      "wall": "brick",
+      "wall_sides": "brick",
+      "party_walls": false,
+      "front_bays": 3,
+      "window_w_ft": 3.5,
+      "window_h_ft": 5,
+      "sill_ft": 2.5,
+      "door": "offset",
+      "stoop": true,
+      "porch": "none",
+      "porch_depth_ft": 0,
+      "porch_piers": "none",
+      "front_bay": "none",
+      "dormer": "none",
+      "front_gable": true,
+      "half_timber": true,
+      "side_chimney": true,
+      "confidence": "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan.",
+      "sources": "[[A Field Guide to American Houses]]",
+      "summary": "Brick below, stucco and dark timber above, a steep roof with a front gable, and a large outside chimney.",
+      "note": "vault/Styles/Tudor Revival.md"
     }
   }
 }

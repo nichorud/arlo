@@ -29,6 +29,8 @@ Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typi
 | One-car garage | 240 sf | 264 sf | 12 × 22 | |
 | Two-car garage | 400 sf | 484 sf | 22 × 22 | Chicago: off the alley |
 
+**Bedroom proportions:** at most 1.75 times as long as wide, closets not counted. Taken from the 94 bedrooms in `vault/Precedents`: the median is 1.16 and 95% are under 1.71. A 20 × 8 ft bedroom is a corridor.
+
 Every bedroom and shared bath opens onto a hall or landing; see [[Circulation and room access]].
 
 Sources: [This Old House, average bedroom size](https://www.thisoldhouse.com/foundations/average-square-footage-of-a-bedroom) (about 10 × 12 standard, 10 × 10 in older homes; primary bedrooms 200–400 sf in new homes); [IRC 2024 R304](https://www.jaspector.com/codes/irc-2024/ch03-building-planning/habitable-room-size-irc-2024/) (70 sf and 7 ft; one room of 120 sf).

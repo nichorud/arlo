@@ -13,7 +13,7 @@ const LOTS = [[50, 125], [25, 125], [37, 125], [70, 150], [30, 100], [60, 90], [
     await p.evaluate(([W, D]) => { __A.reset('chi', 'sf'); Object.assign(__A.S, { W, D }); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [W, D]); await p.reload(); await p.waitForTimeout(150);
     await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click(hill ? '#bSample' : '#bFlat'); await p.click('#openplan'); await p.waitForTimeout(150);
     await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(300); await p.click('#pback', { timeout: 300 }).catch(() => {});
-    const all = await p.evaluate(() => [...document.querySelectorAll('.scard')].length); await p.evaluate(() => 0);
+     await p.evaluate(() => 0);
     const say = t => p.evaluate(t => { const i = document.getElementById('min'); i.value = t; document.getElementById('mform').requestSubmit() }, t);
     for (const s of k) {
       if (s) await say(s); await p.waitForTimeout(60);

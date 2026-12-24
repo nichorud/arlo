@@ -31,6 +31,10 @@ Typical sizes for Illinois houses. "Min" is the code or practical minimum; "Typi
 
 **Bedroom proportions:** at most 1.75 times as long as wide, closets not counted. Taken from the 94 bedrooms in `vault/Precedents`: the median is 1.16 and 95% are under 1.71. A 20 × 8 ft bedroom is a corridor.
 
+**Closets never take the window.** A closet cut from a long bedroom leaves at least 4.5 ft of its outside wall (typical: a 3 ft window and its casing), and ARLO places it on the hall side first.
+
+**Double height:** only living and family rooms. The rooms behind them are one floor high, with rooms above (reviewer's rule). Two heights side by side need about 29 ft of width: a 12.5 ft living room and a 16.5 ft two-story part (typical).
+
 Every bedroom and shared bath opens onto a hall or landing; see [[Circulation and room access]].
 
 Sources: [This Old House, average bedroom size](https://www.thisoldhouse.com/foundations/average-square-footage-of-a-bedroom) (about 10 × 12 standard, 10 × 10 in older homes; primary bedrooms 200–400 sf in new homes); [IRC 2024 R304](https://www.jaspector.com/codes/irc-2024/ch03-building-planning/habitable-room-size-irc-2024/) (70 sf and 7 ft; one room of 120 sf).

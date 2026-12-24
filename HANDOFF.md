@@ -149,7 +149,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - `FIRST_BANDS` now defaults to on; `localStorage.arloBands='0'` turns it off.
 
 ## Mass follows the plan (latest)
-- The mass screen shows only the 3D house, with Back to floor plans, Choose a style and Download OBJ (`body.massview`, `setMassView`).
+- The mass screen shows only the 3D house, with Back to floor plans and Generate drawings (`body.massview`, `setMassView`). There is no style step any more: the style is changed in the chat or by a photo.
 - The front facade now draws the plan's front windows and front door by their plan positions, floor by floor (`planFront`, `planDc` in `draw()`); the right side already used plan windows. Floor count, footprint and style come from the generated plan.
 - Stairs: a stair is at least 12.5 ft long (16 risers, 15 treads; IRC R311.7), has a landing at its foot, and the upper stair stands over the lower one (`STAIR0`). Closets are at most 8 ft long; bedroom doors always swing into the bedroom.
 - Open: wide houses (over 34.5 ft), single-story houses and built-in garages still use the precedent path.
@@ -281,7 +281,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Limits:** the floors asked for are reached in 313 of 360 requests. The misses are mostly one story on small lots and three stories on shallow or narrow ones. The house stays a rectangle: L-shaped plans, turrets and projecting wings in a photo are not copied.
 
 ## Drawings, stairs that can be built, and the build check (latest)
-**Drawings** come after Style (there is also a button on the mass screen): site plan, floor plans, elevations, sections A and B, stair section, axon and street perspective on 17 × 11 sheets, exported as SVG, PDF and DXF.
+**Drawings** are the last step (the Drawings tab, or Generate drawings on the mass screen; Download OBJ is there): site plan, floor plans, elevations, sections A and B, stair section, axon and street perspective on 17 × 11 sheets, exported as SVG, PDF and DXF.
 - `window.DWG` cuts and projects the same model as `buildOBJ()`. `d.L` holds lines per pen, `d.F` fills, `d.T` texts; `d.top={L,F,O}` is drawn over the view (cut framing, notes, and the orange figure last).
 - Sheet `s-S` (A-303) is the stair section at 1/2 in or 3/8 in = 1 ft. Sheet order and conventions follow `vault/Sources/Grandview construction set.md`.
 - `stairGeo()` is the only stair geometry: plans, model and sections all read it. A stair has three notched 2 × 12 carriages, treads with a nosing, risers, soffit and rails. Framing sizes and the 42 in frost depth are typical values.
@@ -301,3 +301,14 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 **Closets, stricter (rules 33-34):** every bedroom has a closet door of its own. If no 7 ft closet fits in a corner, a second search tries a 5 to 8 ft closet (never under 17 sf) on any inside wall, with 7 ft of floor in front. Two bedrooms with a strip between them get two closets side by side, one opening into each. A walk-in opens only into the primary bedroom, its bath or a hall. `rules.js` checks both; houses under 18.5 ft wide are exempt from the closet rule, but all 107 benchmark bedrooms have one now.
 
 35. **A bedroom is never more than 1.75 times as long as it is wide** (`BAR`; the owner rejected a 20 x 8 ft one). Measured on the largest clear rectangle, closets taken off. In the vault's 94 precedent bedrooms the median is 1.16 and 95% are under 1.71. The planners search within that limit; `upperPlan` keeps the primary bedroom out of bands under 9.5 ft deep and sets two baths side by side; a last step in `circulate` turns extra length into a full-width closet. `rules.js` checks it on every case.
+
+## Photo parts, two heights, Tudor, the start page (24 December 2026, latest)
+- **What a photo is read for** (`photoParts`, beside the network): the edge of a flat roof (thickness, color), two roof heights, balcony and its railing, how much of the front is glass, dark window frames, a chimney outside a side wall, an open front deck, and white walls in shade. Each part found starts pressed in the photo card and has a chat command: "add a balcony", "thick flat roof", "two heights", "glass front", "front deck", "add a chimney on the side".
+- **Brick in photos:** a white porch used to win over the brick behind it. When the network sees brick (`br` in `photoRead`), the wall color is taken from the red-brown pixels.
+- **Two heights** (`PL.wing` asks, `PL.wx` is the result; `wingFind`, `wingAdd`, `wingUp`): only the living room is double height. What stands behind it is one floor high with rooms above. Needs about 29 ft of buildable width. `rules.js` fails any other double-height room.
+- **Tudor Revival** is style 22: `front_gable`, `half_timber` and `side_chimney` in the style note. `timberOf(b,st)` lays the stucco and boards around the plan's windows, once for the fixed drawing, orbit and OBJ (layers `stucco_panels`, `timbers`). In chat: "add half-timbering". There is no measured Tudor plan in the vault yet.
+- **Site behind the plan** (floor plan tab): `planView`, `siteUnder`, `covSay` draw the lot, setbacks, street, neighbors, garage and porch behind the plan, with House / Whole lot, zoom, pan and the share of the lot covered. The aerial photo button shows only on real lots and has not been tested with live tiles.
+- **Start page** (`SC`, `scene`, `stage`, `morph`): a real precedent is drawn as plan, walls, mass, style, then breaks into particles and forms the next house. With reduced motion it shows one finished house.
+- **Logo ideas** are in `docs/logo`; A3 with the orange door is in the header and the browser tab.
+- **Closets and windows:** a closet cut from a long bedroom leaves at least 4.5 ft of outside wall for the window. A loose closet goes to the neighboring bedroom with the fewest closets, and its door opens there.
+- **Benchmark:** `bench.js` had been missing the faults a plan records about itself (`gen[].fails`), so bedrooms without a window passed. It reads them now.

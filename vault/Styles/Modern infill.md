@@ -49,3 +49,9 @@ The current Chicago new build: three stories over a half-raised garden level, fl
 
 ## Sources
 - [[Chicago zoning RS-3 and RT-4]]
+
+## Parts ARLO can add (all sizes typical)
+- Balcony: 4.5 ft deep, 36 in guard.
+- Thick flat roof: about 1 to 2 ft at the edge, past the walls by 2.5 ft.
+- Front deck: 8 ft deep, low enough to need no railing.
+- Chimney outside a side wall: 4.5 ft wide, 2 ft deep.

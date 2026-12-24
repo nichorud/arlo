@@ -10,7 +10,7 @@ Knowledge base for ARLO: real house plans and the rules drawn from them, for hou
   - South: [[Shotgun house 355 Third Street Thomas Alabama]], [[Pyramidal cottage 303 Third Street Thomas Alabama]], [[Charleston single house 8 Court House Square]], [[Crosby House dogtrot Island Grove Florida]]
   - Postwar (Capes, ranches, garages): [[Small House Planning Bureau Design D-114]], [[Small House Planning Bureau Design D-168]], [[Cassens 936 sf ranch]], [[Cassens 1042 sf ranch]], [[Cassens story-and-a-half with attached garage]], [[Design C-54 ranch with breezeway]], [[Design C-329 ranch with front wing and garage]]
   - East Coast and other types: [[Philadelphia porchfront row house]], [[Philadelphia trinity bandbox]], [[New York row house Hatfield 1844]], [[New England three-decker]], [[Split-level 1950s-1970s]], [[Narrow-lot 3-story new build 25 ft wide plan 68985VR]]
-- **Styles**: 21 house types; the numbers at the top of each note drive how ARLO draws the mass.
+- **Styles**: 22 house types; the numbers at the top of each note drive how ARLO draws the mass.
 - **Layouts**: plan types and the principles behind ARLO's rules. Start with [[General layout principles]].
 - **Code**: [[Illinois residential code basics]] (2021 IRC baseline), [[Chicago zoning RS-3 and RT-4]], [[Illinois town presets]].
 - **Spaces**: [[Room standards]], [[Kitchen]], [[Bathroom]], [[Stairs and circulation]], [[Circulation and room access]], [[Parking and garages]].

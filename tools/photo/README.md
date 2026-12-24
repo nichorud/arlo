@@ -32,4 +32,7 @@ On 96 of those photos, when it names a feature (over 65% sure): roof right about
 - **Garage at the front:** only when 80% sure. The test photos held just three clear ones, so this is hardly tested. A lot with an alley keeps its garage at the back.
 - **Gable direction and a second front gable:** from the same network, not measured on their own.
 
-ARLO does not report dormers or shutters: tests showed those guesses were little or no better than always giving the usual answer. Tudor and newer suburban houses are recognised, but ARLO has no style for them and offers the closest it has.
+ARLO does not report dormers or shutters: tests showed those guesses were little or no better than always giving the usual answer. Newer suburban houses are recognised, but ARLO has no style for them and offers the closest it has.
+
+## Parts of the house
+`photoParts` measures the pixels inside the box the network found: thick flat roof edge, two heights, balcony, glass, dark frames, outside chimney, front deck, white walls in shade. It was tuned by eye on Open Images houses, not scored, so expect some misses. When the network sees brick, `photoRead` takes the wall color from the red-brown pixels, so a white porch no longer hides the brick.

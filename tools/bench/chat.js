@@ -30,6 +30,7 @@ const C = [
   ['add french doors to the family room', '*', /door|family/i], ['add a guest suite on the first floor', '*', /./], ['take the porch off and make the roof flat', 'S', /flat/], ['dark roof', '*', /roof/], ['make it all white', 'S', /white/], ['where do i park', '-', /garage|street/],
   ['show the rear elevation', '-', /rear elevation/], ['cut the section through the kitchen', '*', /cuts through the kitchen/], ['section 12 ft from the left', '*', /12 ft from the left|miss/], ['axon from the other side', '*', /axonometric/], ['street view from the right', '*', /right of the house/], ['show me the site plan', '-', /site plan/], ['color the drawings', '*', /colors/], ['add a window to the front elevation', '*', /street side/],
   ['what drawings are there', '-', /four elevations/], ['show the front elevation and add a porch', '*', /porch/],
+  ['add a turret', 'S', /tower/],
   ['make it a tudor', 'S', /Tudor/], ['add half-timbering', 'S', /timber/], ['add a balcony', '*', /balcon/i], ['thick flat roof', '*', /roof/], ['glass front', '*', /glass|wide window/i], ['front deck', '*', /deck/], ['add a chimney on the side', '*', /chimney/], ['two heights', '*', /height/],
   ['thanks', '-', /./], ['hello', '-', /Hello/], ['what can you do', '-', /Try/], ['make the hallway wider', '-', /3\.5 ft/], ['white kitchen', '-', /floors/], ['paint the house white and add a bedroom upstairs', '*', /white/],
 ];

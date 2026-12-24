@@ -40,3 +40,6 @@ ARLO does not report dormers or shutters: tests showed those guesses were little
 ## The front (`photoFront`)
 Reads the front without the network: small squares are sorted by color and by the network's roof, wall and glass maps, then joined into rectangles. A strong blue far from the light on the other walls counts as paint, because gable walls are often taken for roof. Where this color and the one from `photoRead` differ in hue, the stronger color is used. Three stories are only accepted when the front is less than 1.3 times as wide as it is tall. On modern houses, wood that forms no clean rectangle becomes one flat panel on the story where most of it is.
 Known weak points: fronts seen at a steep angle, houses with close neighbors in the same picture, night photos, and roofs with several gables (ARLO draws one or two).
+
+## The shape (`photoForm`, `photoShape`)
+Plain edge finding, no network. A gable is two slopes of the same steepness that meet at a peak, with wall under them and sky or roof above. A garage door is a wide rectangle that reaches the ground, counted only when the network also sees a garage. Long level edges about halfway up a modern house mean the upper story hangs over the lower one. Tuned by eye on 18 suburban and 16 modern photos from Pexels, not scored.

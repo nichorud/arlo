@@ -16,7 +16,7 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  const p=await b.newPage({viewport:{width:1600,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
  await p.goto('file:///home/claude/arlo/index.html#arlotest');await p.waitForTimeout(300);
- await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W,D});localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
+ await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W,D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
  await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);
  await p.click('#openplan');await p.waitForTimeout(250);await p.evaluate(()=>document.getElementById('preset').click());await p.waitForTimeout(250);
  if(style!=='auto'){await p.selectOption('#pstyle',style,{timeout:2000}).catch(()=>console.log('  (style '+style+' not offered for single-family; auto used)'));await p.waitForTimeout(400)}

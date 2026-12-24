@@ -20,11 +20,11 @@ The districts most Chicago houses and flats sit in. ARLO's Chicago preset uses t
 ## Setbacks (RS-3)
 - **Front:** 20 ft or the average of the block, whichever is less.
 - **Sides:** combined about 20% of lot width, each at least 2 ft. On a 25 ft lot that is about 2 ft + 3 ft.
-- **Rear:** 28% of lot depth. On a 125 ft lot that is 35 ft.
+- **Rear:** 28% of lot depth. On a 125 ft lot that is 35 ft. ARLO works it out from each lot's depth (`rp` in the preset), at most 50 ft (from memory of 17-2, not checked against the ordinance).
 - **Rear-yard open space** is also required.
 
 ## Standard lot
 - 25 × 125 ft (sourced: [[Greystone design guidelines]] p. 3).
 
 ## ARLO preset
-`C[0]` in `index.html`: lot 25 × 125, setbacks 15/3/35, FAR 0.9 (house) and 1.2 (flats), heights 30 and 38 ft. Update it from this note.
+`C[0]` in `index.html`: lot 25 × 125, setbacks 15 / 10% of the width on each side, at least 2 ft / 28% of depth, FAR 0.9 (house) and 1.2 (flats), heights 30 and 38 ft. Update it from this note.

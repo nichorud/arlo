@@ -502,7 +502,7 @@ body.massview .fig{background:var(--ctx)}
 <script>
 {
 const C=[
-{id:'chi',n:'Chicago, IL',ll:[41.88,-87.63],cz:'5A',lot:[25,125],sb:[15,3,35],sf:[0.9,30],mf:[1.2,38],pk:0.5,land:60,cs:[320,300],note:'The standard city lot is 25 × 125 ft. Defaults approximate RS-3 (house) and RT-4 (flats).'},
+{id:'chi',n:'Chicago, IL',ll:[41.88,-87.63],cz:'5A',lot:[25,125],sb:[15,3,35],rp:.28,sp:.1,sf:[0.9,30],mf:[1.2,38],pk:0.5,land:60,cs:[320,300],note:'The standard city lot is 25 × 125 ft. Defaults approximate RS-3 (house) and RT-4 (flats).'},
 {id:'opk',n:'Oak Park, IL',ll:[41.885,-87.785],cz:'5A',lot:[50,125],sb:[20,5,25],sf:[0.6,30],mf:[1.2,40],pk:1,land:45,cs:[320,300],note:'Older 50 ft lots; Prairie and Foursquare historic districts.'},
 {id:'evn',n:'Evanston, IL',ll:[42.045,-87.69],cz:'5A',lot:[50,150],sb:[27,5,30],sf:[0.5,35],mf:[1.2,45],pk:1,land:55,cs:[330,310],note:'Large older lots.'},
 {id:'bwn',n:'Berwyn, IL',ll:[41.85,-87.79],cz:'5A',lot:[30,125],sb:[20,3,30],sf:[0.7,30],mf:[1.0,35],pk:1,land:30,cs:[300,290],note:'The bungalow belt: 30 ft lots.'},
@@ -524,20 +524,22 @@ const C=[
 {id:'msp',n:'Minneapolis, MN',ll:[44.98,-93.27],cz:'6A',lot:[40,128],sb:[20,5,10],sf:[0.6,35],mf:[1.2,42],pk:0,land:25,cs:[260,270],note:'Minneapolis dropped parking minimums in 2021.'},
 {id:'bna',n:'Nashville, TN',ll:[36.16,-86.78],cz:'4A',lot:[50,150],sb:[30,5,20],sf:[0.6,35],mf:[1.0,45],pk:1,land:40,cs:[235,245],note:'Typical lot is 50 × 150 ft.'}];
 const F={site:[['W','Lot width',20,300,5,' ft'],['D','Lot depth',60,400,5,' ft']],
-zon:[['fs','Front setback',0,60,1,' ft'],['ss','Side setback (each)',0,25,1,' ft'],['sss','Side-street setback (corner lots)',0,40,1,' ft'],['rs','Rear setback',0,60,1,' ft'],['ht','Height limit (from average grade)',20,120,1,' ft'],['far','Max FAR',0.2,6,0.05,''],['pr','Parking required per unit',0,2,0.25,'']],
+zon:[['fs','Front setback',0,60,1,' ft'],['ss','Side setback (each)',0,25,.5,' ft'],['sss','Side-street setback (corner lots)',0,40,1,' ft'],['rs','Rear setback',0,60,1,' ft'],['ht','Height limit (from average grade)',20,120,1,' ft'],['far','Max FAR',0.2,6,0.05,''],['pr','Parking required per unit',0,2,0.25,'']],
 sf:[['sfst','Stories',1,3,1,''],['hd','House depth',20,90,1,' ft']],
 mf:[['mfst','Stories',2,8,1,''],['ftf','Floor to floor',9,14,0.5,' ft'],['len','Building length',20,300,5,' ft'],['us','Average unit size',400,1400,25,' sf'],['eff','Efficiency (net / gross)',0.7,0.9,0.01,'']]};
 const FT=3.28084,R=Math.PI/180,$=id=>document.getElementById(id),svg=$('svg');
 const fmt=n=>Math.round(n).toLocaleString('en-US'),money=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+fmt(n/1000)+'k';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const city=id=>C.find(c=>c.id===id)||C[0];
+/* a rear yard set as a share of the lot depth (Chicago: 28%, at most 50 ft; see vault/Code), else a fixed depth */
+const rearYd=(c,D)=>c.rp?Math.min(50,Math.round(D*c.rp)):c.sb[2],sideYd=(c,W)=>c.sp?Math.max(2,Math.round(W*c.sp*2)/2):c.sb[1]/* Chicago: the two sides together 20% of the lot width, at least 2 ft each */,setRear=()=>{const c=city(S.city);if(!S.rsU)S.rs=rearYd(c,S.D);if(!S.ssU)S.ss=sideYd(c,S.W)};
 const zon=(c,prog)=>({fs:c.sb[0],ss:c.sb[1],sss:Math.max(5,Math.round(c.sb[0]*0.6)),rs:c.sb[2],far:c[prog][0],ht:c[prog][1],pr:c.pk});
-const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&keep.parcel?keep.D:c.lot[1]},zon(c,prog))};
+const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&keep.parcel?keep.D:c.lot[1]},zon(c,prog),{rsU:0,ssU:0,rs:rearYd(c,keep&&keep.parcel?keep.D:c.lot[1]),ss:sideYd(c,keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0])})};
 let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=null}
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
 const save=()=>{try{localStorage.setItem('siteTest3',JSON.stringify(S))}catch(e){}};
-if(/arlotest/.test(location.hash))window.__A={bad:()=>planBad(),pick:i=>pickStyle(i),look:i=>{pickStyle(i);S.so=null;rebuild()},stys:()=>Object.keys(STY),mass:c=>{const s=photoSee(c);return Object.assign(photoMassing(s,c.width,c.height),{not:s.not,fl1:s.fl[0]})},massTo:t=>massTo(t),wing:q=>wingFind(q),see:c=>photoSee(c),phs:()=>[PHS,PHC],resync:()=>resync(),fits:g=>lotFits(g),sty:()=>curSty(),get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
+if(/arlotest/.test(location.hash))window.__A={rear:()=>setRear(),bad:()=>planBad(),pick:i=>pickStyle(i),look:i=>{pickStyle(i);S.so=null;rebuild()},stys:()=>Object.keys(STY),mass:c=>{const s=photoSee(c);return Object.assign(photoMassing(s,c.width,c.height),{not:s.not,fl1:s.fl[0]})},massTo:t=>massTo(t),wing:q=>wingFind(q),see:c=>photoSee(c),phs:()=>[PHS,PHC],resync:()=>resync(),fits:g=>lotFits(g),sty:()=>curSty(),get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
 const U={};
 Object.entries(F).forEach(([g,arr])=>{$('g-'+g).innerHTML=arr.map(([k,l,mn,mx,st,u])=>{U[k]=u;return `<label class="f" for="i-${k}">${l}<output id="o-${k}"></output><input type="range" id="i-${k}" min="${mn}" max="${mx}" step="${st}"></label>`}).join('')});
 const allF=Object.values(F).flat();
@@ -584,7 +586,7 @@ const nearest=(lat,lon)=>C.reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+220)/FT;
  if(!keepOff)S.off=[0,0];site={kind:'live',lat,lon,elevW:null,bl:[],rd:[],flood:'Loading…',addr:lat.toFixed(5)+', '+lon.toFixed(5),fails:0};S.mode='live';
- const nr=nearest(lat,lon);if(nr&&nr.c.id!==S.city){S.city=nr.c.id;Object.assign(S,zon(nr.c,S.prog))}
+ const nr=nearest(lat,lon);if(nr&&nr.c.id!==S.city){S.city=nr.c.id;Object.assign(S,zon(nr.c,S.prog));S.rsU=S.ssU=0;setRear()}
  msg(`Loading terrain, buildings and flood data… Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nr.d)} mi).`);sync();rebuild();
  const fail=()=>{if(id!==reqId)return;site.fails++;if(site.fails>=3)msg('Live data could not load here. Claude\'s preview blocks outside data; open the HTML file from your computer or GitHub Pages to fetch real terrain, buildings and flood zones.')};
  loadTerrain(lat,lon,Rm).then(f=>{if(id!==reqId)return;site.elevW=f;rebuild()}).catch(()=>{fail();if(id===reqId){site.terrFail=1;rebuild()}});
@@ -612,7 +614,7 @@ const mbr=P=>{const H=hull(P);let best=null;H.forEach((a,i)=>{const b=H[(i+1)%H.
  P.forEach(q=>{const x=q[0]*u[0]+q[1]*u[1],y=q[0]*v[0]+q[1]*v[1];a0=Math.min(a0,x);a1=Math.max(a1,x);b0=Math.min(b0,y);b1=Math.max(b1,y)});const A=(a1-a0)*(b1-b0);if(!best||A<best.A)best={A,u,v,a0,a1,b0,b1}});return best};
 const llToF=(la,lo,lat,lon)=>[(lo-lon)*111320*Math.cos(lat*R)*FT,(la-lat)*111320*FT];
 /* a lot "fits a house" when, after the front, rear and side setbacks, there is room for a house two rooms deep with a hall between (about 24 ft) and 14 ft wide. In the Cook County sample every lot with less than that produced a plan that broke the rules */
-const lotFits=geo=>{const r=ringOf(geo);if(!r||r.length<4)return false;const la=r.reduce((t,q)=>t+q[1],0)/r.length,lo=r.reduce((t,q)=>t+q[0],0)/r.length,m=mbr(r.map(q=>llToF(q[1],q[0],la,lo))),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.min(a,b),d=Math.max(a,b);return w-2*S.ss>=14&&d-S.fs-S.rs>=24};
+const lotFits=geo=>{const r=ringOf(geo);if(!r||r.length<4)return false;const la=r.reduce((t,q)=>t+q[1],0)/r.length,lo=r.reduce((t,q)=>t+q[0],0)/r.length,m=mbr(r.map(q=>llToF(q[1],q[0],la,lo))),a=m.a1-m.a0,b=m.b1-m.b0,w=Math.min(a,b),d=Math.max(a,b);return w-2*(S.ssU?S.ss:sideYd(city(S.city),w))>=14&&d-S.fs-(S.rsU?S.rs:rearYd(city(S.city),d))>=24};
 const pQuery=(src,where,lim=2000)=>getJSON(src.url+'?'+encodeURI(`$where=${where}&$limit=${lim}&$select=pin10,assessorbldgclass,the_geom`),20000);
 /* sides of a lot's rectangle and the gap beyond each: ~5 ft = neighbor, ~16 = alley, 28+ = street */
 const analyze=(F,nb)=>{const m=mbr(F),cu=(m.a0+m.a1)/2,cv=(m.b0+m.b1)/2,c=[cu*m.u[0]+cv*m.v[0],cu*m.u[1]+cv*m.v[1]],lu=m.a1-m.a0,lv=m.b1-m.b0;
@@ -628,7 +630,7 @@ const selectParcel=async(f,src)=>{const ring=ringOf(f.geometry);if(!ring)return 
  sides.forEach(sd=>sd.g=nb.length?gap(sd):0);
  const fr=sides.slice().sort((a,b)=>(b.g-a.g)||(a.len-b.len))[0],fn=fr.n,rr=[-fn[1],fn[0]];/* the right-hand side as seen from the street */
  const by=n=>sides.find(sd=>Math.abs(sd.n[0]-n[0])<1e-6&&Math.abs(sd.n[1]-n[1])<1e-6);const rear=by([-fn[0],-fn[1]]),right=by(rr),left=by([-rr[0],-rr[1]]);
- S.lat=+lat.toFixed(7);S.lon=+lon.toFixed(7);S.off=c;S.br=Math.round(((Math.atan2(fn[0],fn[1])/R)%360+360)%360);S.W=Math.round(fr.len);S.D=Math.round(fr.h*2);
+ S.lat=+lat.toFixed(7);S.lon=+lon.toFixed(7);S.off=c;S.br=Math.round(((Math.atan2(fn[0],fn[1])/R)%360+360)%360);S.W=Math.round(fr.len);S.D=Math.round(fr.h*2);setRear();
  S.parcel={ll:ring.map(q=>[+q[0].toFixed(7),+q[1].toFixed(7)]),ring:W0,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),v2:1,area:areaOf(W0),src:src.name+' parcels ('+src.yr+')',g:{front:fr.g,rear:rear.g,left:left.g,right:right.g},nb:nb.filter(r=>Math.hypot(r[0][0],r[0][1])<450)};
  S.auto=false;reqId++;msg('');sync();loadLive(true);afterSite();return true};
 /* a new lot starts from the typical house for its place: a style picked for an earlier lot (saved in the browser) must not carry over */
@@ -1063,7 +1065,7 @@ $('srch').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.
   const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
 
 /* ---------- controls ---------- */
-allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
+allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(k==='rs')S.rsU=1;if(k==='ss')S.ssU=1;if(k==='D'||k==='W'){setRear();show('rs');show('ss')}if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
 $('city').addEventListener('change',e=>{const keep=Object.assign({},S);S=defs(e.target.value,S.prog,keep);sync();rebuild()});
 $('garT').addEventListener('change',e=>{S.gt=e.target.value;if(S.plan&&S.plan.prec&&S.fill&&precById(S.plan.prec)){fromPrec(precById(S.plan.prec));if(!$('planner').hidden){PL=S.plan;pDraw();pSide()}}render();save()});
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto&&site&&site.kind==='live'&&autoAlign())rebuild();else save()});
@@ -1462,7 +1464,7 @@ const parseListing=t=>{t=t.trim();const m=/zillow\.com\/(?:homedetails|homes)\/(
 $('lst').addEventListener('submit',e=>{e.preventDefault();const raw=$('lurl').value,addr=parseListing(raw),price=+$('lprice').value||0,size=+$('lsize').value||0,sf=$('lunit').value==='ac'?size*43560:size;
  if(!addr){msg('That link has no address in it. Paste a Zillow listing link (zillow.com/homedetails/…) or type the address.');return}
  S.price=price;S.listing=/^https?:/i.test(raw.trim())?raw.trim():'';
- if(sf>0){let D=S.D;if(sf/D<20)D=Math.max(60,Math.round(Math.sqrt(sf*2.5)/5)*5);S.D=Math.min(400,D);S.W=Math.max(20,Math.min(300,Math.round(sf/S.D/5)*5));S.lotsf=sf}
+ if(sf>0){let D=S.D;if(sf/D<20)D=Math.max(60,Math.round(Math.sqrt(sf*2.5)/5)*5);S.D=Math.min(400,D);S.W=Math.max(20,Math.min(300,Math.round(sf/S.D/5)*5));S.lotsf=sf;setRear()}
  msg('Finding '+addr+'…');
  getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(addr)).then(j=>{if(!j[0]){msg('Could not find that address. Try typing it as street, city, state.');return}
   const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()});
@@ -1730,18 +1732,28 @@ const primGap=()=>{const A=r=>r.parts.reduce((t,q)=>t+q.w*q.h,0),R=(PL.gen||[]).
 const primBig=G=>{if(PL.floors.length<2||primGap()<1.05)return G;const n=planBad().length,g0=primGap(),nr=()=>PL.gen.flatMap(g=>g.rooms).filter(r=>/edroom$|bath/i.test(r.type)).length,r0=nr();let best=null;
  for(const m of [1,2]){MBRM=m;G=planFromBubbles0();const g=primGap();if(planBad().length<=n&&nr()>=r0&&g<g0-.05&&(!best||g<best.g))best={m,g};if(best&&best.g<1.05)break}
  if(MBRM!==(best?best.m:0)){MBRM=best?best.m:0;G=planFromBubbles0()}MBRM=0;return G};
-const planFromBubbles=()=>{PL.lock=null;PL.mg=PL.gd=false;try{let G=planFromBubbles0();
+/* ARLO checks its own plan against every rule before it is shown: when one breaks, houses a little wider, narrower, deeper or shorter are tried and the first clean one is kept. Not once the user has edited the plan or asked for a size */
+const selfFix=(G,fresh)=>{if(QUIET||PL.pin||S.uw||S.ud||PL.wing||FLATS.includes(S.style))return G;let n=planBad().length;if(!n)return G;const F=JSON.stringify(PL.floors),w0=PL.w,d0=PL.d,gt=[PL.mg,PL.gd],S0={hw:S.hw,hd:S.hd,sfst:S.sfst,style:S.style},put=(w,d)=>{PL.floors=JSON.parse(F);PL.w=w0;PL.d=d0;Object.assign(S,S0);S.uw=w;S.ud=d;[PL.mg,PL.gd]=gt;return primBig(planFromBubbles0())},t0=performance.now();let best=[0,0];QUIET=true;
+ try{for(const [x,y] of [[0,-1],[0,1],[0,-2],[0,2],[-1,0],[1,0],[0,-3],[0,3],[-2,0],[2,0],[-1,2],[1,-2],[0,4.5],[0,-4.5],[-2,3],[2,-3],[-4,4],[4,-4],[0,7],[0,-7]]){if(performance.now()-t0>4000)break;try{put(w0+x,d0+y)}catch(e){continue}const k=planBad().length;if(k<n){n=k;best=[w0+x,d0+y];if(!k)break}}
+  /* no size works: with rooms the user added, the same rooms on another precedent */
+  if(n&&!fresh){const sp0=PL.sp,nf=PL.floors.length;let sb=null;for(const p of bestPrec(progOf(JSON.parse(F)),8)){if(!plFits(p,nf)||performance.now()-t0>7000)continue;for(const [x,y] of [[0,0],[0,2],[-1,0]]){PL.sp=p.id;try{put(x||y?w0+x:0,x||y?d0+y:0)}catch(e){break}const k=planBad().length;if(k<n){n=k;sb=p.id;best=[S.uw,S.ud]}if(!k||k>4)break}if(!n)break}PL.sp=sb||sp0}
+  /* or the next best precedents with their own rooms, while the plan is still ARLO's own suggestion */
+  if(n&&fresh){const P0=PL,go=(p,w,d)=>{S.uw=S.ud=0;const st=S.style,sa=S.styleAuto,o=fromPrec(p);S.styleAuto=sa;PL=o;PL.sp=p.id;S.style=sa===false?st:STY[p.style]?p.style:st;S.uw=w;S.ud=d;return primBig(planFromBubbles0())};let bp=null;
+   for(const p of bestPrec(null,10)){if(p.id===P0.prec||performance.now()-t0>7000)continue;let w1=0,d1=0;for(const [x,y] of [[0,0],[0,-1],[0,2],[-1,0],[-2,0],[1,0]]){try{go(p,x||y?w1+x:0,x||y?d1+y:0)}catch(e){break}if(!x&&!y){w1=PL.w;d1=PL.d}const k=planBad().length;if(k<n){n=k;bp=[p,S.uw,S.ud]}if(!k||k>4)break}if(!n)break}
+   if(bp){QUIET=false;G=go(...bp);S.uwA=S.uw?[S.uw,S.ud]:null;return G}PL=S.plan=P0}}finally{QUIET=false}
+ G=put(...best);S.uwA=S.uw?[S.uw,S.ud]:null;return G};
+const planFromBubbles=()=>{const fresh=!!PL.seed&&PL.seed===plSig(PL);/* a size the self-check chose holds only until the plan is made anew */if(!QUIET&&!PL.pin&&S.uwA&&S.uwA[0]===S.uw&&S.uwA[1]===S.ud)S.uw=S.ud=0;if(!QUIET)S.uwA=null;if(!fresh&&!PL.pin)PL.sp=null;PL.lock=null;PL.mg=PL.gd=false;try{let G=planFromBubbles0();
  /* a room whose only outside wall stands against the garage has no daylight: the plan is turned around, so its other long side is there */
- if(garDark(PL).length&&S._gt!=='integral'){const n=chIssues().length,bad=()=>garDark(PL).length||chIssues().length>=n;PL.mg=true;G=planFromBubbles0();if(bad()){PL.mg=false;PL.gd=(S.gt||'auto')==='auto';G=planFromBubbles0();/* still dark: the garage goes behind the house on a side driveway */if(PL.gd&&bad()){PL.gd=false;G=planFromBubbles0()}}}return primBig(G)}finally{const c=PL.gen&&PL.gen[0]&&PL.gen[0].rooms?calc(S):null;PL.lock=c?{gt:c.gt,sel:S.gt||'auto'}:undefined}};
+ if(garDark(PL).length&&S._gt!=='integral'){const n=chIssues().length,bad=()=>garDark(PL).length||chIssues().length>=n;PL.mg=true;G=planFromBubbles0();if(bad()){PL.mg=false;PL.gd=(S.gt||'auto')==='auto';G=planFromBubbles0();/* still dark: the garage goes behind the house on a side driveway */if(PL.gd&&bad()){PL.gd=false;G=planFromBubbles0()}}}return selfFix(primBig(G),fresh)}finally{const c=PL.gen&&PL.gen[0]&&PL.gen[0].rooms?calc(S):null;PL.lock=c?{gt:c.gt,sel:S.gt||'auto'}:undefined}};
 /* a precedent fits a house with as many floors, and a third floor stacked on a two-floor house keeps the house it was added to */
 const plFits=(p,n)=>{const f=progOf(p.plan.floors).fl;return f===n||(n===3&&f===2&&!FLATS.includes(p.style))};
 const planFromBubbles0=()=>{/* a stepped house: the main part is planned on its own, as wide as is left beside the wing, and the wing is added to it (wingAdd) */const UW9=S.uw;if(PL.wx){PL.w=PL.wx.m;PL.wx=null}PL.wingNo=PL.balcNo=null;if(PL.wing){const av=massAvail(S.gt||'auto')-PL.wing.w,m=Math.round(Math.min(av,UW9?UW9-PL.wing.w:PL.wing.m||PL.w)*2)/2;if(m<16.5||PL.floors.length<2){PL.wingNo=PL.floors.length<2?'a one-story house has one roof height':'this lot leaves only '+Math.round(av+PL.wing.w)+' ft of width, and a wing beside a two-story part takes about 30';PL.wing=null;PL.mw=false}else{S.uw=m;PL.w=m}}else PL.mw=false;try{return planFromBubbles1()}finally{S.uw=UW9}};
 const planFromBubbles1=()=>{PL.floors=PL.floors.map(f=>f.filter(r=>r.type!=='Hall'));if(S.styleAuto===false&&!PL.nf){const n=styFloors(S.style);if(n&&n!==PL.floors.length&&!(STY[S.style].half&&PL.floors.length<=2))refloor(PL,n)}bedsUp(PL);const ed=S.D-S.fs-S.rs,prog=progOf(PL.floors);let cands=PREC.length?bestPrec(prog,QUIET?2:TRY_ALT?4:1):[],G;
- if(PL.pin){/* after the first chat edit the plan keeps its precedent, so a small change stays small */const pp=typeof precById==='function'?precById(PL.pin):null;if(pp&&plFits(pp,PL.floors.length))cands=[pp,...cands.filter(c=>c!==pp)]}
+ if(PL.pin||PL.sp){/* after the first chat edit the plan keeps its precedent, so a small change stays small; so does one the self-check settled on */const pp=typeof precById==='function'?precById(PL.pin||PL.sp):null;if(pp&&plFits(pp,PL.floors.length))cands=[pp,...cands.filter(c=>c!==pp)]}
  const run=pr=>{const pf=progOf(pr.plan.floors).fl;if(pf!==PL.floors.length&&S.styleAuto===false&&!styFloors(S.style)&&!PL.nf)refloor(PL,Math.min(3,pf));const keep=PL.floors;sizeFor(pr,PL.floors.length,progArea(PL));S.plan=PL;S.sfst=PL.floors.length;sync();rebuild();const nb=house(),kx=nb.w/PL.w,ky=nb.d/PL.d;keep.forEach(f=>f.forEach(r=>{r.x*=kx;r.y*=ky}));PL.w=nb.w;PL.d=nb.d;PL.prec=pr.id;PL.precInfo=precInfoOf(pr);
   /* a one-story house can start from the ground floor of any house: the centre-hall planner lays it out fresh */return plFits(pr,PL.floors.length)||(PL.floors.length===1&&!FLATS.includes(pr.style))?precGen(pr,PL,true):genHouse(PL,10)};
  if(cands.length){const snap=JSON.stringify({f:PL.floors,w:PL.w,d:PL.d}),S0={hw:S.hw,hd:S.hd,sfst:S.sfst,style:S.style},UW=S.uw,UD=S.ud,undo=()=>{const o=JSON.parse(snap);PL.floors=o.f;PL.w=o.w;PL.d=o.d;Object.assign(S,S0)},cost=g=>g.fls.reduce((a,f)=>a+f.fails.length*(f.fails.some(x=>/does not fit/.test(x))?1.5:1),0)+(PL.floors.length===1&&CP_TIGHT?.3:0);
-  let best=null;for(const [ci,c] of cands.entries()){undo();CP_TIGHT=0;const g=run(c),k=cost(g)+ci*0.01+(PL.pin&&c.id!==PL.pin?1.5:0);if(!best||k<best.k)best={c,k};if(cost(g)===0)break}
+  let best=null;for(const [ci,c] of cands.entries()){undo();CP_TIGHT=0;const g=run(c),k=cost(g)+ci*0.01+((PL.pin||PL.sp)&&c.id!==(PL.pin||PL.sp)?1.5:0);if(!best||k<best.k)best={c,k};if(cost(g)===0)break}
   /* a one-story plan that breaks a rule is tried again in other proportions with the same floor area, then a little longer: a hall with rooms on both sides needs a certain width, and a row of rooms a certain length */
   if(best.k>=.3&&PL.floors.length===1&&!UW&&!UD&&best.c){undo();run(best.c);const A=PL.w*PL.d,w0=PL.w,d0=PL.d,ew=S.W-2*S.ss,TR=[...[40,38,36,34,32,30,28,26].filter(w=>Math.abs(w-w0)>1&&w<=ew&&A/w<=ed+1).sort((a,b)=>Math.abs(a-w0)-Math.abs(b-w0)).map(w=>[w,A/w]),...[1.08,1.16,1.24,1.32,0.92].map(k=>[w0,d0*k])].filter(q=>q[1]<=ed+1);for(const [w,d] of TR){{undo();S.uw=w;S.ud=Math.min(ed,Math.round(d));CP_TIGHT=0;const g=run(best.c),k=cost(g)+.02;if(k<best.k)best={c:best.c,k,uw:w,ud:S.ud};if(cost(g)===0)break}}S.uw=UW;S.ud=UD}
   undo();if(best.uw){S.uw=best.uw;S.ud=best.ud}G=run(best.c);S.uw=UW;S.ud=UD;if(cands[0]!==best.c&&best.k<999)PL.altNote='Started from '+best.c.name+' because the closest precedent could not be made to work with your rooms.'}
@@ -2770,7 +2782,7 @@ const precGen=(p,PL,adapt)=>{let P=adapt?restack(p.plan):p.plan;if(adapt&&P.floo
    doors._w=doors.map(d=>[d,d._r,d._o]);doors.forEach(d=>{delete d._a0;delete d._a1;delete d._r;delete d._o});rooms.forEach(r=>delete r._nb)}
   tidyParts(rooms,1);
   /* a wall that moved with a thin strip takes its door along */
-  (doors._w||[]).forEach(([d,R1,R2])=>{if(!R1||!R2)return;const q=share(R1,R2,.1);if(!q||!!q.vert!==!!d.vert)return;const at=d.vert?d.x1:d.y1,a=d.vert?d.y1:d.x1,b=d.vert?d.y2:d.x2;if(Math.abs(q.at-at)<.05||Math.abs(q.at-at)>1.1||a<q.a0-.05||b>q.a1+.05)return;if(d.vert)d.x1=d.x2=q.at;else d.y1=d.y2=q.at});delete doors._w;
+  (doors._w||[]).forEach(([d,R1,R2])=>{if(!R1||!R2)return;const q=share(R1,R2,.1);if(!q||!!q.vert!==!!d.vert)return;const at=d.vert?d.x1:d.y1,a=d.vert?d.y1:d.x1,b=d.vert?d.y2:d.x2;if(Math.abs(q.at-at)<.05||Math.abs(q.at-at)>1.1)return;/* and slides along it when the shared part is shorter now */const lo=q.a0+.4,hi=q.a1-.4-(b-a);let n=a;if(a<q.a0-.05||b>q.a1+.05){if(hi<lo)return;n=Math.max(lo,Math.min(hi,a))}if(d.vert){d.x1=d.x2=q.at;d.y1=n;d.y2=n+b-a}else{d.y1=d.y2=q.at;d.x1=n;d.x2=n+b-a}});delete doors._w;
   buildable(rooms,doors,fi,fails);
   const circ=rooms.filter(r=>r.type==='Hall'||r.type==='Stair').reduce((a,r)=>a+aR(r),0)/(W*D);
   return {rooms,doors,wins,fails,good,notes,score:100-fails.length*60,circ,alongY:false,orig:true}});

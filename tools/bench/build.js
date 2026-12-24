@@ -48,7 +48,7 @@ const audit = () => {
   const part = process.argv[2] === undefined || process.argv[2] === '' ? null : +process.argv[2], dir = process.argv[3], b = await chromium.launch(); let bad = 0, n = 0;
   for (const [i, [city, W, D, style, add]] of CASES.entries()) {
     if (part !== null && i % 4 !== part) continue; const p = await b.newPage({ viewport: { width: 1600, height: 1000 } }), er = []; p.on('pageerror', e => er.push(e.message)); await p.route(/^https?:/, r => r.abort());
-    await p.goto('file://' + path.resolve(__dirname, '../../index.html') + '#arlotest'); await p.evaluate(([c, W, D]) => { __A.reset(c, 'sf'); Object.assign(__A.S, { W, D }); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [city, W, D]); await p.reload(); await p.waitForTimeout(200);
+    await p.goto('file://' + path.resolve(__dirname, '../../index.html') + '#arlotest'); await p.evaluate(([c, W, D]) => { __A.reset(c, 'sf'); Object.assign(__A.S, { W, D }); __A.rear(); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [city, W, D]); await p.reload(); await p.waitForTimeout(200);
     await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.waitForTimeout(100); await p.click('#openplan'); await p.waitForTimeout(150); await p.evaluate(() => document.getElementById('preset').click()); await p.waitForTimeout(100);
     if (style !== 'auto') await p.selectOption('#pstyle', style, { timeout: 1000 }).catch(() => { });
     for (const t of add) await p.evaluate(t => { const PL = __A.PL, up = t === 'Bedroom' && PL.floors.length > 1 ? 1 : 0; PL.floors[up].push({ id: 9000 + Math.random() * 1000 | 0, name: t, type: t, sf: t === 'Office' ? 100 : 130, x: PL.w * .5, y: PL.d * .5 }) }, t);

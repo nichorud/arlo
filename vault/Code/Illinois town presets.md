@@ -9,7 +9,7 @@ The towns ARLO offers as presets, with rough defaults. Each needs checking again
 
 | Town | Typical lot (ft) | Front / side / rear setback (ft) | House FAR | Height (ft) | Notes |
 |---|---|---|---|---|---|
-| Chicago | 25 × 125 | 15 / 3 / 35 | 0.9 | 30 | See [[Chicago zoning RS-3 and RT-4]] |
+| Chicago | 25 × 125 | 15 / 10% of width / 28% of depth | 0.9 | 30 | See [[Chicago zoning RS-3 and RT-4]] |
 | Oak Park | 50 × 125 | 20 / 5 / 25 | 0.6 | 30 | Historic districts: Prairie and Foursquare |
 | Evanston | 50 × 150 | 27 / 5 / 30 | 0.5 | 35 | Large older lots |
 | Berwyn / Cicero | 30 × 125 | 20 / 3 / 30 | 0.7 | 30 | The "bungalow belt" |

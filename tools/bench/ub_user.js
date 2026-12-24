@@ -6,7 +6,7 @@ const F1=[['Family room','Family room',180,18.7,9.2],['Bath','Bathroom',35,3.9,1
 const F2=[['Den','Office',85,3.7,9.4],['Closets','Closet',30,10.9,5],['Bedroom 3','Bedroom',175,16.4,10.8],['Bedroom 2','Bedroom',210,18.7,9.5],['Bedroom','Bedroom',145,4.5,9],['Stair','Stair',35,7.6,26.7]];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
 await p.goto('file://'+path.resolve(__dirname,'../../index.html')+'#arlotest');await p.waitForTimeout(300);
-await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W:+W,D:+D});localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
+await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W:+W,D:+D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
 await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);
 await p.click('#openplan');await p.waitForTimeout(250);await p.click('#preset');await p.waitForTimeout(300);
 if(styleSel){await p.selectOption('#pstyle',styleSel);await p.waitForTimeout(300)}

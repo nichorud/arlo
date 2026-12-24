@@ -1727,14 +1727,14 @@ const upperPlan=(W,D,rooms,prog,P,kx,ky,half,ridgeY,notes,fails)=>{
  [sideA,sideB].forEach(([u0,u1])=>{const stairHere=su>=u0-0.1&&su+sw<=u1+0.1;if(!stairHere){addBand(u0,u1,V0,V1);return}
   const sv0=Math.min(sv,lv),sv1=Math.max(sv+sl,lv+HW);addBand(u0,u1,V0,sv0);addBand(u0,u1,sv1,V1);
   if(!thin&&u1-u0<4.9)[[V0,sv0],[sv1,V1]].forEach(([a0,a1])=>{const L=a1-a0;if(L<3.5)return;const n=Math.max(1,Math.min(2,Math.ceil(L/8))),d=Math.min(L/n,8);for(let k=0;k<n;k++)out.push({name:'Closet',type:'Closet',spine:false,win:null,auto:false,parts:[toXY(u0,a0+k*d,u1-u0,d)]})});/* the strip beside the hall at the stair's end is closets (3.5 ft wide, at most 7.5 ft long), not more hall */
-  if(left&&su-u0>=4.9)addBand(u0,su,sv0,sv1,true);if(!left&&u1-(su+sw)>=4.9)addBand(su+sw,u1,sv0,sv1,true);if(thin){if(left&&u1-(su+sw)>=4.9)addBand(su+sw,u1,sv0,sv1,true,true);if(!left&&su-u0>=4.9)addBand(u0,su,sv0,sv1,true,true)}});
+  if(left&&su-u0>=4.9)addBand(u0,su,sv0,sv1,true);if(!left&&u1-(su+sw)>=4.9)addBand(su+sw,u1,sv0,sv1,true);if(thin){if(left&&u1-(su+sw)>=4.9)addBand(su+sw,u1,cross?sv0:sv,cross?sv1:sv+sl,true,true);if(!left&&su-u0>=4.9)addBand(u0,su,cross?sv0:sv,cross?sv1:sv+sl,true,true)}});
  if(!bands.length){fails.push('The upper floor has no room for bedrooms beside the stair and hall.');return null}
  /* rooms go to the band with the most space left; within a band they share its length (a half story leaves the far end as attic) */
  const ord=t=>t==='Primary bedroom'?0:/Bedroom/.test(t)?1:t==='Primary bath'?2:t==='Bathroom'?3:t==='Walk-in closet'?4:5,isB=t=>/Bath|bath/.test(t)||/Closet|closet|Laundry|Pantry/.test(t);
  const list=want.sort((a,b)=>ord(a.type)-ord(b.type)||b.sf-a.sf),bw=b=>b.u1-b.u0,bl=b=>b.v1-b.v0;
  const nbA=bands.filter(b=>b.narrow).reduce((a,b)=>a+bw(b)*bl(b),0),bNeed=list.filter(r=>isB(r.type)).reduce((a,r)=>a+r.sf,0),cap=bands.filter(b=>!b.narrow).reduce((a,b)=>a+bw(b)*bl(b),0)+Math.min(nbA,bNeed),need=list.reduce((a,r)=>a+r.sf,0),k=Math.min(1,cap*0.92/need);list.forEach(r=>{r.sf=Math.max(minA(r.type),Math.min(r.sf*k,typeof maxA==='function'?maxA(r.type):9999))});
  const fill=bands.map(b=>({b,rooms:[],used:0}));let pBand=null;/* the primary bath and walk-in closet go in the primary bedroom's band, right after it, so the suite is one connected block */
- list.forEach(r=>{const cands=fill.map(f=>{const uw=isB(r.type)&&bw(f.b)>9.5?Math.max(5,Math.min(9,r.sf/5.5)):bw(f.b),d=Math.max(r.sf/uw,isB(r.type)?(/Closet/.test(r.type)?2.5:5):Math.max(7,100/uw));return {f,uw,d,left:bl(f.b)-f.used-d}}).filter(c=>c.left>=(r.type==='Primary bedroom'&&list.some(q=>q.type==='Primary bath')?5:-0.01)&&(!c.f.b.narrow||isB(r.type))).sort((a,b)=>{const sc=c=>c.left+(isB(r.type)?((c.f.b.narrow||c.f.b.mid)?100:0):(c.f.b.mid?-6:0))+((r.type==='Primary bath'||r.type==='Walk-in closet')&&pBand&&c.f===pBand?5000:0);return sc(b)-sc(a)});
+ list.forEach(r=>{const cands=fill.map(f=>{const uw=isB(r.type)&&bw(f.b)>9.5?Math.max(5,Math.min(9,r.sf/5.5)):bw(f.b),d0=Math.max(r.sf/uw,isB(r.type)?(/Closet/.test(r.type)?2.5:5):Math.max(7,100/uw)),nB=list.filter(q=>/Bath|bath/.test(q.type)).length,/* two baths share the strip between the stair and the hall of a narrow house */d=thin&&f.b.mid&&/Bath|bath/.test(r.type)?Math.min(d0,Math.max(5,bl(f.b)/nB)):d0;return {f,uw,d,left:bl(f.b)-f.used-d}}).filter(c=>c.left>=(r.type==='Primary bedroom'&&list.some(q=>q.type==='Primary bath')?5:-0.01)&&(!c.f.b.narrow||isB(r.type))).sort((a,b)=>{const sc=c=>c.left+(isB(r.type)?((c.f.b.narrow||c.f.b.mid)?100:0):(c.f.b.mid?-6:0))+((r.type==='Primary bath'||r.type==='Walk-in closet')&&pBand&&c.f===pBand?5000:0);return sc(b)-sc(a)});
   if(!cands.length){/* smaller, down to its minimum, in the band with the most room */for(const f of fill.filter(f=>!f.b.narrow||isB(r.type)).sort((a,b)=>(bl(b.b)-b.used)-(bl(a.b)-a.used))){const uw=isB(r.type)&&bw(f.b)>9.5?Math.max(5,Math.min(9,r.sf/5.5)):bw(f.b),dm=Math.max(minA(r.type)/uw,isB(r.type)?(/Closet/.test(r.type)?2.5:5):7),left=bl(f.b)-f.used;if(left>=dm-0.01){cands.push({f,uw,d:Math.min(left,Math.max(dm,r.sf/uw))});break}}}
   if(!cands.length){fails.push(`${r.name} does not fit on this floor.`);return}const c=cands[0];c.f.rooms.push({r,uw:c.uw,d:c.d});c.f.used+=c.d;if(r.type==='Primary bedroom')pBand=c.f});
  /* bedrooms at the ends of the floor (windows), baths and closets beside the stair: trade places when it came out the other way */
@@ -1749,6 +1749,8 @@ const upperPlan=(W,D,rooms,prog,P,kx,ky,half,ridgeY,notes,fails)=>{
   {/* the bedrooms left behind must not stretch past a normal size */const stay=src.rooms.filter(q=>q!==mv&&!isB(q.r.type)),free=bl(src.b)-(src.used-mv.d);if(stay.some(q=>(q.d+free/stay.length)*q.uw>maxA(q.r.type)+60))return}src.rooms.splice(src.rooms.indexOf(mv),1);src.used-=mv.d;
   f.rooms.slice().forEach(q=>{const A=q.uw*q.d,c=fill.filter(g=>g!==f).map(g=>{const uw=bw(g.b)>9.5?Math.max(5,Math.min(9,A/5.5)):bw(g.b),d=Math.max(A/uw,/Closet|closet/.test(q.r.type)?2.5:5);return {g,uw,d,left:bl(g.b)-g.used-d}}).filter(c=>c.left>=0).sort((x,y)=>y.left-x.left)[0];if(c){f.rooms.splice(f.rooms.indexOf(q),1);f.used-=q.d;c.g.rooms.push({r:q.r,uw:c.uw,d:c.d});c.g.used+=c.d}});
   const d=bl(f.b)-f.used;if(d<7||d*uw<minA(mv.r.type)-1){src.rooms.push(mv);src.used+=mv.d;return}f.rooms.unshift({r:mv.r,uw,d});f.used+=d});
+ /* narrow house: the strip beside the stair touches only the bedroom at its far end, so the primary suite goes there: hall bath at the landing, then the primary bath, then the primary bedroom */
+ if(thin&&!cross){const m=fill.find(f=>f.b.mid&&f.rooms.some(q=>q.r.type==='Primary bath'));if(m){const far=fill.find(f=>f!==m&&!f.b.mid&&(headFront?Math.abs(f.b.v1-m.b.v0)<.3:Math.abs(f.b.v0-m.b.v1)<.3)),pf=fill.find(f=>f.rooms.some(q=>q.r.type==='Primary bedroom'));if(far&&pf&&pf!==far&&pf!==m){const a=far.rooms;far.rooms=pf.rooms;pf.rooms=a}m.rooms.sort((a,b)=>(a.r.type==='Primary bath')-(b.r.type==='Primary bath'))}}
  const lc=(lv+HW/2);
  fill.forEach(f=>{if(!f.rooms.length)return;const L=bl(f.b),T=f.rooms.reduce((a,q)=>a+q.d,0);let sc=L/T;
   /* start from the end nearest the landing */const fromLow=Math.abs(f.b.v0-lc)<=Math.abs(f.b.v1-lc);let v=fromLow?f.b.v0:f.b.v1;
@@ -2142,6 +2144,8 @@ const tmplPlan=(W,D,rooms,prog,P,kx,ky,notes,fails)=>{
  let df=Math.max(11,Math.min(15,liv.sf/RW)),dr=D-dm-df;
  if(dr<9){dm=Math.max(9,D-df-9);dr=D-dm-df;if(dr<9){df=Math.max(10,D-dm-9);dr=D-dm-df}}df=Math.round(df*2)/2;dr=Math.round(dr*2)/2;dm=Math.round((D-df-dr)*2)/2;if(dr<8||RW<9)return null;/* on a shallow house the stair runs on into the front band's stair column, in front of the entry */
  if(dr>16){let ex=dr-16;dr=16;const a=Math.min(ex,Math.max(0,22-df));df+=a;ex-=a;dm+=ex}
+ /* a house under 18.5 ft wide has no width to spare for a hall along the living room: the hall ends at the foot of the stair and the living room takes the full width behind the entry */
+ const open=W<18.5&&D-dr-SL-4>=ED+5&&(D-dr-SL-4)*W-ENW*ED<=maxA('Living room');if(open){dm=SL+4;df=D-dr-dm}
  const out=[],R=(name,type,x,y,w,h)=>{const o={name,type,spine:false,win:null,auto:false,parts:[{x,y,w,h}]};out.push(o);return o};
  /* rear row from the hall side: family room, kitchen, mudroom in the far corner */
  const avail=W;let rear=[fam,kit,mud].filter(Boolean);
@@ -2170,11 +2174,12 @@ const tmplPlan=(W,D,rooms,prog,P,kx,ky,notes,fails)=>{
  const yF=dr+dm,yE=D-ED,yE0=yE;
  const xs=dm-SL>=5?dm-SL:0;if(xs)R('Closet','Closet',0,yM,SW,xs);
  const sH=xs?dm-xs:Math.min(SL,yE0-yM),stairEnd=yM+xs+sH;R('Stair','Stair',0,yM+xs,SW,sH).dir='y';
- R('Hall','Hall',SW,dr,HW,yE-dr);
+ R('Hall','Hall',SW,dr,HW,(open?dr+dm:yE)-dr);
  R((prog.find(r=>ENT.includes(r.type))||{}).name||'Entry','Entry',0,yE,ENW,ED);
- {const yF=stairEnd,av=yE-yF,LH=Math.min(av,4),rest=av-LH;/* the foot of the stair: a 4 ft landing in front of the first tread, then a coat closet if there is room before the entry */
+ if(open){R('Landing','Landing',0,stairEnd,SW,4);const lv=R(liv.name,liv.type,0,yF,W,yE-yF);lv.parts.push({x:ENW,y:yE,w:RW,h:ED})}
+ else{const yF=stairEnd,av=yE-yF,LH=Math.min(av,4),rest=av-LH;/* the foot of the stair: a 4 ft landing in front of the first tread, then a coat closet if there is room before the entry */
   const nc=rest>=2.5?Math.ceil(rest/8):0,lh=nc?LH:av;if(lh>0.4)R('Landing','Landing',0,yF,SW,lh);let y=yF+lh;for(let i=0;i<nc;i++){const y1=i===nc-1?yE:Math.round((yF+lh+rest*(i+1)/nc)*2)/2;R('Closet','Closet',0,y,SW,y1-y);y=y1}}
- R(liv.name,liv.type,ENW,yF,RW,df);
+ if(!open)R(liv.name,liv.type,ENW,yF,RW,df);
  /* what the hall column leaves free beside the stair at the middle row belongs to the hall */
  out.push({name:'Hall',type:'Hall',spine:false,win:null,auto:false,parts:[{x:0,y:yE,w:0,h:0}]});out.pop();
  if(mir)out.forEach(o=>o.parts=o.parts.map(q=>Object.assign({},q,{x:W-q.x-q.w})));
@@ -2462,7 +2467,7 @@ const precGen=(p,PL,adapt)=>{let P=adapt?restack(p.plan):p.plan;if(adapt&&P.floo
  const aR=r=>r.parts.reduce((t,q)=>t+q.w*q.h,0),ctr=r=>{const q=r.parts.slice().sort((x,y)=>y.w*y.h-x.w*x.h)[0];return [(q.x+q.w/2)/W,(q.y+q.h/2)/D]};
  const shareP=(a,b,tol)=>{if(Math.abs(a.x+a.w-b.x)<tol||Math.abs(b.x+b.w-a.x)<tol){const y0=Math.max(a.y,b.y),y1=Math.min(a.y+a.h,b.y+b.h);if(y1-y0>=2.6)return {vert:1,at:Math.abs(a.x+a.w-b.x)<tol?(a.x+a.w+b.x)/2:(b.x+b.w+a.x)/2,a0:y0,a1:y1}}
   if(Math.abs(a.y+a.h-b.y)<tol||Math.abs(b.y+b.h-a.y)<tol){const x0=Math.max(a.x,b.x),x1=Math.min(a.x+a.w,b.x+b.w);if(x1-x0>=2.6)return {vert:0,at:Math.abs(a.y+a.h-b.y)<tol?(a.y+a.h+b.y)/2:(b.y+b.h+a.y)/2,a0:x0,a1:x1}}return null};
- const share=(A,B,tol=1.6)=>{let best=null;A.parts.forEach(a=>B.parts.forEach(b=>{const r=shareP(a,b,tol);if(r&&(!best||r.a1-r.a0>best.a1-best.a0))best=r}));return best};
+ const share=(A,B,tol=1.6)=>{let best=null;/* walls that really touch first; a gap of up to 1.6 ft only when there is none */for(const t of [.1,tol]){A.parts.forEach(a=>B.parts.forEach(b=>{const r=shareP(a,b,t);if(r&&(!best||r.a1-r.a0>best.a1-best.a0))best=r}));if(best)break}return best};
  const nF=adapt?PL.floors.length:(PL.floors.length||P.floors.length);
  const IG=S._gt==='integral'&&S._igw?{x:W-S._igw,y:D-22,w:S._igw,h:22}:null,cut=(q,b)=>{if(!b||q.x>=b.x+b.w||q.x+q.w<=b.x||q.y>=b.y+b.h||q.y+q.h<=b.y)return [q];const o=[];if(q.y<b.y)o.push({x:q.x,y:q.y,w:q.w,h:b.y-q.y});if(q.y+q.h>b.y+b.h)o.push({x:q.x,y:b.y+b.h,w:q.w,h:q.y+q.h-b.y-b.h});const y0=Math.max(q.y,b.y),y1=Math.min(q.y+q.h,b.y+b.h);if(q.x<b.x)o.push({x:q.x,y:y0,w:b.x-q.x,h:y1-y0});if(q.x+q.w>b.x+b.w)o.push({x:b.x+b.w,y:y0,w:q.x+q.w-b.x-b.w,h:y1-y0});return o.filter(p=>p.w>0.4&&p.h>0.4)};
  const fls=P.floors.slice(0,nF).map((f,fi)=>{let rooms=f.filter(r=>RT[r.t]).map(r=>({name:r.n,type:r.t,spine:false,win:null,auto:false,parts:[{x:Math.max(0,r.x*kx),y:Math.max(0,r.y*ky),w:Math.min(W,r.w*kx),h:Math.min(D,r.h*ky)}]}));
@@ -3634,6 +3639,8 @@ if(m.unreached.length)f.push('can\'t be reached without passing through another 
   fl.forEach((F,fi)=>{const mu=F.filter(r=>r.type==='Mudroom');if(mu.length>1)f.push(`floor ${fi+1} has ${mu.length} mudrooms`);
    if(fi===0)mu.forEach(r=>{if(!ext.some(e=>e.k!=='front'&&inR(r,e.x,e.y)))f.push(`${r.name} has no exterior door of its own (floating)`)});
    F.filter(r=>r.type==='Hall').forEach(r=>{if(r.parts.some(q=>Math.min(q.w,q.h)>5.5))f.push(`Hall has a part wider than a corridor (${r.parts.map(q=>Math.round(q.w)+'x'+Math.round(q.h)).join(',')})`)});
+   /* a hall is one space you can walk through: pieces that do not touch (3 ft or more) leave rooms behind another room */
+   F.filter(r=>/^(Hall|Landing)$/.test(r.type)&&r.parts.length>1).forEach(r=>{const P=r.parts,seen=new Set([0]),q=[0],T=(p,s)=>{const x=Math.min(p.x+p.w,s.x+s.w)-Math.max(p.x,s.x),y=Math.min(p.y+p.h,s.y+s.h)-Math.max(p.y,s.y);return (x>-.05&&y>=1)||(y>-.05&&x>=1)};while(q.length){const a=q.pop();P.forEach((s,i)=>{if(!seen.has(i)&&T(P[a],s)){seen.add(i);q.push(i)}})}const lost=P.filter((s,i)=>!seen.has(i)&&s.w*s.h>=6);if(lost.length)f.push(`${r.name} is in two pieces that do not meet`)});
    F.filter(r=>r.type==='Kitchen').forEach(r=>{const big=Math.max(...r.parts.map(q=>q.w*q.h));if(r.parts.length>1&&big<0.75*A(r))f.push('Kitchen is broken into pieces (main part '+Math.round(100*big/A(r))+'%)')})});
   /* placement rules 23-25 (typical practice): kitchen at the back in a compact room; family room apart from the living room */
   fl.forEach((F,fi)=>{if(fi>0)return;F.filter(r=>r.type==='Kitchen').forEach(r=>{const q=r.parts.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];if(q.y+q.h/2>D*0.62)f.push(`Kitchen is on the street side (${Math.round(100*(q.y+q.h/2)/D)}% toward the front)`);{const A=r.parts.reduce((t,z)=>t+z.w*z.h,0);const bA=Math.max(0,...F.filter(z=>/Bath|Powder/.test(z.type)).map(z=>z.parts.reduce((t,y)=>t+y.w*y.h,0)));if(A<79.5||A<bA-0.5||Math.min(q.w,q.h)<7.95)f.push(`Kitchen is unusable (${Math.round(A)} sf, ${Math.min(q.w,q.h)} ft wide)`)}if(Math.min(q.w,q.h)<7||Math.max(q.w,q.h)/Math.min(q.w,q.h)>2.2)f.push(`Kitchen is a long or narrow shape (${Math.round(q.w)} x ${Math.round(q.h)} ft)`);if(r.parts.length>2)f.push(`Kitchen has ${r.parts.length} parts`)});

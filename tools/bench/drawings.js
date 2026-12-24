@@ -19,6 +19,11 @@ const LOTS = [[50, 125], [25, 125], [37, 125], [70, 150], [30, 100], [60, 90], [
       if (s) await say(s); await p.waitForTimeout(60);
       const r = await p.evaluate(() => {
         const S = __A.S, out = [], M = DWG.model(), pl = S.plan, hb = M.hb; let c = 0;
+        /* the stair can be walked onto and off: no wall across its foot or its head */
+        pl.gen.forEach((g, f) => g.rooms.filter(r => r.type === 'Stair').forEach(r => r.parts.forEach(p => {
+          if (pl.gen.length < 2) return; const al = p.h >= p.w, B = DWG.bands(g).slice(4), chk = (sg, a, b, what) => { const c = al ? (sg > 0 ? p.y + p.h : p.y) : (sg > 0 ? p.x + p.w : p.x), m = (a + b) / 2; if (c < .3 || c > (al ? pl.d : pl.w) - .3) return out.push('floor ' + (f + 1) + ': the ' + what + ' of the stair is at an outside wall'); const wall = B.some(q => al ? q[1] < c + .25 && q[3] > c - .25 && q[0] < m - .8 && q[2] > m + .8 : q[0] < c + .25 && q[2] > c - .25 && q[1] < m - .8 && q[3] > m + .8), door = (g.doors || []).some(o => !!o.vert === !al && Math.abs((al ? o.y1 : o.x1) - c) < .4 && Math.min(al ? o.x1 : o.y1, al ? o.x2 : o.y2) < m && Math.max(al ? o.x1 : o.y1, al ? o.x2 : o.y2) > m); if (wall && !door) out.push('floor ' + (f + 1) + ': a wall closes the ' + what + ' of the stair') };
+          const q0 = al ? p.x : p.y, q1 = al ? p.x + p.w : p.y + p.h, md = (q0 + q1) / 2; if (f < pl.gen.length - 1) chk(1, q0, r.u ? md : q1, 'foot'); if (f) r.u ? chk(1, md, q1, 'head') : chk(-1, q0, q1, 'head')
+        })));
         for (const [id] of DWG.NAMES(pl.gen.length)) {
           let d; try { d = DWG.build(M, id) } catch (x) { out.push(id + ': ' + x.message); continue } c++;
           if (id[0] === 'e' && id[1] === '-') {
@@ -31,9 +36,12 @@ const LOTS = [[50, 125], [25, 125], [37, 125], [70, 150], [30, 100], [60, 90], [
             }));
           }
           if (id[0] === 's' && id[1] === '-') {
-            const dark = d.F.filter(q => q[0] === '#161616').length; if (dark < 8) out.push(id + ': only ' + dark + ' cut parts');
-            const A = id === 's-A', cc = d.cut - (A ? hb.x : hb.y); if (cc < 1 || cc > (A ? hb.w : hb.d) - 1) out.push(id + ': the cut misses the house');
-            /* a cut that runs along inside a wall fills whole rooms with black */ d.F.filter(q => q[0] === '#161616').forEach(q => { const xs = q[1].map(p => p[0]), zs = q[1].map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...zs) - Math.min(...zs); if (w > 2.4 && h > 5 && Math.min(...zs) > M.zF - .4 && Math.max(...zs) < M.H + .2) out.push(id + ': the cut runs along inside a wall') });
+            const top = d.top; if (!top || top.F.length < 30) out.push(id + ': the cut shows no construction');
+            if (id !== 's-S' && d.walls < 2) out.push(id + ': only ' + d.walls + ' cut walls');
+            const A = d.long, cc = d.cut - (A ? hb.x : hb.y); if (cc < 1 || cc > (A ? hb.w : hb.d) - 1) out.push(id + ': the cut misses the house');
+            /* a cut that runs along inside a wall fills whole rooms with grey */ top.F.filter(q => q[0] === '#cfcfcc').forEach(q => { const xs = q[1].map(p => p[0]), zs = q[1].map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...zs) - Math.min(...zs); if (w > 2.4 && h > 5 && Math.min(...zs) > M.zF - .4 && Math.max(...zs) < M.H + .2) out.push(id + ': the cut runs along inside a wall') });
+            if (!top.O.some(q => q[0] === '#ff6a1a')) out.push(id + ': no orange figure');
+            if (id === 's-S') { const s = d.stair; if (d.str < 3) out.push(id + ': the stringer is not cut'); if (s.rise * 12 > 7.76) out.push(id + ': risers of ' + (s.rise * 12).toFixed(2) + ' in'); if (s.td * 12 < 9.99) out.push(id + ': treads of ' + (s.td * 12).toFixed(2) + ' in'); if (s.head < 6.66) out.push(id + ': headroom ' + s.head.toFixed(2) + ' ft') }
             if (!d.room.length) out.push(id + ': no room is named');
           }
           if (id === 'street') { let o = 0, c2 = 0; for (let i = 0; i <= 10; i++)for (let j = 0; j < 6; j++) { const q = d.vw.s([hb.x + hb.w * (i + .5) / 11, hb.y + hb.d, M.zF + 1 + j * (M.H - M.zF - 1.5) / 5]); const g = d.at(q[0], q[1]); c2++; if (/^context/.test(g)) o++ } if (o / c2 > .25) out.push('street: neighbors hide ' + Math.round(o / c2 * 100) + '% of the front') }

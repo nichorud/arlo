@@ -329,5 +329,23 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Logo:** goes to the start page and asks first.
 - **The shape of the house in a photo** (`photoForm`, `photoShape`): gables, garage doors and long level edges are found by their outlines. A garage door gives the scale (16 ft for two cars). From that come: several front gables (`S.so.gbs`; the wall under each steps forward 2 ft, only upstairs over a door), a garage wing in front of the house under its own steep gable (`gf`, `gp`), an upper story that hangs over the one below on modern houses, a one-story gabled house, the width, and the color of the garage door. Looks never change the plan; width, floors and garage only change to a plan with an empty `planBad()`.
 - **Roof run** (`runOf`): newer suburban houses get a side-gabled roof up to 21 ft deep each way (trusses, typical value, no source); the others stay at 17 ft.
-- **Not solved:** a garage built in under the second floor is recognized, but on a 75 x 135 ft lot no clean plan came out, so ARLO sets it beside the house and says so. It needs a first-floor layout made around the garage. The garage is always on the right, so a house with its garage on the left is turned around.
+- The garage is always on the right, so a house with its garage on the left is turned around. (A garage under the second floor: solved, see below.)
 - **Self-check time limit** (`selfFix`) is 45 s, not 20: on a busy computer it used to stop before it found the clean plan (50 x 59 ft lot). Run the checks that open several browsers (`all.sh`, `cook.sh`, `mass.sh`, `photo.js`, `looks.js`) one at a time.
+
+### Ranches and trimmed photos (25 December 2026)
+- **`ranchPlan`**: a third one-story layout beside `centerPlan` and `sidePlan`, from `vault/Layouts/Ranch linear plan.md`. For houses 42 ft wide or more and 24 to 31.5 ft deep: bedrooms on both sides of one hall at the left end, entry and living room toward the street, mudroom (with its door in the rear wall, `CRD`), kitchen and dining behind. `massFind` asks for it (29 ft deep) when a one-story house is to be 44 ft or wider. Test: `node bench/ranch.js` (21 houses, must be clean).
+- **`photoTrim`**, the one-story rule, the no-garage rule and the painted-wall rule are described in `tools/photo/README.md`.
+- A photographed house with a side roof stays side-gabled, and may be up to 42 ft deep under one roof.
+- ARLO always puts the garage on the right. When the photo has it on the left, the chat says the front is mirrored.
+
+### A garage under the second floor (25 December 2026)
+- **Plan:** `centerMulti0(W, D, floors, notes, 1)` lays out the first floor around the garage: it takes the front right corner (20 to 24 ft deep, 12 to 24.5 ft wide), stair and entry stand to its left, the living room and kitchen look onto the rear yard, and the hall has a door into it. Upper floors are the usual centre-hall ones. Two or three stories, 26 to 37 ft wide; wider than that the rooms above the garage get too wide.
+- **How to get one:** a photo of such a house, "put the garage under the second floor" in the chat, or the garage menu. An alley lot keeps its garage at the back when the wish comes from a photo; the chat overrules that.
+- `massFind` gives up at once on a size the garage plan does not fit (`IG_ONLY`), which made the search about ten times faster.
+- **Model and drawings:** `garRoom` and `garOp` are the one rule for the garage room and its door. The garage floor is a slab at the level of the drive, with its own foundation wall and footing, and a 3 ft landing and steps up to the hall door. The door is a real opening in the front wall. Plans show the opening and the track overhead; the site plan shows the drive.
+- **Gable over the garage** (`ov` in `S.so.gbs`): a gable that stands over the garage door in the photo is as wide as the garage in the model. It stands forward 1.5 ft, upstairs only.
+- **Sides:** when the garage is on the left in the photo, everything over it (wood box, balcony, chimney) changes sides with it.
+- A garage door outline scoring 2.05 or more counts even when the network is only 12 to 30% sure there is a garage (was 2.2). Checked on 111 photos: one house changed, correctly.
+- `stairCut` measured headroom to the lowest corner of the flight above; it now measures straight up from each step. Three-story houses had never gone through that check.
+- Check with `node bench/garage.js` (25 houses) after planner changes.
+- Open: a one-story garage wing under a steep gable that touches the house can still be read as a garage under it (Pexels 4682073); a wide window over a garage can be read as a balcony (10827220). Three houses with the garage under them still get it beside them (12700439, 4469137, 8583592).

@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const path = require('path');
 const LOTS = [[50, 125], [25, 125], [37, 125]];
 const C = [
   ['paint the house white', 'S', /walls white/], ['gray house with black trim and a red door', 'S', /walls gray, the trim black and the front door red/],
-  ['paint the walls sage green and the trim cream', 'S', /walls sage/], ['black windows', 'S', /window frames black/], ['make the garage door brown', 'S', /garage door brown/],
+  ['paint the walls sage green and the trim cream', 'S', /walls sage/], ['black windows', 'S', /window frames black/], ['make the garage door brown', 'S', /garage door brown/], ['put the garage under the second floor', '*', /under the second floor/],
   ['red brick', 'S', /walls red/], ['cedar siding', 'S', /cedar/], ['make it stucco', 'S', /stucco/], ['use stone on the front', 'S', /front is now/], ['metal roof', '*', /metal|flat/], ['make the porch roof metal', '*', /metal|not show/],
   ['make the walls darker', 'S', /darker/], ['add shutters', 'S', /shutters/i], ['no chimney', '*', /chimney/], ['chimney on the left', '*', /chimney/], ['modern farmhouse look', 'S', /farmhouse/],
   ['add a window to the front', '*', /street side/], ['bigger windows on the street side', '*', /window/], ['add two windows to the kitchen', '*', /window|kitchen/i],

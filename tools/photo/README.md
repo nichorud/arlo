@@ -42,4 +42,12 @@ Reads the front without the network: small squares are sorted by color and by th
 Known weak points: fronts seen at a steep angle, houses with close neighbors in the same picture, night photos, and roofs with several gables (ARLO draws one or two).
 
 ## The shape (`photoForm`, `photoShape`)
-Plain edge finding, no network. A gable is two slopes of the same steepness that meet at a peak, with wall under them and sky or roof above. A garage door is a wide rectangle that reaches the ground, counted only when the network also sees a garage. Long level edges about halfway up a modern house mean the upper story hangs over the lower one. Tuned by eye on 18 suburban and 16 modern photos from Pexels, not scored.
+Plain edge finding, no network. A gable is two slopes of the same steepness that meet at a peak, with wall under them and sky or roof above. A garage door is a wide rectangle that reaches the ground, counted only when the network also sees a garage (over 30% sure, or over 12% with a very clear outline). Long level edges about halfway up a modern house mean the upper story hangs over the lower one. Tuned by eye on 18 suburban and 16 modern photos from Pexels, not scored.
+
+`photoTrim` then narrows the network's box to the house itself, so fences, trees and neighbors no longer count: the one front gable that rules the picture, or what stands under one long eave, or the part between two gaps. A cut never goes through a gable. `photoShape` also decides:
+- **One story:** one row of windows under a long low roof, or a single front gable on a low style (craftsman, bungalow, ranch, shotgun). A side wing whose roof rises over the eaves means the gable is not the whole house.
+- **No garage in the photo:** the garage goes behind the house at the end of a side driveway, so the house can be as wide as in the photo.
+
+**Colors with the outlines:** what is inside a front gable is wall, and a garage door and the drive in front of it are not. A wall that is less than 0.85 times as bright as the brightest thing on the house is painted, not white. That limit was set by eye on 27 photos from Pexels.
+
+Still weak: dark siding next to a lighter neighbor (navy can read as brown), sage green (reads as gray), a one-story garage wing under a steep gable (it can be read as a garage under the house), and houses seen at a steep angle.

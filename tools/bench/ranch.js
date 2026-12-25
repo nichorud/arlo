@@ -1,0 +1,13 @@
+// Wide one-story houses (ranchPlan): every front width from 46 to 58 ft on three lots, through the same path a photo takes.
+//   node bench/ranch.js      (from tools/, NODE_PATH = global node_modules)
+// A plan must be found at the width asked for when the lot has room, break no planner rule, pass the carpenter's checks of build.js, have one front door and a front window, and print no error.
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const b = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8'), i = b.indexOf('const audit = '), j = b.indexOf('\n};', i) + 3, audit = eval(b.slice(i, j).replace('const audit = ', '(').replace(/;$/, ')'));
+const LOTS = [['npv', 75, 135], ['aus', 80, 120], ['den', 90, 150]];
+(async () => { const br = await chromium.launch(); let n = 0, bad = 0; const say = (...a) => { bad++; console.log(...a) };
+  await Promise.all(LOTS.map(async ([c, W, D]) => { const p = await br.newPage({ viewport: { width: 1500, height: 900 } }); p.on('pageerror', e => say(c, 'page error', e.message)); await p.route(/^https?:/, r => r.abort());
+    for (let w = 46; w <= 58; w += 2) { await p.goto('about:blank'); await p.goto('file://' + path.resolve(__dirname, '../../index.html') + '#arlotest'); await p.evaluate(([c, W, D]) => { __A.reset(c, 'sf'); Object.assign(__A.S, { W, D }); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [c, W, D]); await p.reload(); await p.waitForTimeout(120); await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.click('#openplan'); await p.waitForTimeout(150); await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(250); await p.evaluate(() => document.querySelector('#stepsP [data-st="2"]').click()); await p.waitForTimeout(150);
+      const r = await p.evaluate(w => { __A.pick('ranch'); const m = __A.massTo({ gt: 'driveway', fl: 1, w, ms: 9000 }), P = __A.S.plan, g = P.gen[0]; return { ok: m.ok, w: P.w, d: P.d, bad: __A.bad(), front: (g.doors || []).filter(d => d.kind === 'front').length, fw: (g.wins || []).filter(q => !q.vert && q.y1 > P.d - .4).length } }, w); n++;
+      const at = c + ' ' + W + 'x' + D + ', ' + w + ' ft: '; if (!r.ok || r.d > 35 || Math.abs(r.w - w) > 3) say(at + 'no ranch, got ' + r.w + 'x' + r.d); r.bad.forEach(x => say(at + (x.t || x))); if (r.front !== 1) say(at + r.front + ' front doors'); if (r.fw < 3) say(at + 'only ' + r.fw + ' front windows');
+      (await p.evaluate(audit)).forEach(x => say(at + (typeof x === 'string' ? x : JSON.stringify(x)))) } }));
+  console.log(n + ' ranch houses, ' + bad + ' problems'); await br.close(); process.exit(bad ? 1 : 0) })();

@@ -87,3 +87,6 @@ What was added for it:
 - A painted color is siding, not brick; no chimney when none is seen; a balcony only when the network agrees.
 
 Still weak: hip against side-gabled roofs, steep angles, black-and-white photos (colors), corner towers, and modern houses made of several boxes.
+
+## Would an online model read better? (not answered yet)
+`vision/test.mjs` sends the 83 held-out photos to Claude and prints its score beside ARLO's (about $1 to $3, stops at $3). It needs an Anthropic key and runs on your own computer: `npm install && node test.mjs` in that folder. The site does not use it; photos still stay in the browser. The labels were read by Claude too, so check the misses by eye before trusting the score.

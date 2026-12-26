@@ -19,4 +19,6 @@ The towns ARLO offers as presets, with rough defaults. Each needs checking again
 | Peoria | 50 × 140 | 25 / 6 / 25 | 0.5 | 35 | Bluff topography |
 | Rockford | 60 × 140 | 25 / 6 / 25 | 0.5 | 35 | |
 
+Height of a pitched roof: Chicago, Evanston and Naperville measure to the middle between eaves and ridge (Chicago 17-17-0311-A; Evanston chapter 18 and Naperville chapter 2 as summarized from zoneomics.com, not read in full). Every other town is held to the ridge, the stricter reading, until its code is checked.
+
 Sources to add: each town's zoning ordinance. Use the [[Source template]].

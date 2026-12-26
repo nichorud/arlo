@@ -88,5 +88,13 @@ What was added for it:
 
 Still weak: hip against side-gabled roofs, steep angles, black-and-white photos (colors), corner towers, and modern houses made of several boxes.
 
-## Would an online model read better? (not answered yet)
+## Roof height
+`photoRise` reads how high the roof stands above the walls, from the squares marked as roof and wall in the closer look (the median over the columns where the roof is highest). `roofRise` draws side gables, hips and front gables that steep: between 0.3 and 0.85 (0.67 for side gables and hips on two floors or more, a limit set by eye), and never over the height limit. There is no labeled slope to score this against; it was judged by eye on photos.
+
+## Tried for roofs, no gain (cross-validated on the tuning photos)
+- The roof, wall and sky map as extra input: roof 66% against 65%, gables the same.
+- Teaching the small reader from a larger one (CLIP) on 1,200 unlabeled house photos: roof 64 to 66%, gables 76 to 78%, no better than without. The larger one itself reaches only 68% on roofs in the same test.
+
+## Would an online model read better? (not tested)
+The owner chose to keep photos in the browser and skip this.
 `vision/test.mjs` sends the 83 held-out photos to Claude and prints its score beside ARLO's (about $1 to $3, stops at $3). It needs an Anthropic key and runs on your own computer: `npm install && node test.mjs` in that folder. The site does not use it; photos still stay in the browser. The labels were read by Claude too, so check the misses by eye before trusting the score.

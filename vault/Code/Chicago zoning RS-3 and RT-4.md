@@ -19,9 +19,13 @@ The districts most Chicago houses and flats sit in. ARLO's Chicago preset uses t
 
 ## Setbacks (RS-3)
 - **Front:** 20 ft or the average of the block, whichever is less.
-- **Sides:** combined about 20% of lot width, each at least 2 ft. On a 25 ft lot that is about 2 ft + 3 ft.
-- **Rear:** 28% of lot depth. On a 125 ft lot that is 35 ft. ARLO works it out from each lot's depth (`rp` in the preset), at most 50 ft (from memory of 17-2, not checked against the ordinance).
+- **Sides:** combined 20% of lot width, each at least 2 ft or 8% of the width, whichever is greater (17-2-0309-A). On a 25 ft lot that is about 2 ft + 3 ft.
+- **Rear:** 28% of lot depth. On a 125 ft lot that is 35 ft. ARLO works it out from each lot's depth (`rp` in the preset), at most 50 ft (17-2-0306-B).
 - **Rear-yard open space** is also required.
+
+## How height is measured
+- Gable, hip, mansard and gambrel roofs: from grade to the mean level between eaves and ridge. Flat roofs: to the underside of the top floor's ceiling joists (17-17-0311-A). ARLO uses the first rule (`mid` in the preset); flat roofs are still measured to the top of the parapet, which is stricter.
+- Read in the copy of the ordinance at https://s3.amazonaws.com/second-city-zoning/Chicago-Zoning-Ordinance.pdf (dated 2007 to 2010). Check the current text before a permit.
 
 ## Standard lot
 - 25 × 125 ft (sourced: [[Greystone design guidelines]] p. 3).

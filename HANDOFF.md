@@ -329,14 +329,12 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Logo:** goes to the start page and asks first.
 - **The shape of the house in a photo** (`photoForm`, `photoShape`): gables, garage doors and long level edges are found by their outlines. A garage door gives the scale (16 ft for two cars). From that come: several front gables (`S.so.gbs`; the wall under each steps forward 2 ft, only upstairs over a door), a garage wing in front of the house under its own steep gable (`gf`, `gp`), an upper story that hangs over the one below on modern houses, a one-story gabled house, the width, and the color of the garage door. Looks never change the plan; width, floors and garage only change to a plan with an empty `planBad()`.
 - **Roof run** (`runOf`): newer suburban houses get a side-gabled roof up to 21 ft deep each way (trusses, typical value, no source); the others stay at 17 ft.
-- The garage is always on the right, so a house with its garage on the left is turned around. (A garage under the second floor: solved, see below.)
 - **Self-check time limit** (`selfFix`) is 45 s, not 20: on a busy computer it used to stop before it found the clean plan (50 x 59 ft lot). Run the checks that open several browsers (`all.sh`, `cook.sh`, `mass.sh`, `photo.js`, `looks.js`) one at a time.
 
 ### Ranches and trimmed photos (25 December 2026)
 - **`ranchPlan`**: a third one-story layout beside `centerPlan` and `sidePlan`, from `vault/Layouts/Ranch linear plan.md`. For houses 42 ft wide or more and 24 to 31.5 ft deep: bedrooms on both sides of one hall at the left end, entry and living room toward the street, mudroom (with its door in the rear wall, `CRD`), kitchen and dining behind. `massFind` asks for it (29 ft deep) when a one-story house is to be 44 ft or wider. Test: `node bench/ranch.js` (21 houses, must be clean).
 - **`photoTrim`**, the one-story rule, the no-garage rule and the painted-wall rule are described in `tools/photo/README.md`.
 - A photographed house with a side roof stays side-gabled, and may be up to 42 ft deep under one roof.
-- ARLO always puts the garage on the right. When the photo has it on the left, the chat says the front is mirrored.
 
 ### A garage under the second floor (25 December 2026)
 - **Plan:** `centerMulti0(W, D, floors, notes, 1)` lays out the first floor around the garage: it takes the front right corner (20 to 24 ft deep, 12 to 24.5 ft wide), stair and entry stand to its left, the living room and kitchen look onto the rear yard, and the hall has a door into it. Upper floors are the usual centre-hall ones. Two or three stories, 26 to 37 ft wide; wider than that the rooms above the garage get too wide.
@@ -358,4 +356,11 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Siding was drawn 20% too dark** in the orbit view (the shadow under each board was inverted). Fixed; siding and stucco of one color now match.
 - After a photo the orbit view opens from the street, like the photo.
 - Reader changes and scores: `tools/photo/README.md`.
-- Open: garage on the left (the front is mirrored for now), corner towers and hip roofs from photos.
+- Open: corner towers from photos.
+
+### Garages, roof shape and gables (26 December 2026, latest)
+- **Garage on the left** (`S.fx`): the lot frame is turned round, so the plan is laid out as before with the garage at the high end of x, and everything shown or exported is turned back (`outX`, `flipSVG`, `turned`). The chat swaps left and right (`inLR`, `outLR`). A photo sets it, or "put the garage on the left", or "flip the house".
+- **Garage doors** (`st.gd`: 1 one wide, 2 two single, 3 a wide and a single one for three cars; `gdIv` is the one rule): from the photo, or "three-car garage", "two garage doors" in the chat. One garage per house, whatever the photo shows.
+- **Roof, gables, floors:** the closer look and its scores are in `tools/photo/README.md`. The owner asked for 90% in every category but wall color. Held out it is at 56 to 83%, and the tests say this method tops out near 80% on roofs and gables. Don't report the tuned column as the result.
+- **Questions on the photo card** (`.unsure`): only for what the reader is not sure of. Its buttons, and the floor buttons, now also follow an Undo.
+- Open: A-frames, barns seen from afar, steep views from below, hip roofs read as side gables. A house read wrong can be set right with one tap.

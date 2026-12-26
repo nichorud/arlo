@@ -56,13 +56,24 @@ Still weak: dark siding next to a lighter neighbor (navy can read as brown), sag
 `truth.json` holds 250 ordinary houses from Pexels (page numbers only; the photos are fetched and stay out of the repo), labeled by eye: floors, garage, side of the garage, roof, front gables, wall color and the parts one can see. 167 are used for tuning, 83 are held out.
 `node bench/score.js` (from `tools/`, about a minute once the network's answers are cached) reads them all and prints each score and every miss.
 
-| | before, tuned | now, tuned | before, held out | now, held out |
+| | first version, held out | 26 Dec, held out | with the closer look, held out | tuned photos now |
 |---|---|---|---|---|
-| Floors | 93% of 80 | 95% of 133 | 94% of 35 | 87% of 60 |
-| Garage | 84% of 76 | 95% of 87 | 88% of 42 | 89% of 46 |
-| Wall color | 52% | 64% | 53% | 60% |
-| Front gables | 66% | 70% | 47% | 47% |
-| Roof shape | 73% | 76% | 46% | 44% |
+| Floors | 94% of 35 | 87% of 60 | 82% of 74 | 95% |
+| Garage | 88% of 42 | 89% of 46 | 83% of 52 | 92% |
+| Wall color | 53% | 60% | 59% | 64% |
+| Front gables | 47% | 47% | 63% | 91% |
+| Roof shape | 46% | 44% | 56% | 89% |
+
+Only the held-out columns say how well it reads a new photo: the closer look was taught with the tuned ones. Floors and garage look lower because it now answers photos it used to leave open (floors: 61 of 77 right, 52 before). Roof and gables are scored as drawn.
+
+A second, blind reading by the same person agrees with the first on 94% of roofs and gable counts (`second` in `truth.json`), so nothing can score much above that. Counting either reading as right: roof 66%, gables 68%.
+
+### The closer look (`photoLook`, `form.json`)
+- After the outlines are found, the network looks again at the house alone and at its upper half. Its 1280 numbers for each, plus 41 numbers from the outlines (`photoGeo`), go through one linear layer for roof shape, front gables, floors, garage, and whether a whole house can be read at all.
+- `roofLook` chooses roof and gable count together, and `gablesRaw` slides gables apart so the count is what gets drawn.
+- Train: `zoom.js` (runs the app itself, so training and the live site can't differ), then `form.py write`, then `embed.mjs`. `form.py cv` checks it on photos left out in turn: roof 78%, gables 83%, floors 90%, garage 83%.
+- **Ceiling:** a network about 100 times larger, taught the same way, reached 81% on roofs, 79% on gables and 84% on floors. More labeled photos no longer help (going from 160 to 322 extra changed roofs by less than a point). 90% needs a different method, not more tuning.
+- **When it is not sure** (under 70%, `PHC.ask`), the photo card asks and shows its best answers as buttons. On held-out photos it is right when sure on 93% of gable counts, 91% of floors, 90% of garages and 78% of roofs. The limit was chosen while looking at those same photos, so expect a little less.
 
 The score only counts facts. A house can score well and still not look like the photo, so also put photo and house side by side, both seen from the street.
 

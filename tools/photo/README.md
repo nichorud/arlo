@@ -51,3 +51,28 @@ Plain edge finding, no network. A gable is two slopes of the same steepness that
 **Colors with the outlines:** what is inside a front gable is wall, and a garage door and the drive in front of it are not. A wall that is less than 0.85 times as bright as the brightest thing on the house is painted, not white. That limit was set by eye on 27 photos from Pexels.
 
 Still weak: dark siding next to a lighter neighbor (navy can read as brown), sage green (reads as gray), a one-story garage wing under a steep gable (it can be read as a garage under the house), and houses seen at a steep angle.
+
+## The labeled photos and the score (26 December 2026)
+`truth.json` holds 250 ordinary houses from Pexels (page numbers only; the photos are fetched and stay out of the repo), labeled by eye: floors, garage, side of the garage, roof, front gables, wall color and the parts one can see. 167 are used for tuning, 83 are held out.
+`node bench/score.js` (from `tools/`, about a minute once the network's answers are cached) reads them all and prints each score and every miss.
+
+| | before, tuned | now, tuned | before, held out | now, held out |
+|---|---|---|---|---|
+| Floors | 93% of 80 | 95% of 133 | 94% of 35 | 87% of 60 |
+| Garage | 84% of 76 | 95% of 87 | 88% of 42 | 89% of 46 |
+| Wall color | 52% | 64% | 53% | 60% |
+| Front gables | 66% | 70% | 47% | 47% |
+| Roof shape | 73% | 76% | 46% | 44% |
+
+The score only counts facts. A house can score well and still not look like the photo, so also put photo and house side by side, both seen from the street.
+
+What was added for it:
+- **Four more heads** (`color`, `gar3`, `fl3`, `part`), linear, on the same features; made with `train/heads2.py`. `fl3` and `gar3` fill in where the outlines give no answer. `part` names small parts; only the tile roof is reliable enough to set by itself, the others order the buttons.
+- **Wall color** (`wallName`): the pixels, the pixels as they would be in good light, and the network vote on a name. Shutters and doors keep their old reading.
+- **Garage under the house:** a row of windows over the door means yes; a network that all but rules it out means no. It always means two stories or more.
+- **Neighbors** (`photoTrim`): a part of the picture with hardly any house between it and the rest, that runs past the edge of the photo, is another house.
+- **Roof between the floors:** `SH.pent`, from the network's roof map: over a garage it is the narrow roof (`xt.pent`), without one it is a full porch.
+- **Porch gable:** a small gable whose foot is at the first-floor ceiling is a portico, not a roof gable.
+- A painted color is siding, not brick; no chimney when none is seen; a balcony only when the network agrees.
+
+Still weak: hip against side-gabled roofs, steep angles, black-and-white photos (colors), corner towers, and modern houses made of several boxes.

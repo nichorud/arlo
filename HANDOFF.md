@@ -349,3 +349,13 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - `stairCut` measured headroom to the lowest corner of the flight above; it now measures straight up from each step. Three-story houses had never gone through that check.
 - Check with `node bench/garage.js` (25 houses) after planner changes.
 - Open: a one-story garage wing under a steep gable that touches the house can still be read as a garage under it (Pexels 4682073); a wide window over a garage can be read as a balcony (10827220). Three houses with the garage under them still get it beside them (12700439, 4469137, 8583592).
+
+### Parts, 250 photos, and houses that look like the photo (26 December 2026, latest)
+- **Owner's review:** "Almost none of the houses … look like the inspo image." Judge the photo feature by eye, photo beside house from the street, not by the score alone.
+- **Smaller parts** (`xtOf`, between the `XTRA` markers): gable vents and truss, stone or brick base, arched windows, fanlight, narrow roof between floors, flower boxes, balcony rails, awnings, diamond panes, lanterns, skylights, solar panels, cupola, pergola, carport, picket fence; roofs: barn, mansard, single slope; portico and two-story porch. One list of solids feeds the fixed view, the orbit model and Rhino. Kept in `S.so.xt`, `rf`, `ped`; chat in `xtCmd` and `XTL`; buttons on the photo card (`PT2`, likely ones first).
+- They change the look only. Check with `node bench/parts.js` (32 houses, every part on and off).
+- **Several front gables** share the front (`gablesRaw`): they are narrowed to fit instead of dropping all but one.
+- **Siding was drawn 20% too dark** in the orbit view (the shadow under each board was inverted). Fixed; siding and stucco of one color now match.
+- After a photo the orbit view opens from the street, like the photo.
+- Reader changes and scores: `tools/photo/README.md`.
+- Open: garage on the left (the front is mirrored for now), corner towers and hip roofs from photos.

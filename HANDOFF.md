@@ -366,3 +366,14 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Roof height from the photo** (`photoRise`, `roofRise`): the roof is as steep as it looks against the walls. **Height limit:** Chicago, Evanston and Naperville measure pitched roofs to the middle between eave and ridge (`mid` in the town preset, `o.h` against `o.top` in `calc`); every other town is held to the ridge until its code is checked.
 - The owner chose to skip an online vision model. Two more ways to read roofs better in the browser were tested without gain (`tools/photo/README.md`).
 - Open: A-frames, barns seen from afar, steep views from below, hip roofs read as side gables. A house read wrong can be set right with one tap.
+
+### Furniture, powder rooms, double height, and a chat that keeps the house (26 December 2026, latest)
+The owner's new rules (don't undo them):
+- **36. The first-floor bath is a powder room** when the house has two floors or more, unless the chat asks for a full one (`powder`, `PL.fb`, `fullBath`).
+- **37. Furniture must fit.** Every bedroom needs a wall for a bed clear of the windows, every bath room for its fixtures. A room that fails leads to a rule for all houses (`vault/Spaces/Furniture.md`), never a fix for one. `furnOf` places the pieces, `roomFit` scores a room, `doorFit` and `livable` mend it.
+- **38. No chat request breaks the house or swaps it for another one.** `chGuard` runs round every request: it compares the plan before and after, tries again with the outside walls and the untouched floors held (`keepFloors`, `PL.fk`), and otherwise changes nothing and says why. It also keeps an earlier double height or balcony. `bench/chat.js` checks it after every request.
+- **39. A double-height room keeps the plan** and only opens the floor above it (`voidMake`, op `void`; the room above is "Open to below"). ARLO offers it when the second floor has room to spare (`voidOffer`).
+- **40. The chat starts fresh on every lot** (`chFresh`), and undo never reaches into the house before.
+
+Also new: furniture in the plans and sheets ("hide the furniture"), balconies and porch decks in the plans (`outAt`), garage door glass on or off (`garwin`), people 5 ft 6 in tall and orange, the start page animation drawn with WebGL2 where there is one.
+- Open: extra bedrooms on lots 25 to 33 ft wide can still come out too small for a queen; the chat says so. The furniture is not in the 3D model.

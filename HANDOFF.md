@@ -385,6 +385,7 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - **From a photo** (`photoShape` `vf`, `vs`; `volPlan`): a front gable toward one end becomes a front wing, a clearly lower stretch of wall at one end a side wing. On the 250 labeled photos about 59 give a front wing. The first side-wing rule fired on 25 photos and was wrong on most of them (neighbors, porches, slanted views); it now needs a level top, mostly wall under it and no garage door.
 - **Chat and photo card:** "make it L-shaped", "add a side wing", "remove the side wing". A flip, a new width or another floor lays the wings out again; a request that leaves no place for one is refused.
 - Not combined with a wing: two roof heights, corner tower, projecting bay on the front wing, half-timbering, façade materials from a photo (front wing only).
+- On the 32 benchmark houses all 16 front wings are built and 4 of 16 side wings; the rest have no room beside the garage and yards, or no plan that keeps the rules.
 - Check: `node bench/volumes.js <0-7>`. Typical sizes: `vault/Layouts/Wings.md`.
 - Open: wings on both sides, wings on narrow houses with the garage beside them, windows lined up with the photo.
 

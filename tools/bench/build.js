@@ -8,7 +8,7 @@ const src = fs.readFileSync(path.join(__dirname, 'bench.js'), 'utf8'), a0 = src.
 const audit = () => {
   const S = __A.S, pl = S.plan, M = DWG.model(), hb = M.hb, out = [], say = s => out.push(s), IT = .375, OWT = .95, B0 = pl.gen.map(g => DWG.bands(g)), WF = pl.d - B0[0][1][1], WS = B0[0][0][3], W = pl.w, D = pl.d, nF = pl.gen.length, f1 = v => v.toFixed(1);
   pl.gen.forEach((g, f) => {
-    const fl = 'floor ' + (f + 1) + ': ', B = B0[f].slice(4), at = (x, y) => g.rooms.find(r => r.parts.some(q => x > q.x + .03 && x < q.x + q.w - .03 && y > q.y + .03 && y < q.y + q.h - .03));
+    const fl = 'floor ' + (f + 1) + ': ', B = B0[f].filter(q => !q.o), at = (x, y) => g.rooms.find(r => r.parts.some(q => x > q.x + .03 && x < q.x + q.w - .03 && y > q.y + .03 && y < q.y + q.h - .03));
     const ext = o => !o.vert ? (o.y1 < .4 || o.y1 > D - .4) : (o.x1 < .4 || o.x1 > W - .4);
     g.rooms.forEach(r => {
       if (r.type === 'Stair') return r.parts.forEach(p => {
@@ -27,7 +27,7 @@ const audit = () => {
     });
     (g.doors || []).forEach(o => {
       const nm = [at((o.x1 + o.x2) / 2 - (o.vert ? .5 : 0), (o.y1 + o.y2) / 2 - (o.vert ? 0 : .5)), at((o.x1 + o.x2) / 2 + (o.vert ? .5 : 0), (o.y1 + o.y2) / 2 + (o.vert ? 0 : .5))].map(r => r ? r.name : '?').join(' / ');
-      if (ext(o)) { const a = o.vert ? Math.min(o.y1, o.y2) : Math.min(o.x1, o.x2), b = a + o.w, far = o.vert ? o.x1 > 1 : o.y1 > 1; if (a < OWT - .05 || b > (o.vert ? D : W) - OWT + .05) say(fl + 'the ' + o.kind + ' door runs into the corner of the house'); B.forEach(q => { const v = q[3] - q[1] > q[2] - q[0]; if (v === !!o.vert) return; const c = v ? (q[0] + q[2]) / 2 : (q[1] + q[3]) / 2, touch = v ? (far ? q[3] > D - 1.2 : q[1] < 1.2) : (far ? q[2] > W - 1.2 : q[0] < 1.2); if (touch && c + IT / 2 > a + .02 && c - IT / 2 < b - .02) say(fl + 'a wall stands in the ' + o.kind + ' door') }) }
+      if (ext(o)) { const a = o.vert ? Math.min(o.y1, o.y2) : Math.min(o.x1, o.x2), b = a + o.w, far = o.vert ? o.x1 > 1 : o.y1 > 1; if (o.kind !== 'open'/* the opening into a wing */ && (a < OWT - .05 || b > (o.vert ? D : W) - OWT + .05)) say(fl + 'the ' + o.kind + ' door runs into the corner of the house'); B.forEach(q => { const v = q[3] - q[1] > q[2] - q[0]; if (v === !!o.vert) return; const c = v ? (q[0] + q[2]) / 2 : (q[1] + q[3]) / 2, touch = v ? (far ? q[3] > D - 1.2 : q[1] < 1.2) : (far ? q[2] > W - 1.2 : q[0] < 1.2); if (touch && c + IT / 2 > a + .02 && c - IT / 2 < b - .02) say(fl + 'a wall stands in the ' + o.kind + ' door') }) }
       if (!ext(o)) {
         const a = o.vert ? Math.min(o.y1, o.y2) : Math.min(o.x1, o.x2), b = o.vert ? Math.max(o.y1, o.y2) : Math.max(o.x1, o.x2), L0 = WS, L1 = o.vert ? D - WF : W - WS; if (a < L0 - .02 || b > L1 + .02) say(fl + 'the ' + (o.kind || 'door') + ' ' + nm + ' runs ' + f1(Math.max(L0 - a, b - L1) * 12) + ' in into the outside wall');
         if (o.kind === 'swing' || o.kind === 'door' || !o.kind) { const e = (o.vert ? o.x1 : o.y1) + (o.into || 0) * o.w, l1 = o.vert ? W - WS : D - WF; if (e < WS - .05 || e > l1 + .05) say(fl + 'the open door ' + nm + ' hits the outside wall') }
@@ -35,6 +35,7 @@ const audit = () => {
       }
     });
     (g.wins || []).forEach(w => {
+      { const mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2; if (mx < -.2 || mx > W + .2 || my > D + .2) return } // the wings hold one room, without partitions
       const a = w.vert ? Math.min(w.y1, w.y2) : Math.min(w.x1, w.x2), b = w.vert ? Math.max(w.y1, w.y2) : Math.max(w.x1, w.x2), side = w.vert ? (w.x1 < 1 ? 0 : 1) : (w.y1 < 1 ? 2 : 3);
       B.forEach(q => { const v = q[3] - q[1] > q[2] - q[0]; if (v === !!w.vert) return; const c = v ? (q[0] + q[2]) / 2 : (q[1] + q[3]) / 2, touch = side === 0 ? q[0] < 1.2 : side === 1 ? q[2] > W - 1.2 : side === 2 ? q[1] < 1.2 : q[3] > D - 1.2; if (touch && c + IT / 2 > a + .05 && c - IT / 2 < b - .05) say(fl + 'a wall runs into the ' + ['left', 'right', 'rear', 'front'][side] + ' window at ' + f1((a + b) / 2) + ' ft') });
       const st = g.rooms.find(r => r.type === 'Stair'); if (st && f < nF - 1) { const r = at(w.vert ? (side ? W - 1.2 : 1.2) : (a + b) / 2, w.vert ? (a + b) / 2 : side === 3 ? D - 1.2 : 1.2); if (r === st) { const p = st.parts[0], al = p.h >= p.w; if (!!w.vert === al) say(fl + 'the stair climbs across the ' + ['left', 'right', 'rear', 'front'][side] + ' window at ' + f1((a + b) / 2) + ' ft') } }

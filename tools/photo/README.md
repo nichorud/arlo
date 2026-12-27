@@ -77,6 +77,8 @@ A second, blind reading by the same person agrees with the first on 94% of roofs
 - **Ceiling:** a network about 100 times larger, taught the same way, reached 81% on roofs, 79% on gables and 84% on floors. More labeled photos no longer help (going from 160 to 322 extra changed roofs by less than a point). 90% needs a different method, not more tuning.
 - **When it is not sure** (under 70%, `PHC.ask`), the photo card asks and shows its best answers as buttons. On held-out photos it is right when sure on 93% of gable counts, 91% of floors, 90% of garages and 78% of roofs. The limit was chosen while looking at those same photos, so expect a little less.
 
+`score.js` also prints side wings (one-story parts beside a two-story house): 6 of 15 found and none where there is none, with limits chosen on these same photos.
+
 The score only counts facts. A house can score well and still not look like the photo, so also put photo and house side by side, both seen from the street.
 
 What was added for it:

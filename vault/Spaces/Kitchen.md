@@ -14,5 +14,7 @@ tags: [spaces]
 - **Window area:** at least 10% of the kitchen's floor area (p. 22 note 11). ARLO sizes the kitchen window to about 11% and adds a second window on another outside wall if one wall is too short.
 - **Shapes:** L and U kitchens are the most efficient; a one-wall kitchen suits only small apartments; a corridor kitchen is also a passage (p. 23).
 - **Small kitchen** means 150 sf or less (p. 22).
+- **Appliances:** range 20–30 in wide, refrigerator about 24–36 in (built-in up to 48), dishwasher 18–24 in and within 10 ft of the sink ([[Architectural Graphic Standards, Student Edition]] p. 533). ARLO draws a range of 20 to 30 in and a refrigerator of 28 to 36 in.
+- **Counter beside the sink:** 24 in on one side and 18 in on the other; 36 in of preparation counter next to it (same, p. 532). ARLO doesn't check this yet.
 
 Source to add: [[NKBA Kitchen and Bath Planning Guidelines]]

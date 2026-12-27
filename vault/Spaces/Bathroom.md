@@ -20,6 +20,7 @@ tags: [spaces, rules]
 ## Clearances
 - **Toilet:** 15 in from centerline to a side wall; 30 in center to center from another fixture. Clear space in front: 21 in (IRC R307) or 24 × 24 in in some state versions.
 - **Fixtures:** about 30–32 × 48–52 in of clear floor at each fixture; a 32 in clear walkway at the bathroom door (NKBA).
+- **Bath for a wheelchair user:** at least 5 × 9 ft with the door swinging out, 5 × 9.5 ft swinging in, for the least strict housing type ([[Architectural Graphic Standards, Student Edition]] p. 29). ARLO's 5 × 8 ft bath is smaller, so its plans are not accessible ones.
 - **Shower:** at least 30 × 30 in.
 
 ## Placement

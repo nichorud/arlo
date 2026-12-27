@@ -35,4 +35,4 @@ If you don't use the Dataview plugin, the list is:
 - [[Missing Middle Housing]] (book)
 - [[The Chicago Bungalow]] (book)
 - [[Open Images house photos]] (dataset, used to teach the photo reader)
-- [[Architectural Graphic Standards, Student Edition]] (book, read in part)
+- [[Architectural Graphic Standards, Student Edition]] (book, house-related pages read)

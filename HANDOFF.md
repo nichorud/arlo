@@ -278,7 +278,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 - **Kitchen windows:** a room set back behind a hall no longer counts as standing on the outside wall (it lost its window).
 - **`crossGable(b,st)`** is the second front gable, one rule for the fixed drawing, orbit and OBJ. In chat: "add a second gable".
 - **Tests:** `bash tools/bench/mass.sh` asks 10 massings on the 36 lots (about 3 min; `MASS_T` for fewer). `node bench/photo.js [pictures]` runs photos on four lots. `MASS='{"fl":1}' node bench/windows.js 0` checks windows after a massing change.
-- **Limits:** the floors asked for are reached in 313 of 360 requests. The misses are mostly one story on small lots and three stories on shallow or narrow ones. The house stays a rectangle: L-shaped plans, turrets and projecting wings in a photo are not copied.
+- **Limits:** the floors asked for are reached in 313 of 360 requests. The misses are mostly one story on small lots and three stories on shallow or narrow ones. Since then a house can have a front wing and a side wing (see "Houses of more than one volume").
 
 ## Drawings, stairs that can be built, and the build check (latest)
 **Drawings** are the last step (the Drawings tab, or Generate drawings on the mass screen; Download OBJ is there): site plan, floor plans, elevations, sections A and B, stair section, axon and street perspective on 17 × 11 sheets, exported as SVG, PDF and DXF.
@@ -378,7 +378,17 @@ The owner's new rules (don't undo them):
 Also new: furniture in the plans and sheets ("hide the furniture"), balconies and porch decks in the plans (`outAt`), garage door glass on or off (`garwin`), people 5 ft 6 in tall and orange, the start page animation drawn with WebGL2 where there is one.
 - Open: extra bedrooms on lots 25 to 33 ft wide can still come out too small for a queen; the chat says so. The furniture is not in the 3D model.
 
-### Center hall, half-story roof, brick first floor, board and batten (27 December 2026, latest)
+### Houses of more than one volume (27 December 2026, latest)
+- **Two shapes:** an L (a wing of one or all floors toward the street, `k:'front'`) and a main house with a one-story side wing (`k:'side'`). Each wing has its own width, depth, height and roof and real rooms: a front wing makes the front room larger, a side wing adds an office or family room.
+- **How:** the main plan is laid out as before in its rectangle; wings stand outside it. `PL.vol` is what was asked for, `PL.vx` where the wings stand (plan feet, x below 0 or past `PL.w`, y past `PL.d`). `volAdd` builds the rooms, `volsOf` is the one geometry for the fixed view, the orbit model, Rhino and the drawings. All between the `VOL` markers.
+- **`volFind`** tries sizes, sides, a mirrored plan and a narrower main house, and keeps a wing only when `planBad()` is empty and yards, floor area, coverage and height hold. The garage never changes for it. No wing leaves the house untouched.
+- **From a photo** (`photoShape` `vf`, `vs`; `volPlan`): a front gable toward one end becomes a front wing, a clearly lower stretch of wall at one end a side wing. On the 250 labeled photos about 59 give a front wing. The first side-wing rule fired on 25 photos and was wrong on most of them (neighbors, porches, slanted views); it now needs a level top, mostly wall under it and no garage door.
+- **Chat and photo card:** "make it L-shaped", "add a side wing", "remove the side wing". A flip, a new width or another floor lays the wings out again; a request that leaves no place for one is refused.
+- Not combined with a wing: two roof heights, corner tower, projecting bay on the front wing, half-timbering, façade materials from a photo (front wing only).
+- Check: `node bench/volumes.js <0-7>`. Typical sizes: `vault/Layouts/Wings.md`.
+- Open: wings on both sides, wings on narrow houses with the garage beside them, windows lined up with the photo.
+
+### Center hall, half-story roof, brick first floor, board and batten (27 December 2026)
 - **Center hall** (`centerHall`, `PL.cd`, `doorFind`): the front door in the middle, stair and hall behind it, rooms on both sides. From a photo (`photoDoor`) or "center hall" / "put the front door in the middle". Kept only when no rule breaks. Bungalows have a side door by style, so the chat says no there. Check with `node bench/center.js`.
 - **Two-story portico** (`xt.giant`) and **half-story roof** (`xt.half`: the roof comes down over the top floor, with a dormer at every upper window). The rooms never change. From a photo (`photoEave`), the photo card or the chat ("story and a half"). "A-frame" uses it too on two floors.
 - **Brick or stone first floor** (`xt.lo`, color `cL`): a thin layer on the front and 2 ft round the corners, siding above. "Brick on the first floor", "siding on the second floor". On an all-brick house the floors above become siding, and taking it off brings the brick back (`xt.lw`). Not read from photos (see `tools/photo/README.md`).
@@ -386,4 +396,4 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - **From the photo without asking:** shutters, metal roof, truss, arched windows, flower boxes, pergola and a red front door (`seenLook`, `doorCol`), only where this house has a place for them.
 - **Framed upper floor** (`xt.frm`): a 2 ft deep frame round about 60% of the top floor, ending between two windows, so a flat-roofed house reads as stacked volumes. The plan and windows don't change. A photo of a modern house with a flat roof sets it unless the front already has parts in other materials, a balcony or two heights; chat: "framed upper floor", "stacked volumes". Modern walls in a wood color are boards now, not panels, and the garage has the walls of the house.
 - The garage of a brick house with siding above now follows the walls.
-- Open: modern houses with parts of different heights and depths, one-story side wings, fronts in two materials side by side.
+- Open: modern houses with parts of different heights and depths, fronts in two materials side by side.

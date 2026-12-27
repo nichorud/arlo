@@ -377,3 +377,11 @@ The owner's new rules (don't undo them):
 
 Also new: furniture in the plans and sheets ("hide the furniture"), balconies and porch decks in the plans (`outAt`), garage door glass on or off (`garwin`), people 5 ft 6 in tall and orange, the start page animation drawn with WebGL2 where there is one.
 - Open: extra bedrooms on lots 25 to 33 ft wide can still come out too small for a queen; the chat says so. The furniture is not in the 3D model.
+
+### Center hall, half-story roof, brick first floor, board and batten (27 December 2026, latest)
+- **Center hall** (`centerHall`, `PL.cd`, `doorFind`): the front door in the middle, stair and hall behind it, rooms on both sides. From a photo (`photoDoor`) or "center hall" / "put the front door in the middle". Kept only when no rule breaks. Bungalows have a side door by style, so the chat says no there. Check with `node bench/center.js`.
+- **Two-story portico** (`xt.giant`) and **half-story roof** (`xt.half`: the roof comes down over the top floor, with a dormer at every upper window). The rooms never change. From a photo (`photoEave`), the photo card or the chat ("story and a half"). "A-frame" uses it too on two floors.
+- **Brick or stone first floor** (`xt.lo`, color `cL`): a thin layer on the front and 2 ft round the corners, siding above. "Brick on the first floor", "siding on the second floor". On an all-brick house the floors above become siding, and taking it off brings the brick back (`xt.lw`). Not read from photos (see `tools/photo/README.md`).
+- **Board and batten** (`st.bb`, material `batten`): chat and photo card. The boards are a surface pattern in both views; Rhino gets a flat wall.
+- The garage of a brick house with siding above now follows the walls.
+- Open: houses made of several modern boxes, one-story side wings, fronts in two materials side by side.

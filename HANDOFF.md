@@ -393,7 +393,15 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - On the 32 benchmark houses all 16 front wings are built and 4 of 16 side wings (a wing on each side: 3 of 8 more houses with a rear garage or none); the rest have no room beside the garage and yards, or no plan that keeps the rules.
 - Check: `node bench/volumes.js <0-7>`. Typical sizes: `vault/Layouts/Wings.md`.
 - Taking the last wing off returns to the size the house had when a fresh search would break a rule (`pw`, `pd` in `b4`).
-- Open: side wings on more lots, one-and-a-half-story houses read as two full stories, porches beside a front wing, wings on narrow houses with the garage beside them, windows lined up with the photo.
+- Open: side wings on more lots, porches beside a front wing, wings on narrow houses with the garage beside them, windows lined up with the photo.
+
+### A story and a half, and flat-roofed houses of several blocks (28 December 2026, latest)
+- **Story and a half** (`xt.half`, `halfOf`): the eaves really come down now. `halfDrop` finds how far (up to 5 ft) the plan allows: 7 ft of headroom over half of every room and at least 70 sf of it, 6 ft 8 in over halls, stairs and the middle of a bath, 6.9 ft over doors except closet doors. `b.kn` is that drop, `b.hf` the full wall height, `b.h` the eave. Windows of the top floor stand in dormers or in low street gables (`halfGables`: a gable starts at the ceiling below and is raised only as far as the windows need). `kRoof` cuts the openings out of the roof. A plan too deep for it (drop 0) keeps full walls with a roof band.
+- **Read from a photo** (`lowEave`, `photoLow`): how much of the house is roof, how low its edge comes and how tall the roof is next to the wall. 10 of 13 labeled houses found. The 12 others it also draws that way are mostly houses that look like it (106399, 164558, 5502221). The limits were chosen on these same photos.
+- **Taller block** (`xt.up`, `upOn`): part of a flat-roofed front stands 2 ft forward over its full height (only the upper floors over a door) and rises 1.5 to 4 ft above the rest, in its own material. **Canopy slab** (`xt.can`): a deep slab at the first ceiling on a wall or posts. Both are also in the chat and never change the plan.
+- **Read from a photo** (`photoBlocks`): the skyline of a modern house is cut into level stretches. They give the taller block, one-story side wings, the canopy and the width of the tall part. Side wings: 8 of 15 found (6 before), none where there is none.
+- The score counts gables as drawn before the massing changes. Half-story houses often get dormers where a wide gable does not clear the windows, so front gables went from 93% to 90% (tuned) and 65% to 60% (held out).
+- Open: blocks set far back or turned, curved fronts, thin roof edges on every block, wings on modern houses seen at an angle, upper blocks with a roof terrace.
 
 ### Center hall, half-story roof, brick first floor, board and batten (27 December 2026)
 - **Center hall** (`centerHall`, `PL.cd`, `doorFind`): the front door in the middle, stair and hall behind it, rooms on both sides. From a photo (`photoDoor`) or "center hall" / "put the front door in the middle". Kept only when no rule breaks. Bungalows have a side door by style, so the chat says no there. Check with `node bench/center.js`.

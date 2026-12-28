@@ -77,7 +77,7 @@ A second, blind reading by the same person agrees with the first on 94% of roofs
 - **Ceiling:** a network about 100 times larger, taught the same way, reached 81% on roofs, 79% on gables and 84% on floors. More labeled photos no longer help (going from 160 to 322 extra changed roofs by less than a point). 90% needs a different method, not more tuning.
 - **When it is not sure** (under 70%, `PHC.ask`), the photo card asks and shows its best answers as buttons. On held-out photos it is right when sure on 93% of gable counts, 91% of floors, 90% of garages and 78% of roofs. The limit was chosen while looking at those same photos, so expect a little less.
 
-`score.js` also prints side wings (one-story parts beside a two-story house): 6 of 15 found and none where there is none, with limits chosen on these same photos.
+`score.js` also prints side wings (one-story parts beside a two-story house): 8 of 15 found and none where there is none, with limits chosen on these same photos. It also prints which houses are drawn as a story and a half: 10 of the 13 labeled that way.
 
 The score only counts facts. A house can score well and still not look like the photo, so also put photo and house side by side, both seen from the street.
 
@@ -107,7 +107,8 @@ The owner chose to keep photos in the browser and skip this.
 - **Wall color** is a vote between the pixels of the wall and the network's color answer (`wallName`). Later corrections may change the shade but not the name of the color, unless the front has several materials.
 - **Brick:** walls in a brick color are brick when the network sees brick about as likely as siding. On a modern house red-brown is read as wood, unless the network is sure of brick.
 - **Floors:** `winRows` measures how much of the front has windows above one another. With almost none, the older estimate no longer pushes the answer to two floors.
-- **Low eaves** (`photoEave`): how far down the roof comes on the front. A low one gives a two-floor house the half-story roof.
+- **Low eaves** (`photoEave`): how far down the roof comes on the front. A low one gives a two-floor house the half-story roof. `photoLow` adds how much of the house is roof and where its lower edge stands.
+- **Blocks of a flat-roofed house** (`photoBlocks`): the skyline cut into level stretches, without trees. Gives the taller block, low side wings, a canopy and the width of the tall part.
 - **The front door** (`photoDoor`): in the middle of the front, the plan gets a center hall when one works on the lot. With a portico on two floors, the tall portico too.
 - **Small parts that go on by themselves** (`seenLook`): shutters (on from 50%, off below 30%), metal roof, gable truss, arched windows, flower boxes, diamond panes, skylights, solar panels, pergola. At those limits shutters were right on 27 photos and wrong on 4 (held out: 3 and 1); most others were right each time but are seldom held out, so they are not proven on new photos. Gable vents, a stone base and garage door glass are wrong too often and stay buttons.
 - **Red front door** (`doorCol`): right on all five photos it fired on, chosen after looking at them. Other door colors can't be told from plants, wood and lamps on this coarse grid.

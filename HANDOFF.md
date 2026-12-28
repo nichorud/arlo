@@ -395,7 +395,19 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - Taking the last wing off returns to the size the house had when a fresh search would break a rule (`pw`, `pd` in `b4`).
 - Open: side wings on more lots, porches beside a front wing, wings on narrow houses with the garage beside them, windows lined up with the photo.
 
-### Dormers and modern houses (28 December 2026, latest)
+### The building codes (28 December 2026, latest)
+- **Read:** the whole 2021 International Building Code (the owner's PDF, all 833 pages; the PDF and its text stay out of the repo) and the free web edition of the 2021 International Residential Code (chapter 3 from R302 to R326, chosen sections of chapters 4 to 6 and 8 to 10). Notes: `vault/Sources/International Building Code 2021.md`, `International Residential Code 2021.md`, `vault/Code/Apartment building code basics.md`.
+- **Which one counts:** houses, duplexes and row houses follow the IRC, buildings of three units or more the IBC. Chicago has its own code, with its own table of windows near the lot line (chicago.gov); its numbers were not found.
+- **Side yards** (`calc`, `sideNeed`): when both side yards would be under 3 ft, the house moves so that the side whose windows light a room gets 3 ft. A share of the lot width is no longer rounded down. Where zoning asks for no side yard, lots of 24 ft or more start with 3 ft; narrower ones stay row houses.
+- **Notes under the model:** side windows nearer than 3 ft to the line, or over 25% of the wall from 3 to 5 ft.
+- **Eaves** stop 2 ft short of the lot line (`S._ov`, applied in `stOf`), the same all round.
+- **Roofing by slope** (`matFor`): below 2:12 (tile 2½:12) the roof is standing seam metal.
+- **Apartment buildings** (`mfCode`): construction, exit stairs, elevator, accessible parking, and the side yard that side windows need.
+- Check: `node bench/code.js` (54 lots).
+- **Party walls** (`partyWins`, `S._pb`): a row house on the lot line has no side windows, in the plan and on the house alike; they come back where the wall stands 3 ft clear. The dining room gets its light through the opening to the living room (R303.2, or electric light and mechanical air by R303.1).
+- Open: lots 14 ft wide or less get a shotgun plan with a bath that does not fit. Loads and spans are not checked.
+
+### Dormers and modern houses (28 December 2026)
 - **Dormers of a story and a half**: the front face carries the window itself, flush with its trim; the gap to the wall behind is part of the room (`xtOf` returns the shift as `out.dw`, `buildOBJ` moves the window by it). The roof between dormers runs on below the sills. The board under the eave no longer crosses the glass.
 - **Street gables on such a house** (`halfGables`) take in two windows where they can, so they no longer shrink to the size of a dormer. When the first gable leaves no room for the next one, they are placed in another order or narrower.
 - **Overhanging flat roofs from a photo** (`photoOver`): under the skyline the network sees roof on nearly every column, at least a tenth of the height deep. Gives the thickness and color of the edge and a wooden underside. Sets `slab` and `over`. The limits were chosen on the same photos.

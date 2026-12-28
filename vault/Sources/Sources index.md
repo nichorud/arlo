@@ -26,6 +26,7 @@ If you don't use the Dataview plugin, the list is:
 - [[Chicago Zoning Ordinance]] (web)
 - [[Chicago Building Code]] (web)
 - [[International Residential Code 2021]] (web (free to read))
+- [[International Building Code 2021]] (code, read in full)
 - [[NKBA Kitchen and Bath Planning Guidelines]] (book or member PDF)
 - [[A Field Guide to American Houses]] (book)
 - [[Get Your House Right]] (book)

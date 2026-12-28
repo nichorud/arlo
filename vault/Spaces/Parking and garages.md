@@ -24,3 +24,9 @@ The garage has to be reached from the street. In order of preference:
 4. **None (street parking)** for city flats and row houses (two-flat, three-decker, greystone, row house, brownstone, shotgun, Charleston single house), and for lots too narrow for any of the above.
 
 Some cities restrict new curb cuts, so check the local code before adding a driveway.
+
+## Limits from the code
+From [[International Building Code 2021]] and, for the bedroom door, [[International Residential Code 2021]] (R302.5.1).
+- At most 1,000 sf, with 7 ft of clear height.
+- No door from the garage into a bedroom.
+- Wall beside the garage door: at least 16 in, 24 in with a floor above.

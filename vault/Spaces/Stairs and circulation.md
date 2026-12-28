@@ -14,7 +14,7 @@ tags: [spaces]
 - **Exterior steps** (porch, stoop, rear door): ARLO uses risers of 7 in or less and the comfort rule 2 × riser + tread = 25 in (p. 36).
 
 - **At least 3 ft of clear floor** at the foot and the head of every stair, measured from the inside face of the wall. A stair stands 4 ft or more back from the front wall.
-- **How the stair is built** (AGS p. 280–281): three carriages cut from 2 × 12s, one of them in the middle; nosing 1½ in at most; handrail and 36 in guard. Tread and riser thickness (1⅛ in and ¾ in) are typical values.
+- **How the stair is built** (AGS p. 280–281): three carriages cut from 2 × 12s, one of them in the middle; nosing ¾ to 1¼ in ([[International Building Code 2021]] p. 10-23; ARLO draws 1⅛ in); handrail and 36 in guard. Tread and riser thickness (1⅛ in and ¾ in) are typical values.
 - **How it is drawn** ([[Grandview construction set]] sheet 5): a section through the stringer with riser, tread, headroom, handrail and the framing at the stair opening.
 - **Landing at an outside door:** as wide as the steps, at least 3 ft deep, with room for the door swing; no single steps ([[Architectural Graphic Standards, Student Edition]] p. 600). That book gives 2 × riser + tread = 26 in outdoors; ARLO keeps 25 in from the residential edition.
 - **Outside steps stay on the lot**: a flight that would cross the lot line turns at a landing and runs along the wall. A row house built up to the sidewalk keeps a stoop 3.5 ft deep (typical; check the local permit for steps on the sidewalk).

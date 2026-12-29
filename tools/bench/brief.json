@@ -2600,6 +2600,16 @@
 "balc": 1
 },
 "set": "tune"
+},
+{
+"t": "studio",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 1
+},
+"set": "tune"
 }
 ]
 }

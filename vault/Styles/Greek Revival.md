@@ -34,6 +34,7 @@ porch_piers: columns
 front_bay: none
 dormer: none
 gable_portico: true
+parts: [giant-2]
 rafter_run_ft: 21
 confidence: "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"

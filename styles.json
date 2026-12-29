@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T21:36:21.622Z",
+  "generated": "2026-12-29T21:45:44.318Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -1345,8 +1345,8 @@
         "wrap"
       ],
       "chimney": false,
-      "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced.",
+      "rafter_run_ft": 30,
+      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "summary": "A plain long barn shape made into a house: upright boards, a metal roof and a deep porch that turns the corner where the lot has room.",
       "note": "vault/Styles/Barndominium.md"
@@ -1610,6 +1610,9 @@
       "front_bay": "none",
       "dormer": "none",
       "roof_form": "gambrel",
+      "parts": [
+        "pent"
+      ],
       "rafter_run_ft": 21,
       "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
@@ -1660,6 +1663,9 @@
       "front_bay": "none",
       "dormer": "none",
       "gable_portico": true,
+      "parts": [
+        "giant-2"
+      ],
       "rafter_run_ft": 21,
       "confidence": "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
@@ -1763,8 +1769,8 @@
       "roof_cover": "metal",
       "window_color": "#3a2f28",
       "clean_panes": true,
-      "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin).",
+      "rafter_run_ft": 30,
+      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin).",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "summary": "Limestone walls under a metal gable roof, with a deep porch across the front for shade.",
       "note": "vault/Styles/Hill Country house.md"

@@ -34,6 +34,7 @@ porch_piers: none
 front_bay: none
 dormer: none
 roof_form: gambrel
+parts: [pent]
 rafter_run_ft: 21
 confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"

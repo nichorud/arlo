@@ -36,8 +36,8 @@ dormer: none
 roof_cover: metal
 window_color: "#3a2f28"
 clean_panes: true
-rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin)."
+rafter_run_ft: 30
+confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin)."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 ---

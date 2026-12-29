@@ -1732,6 +1732,239 @@
 "bed": 2,
 "bath": 2
 }
+},
+{
+"t": "3 bed house w/o garage",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"gt": "none"
+},
+"set": "held"
+},
+{
+"t": "4 bedrooms, no basement or garage",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "garage not needed, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "3 bed on a 1/4 acre",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "my lot is 40x80 and i want 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "bedrooms 4 baths 3",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"bath": 3
+},
+"set": "tune"
+},
+{
+"t": "Bedrooms: 4\nBathrooms: 3\nGarage: 2 car",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 4,
+"bath": 3,
+"gt": "any"
+},
+"set": "held"
+},
+{
+"t": "3br2ba",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "2k square feet, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"sf": 2000,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "1,800-square-foot cape cod",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"sf": 1800
+},
+"set": "held"
+},
+{
+"t": "eighteen hundred square feet",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"sf": 1800
+},
+"set": "tune"
+},
+{
+"t": "my mom is elderly and cant do stairs",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "each kid needs their own room, we have four",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 5
+},
+"set": "held"
+},
+{
+"t": "two master bedrooms and 2 kids rooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "4 bedrooms no make that 3",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "primary suite on the main floor and two bedrooms upstairs",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "3 bedrooms and a nursery",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "mid century modern ranch, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "ADA accessible, 2 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"fl": 1,
+"bed": 2
+},
+"set": "held"
+},
+{
+"t": "stone fireplace and wood cabinets, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "like Villa Savoye, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "modern",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "no dining room or office, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "held"
 }
 ]
 }

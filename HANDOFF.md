@@ -457,3 +457,8 @@ The user's design: pick a site, describe the house in words and photos, then the
 - **Labels while typing:** `briefHear` lists what has been read under the text box (`#dhear`); what ARLO does not draw is struck through. Nothing is planned until Show my house.
 - **What ARLO can't do is said in three ways:** things it does not draw (`CAN`), things with a reason of their own (a duplex, energy, finishes), and words it does not know. People telling about themselves ("single mom", "we bike everywhere") are not answered as requests.
 - Weak spots: a one-story house with an attached garage loses its family room on some lots; 2 bedrooms in 1,200 sf on two floors comes out at 1,670 sf; the smallest two-story house with 3 bedrooms is about 1,800 sf on most lots; lots of 36 ft or less without an alley get no garage; a few three-floor or very narrow cases still take 5 to 10 s.
+
+## Test rounds with agents (29 Dec 2026)
+Three agents talk to the site as visitors: rooms and general changes, the outside with long chats and questions, and the Describe page. Every fault becomes a rule (never a single case) and a check in `tools/bench/talk.js`, `chat.js`, `brief.json` or `house.js`.
+- Round 1: about two of three chat answers were right (60% for the outside and long chats, 54 of 107 on Describe). Causes fixed: questions carried out as orders, claims without an effect, parts of a combined request dropped, "put it back" read as a move, colors lost with a new style, described greystones refusing every change (`flatHome`), and about 60 wordings the description reader did not know (`brNorm`).
+- Left on purpose: decks on the roof, balconies at the back, sunrooms and split levels are answered honestly, not drawn. Bedrooms stay upstairs in houses of two floors or more.

@@ -1,0 +1,1221 @@
+{
+"cases": [
+{
+"t": "4 bedrooms, 3 baths, two stories, open kitchen",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"bath": 3,
+"fl": 2,
+"open": 1
+},
+"set": "tune"
+},
+{
+"t": "3 bedroom 2 bath house, two floors, open floor plan",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"bath": 2,
+"fl": 2,
+"open": 1
+},
+"set": "held"
+},
+{
+"t": "A modern farmhouse with a big porch and room for my parents",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "farmhouse",
+"porch": 1,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "Craftsman with a front porch and a suite for my mother in law",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "craftsman",
+"porch": 1,
+"suite": 1
+},
+"set": "held"
+},
+{
+"t": "one story house with a home office and an attached garage",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"rooms": {
+"Office": 1
+},
+"gt": "attached"
+},
+"set": "tune"
+},
+{
+"t": "single story ranch, study, attached two car garage",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"style": "ranch",
+"rooms": {
+"Office": 1
+},
+"gt": "attached"
+},
+"set": "held"
+},
+{
+"t": "I want something bright with a double height living room",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"dbl": 1
+},
+"set": "tune"
+},
+{
+"t": "Lots of light, two story living room, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"dbl": 1,
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "White farmhouse, big porch, 4 bedrooms, 3 baths",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "farmhouse",
+"cW": "white",
+"porch": 1,
+"bed": 4,
+"bath": 3
+},
+"set": "tune"
+},
+{
+"t": "Blue colonial, shutters, 4 bedrooms, 2.5 baths",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "colonial",
+"cW": "blue",
+"bed": 4,
+"bath": 2.5
+},
+"set": "held"
+},
+{
+"t": "brick house with a hip roof, 3 beds 2 baths",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"wall": "brick",
+"roof": "hip",
+"bed": 3,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "stone house, gable roof, 3 beds and 3 baths",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"wall": "limestone",
+"roof": "gable",
+"bed": 3,
+"bath": 3
+},
+"set": "held"
+},
+{
+"t": "Modern house with a flat roof and black windows. 3 bedrooms.",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "modern",
+"roof": "flat",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "contemporary home, flat roof, white stucco, three bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "modern",
+"roof": "flat",
+"wall": "stucco",
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "3br/2ba",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "4bd 3ba 2 story",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 4,
+"bath": 3,
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "a 3-bedroom, 2.5-bath home with a laundry room",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"bath": 2.5,
+"rooms": {
+"Laundry": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "a four-bedroom, 2.5 bath home with a mudroom",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"bath": 2.5,
+"rooms": {
+"Mudroom": 1
+}
+},
+"set": "held"
+},
+{
+"t": "We have two kids and I work from home",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"rooms": {
+"Office": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "Family of five, my husband works from home",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"rooms": {
+"Office": 1
+}
+},
+"set": "held"
+},
+{
+"t": "small house for two people, one floor, no garage",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"fl": 1,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "tiny home for one person, one level, without a garage",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"fl": 1,
+"gt": "none"
+},
+"set": "held"
+},
+{
+"t": "Three stories on a narrow lot, 3 bedrooms, brick front",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"fl": 3,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "3 floors, 4 bedrooms, looks like a brownstone",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"fl": 3,
+"bed": 4,
+"style": "brownstone"
+},
+"set": "held"
+},
+{
+"t": "bungalow with a wide front porch and dormers",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "bungalow",
+"porch": 1
+},
+"set": "tune"
+},
+{
+"t": "cape cod with dormers, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "cape",
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "no porch, simple gable roof, gray siding, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"porch": 0,
+"roof": "gable",
+"cW": "gray",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "without a porch please. hip roof, tan stucco, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"porch": 0,
+"roof": "hip",
+"wall": "stucco",
+"bed": 4
+},
+"set": "held"
+},
+{
+"t": "Tudor style with half timbering, 4 beds",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "tudor",
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "Queen Anne victorian, 4 bedrooms and a full porch",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "queenanne",
+"bed": 4,
+"porch": 1
+},
+"set": "held"
+},
+{
+"t": "A house with a garage underneath and 3 bedrooms above",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"gt": "integral",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "tuck the garage under the second floor, 3 bedrooms",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"gt": "integral",
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "garage in the back, 3 bedrooms, 2 bathrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"gt": "driveway",
+"bed": 3,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "detached garage behind the house, four bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"gt": "driveway",
+"bed": 4
+},
+"set": "held"
+},
+{
+"t": "Spanish style, white stucco, tile roof, one story, 3 bedrooms",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "spanish",
+"cW": "white",
+"fl": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "mediterranean villa feel, stucco walls, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "spanish",
+"wall": "stucco",
+"bed": 4
+},
+"set": "held"
+},
+{
+"t": "prairie style, low hip roof, brick, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "prairie",
+"roof": "hip",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "mid century ranch, 3 bedrooms, big windows",
+"W": 80,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "ranch",
+"fl": 1,
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "I'd like an office, a playroom and three bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Office": 1,
+"Flex room": 1
+},
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "a gym, an office and 3 bedrooms would be great",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Office": 1,
+"Flex room": 1
+},
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "two offices because we both work from home, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Office": 2
+},
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "two home offices and four bedrooms",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Office": 2
+},
+"bed": 4
+},
+"set": "held"
+},
+{
+"t": "kitchen open to the living and dining room, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"open": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "open concept kitchen and family room, 4 bedrooms, 2 stories",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"open": 1,
+"bed": 4,
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "about 1800 square feet, 3 bedrooms, 2 baths",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"sf": 1800,
+"bed": 3,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "2,400 sq ft, four beds, three baths",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"sf": 2400,
+"bed": 4,
+"bath": 3
+},
+"set": "held"
+},
+{
+"t": "around 1500 sf on one floor with 2 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"sf": 1500,
+"fl": 1,
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "2000 sqft two story with 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"sf": 2000,
+"fl": 2,
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "Six bedrooms and five baths",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 6,
+"bath": 5
+},
+"set": "tune"
+},
+{
+"t": "7 bedrooms, 4 bathrooms",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 7,
+"bath": 4
+},
+"set": "held"
+},
+{
+"t": "black house with a metal roof, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"cW": "black",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "dark green house, metal roof, 2 bedrooms",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"cW": "green",
+"bed": 2
+},
+"set": "held"
+},
+{
+"t": "Something cozy",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {},
+"set": "tune"
+},
+{
+"t": "surprise me",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {},
+"set": "held"
+},
+{
+"t": "A house my kids can grow up in, not modern, with a big kitchen",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"notstyle": "modern"
+},
+"set": "tune"
+},
+{
+"t": "nothing too modern, big family room and a pantry",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"notstyle": "modern",
+"rooms": {
+"Family room": 1,
+"Pantry": 1
+}
+},
+"set": "held"
+},
+{
+"t": "We need no stairs, my wife uses a wheelchair. 2 bedrooms.",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "everything on one level because of my knees, two bedrooms two baths",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"bed": 2,
+"bath": 2
+},
+"set": "held"
+},
+{
+"t": "dutch colonial with a barn roof",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "dutch"
+},
+"set": "tune"
+},
+{
+"t": "gambrel roof, dutch colonial, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "dutch",
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "Three bedrooms upstairs, office downstairs, powder room",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"rooms": {
+"Office": 1
+},
+"fl": 2
+},
+"set": "tune"
+},
+{
+"t": "four bedrooms upstairs and a study on the first floor",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"rooms": {
+"Office": 1
+},
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "red brick georgian, symmetrical, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"wall": "brick",
+"cW": "red",
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "white brick colonial with black shutters, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "colonial",
+"wall": "brick",
+"cW": "white",
+"bed": 4
+},
+"set": "held"
+},
+{
+"t": "2 bed 1 bath starter home",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 2,
+"bath": 1
+},
+"set": "tune"
+},
+{
+"t": "simple 2 bedroom 1 bathroom house",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 2,
+"bath": 1
+},
+"set": "held"
+},
+{
+"t": "primary suite with a walk-in closet, plus 2 more bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"rooms": {
+"Walk-in closet": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "master suite with a walk in closet and two kids rooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"rooms": {
+"Walk-in closet": 1
+}
+},
+"set": "held"
+},
+{
+"t": "I dont want a garage. 3 bedrooms and a porch",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"gt": "none",
+"bed": 3,
+"porch": 1
+},
+"set": "tune"
+},
+{
+"t": "skip the garage, we don't drive. 3 bedrooms.",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"gt": "none",
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "big house for a big family: 5 bedrooms, 4 baths, 2 story, attached garage",
+"W": 90,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 5,
+"bath": 4,
+"fl": 2,
+"gt": "attached"
+},
+"set": "tune"
+},
+{
+"t": "five bedrooms, three and a half baths, two stories, attached garage",
+"W": 80,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 5,
+"bath": 3.5,
+"fl": 2,
+"gt": "attached"
+},
+"set": "held"
+},
+{
+"t": "shotgun house, colorful, 2 bedrooms",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"style": "shotgun",
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "new orleans shotgun in yellow, 2 bedrooms",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"style": "shotgun",
+"cW": "yellow",
+"bed": 2
+},
+"set": "held"
+},
+{
+"t": "balcony off the bedroom, flat roof, 3 bedrooms",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"balc": 1,
+"roof": "flat",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "modern with a balcony on the front, 3 beds",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "modern",
+"balc": 1,
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "Three bedrooms for the family and a guest room",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "2 bedrooms plus a guest bedroom",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "grandparents will live with us, 4 bedrooms total",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "my dad is moving in, 3 bedrooms total, 2 story",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"suite": 1,
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "rental near campus: 4 bedrooms, 2 baths, two floors, no garage",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 4,
+"bath": 2,
+"fl": 2,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "student housing, 5 bedrooms, 3 baths, no garage",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 5,
+"bath": 3,
+"gt": "none"
+},
+"set": "held"
+},
+{
+"t": "Narrow row house, brick, 2 bedrooms, 3 stories",
+"W": 20,
+"D": 90,
+"city": "phl",
+"want": {
+"bed": 2,
+"fl": 3,
+"wall": "brick"
+},
+"set": "tune"
+},
+{
+"t": "skinny city house, 2 stories, 3 bedrooms",
+"W": 20,
+"D": 90,
+"city": "phl",
+"want": {
+"bed": 3,
+"fl": 2
+},
+"set": "held"
+},
+{
+"t": "yellow cottage with white trim and a porch, two bedrooms",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"cW": "yellow",
+"porch": 1,
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "little blue cottage with a porch, one bedroom",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"cW": "blue",
+"porch": 1,
+"bed": 1
+},
+"set": "held"
+},
+{
+"t": "Ranch with 3 bedrooms, 2 baths, attached garage, and a family room",
+"W": 90,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "ranch",
+"fl": 1,
+"bed": 3,
+"bath": 2,
+"gt": "attached",
+"rooms": {
+"Family room": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "one-story, 4 bedrooms, 2 baths, attached garage",
+"W": 90,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"bed": 4,
+"bath": 2,
+"gt": "attached"
+},
+"set": "held"
+},
+{
+"t": "4 bedrooms but only 2 bathrooms, laundry upstairs",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"bath": 2,
+"rooms": {
+"Laundry": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms with their own bathrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"bath": 3
+},
+"set": "held"
+},
+{
+"t": "Hello! Could you make me a nice brick home with maybe 3 or 4 bedrooms?",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"wall": "brick"
+},
+"set": "tune"
+},
+{
+"t": "hi there, thinking of a wood sided house, 2 or 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"wall": "frame"
+},
+"set": "held"
+},
+{
+"t": "Light gray house, white trim, gable roof, front porch, 3 bedrooms, 2.5 baths, mudroom, attached garage",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"cW": "gray",
+"roof": "gable",
+"porch": 1,
+"bed": 3,
+"bath": 2.5,
+"rooms": {
+"Mudroom": 1
+},
+"gt": "attached"
+},
+"set": "tune"
+},
+{
+"t": "Beige house with a hip roof and porch, 4 bedrooms, 2.5 baths, office, laundry room, attached garage",
+"W": 80,
+"D": 140,
+"city": "npv",
+"want": {
+"cW": "beige",
+"roof": "hip",
+"porch": 1,
+"bed": 4,
+"bath": 2.5,
+"rooms": {
+"Office": 1,
+"Laundry": 1
+},
+"gt": "attached"
+},
+"set": "held"
+},
+{
+"t": "A place to host dinners, with a formal dining room and a library",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Dining": 1,
+"Office": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "formal dining room, library, three bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"rooms": {
+"Dining": 1,
+"Office": 1
+},
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "solar panels on the roof, 3 bedrooms, two story",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"solar": 1,
+"bed": 3,
+"fl": 2
+},
+"set": "tune"
+},
+{
+"t": "chimney, dormers, stone base, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3
+},
+"set": "held"
+},
+{
+"t": "2 stories 3 bedrooms 2 baths white siding black roof",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"fl": 2,
+"bed": 3,
+"bath": 2,
+"cW": "white"
+},
+"set": "tune"
+},
+{
+"t": "two floors, two bedrooms, two bathrooms, green siding",
+"W": 40,
+"D": 140,
+"city": "evn",
+"want": {
+"fl": 2,
+"bed": 2,
+"bath": 2,
+"cW": "green"
+},
+"set": "held"
+}
+]
+}

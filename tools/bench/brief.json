@@ -171,7 +171,7 @@
 "D": 140,
 "city": "evn",
 "want": {
-"style": "modern",
+"style": "contemporary",
 "roof": "flat",
 "wall": "stucco",
 "bed": 3
@@ -459,7 +459,7 @@
 "D": 140,
 "city": "npv",
 "want": {
-"style": "ranch",
+"style": "midcentury",
 "fl": 1,
 "bed": 3
 },
@@ -1965,6 +1965,96 @@
 "bed": 3
 },
 "set": "held"
+},
+{
+"t": "a barndominium with 3 bedrooms and a wraparound porch",
+"W": 120,
+"D": 160,
+"city": "nap",
+"want": {
+"style": "barndo",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "french country home, 4 bedrooms, 3 baths",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "frenchc",
+"bed": 4,
+"bath": 3
+},
+"set": "tune"
+},
+{
+"t": "traditional style house with a sunroom, 3 bedrooms",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "trad",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "rustic mountain cabin with 2 bedrooms",
+"W": 60,
+"D": 140,
+"city": "den",
+"want": {
+"style": "mountainh",
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "adobe house in santa fe style, one story, 3 bedrooms",
+"W": 80,
+"D": 140,
+"city": "aus",
+"want": {
+"style": "pueblo",
+"bed": 3,
+"fl": 1
+},
+"set": "tune"
+},
+{
+"t": "italianate with tall windows, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "italianate",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "old farmhouse, 3 bedrooms, screened porch at the back",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "ihouse",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "contemporary farmhouse, 4 beds",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "farmhouse",
+"bed": 4
+},
+"set": "tune"
 }
 ]
 }

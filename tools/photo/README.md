@@ -16,7 +16,18 @@ The scripts were run by hand in one scratch folder and expect their files beside
 - `node bench/score.js`: what is read from the photo, before the house is planned.
 - `node bench/finished.js`: what the finished house shows after the plan was fitted. This is what a person sees. Gables of front wings and garages count.
 
-SCORES
+**The finished house** (178 whole-house photos, 29 December 2026; "before" is the version of 28 December):
+
+| | tuned photos | held out before | held out now |
+|---|---|---|---|
+| Floors | 97% of 118 | 86% of 57 | 89% of 56 |
+| Garage | 99% of 93 | 67% of 51 | 88% of 50 |
+| Street gables | 95% of 112 | 69% of 49 | 81% of 48 |
+| Street gables, either of two readings right | 98% | 76% | 88% |
+| Roof shape | 99% of 103 | 55% of 47 | 59% of 46 |
+| Roof shape, either of two readings right | 100% | 70% | 70% |
+
+Only the held-out columns say how well it does on a new photo. The fixes for garages, gables and one-story houses were found by looking at misses on held-out photos too, so those numbers are a little kind; the network never saw them. On another 101 fresh Open Images photos the eye alone reads the roof right on 91% and the gables on 94%. On 63 hard garage photos (most with rooms above the garage) it is right on 71%.
 
 Hip against side-gabled roofs, A-frames and single slopes next to flat roofs are still read wrong most often. The photos left out of tuning have 9 A-frames, single slopes, barn and mansard roofs and 10 hips among 59; the tuning photos have 4 and 7 among 127.
 

@@ -6,6 +6,7 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 
 ## Layout of this repo
 - `index.html` – the whole app: one self-contained file, inline CSS and JS inside a `{ }` block, Leaflet from cdnjs. No build step for the app itself.
+- `photo-eye.js` – weights of the larger photo network (30 MB), loaded only when a photo is uploaded; made by `tools/photo/train/eye/eyeheads.py`, never edited by hand. The app works without it.
 - `vault/` – the Obsidian vault and ARLO's knowledge base. Open this folder in Obsidian.
   - `Precedents/` – real house plans (Sears 1921, HABS, NHS Chicago, 1940s–50s plan books, documented types). Each has front matter plus an `arlo-plan` JSON block with rooms in feet (x from the left seen from the street, y rear→front), entries and garage. `_Rules from precedents.md` is generated.
   - `Styles/` – one note per house type (22, nationwide). **The YAML front matter drives how ARLO draws the house.** Field names must match `vault/Templates/Style template.md`.
@@ -32,7 +33,7 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 - Houses of more than one volume (`VOL` markers): the main plan stays a rectangle; wings (`PL.vol` asked for, `PL.vx` placed) stand outside it, in front or on one or both sides. `photoWings` finds the side ones in a photo. `volAdd` lays out their rooms, `volsOf` is the one geometry for all views and exports, `volFind` keeps a wing only when no rule breaks. Check with `node bench/volumes.js <0-7>`.
 - A garage on the left: `S.fx` turns the lot frame round. The plan always has the garage at the high end of x; `outX`, `flipSVG` and `turned()` turn every output back, `inLR`/`outLR` do it for the chat. Garage doors: `gdIv` (`st.gd` 1, 2 or 3).
 - Roof shape, front gables, floors and garage from a photo: `photoLook` (weights in `tools/photo/form.json`, embedded as `phform`), applied by `roofLook`; its slope comes from `photoRise` through `roofRise`. What it isn't sure of is asked on the photo card.
-- How well photos are read: `node bench/score.js` against `tools/photo/truth.json` (250 labeled houses). Always also compare photo and house by eye, from the street.
+- How well photos are read: `node bench/score.js` against `tools/photo/truth.json` (250 labeled houses); what the finished house shows of them: `node bench/finished.js held`. Always also compare photo and house by eye, from the street.
 - Furniture (`FURN` markers: `furnOf`) is drawn in the plans and tests them: `roomFit`, `doorFit`, `powder` and `livable` (`LIVE` markers) run after the window passes. Rules: `vault/Spaces/Furniture.md`; check with `node bench/furniture.js <0-3>`.
 - `chGuard` compares the house before and after every chat request; nothing that breaks a rule or replaces the house gets through. Double height (`void` op) opens the floor above and leaves the rest.
 - Drawings: `window.DWG` cuts and projects the `buildOBJ()` model onto 17 × 11 sheets (site, plans, elevations, sections, axon, perspective; SVG, PDF, DXF). `stairGeo()` is the one stair geometry for plans, model and sections. Check with `node bench/drawings.js <0-3>`.

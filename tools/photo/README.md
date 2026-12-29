@@ -1,7 +1,26 @@
 # The photo reader
 
-Reads the style, floors, front width, front garage, walls, roof, porch and colors of a house from a photo, inside `index.html`. Nothing is sent anywhere.
+Reads the style, floors, front width, front garage, walls, roof, porch and colors of a house from a photo, in the browser. Nothing is sent anywhere.
 
+## Two networks
+- **The first look** (`net.js`, `model.json`, `form.json`): small, inside `index.html`. Finds the house, its style, parts and colors. Works from `file://` and without a connection.
+- **The eye** (`eye.js`, weights in `/photo-eye.js`, 30 MB, about 23 MB compressed): a vision transformer (ViT-S/16, 256 px, 8-bit weights) in WebAssembly. The page loads it only when a photo is uploaded, and the browser keeps it. It answers roof shape, street gables, floors, garage, wall color and whether a whole house is in view. About half a second a photo on the test computer. Without the file, or when it takes over 45 seconds, the first look answers alone.
+
+### How the eye was made (`train/eye/`)
+1. A large network (SigLIP 2 so400m, Apache 2.0) with one linear layer per question learned from the labels in `truth.json` (tuning photos only), `train/form_labels.json` and `train/eye/labels.json` (about 1,300 more Open Images photos, read by eye: Claude's, not an architect's).
+2. The small one (ViT-S/16 AugReg, Apache 2.0) learned to give the large one's answers on 6,900 photos: `crops.py`, `targets.py`, `dist.py`, then `dist2.py` with garages added.
+3. `eyeheads.py` fits the last layers and writes `photo-eye.js` from the files of `exp.py`. `mkwasm.js` builds the WebAssembly part.
+The scripts were run by hand in one scratch folder and expect their files beside them; the photos are not in the repo.
+
+### Two ways to score
+- `node bench/score.js`: what is read from the photo, before the house is planned.
+- `node bench/finished.js`: what the finished house shows after the plan was fitted. This is what a person sees. Gables of front wings and garages count.
+
+SCORES
+
+Hip against side-gabled roofs, A-frames and single slopes next to flat roofs are still read wrong most often. The photos left out of tuning have 9 A-frames, single slopes, barn and mansard roofs and 10 hips among 59; the tuning photos have 4 and 7 among 127.
+
+# The first look, and how it got here
 - `net.js` runs the network in plain JavaScript. `model.json` holds its weights (about 0.9 MB as 8-bit numbers, 1.2 MB as text).
 - `embed.mjs` copies both into `index.html`. Run it after changing either: `node tools/photo/embed.mjs`.
 - `eval.js` measures it with the code that ships.

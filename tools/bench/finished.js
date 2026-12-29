@@ -1,0 +1,20 @@
+/* What the finished house shows of the photo, after the plan was fitted to it: floors, garage, roof and street gables (main roof, front wings and garage together).
+   Whole houses of tools/photo/truth.json on a 90 x 140 ft lot without an alley; close-ups and photos ARLO declines are left out.
+   node bench/finished.js held | tune | all | ID ...    about 10 minutes for the held-out ones. PART=0/2 takes every second one, so two can run side by side. OUT=file.json keeps the answers */
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const TR=JSON.parse(fs.readFileSync(path.join(__dirname,'../photo/truth.json'))),T=TR.houses,SEC=TR.second||{},DIR=process.env.PHOTOS||path.join(__dirname,'../photo/px'),APP=process.env.APP||path.join(__dirname,'../../index.html');
+const a=process.argv.slice(2),[pt,pn]=(process.env.PART||'0/1').split('/').map(Number);
+const ids=(/^\d/.test(a[0]||'')?a:Object.keys(T).filter(i=>T[i][0]!=='c'&&(!a[0]||a[0]==='all'||T[i][8]===a[0]))).filter(i=>fs.existsSync(path.join(DIR,i+'.jpg'))).filter((_,i)=>i%pn===pt);
+(async()=>{const b=await chromium.launch(),R={},Q=ids.slice(),t0=Date.now();
+ const one=async id=>{const p=await b.newPage({viewport:{width:1240,height:700}});let er=0;p.on('pageerror',()=>er++);await p.route(/^https?:/,r=>r.abort());
+  try{await p.goto('file://'+APP+'#arlotest');await p.evaluate(()=>{__A.reset('npv','sf');Object.assign(__A.S,{W:90,D:140});localStorage.setItem('siteTest3',JSON.stringify(__A.S))});await p.reload();await p.waitForTimeout(120);await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.click('#openplan');await p.waitForTimeout(150);await p.evaluate(()=>{document.getElementById('preset').click();document.getElementById('pgen').click()});await p.waitForTimeout(200);await p.evaluate(()=>document.querySelector('#stepsP [data-st="2"]').click());await p.waitForTimeout(150);
+   await p.setInputFiles('#mfile',path.join(DIR,id+'.jpg'));await p.waitForSelector('.insp[data-done]',{timeout:120000});
+   R[id]=await p.evaluate(()=>{const S=__A.S,c=__A.calc(),k=__A.cls(),fw=__A.vols().filter(v=>v.k==='front'&&!v.flat).length,gg=c.b.some(b=>b.g&&b.att&&b.roof>0&&!b.rs)?1:0;return{roof:k[0],gables:k[1]+fw+gg,of:[k[1],fw,gg],gt:c.gt,fl:S.plan.floors.length,w:S.plan.w,d:S.plan.d,bad:__A.bad().length,no:/can't make out one whole house/.test(document.querySelector('.insp:last-of-type').innerText)}});R[id].er=er}catch(e){R[id]={err:e.message.slice(0,120)}}await p.close()};
+ await Promise.all([0,1].map(async()=>{let id;while(id=Q.shift())await one(id)}));await b.close();
+ const C={},M={},add=(k,ok,id,s)=>{const c=(C[k]=C[k]||{}),q=c[T[id][8]]=c[T[id][8]]||[0,0];q[0]+=ok?1:0;q[1]++;if(!ok&&s)(M[k]=M[k]||[]).push(id+' '+s)};let no=0,bad=0,err=0;
+ Object.entries(R).forEach(([id,r])=>{if(r.err){err++;console.log(id,r.err);return}if(r.er)err++;if(r.bad)bad++;if(r.no){no++;return}const t=T[id],s=SEC[id]||[t[4],t[5]],n=Math.min(2,r.gables),g=q=>q.split('/').some(v=>/\d/.test(v)&&Math.min(2,+v)===n),f=q=>q.split('/').includes(r.roof);
+  if(!/^\??$/.test(t[1]))add('floors',t[1].split('/').includes(''+r.fl)||t[1]==='1/2'&&r.fl<3,id,t[1]+'>'+r.fl);if(!/^\??$/.test(t[2]))add('garage',t[2]===({attached:'b',breezeway:'b',integral:'u'}[r.gt]||'n'),id,t[2]+'>'+r.gt);
+  if(!/^\??$/.test(t[4])){add('roof',f(t[4]),id,t[4]+'>'+r.roof);add('roof, either reading',f(t[4])||f(s[0]),id)}if(!/^\??$/.test(t[5])){add('gables',g(t[5]),id,t[5]+'>'+r.gables+' ('+r.of.join('+')+')');add('gables, either reading',g(t[5])||g(s[1]),id)}});
+ console.log(Object.keys(R).length+' photos, '+Math.round((Date.now()-t0)/1000)+' s, '+no+' declined, '+bad+' plans that break a rule, '+err+' errors');
+ Object.entries(C).forEach(([k,c])=>console.log(k.padEnd(24)+Object.entries(c).map(([s,q])=>(s==='tune'?'tuned on ':'held out ')+Math.round(100*q[0]/q[1])+'% of '+q[1]).join('   ')));Object.entries(M).forEach(([k,m])=>console.log(k+': '+m.join(', ')));
+ if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(R));process.exit(bad||err?1:0)})();

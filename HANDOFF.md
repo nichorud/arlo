@@ -395,7 +395,16 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - Taking the last wing off returns to the size the house had when a fresh search would break a rule (`pw`, `pd` in `b4`).
 - Open: side wings on more lots, porches beside a front wing, wings on narrow houses with the garage beside them, windows lined up with the photo.
 
-### The building codes (28 December 2026, latest)
+### A second network for photos (29 December 2026, latest)
+- **`photo-eye.js`** (30 MB, about 22 MB as sent): a vision transformer that runs in the browser and is loaded only when a photo is uploaded. Photos still never leave the browser. Without the file ARLO reads with the small network inside `index.html`. How it was made and scored: `tools/photo/README.md`; scripts and labels in `tools/photo/train/eye/`.
+- **What the finished house shows** is scored now too: `node bench/finished.js held`. The old score stopped before the plan was fitted and missed gables of wings and garages.
+- **Garage:** no garage in the photo now moves it behind the house also on modern houses, and also when no other width works (the plan stays, only the garage moves). A garage that matches the photo stays when the house gets narrower.
+- **Garage roof** (`st.gr` 's', `b.rs`): its ridge along the street when the photo's garage shows no gable. `gabFit` compares the street gables of the finished house with the photo.
+- **One-story houses from a photo without a known width** are tried as long, shallow ones (`long` in `massFind`).
+- **Single-slope roof** (`st.sh`): high on the left or right, from the photo's skyline (`skyUp`) or the chat ("shed roof high on the right").
+- Open: hip against side-gabled roofs, A-frames, single slopes next to flat roofs; modern houses of several boxes at different depths.
+
+### The building codes (28 December 2026)
 - **Read:** the whole 2021 International Building Code (the owner's PDF, all 833 pages; the PDF and its text stay out of the repo) and the free web edition of the 2021 International Residential Code (chapter 3 from R302 to R326, chosen sections of chapters 4 to 6 and 8 to 10). Notes: `vault/Sources/International Building Code 2021.md`, `International Residential Code 2021.md`, `vault/Code/Apartment building code basics.md`.
 - **Which one counts:** houses, duplexes and row houses follow the IRC, buildings of three units or more the IBC. Chicago has its own code, with its own table of windows near the lot line (chicago.gov); its numbers were not found.
 - **Side yards** (`calc`, `sideNeed`): when both side yards would be under 3 ft, the house moves so that the side whose windows light a room gets 3 ft. A share of the lot width is no longer rounded down. Where zoning asks for no side yard, lots of 24 ft or more start with 3 ft; narrower ones stay row houses.

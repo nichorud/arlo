@@ -36,6 +36,14 @@ dormer: none         # none | hip | gable
 front_gable: false   # true: a second gable toward the street
 half_timber: false   # true: stucco and dark boards on the top floor of the front and in the gables
 side_chimney: false  # true: a brick chimney outside a side wall
+chimney: true        # false: no chimney
+roof_cover: shingle  # shingle | metal | tile
+roof_form: ""        # gambrel: a barn roof on a gable
+board_batten: false  # true: siding with upright boards
+window_color: ""     # "#26282b" for dark frames
+clean_panes: false   # true: windows without bars
+modern: false        # true: plain modern doors, rails and garage door
+parts: []            # small parts from XTL: base, arch, truss, brk, viga, wrap, lo-b (brick first floor)
 confidence: ""
 sources: ""
 tags: [style, illinois]

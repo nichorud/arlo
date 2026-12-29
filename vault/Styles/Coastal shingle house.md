@@ -21,6 +21,7 @@ parapet_ft: 0
 cornice: false
 wall: frame
 wall_sides: frame
+shingle_walls: true
 party_walls: false
 front_bays: 4
 window_w_ft: 3

@@ -41,6 +41,7 @@ roof_cover: shingle  # shingle | metal | tile
 roof_form: ""        # gambrel: a barn roof on a gable; shed: one slope (with roof: flat)
 rafter_run_ft:       # 21 for newer houses with roof trusses: a gable stays a gable on deeper houses
 board_batten: false  # true: siding with upright boards
+shingle_walls: false  # true: wood shingles in place of siding boards
 window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars
 modern: false        # true: plain modern doors, rails and garage door

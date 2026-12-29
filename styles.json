@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T18:35:58.922Z",
+  "generated": "2026-12-29T21:36:21.622Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -1697,6 +1697,7 @@
       "cornice": false,
       "wall": "frame",
       "wall_sides": "frame",
+      "shingle_walls": true,
       "party_walls": false,
       "front_bays": 4,
       "window_w_ft": 3,

@@ -1580,6 +1580,158 @@
 "Office": 2
 }
 }
+},
+{
+"set": "tune",
+"t": "I like cooking so a huge kitchen with an island and a walk in pantry",
+"city": "evn",
+"W": 45,
+"D": 130,
+"want": {
+"rooms": {
+"Pantry": 1
+}
+}
+},
+{
+"set": "tune",
+"t": "I want it to look like a barn. 3 bedrooms, open downstairs",
+"city": "evn",
+"W": 45,
+"D": 130,
+"want": {
+"bed": 3,
+"open": 1,
+"style": "dutch"
+}
+},
+{
+"set": "tune",
+"t": "A long low house that sits in the landscape, lots of glass to the garden",
+"city": "npv",
+"W": 60,
+"D": 130,
+"want": {
+"style": "ranch",
+"bright": 1
+}
+},
+{
+"set": "tune",
+"t": "A tiny house for one person",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"fl": 1,
+"bed": 1
+}
+},
+{
+"set": "tune",
+"t": "Craftsman with tapered columns, green siding, stone base, 3 beds 2.5 baths",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 3,
+"bath": 2.5,
+"style": "craftsman",
+"cW": "green",
+"porch": 1
+}
+},
+{
+"set": "tune",
+"t": "2,400 sqft, 4 bd, 2.5 ba, 2 car garage, white brick",
+"city": "npv",
+"W": 60,
+"D": 140,
+"want": {
+"sf": 2400,
+"bed": 4,
+"bath": 2.5,
+"gt": "any"
+}
+},
+{
+"set": "held",
+"t": "Colonial, 4 bedrooms, pantry, mudroom, attached garage",
+"city": "npv",
+"W": 80,
+"D": 140,
+"want": {
+"bed": 4,
+"style": "colonial",
+"gt": "attached",
+"rooms": {
+"Pantry": 1,
+"Mudroom": 1
+}
+}
+},
+{
+"set": "held",
+"t": "one story, 3 bedrooms, 2 baths and a pantry",
+"city": "npv",
+"W": 90,
+"D": 140,
+"want": {
+"fl": 1,
+"bed": 3,
+"bath": 2,
+"rooms": {
+"Pantry": 1
+}
+}
+},
+{
+"set": "held",
+"t": "3 bed 2.5 bath with a pantry and an office",
+"city": "chi",
+"W": 25,
+"D": 125,
+"want": {
+"bed": 3,
+"bath": 2.5,
+"rooms": {
+"Pantry": 1,
+"Office": 1
+}
+}
+},
+{
+"set": "held",
+"t": "we have 5 kids",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 6
+}
+},
+{
+"set": "held",
+"t": "modern house with a black metal roof, 3 bedrooms",
+"city": "npv",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"style": "modern"
+}
+},
+{
+"set": "held",
+"t": "I need a house for aging in place, no stairs, 2 bed 2 bath",
+"city": "evn",
+"W": 45,
+"D": 130,
+"want": {
+"fl": 1,
+"bed": 2,
+"bath": 2
+}
 }
 ]
 }

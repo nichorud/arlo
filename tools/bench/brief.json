@@ -2151,6 +2151,455 @@
 "fl": 2
 },
 "set": "tune"
+},
+{
+"t": "colonial, can't stand shutters",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "colonial",
+"shut": 0
+},
+"set": "tune"
+},
+{
+"t": "modern but not a flat roof",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "modern",
+"nofl": 1
+},
+"set": "tune"
+},
+{
+"t": "I don't like flat roofs",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"nofl": 1
+},
+"set": "tune"
+},
+{
+"t": "no garage door facing the street",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"gt": "driveway"
+},
+"set": "tune"
+},
+{
+"t": "garage: nope, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"gt": "none",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "floors: 1, bedrooms: 3",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "no upstairs laundry, two story",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"fl": 2,
+"lauD": 1
+},
+"set": "tune"
+},
+{
+"t": "my husband hates stairs",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 1
+},
+"set": "tune"
+},
+{
+"t": "four bedrooms no wait three bedrooms",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "two kids and a guest room",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "a bedroom for my parents plus 3 bedrooms for us",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "a bedroom for my mother and three more upstairs",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 4,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "two daughters, me, my husband and his dad",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"suite": 1
+},
+"set": "tune"
+},
+{
+"t": "never more than 1,900 sf",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"sfMax": 1900
+},
+"set": "tune"
+},
+{
+"t": "under 1,800 sq ft, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"sfMax": 1800,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, 1600 sf",
+"W": 50,
+"D": 130,
+"city": "kc",
+"want": {
+"bed": 3,
+"sf": 1600
+},
+"set": "tune"
+},
+{
+"t": "1 bedroom",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 1
+},
+"set": "tune"
+},
+{
+"t": "1 bedroom, no garage",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 1,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "2 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "a wood front door",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"cD": "wood"
+},
+"set": "tune"
+},
+{
+"t": "beach house with cedar shingles",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"style": "coastal",
+"shg": 1
+},
+"set": "tune"
+},
+{
+"t": "house with a dark exterior",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"cW": "charcoal"
+},
+"set": "tune"
+},
+{
+"t": "a balcony off the main bedroom",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"fl": 2,
+"balc": 1
+},
+"set": "tune"
+},
+{
+"t": "white Greek Revival",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"style": "greek",
+"cW": "white"
+},
+"set": "tune"
+},
+{
+"t": "a three car garage",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"cars": 3
+},
+"set": "tune"
+},
+{
+"t": "a two car garage",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"cars": 2
+},
+"set": "tune"
+},
+{
+"t": "one car garage, 3 bedrooms",
+"W": 50,
+"D": 140,
+"city": "evn",
+"want": {
+"cars": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "attached garage on the left",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"gt": "attached",
+"gsd": "left"
+},
+"set": "tune"
+},
+{
+"t": "we are a Scandinavian family with 3 bedrooms",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "black and white farmhouse, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "farmhouse",
+"cW": "white",
+"trim": "black",
+"win": "black",
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "white and blue coastal",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "coastal",
+"cW": "white",
+"cD": "blue"
+},
+"set": "tune"
+},
+{
+"t": "tall columns",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 2,
+"cols": 2
+},
+"set": "tune"
+},
+{
+"t": "big roof overhangs, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"eav": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "25 feet wide",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"wid": 25
+},
+"set": "tune"
+},
+{
+"t": "kitchen with an island",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"isl": 1
+},
+"set": "tune"
+},
+{
+"t": "4 bedrooms and 3 bathrms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"bath": 3
+},
+"set": "tune"
+},
+{
+"t": "modern craftsman with 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "craftsman",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "Tuscan villa, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "spanish",
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "English cottage",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "tudor"
+},
+"set": "tune"
+},
+{
+"t": "Pacific Northwest style",
+"W": 60,
+"D": 125,
+"city": "den",
+"want": {
+"style": "mountainh"
+},
+"set": "tune"
+},
+{
+"t": "a log cabin with 2 bedrooms",
+"W": 60,
+"D": 125,
+"city": "den",
+"want": {
+"style": "mountainh",
+"bed": 2
+},
+"set": "tune"
+},
+{
+"t": "a greek house with a balcony",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "greek",
+"balc": 1
+},
+"set": "tune"
 }
 ]
 }

@@ -1303,6 +1303,283 @@
 "style": "brownstone"
 },
 "set": "tune"
+},
+{
+"set": "tune",
+"t": "Just something simple, 3/2 with an attached 2 car garage",
+"city": "npv",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"bath": 2,
+"gt": "attached"
+}
+},
+{
+"set": "tune",
+"t": "I am a student doing a studio project: a narrow infill house with a courtyard and lots of glass",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bright": 1
+}
+},
+{
+"set": "tune",
+"t": "I hate open floor plans. Separate rooms please, and a library",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"rooms": {
+"Office": 1
+}
+}
+},
+{
+"set": "tune",
+"t": "My kids are 4 and 7 and need their own rooms, plus one for us",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3
+}
+},
+{
+"set": "tune",
+"t": "House for 4 roommates, each with their own room, 2 shared baths",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"bath": 2
+}
+},
+{
+"set": "tune",
+"t": "single mom with three teenagers, everyone needs their own bathroom",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"bath": 4
+}
+},
+{
+"set": "tune",
+"t": "4 bedroms 3 bathroms with a big kichen and garrage",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"bath": 3
+}
+},
+{
+"set": "tune",
+"t": "two bedrooms upstairs, one bedroom downstairs, 2 baths",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"bath": 2
+}
+},
+{
+"set": "tune",
+"t": "brick bungalow like the ones in chicago, 3 bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"style": "bungalow",
+"wall": "brick"
+}
+},
+{
+"set": "tune",
+"t": "classic Chicago greystone, 3 bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"style": "greystone"
+}
+},
+{
+"set": "tune",
+"t": "three story craftsman",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 3,
+"style": "craftsman"
+}
+},
+{
+"set": "tune",
+"t": "row house, 3 floors, 3 bedrooms, brick",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 3,
+"bed": 3,
+"wall": "brick"
+}
+},
+{
+"set": "tune",
+"t": "3 bedroom house",
+"city": "npv",
+"W": 50,
+"D": 120,
+"want": {
+"bed": 3
+}
+},
+{
+"set": "held",
+"t": "4 bedroom craftsman 2200 square feet",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"sf": 2200,
+"style": "craftsman"
+}
+},
+{
+"set": "held",
+"t": "4 bed 2.5 bath 2000 sf two story",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"bath": 2.5,
+"sf": 2000,
+"fl": 2
+}
+},
+{
+"set": "held",
+"t": "Three kids under ten. We need a playroom, a mudroom, and a big kitchen that opens to the family room",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"rooms": {
+"Mudroom": 1
+}
+}
+},
+{
+"set": "held",
+"t": "small house for my mom, everything on one floor, no steps, two bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 1,
+"bed": 2
+}
+},
+{
+"set": "held",
+"t": "white modern farmhouse black windows metal roof porch across the front 4 bed 3.5 bath",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 4,
+"bath": 3.5,
+"style": "farmhouse",
+"cW": "white"
+}
+},
+{
+"set": "held",
+"t": "Georgian with a centered front door, 3 bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3
+}
+},
+{
+"set": "held",
+"t": "one story modern house, 3 bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 1,
+"bed": 3,
+"style": "modern"
+}
+},
+{
+"set": "held",
+"t": "three story tudor with 4 bedrooms",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 3,
+"bed": 4,
+"style": "tudor"
+}
+},
+{
+"set": "held",
+"t": "brownstone, 3 bedrooms, no garage",
+"city": "npv",
+"W": 50,
+"D": 120,
+"want": {
+"bed": 3,
+"gt": "none"
+}
+},
+{
+"set": "held",
+"t": "ranch with 4 bedrooms and 3 baths",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"fl": 1,
+"bed": 4,
+"bath": 3
+}
+},
+{
+"set": "held",
+"t": "Two offices, one kid, two and a half baths",
+"city": "evn",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 2,
+"bath": 2.5,
+"rooms": {
+"Office": 2
+}
+}
 }
 ]
 }

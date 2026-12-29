@@ -23,6 +23,16 @@ const T=[
  ['add a window to the living room',/./,"/no clear|could not|othing/.test(say)||n.win>o.win"],['is there a fence',/^No/,'same'],['paint it white',/white/,'n.so.cW'],['undo',/Undone/,'back'],['add a mansard roof',/mansard/,'n.so.rf'],['change the mansard to a flat roof',/flat/,"n.so.roof==='flat'&&!n.so.rf"]]],
 ['evn',45,130,'ranch with 2 bedrooms',[
  ['make the walls stucco',/stucco/,"n.so.wall==='stucco'"],['only on the front',/front/,'n.so.wallS!=="stucco"'],['take off the porch and add shutters',/./,'!n.porch'],['make it look like a barn',/barn/,"n.so.rf==='gambrel'"],['go back',/Undone/,'back'],['make the front door taller',/one height/,'same'],['what did i change?',/Changes so far/,'same']]],
+['npv',60,140,'georgian house, 4 bedrooms, family room, office',[
+ ['i only need three bedrooms',/3 bedrooms/,"n.names.match(/edroom/g).length===3"],['undo',/Undone/,'back'],['trade the office and the dining room',/Swapped|could not/,"n.style===o.style"],['add french doors between the office and the living room',/door/,'same'],
+ ['make the office door a double door',/single doors/,'same'],['add a double vanity to the primary bath',/fixtures/,'same'],['add a primary suite downstairs',/upstairs/,'same'],['bonus room over the garage',/garage/,'same'],['delete all the closets',/closet/,'same'],
+ ['add a breakfast nook',/nook/,'same'],['is there still a pantry?',/^(Yes|No)/,'same'],['what is the biggest bedroom?',/edroom.*sf/,'same'],['do all the bedrooms have closets?',/^Yes/,'same'],['i dont need a mudroom',/mudroom/,"/stays/.test(say)||!/Mudroom/.test(n.names)"],
+ ['the kitchen is dark',/window/,'n.style===o.style'],['rename bedroom 2 to nursery',/nursery/,"/Nursery/.test(n.names)"]]],
+['nap',80,150,'modern farmhouse, 4 bedrooms',[
+ ['make it green with black windows',/green.*black/,'n.so.cW&&n.so.cF'],['make the front door dark green',/green/,"n.style==='farmhouse'&&n.so.cD"],['make the shutters black',/black/,'n.so.cS'],['no wait make them yellow',/yellow/,'n.so.cS!==o.so.cS&&n.so.cW===o.so.cW'],
+ ['is the porch still there?',/^Yes/,'same'],['is the front porch screened?',/^No/,'same'],['is the garage on the left or the right?',/(left|right) as seen/,'same'],['make it a side entry garage',/facing/,'same'],['copper gutters',/gutters/,'same'],
+ ['would a sunroom fit?',/try/,'same'],['make it a contemporary with a red door',/Contemporary.*red/,"n.style==='contemporary'&&n.size===o.size"],['go back to the modern farmhouse',/farmhouse/,"n.style==='farmhouse'"],['make it greek revival',/Greek/,"n.style==='greek'&&n.size===o.size"],
+ ['make it a shingle style house',/Coastal/,"n.style==='coastal'"],['make it scandinavian',/Scandinavian/,"n.style==='scandi'"],['list all my changes',/Changes so far/,'same']]],
 ['nap',90,140,'colonial with 4 bedrooms',[
  ['add a screened porch',/screened porch behind/,"n.so.xt.bp==='s'&&n.size===o.size"],['how big is the screened porch',/16 ft wide/,'same'],['make the back porch bigger',/now 20 ft/,'n.so.deckW===20'],['remove the screens',/roof stays/,"n.so.xt.bp==='c'"],
  ['take the roof off the deck',/open to the sky/,"!n.so.xt.bp&&n.so.deck==='deck'"],['add a sunroom',/sunroom/,"n.so.xt.bp==='g'"],['remove the sunroom',/off/,'!n.so.xt.bp&&!n.so.deck'],['cover the patio',/covered patio/,"n.so.xt.bp==='c'&&n.so.deck==='patio'"],

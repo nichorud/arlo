@@ -36,6 +36,7 @@ dormer: none
 clean_panes: true
 window_color: "#3a2f28"
 side_chimney: true
+rafter_run_ft: 21
 confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]

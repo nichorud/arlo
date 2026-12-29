@@ -38,7 +38,8 @@ half_timber: false   # true: stucco and dark boards on the top floor of the fron
 side_chimney: false  # true: a brick chimney outside a side wall
 chimney: true        # false: no chimney
 roof_cover: shingle  # shingle | metal | tile
-roof_form: ""        # gambrel: a barn roof on a gable
+roof_form: ""        # gambrel: a barn roof on a gable; shed: one slope (with roof: flat)
+rafter_run_ft:       # 21 for newer houses with roof trusses: a gable stays a gable on deeper houses
 board_batten: false  # true: siding with upright boards
 window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars

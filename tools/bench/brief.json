@@ -2055,6 +2055,102 @@
 "bed": 4
 },
 "set": "tune"
+},
+{
+"t": "no upstairs, 3 bedrooms",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"fl": 1,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "greek revival house with 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "greek",
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "beach house with 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "coastal",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "texas hill country house, 3 bedrooms",
+"W": 80,
+"D": 150,
+"city": "aus",
+"want": {
+"style": "hillc",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "scandinavian house with 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "scandi",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "2 girls and 3 boys",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 6
+},
+"set": "tune"
+},
+{
+"t": "a house with 2.5 kids",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "I grew up in a brick colonial. We want 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "4 bedrooms or 5, two storys",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 4,
+"fl": 2
+},
+"set": "tune"
 }
 ]
 }

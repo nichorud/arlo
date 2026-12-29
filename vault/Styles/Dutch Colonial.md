@@ -14,7 +14,7 @@ lot_width_ft: [50, 80]
 first_floor_raise_ft: 2
 floor_to_floor_ft: 9.5
 roof: gable
-roof_pitch_in_12: 9.6
+roof_pitch_in_12: 7
 ridge: side
 eave_ft: 0.5
 parapet_ft: 0
@@ -34,6 +34,7 @@ porch_piers: none
 front_bay: none
 dormer: none
 roof_form: gambrel
+rafter_run_ft: 21
 confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]

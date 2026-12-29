@@ -13,10 +13,10 @@ depth_ft: [26, 38]
 lot_width_ft: [50, 80]
 first_floor_raise_ft: 1.5
 floor_to_floor_ft: 10.5
-roof: hip
-roof_pitch_in_12: 4
+roof: flat
+roof_pitch_in_12: 0
 ridge: side
-eave_ft: 2
+eave_ft: 0
 parapet_ft: 0
 cornice: false
 wall: stucco
@@ -33,6 +33,7 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
+roof_form: shed
 modern: true
 clean_panes: true
 window_color: "#26282b"
@@ -44,10 +45,10 @@ tags: [style, us]
 
 **Era:** 1990–today · **Where:** New houses nationwide, strongest in the West
 
-A calm stucco box under a low hip roof with deep eaves, large dark-framed windows and no applied ornament.
+A calm stucco box under one low sloping roof, large dark-framed windows and no applied ornament.
 
 ## Signature parts
-- Low hip roof with about 2 ft of overhang.
+- One low roof slope.
 - Smooth light stucco, dark window frames.
 - Large panes, no shutters.
 

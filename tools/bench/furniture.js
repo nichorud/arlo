@@ -12,7 +12,7 @@ const LOTS = []; for (const w of [25, 27, 30, 33, 35, 37, 40, 42, 45, 48, 50, 55
   for (const [W, D] of LOTS.filter((_, i) => i % 4 === part)) for (const say of ['', 'add a bedroom upstairs', 'make it one story']) {
     if (!say) { await p.evaluate(([W, D]) => { __A.reset('chi', 'sf'); Object.assign(__A.S, { W, D }); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }, [W, D]); await p.reload(); await p.waitForTimeout(100);
       await p.evaluate(() => { document.getElementById('start').hidden = true; document.getElementById('bFlat').click(); document.getElementById('openplan').click(); document.getElementById('preset').click(); document.getElementById('pgen').click() }) }
-    else await p.evaluate(t => { const i = document.getElementById('cin'); i.value = t; document.getElementById('cform').requestSubmit() }, say);
+    else await p.evaluate(t => { const i = document.getElementById('min'); i.value = t; document.getElementById('mform').requestSubmit() }, say);
     await p.waitForTimeout(60);
     const r = await p.evaluate(() => {
       const G = __A.S.plan.gen, F = __A.furn(), out = []; let beds = 0, baths = 0;
@@ -26,7 +26,7 @@ const LOTS = []; for (const w of [25, 27, 30, 33, 35, 37, 40, 42, 45, 48, 50, 55
         const ov = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > .26 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > .26, fr = o.filter(x => !x.on);
         fr.forEach((a, j) => { fr.slice(j + 1).forEach(c => { if (ov(a.b, c.b) && !(a.k === 'counter' && c.k === 'counter')) out.push(`overlap: ${a.rm} ${a.k} and ${c.k}: ${a.b.map(v => v.toFixed(1))} / ${c.b.map(v => v.toFixed(1))}`) }); const hit = Z.find(z => z.rm === a.rm && Math.min(a.b[2], z[2]) - Math.max(a.b[0], z[0]) > .3 && Math.min(a.b[3], z[3]) - Math.max(a.b[1], z[1]) > .3); if (hit) out.push(`in the way of a door: ${a.rm} ${a.k}: ${a.b.map(v => v.toFixed(1))} / ${hit.map(v => v.toFixed(1))}`) });
       });
-      return { out, beds, baths, said: ([...document.querySelectorAll((document.body.classList.contains('massview') ? '#mlog' : '#clog') + ' .ai')].pop() || {}).textContent || '' }
+      return { out, beds, baths, said: ([...document.querySelectorAll('#mlog .ai')].pop() || {}).textContent || '' }
     });
     n++; beds += r.beds; baths += r.baths; r.out.forEach(x => (say && !/^(overlap|in the way)/.test(x) && r.said.toLowerCase().includes(x.replace(/^.*floor \d /, '').replace(/ [\d.]+ x .*/, '').toLowerCase()) ? told : bad).push(`${W}x${D}${say ? ' ' + say : ''}: ${x}`)); if (er.length) bad.push(`${W}x${D}: script error ${er.splice(0).join('; ')}`);
   }

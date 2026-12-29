@@ -7,12 +7,12 @@ const F2=[['Den','Office',85,3.7,9.4],['Closets','Closet',30,10.9,5],['Bedroom 3
 await p.goto('file://'+path.resolve(__dirname,'../../index.html')+'#arlotest');await p.waitForTimeout(300);
 await p.evaluate(([c,W,D])=>{__A.reset(c,'sf');Object.assign(__A.S,{W:+W,D:+D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[city,W,D]);await p.reload();await p.waitForTimeout(400);
 await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat');await p.waitForTimeout(200);
-await p.click('#openplan');await p.waitForTimeout(250);await p.click('#preset');await p.waitForTimeout(300);
+await p.click('#openplan');await p.waitForTimeout(250);await p.evaluate(()=>document.getElementById('preset').click());await p.waitForTimeout(300);
 if(styleSel){await p.selectOption('#pstyle',styleSel);await p.waitForTimeout(300)}
 await p.evaluate(([F1,F2])=>{const P=__A.S.plan;let id=900;const mk=f=>f.map(([n,t,sf,x,y])=>({id:id++,name:n,type:t,sf,x:x/25*P.w,y:y/55*P.d}));P.floors=[mk(F1),mk(F2)];P.gen=null;P.seed=null},[F1,F2]);
 const pre=await p.evaluate(()=>({w:__A.S.plan.w,d:__A.S.plan.d,f:__A.S.plan.floors.map(f=>f.map(r=>r.name+' '+r.sf).join(', '))}));console.log('BUBBLES',JSON.stringify(pre));
 for(let f=0;f<2;f++){await p.evaluate(f=>{const bs=[...document.querySelectorAll('#pfloors button')];if(bs[f])bs[f].click()},f);await p.waitForTimeout(200);await (await p.$('#psvg')).screenshot({path:`${tag}_b${f+1}.png`})}
-await p.click('#pgen');await p.waitForTimeout(900);
+await p.evaluate(()=>document.getElementById('pgen').click());await p.waitForTimeout(900);
 const g=await p.evaluate(()=>{const S=__A.S,a=r=>Math.round(r.parts?r.parts.reduce((s,q)=>s+q.w*q.h,0):(r.w*r.h));return {hw:S.hw,hd:S.hd,style:S.style,prec:S.plan.prec,gen:S.plan.gen.map(g=>({rooms:g.rooms.map(r=>`${r.name}=${a(r)}`).join(', '),fails:g.fails,notes:g.notes}))}});console.log(JSON.stringify(g,null,1));
 for(let f=0;f<2;f++){await p.evaluate(f=>{const bs=[...document.querySelectorAll('#pfloors button')];if(bs[f])bs[f].click()},f);await p.waitForTimeout(250);await (await p.$('#psvg')).screenshot({path:`${tag}_f${f+1}.png`})}
 console.error(errs);await b.close()})();

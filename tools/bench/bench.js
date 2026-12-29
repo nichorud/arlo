@@ -24,7 +24,7 @@ for(const [i,c] of CASES.entries()){if(only&&!only.includes(i+1))continue;const 
  if(process.env.BANDS)await p.evaluate(()=>{const c=document.getElementById('pbands');c.checked=true;c.dispatchEvent(new Event('change'))});
  await p.evaluate(()=>{const g=document.getElementById('pgen');g.textContent='Generate plan';g.click()});await p.waitForTimeout(600);
  const d=await p.evaluate(()=>{const S=__A.S,P=S.plan;return {style:S.style,sfst:S.sfst,w:P.w,d:P.d,prec:P.prec,gen:P.gen,dbg:window._cmDbg,floorsP:P.floors.map(f=>f.map(r=>r.type+":"+r.sf)),note:document.getElementById('pprecn').innerText,fails:[...document.querySelectorAll('#pout .rfail li')].map(x=>x.innerText).concat(P.gen.flatMap((g,i)=>(g.fails||[]).map(x=>'Floor '+(i+1)+': '+x)),__A.bad()).filter((x,i,a)=>a.indexOf(x)===i),pout:document.getElementById('pout').innerText.slice(0,600)}});
- await p.click('#pback').catch(()=>{});await p.waitForTimeout(300);
+ await p.evaluate(()=>document.getElementById('pback').click()).catch(()=>{});await p.waitForTimeout(300);
  const fig=await p.$('.fig');if(fig)await fig.screenshot({path:`bench/m${i+1}.png`});
  out.push(Object.assign({i:i+1,city,W,D,styleAsk:style,add,errs},d));console.log(i+1,city,W,style,'->',d.prec,d.style,d.sfst+'st','fails',d.fails.length,errs.length?'ERR '+errs[0]:'');await p.close()}
 fs.writeFileSync(process.env.BENCH_OUT||'bench/out.json',JSON.stringify(out));await b.close()})();

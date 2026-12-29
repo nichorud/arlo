@@ -9,7 +9,7 @@ const res=[];
 for(const [i,q] of P.entries()){
  await p.evaluate(([w,d])=>{__A.reset('chi','sf');Object.assign(__A.S,{W:w,D:d});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[q.w,q.d]);await p.reload();await p.waitForTimeout(150);
  await p.evaluate(()=>{document.getElementById('start').hidden=true});await p.click('#bFlat').catch(()=>{});
- await p.click('#openplan').catch(()=>{});await p.waitForTimeout(450);
+ await p.click('#openplan').catch(()=>{});await p.evaluate(()=>{document.getElementById('preset').click();const g=document.getElementById('pgen');if(g.textContent==='Generate plan')g.click()});await p.waitForTimeout(450);
  const r=await p.evaluate(()=>{const PL=__A.PL;if(!PL||!PL.gen)return {none:1};const iss=[];
   PL.gen.forEach((g,fi)=>{(g.fails||[]).forEach(f=>iss.push('F'+(fi+1)+' '+f.replace(/\d+(\.\d+)?/g,'#')));
    if(!(g.wins||[]).some(w=>!w.vert&&Math.abs(w.y1-PL.d)<.3))iss.push('F'+(fi+1)+' no front window');

@@ -1216,6 +1216,93 @@
 "cW": "green"
 },
 "set": "held"
+},
+{
+"t": "I want a cozy place for me, my wife and our two kids, somewhere to cook together and a room for my drum set",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"open": 1,
+"rooms": {
+"Flex room": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "modern glass box with a rooftop deck",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"style": "modern"
+},
+"set": "tune"
+},
+{
+"t": "4 bd 2.5 ba craftsman w/ detached garage under 2,500 sq ft",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 4,
+"bath": 2.5,
+"style": "craftsman",
+"gt": "driveway"
+},
+"set": "tune"
+},
+{
+"t": "tiny black cabin",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 2,
+"fl": 1,
+"cW": "black"
+},
+"set": "tune"
+},
+{
+"t": "Big open kitchen, tall ceilings in the living room, lots of light, 3 beds",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 3,
+"open": 1
+},
+"set": "tune"
+},
+{
+"t": "We have five kids. Mudroom, laundry, a place to do homework",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"bed": 6,
+"rooms": {
+"Mudroom": 1,
+"Laundry": 1,
+"Office": 1
+}
+},
+"set": "tune"
+},
+{
+"t": "no garage, three floors, brick, like a brownstone",
+"W": 60,
+"D": 140,
+"city": "evn",
+"want": {
+"fl": 3,
+"gt": "none",
+"style": "brownstone"
+},
+"set": "tune"
 }
 ]
 }

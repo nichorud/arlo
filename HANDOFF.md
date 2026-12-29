@@ -442,3 +442,13 @@ Also new: furniture in the plans and sheets ("hide the furniture"), balconies an
 - **Framed upper floor** (`xt.frm`): a 2 ft deep frame round about 60% of the top floor, ending between two windows, so a flat-roofed house reads as stacked volumes. The plan and windows don't change. A photo of a modern house with a flat roof sets it unless the front already has parts in other materials, a balcony or two heights; chat: "framed upper floor", "stacked volumes". Modern walls in a wood color are boards now, not panels, and the garage has the walls of the house.
 - The garage of a brick house with siding above now follows the walls.
 - Open: modern houses with parts of different heights and depths, fronts in two materials side by side.
+
+### Describe, then see the house (29 December 2026, latest)
+The user's design: pick a site, describe the house in words and photos, then the house and its plans are revealed on one screen with one chat. Spec and plan: `docs/superpowers/specs/2026-12-29-describe-and-reveal-design.md`, `docs/superpowers/plans/2026-12-29-describe-and-reveal.md`. It replaces the floor plan tab, "Generate mass" and "Back to floor plans".
+- The plan enlarges when clicked and the house takes its place in the row; the view never changes by itself. Esc or a click on the house brings it back.
+- What is asked for and does not fit is said, with the reason. Never claim something the house does not show (`briefCheck` looks at the plan itself).
+- A new description replaces the house and its changes, so it asks first when there are changes.
+- With a photo and words, the photo sets the look and the massing, and the words win where they differ.
+- Phones: house, plans, chat; the message box stays at the bottom and the newest answer stands above it.
+- The 107 test descriptions in `tools/bench/brief.json` were written by Claude, not by people. Real ones will be read less well: collect them and add them there.
+- Weak spots: 4 bedrooms under 2,000 sf on two floors is not found; a one-story house with an attached garage loses its family room or a bath on some lots; 5 or more bedrooms on 25 to 30 ft lots give 3.

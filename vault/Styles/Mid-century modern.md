@@ -34,15 +34,19 @@ porch_piers: none
 front_bay: none
 dormer: none
 clean_panes: true
-window_color: "#3a2f28"
-side_chimney: true
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [rib, raf, slat, bsh-2]
-garage_style: wood
-garage_color: "#a8703f"
+character: [rib, bblk, bsh-2]
+palettes: ["Olive siding, walnut beams, orange door|#7d8471|#4a3a2e|#5d5650|#d9682b|#3a2f28||#7d8471", "Stained redwood, turquoise door|#a8703f|#4a3527|#5d5650|#2f8f8f|#3a2f28||#8c5a33", "White, charcoal beams, yellow door|#e4dfd2|#33302c|#6a6864|#e0a526|#33302c||#6f7a78"]
+door_design: slab
+porch_posts: timber
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+garage_style: flush
+side_chimney: stone
+chimney_top: slab
 ---
 # Mid-century modern
 

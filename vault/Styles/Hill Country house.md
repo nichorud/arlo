@@ -34,15 +34,20 @@ porch_piers: columns
 front_bay: none
 dormer: none
 roof_cover: metal
-window_color: "#3a2f28"
 clean_panes: true
 rafter_run_ft: 30
-confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin). Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin). Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [raf, lamp, bsh-2]
-garage_style: carriage
-garage_color: "#6b4b34"
+character: [raf, lamp, bsh]
+palettes: ["Cream stone, cedar, mill metal|#d6c6a2|#6b4b34|#9aa0a2|#5d3a22|#3a2f28||#6b4b34", "Limewashed stone, rusted roof, teal door|#e6dfce|#4a3a2e|#7c5a48|#3f6f70|#26282b||#4a3a2e"]
+door_design: half
+porch_posts: timber
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+garage_style: wood
+chimney_wall: stone
+chimney_top: slab
 ---
 # Hill Country house
 

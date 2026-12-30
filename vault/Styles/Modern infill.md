@@ -33,13 +33,15 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "Typical values for current Chicago new builds; not from a style source. Character parts, panels and garage door are typical choices, not measured."
+confidence: "Typical values for current Chicago new builds; not from a style source. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[Chicago zoning RS-3 and RT-4]]"
 tags: [style, us]
-character: [can, spn, slat, bsh-2]
-panels: ["door|wood|#a06c43"]
-garage_style: glass
-garage_color: "#26282b"
+character: [bsh-2]
+palettes: ["Charcoal brick and cedar|#3d3b39|#26282a|#4a4c4e|#a06c43|#1f2123||#a06c43", "Pale brick, black metal, walnut|#d9d3c6|#2b2826|#4a4c4e|#8a5a36|#2b2826||#2b2826", "Limestone tone and bronze|#e4dfd4|#4a4038|#55585b|#5b3a26|#3a322c||#4a4038"]
+door_design: bar
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+schemes: ["The strip|pal=0|wall=brick|parts=spn-1,shrd-1,port-1,bsh-2|garage=wood", "The stack|pal=1|wall=frame|bb=3|cW=#303234|lo=b|cL=#d9d3c6|parts=shad-1,can-1,spn-1,bsh-2|garage=wood|panels=entry~wood~#8a5a36", "The solid|pal=2|wall=limestone|parts=shrd-2,port-1,bsh-2|garage=wood"]
 ---
 # Modern infill
 

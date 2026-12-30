@@ -35,18 +35,20 @@ front_bay: none
 dormer: none
 board_batten: true
 roof_cover: metal
-window_color: "#1f2123"
 clean_panes: true
 modern: true
 chimney: false
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [slat, bsh-2]
-panels: ["door|wood|#b98a5c"]
+character: [port, shrd, bsh]
+palettes: ["Pale cedar, black roof|#c9b28c|#2b2d2f|#2b2d2f|#d2a56e|#1f2123||#2b2d2f", "Black stained boards, oak|#2a2b2c|#2a2b2c|#26282a|#d2a56e|#1a1b1c||#2a2b2c", "White boards, gray roof|#efece4|#3a3d3f|#3a3d3f|#b98a5c|#26282b||#efece4", "Falun red, white frames (traditional)|#8c3b2e|#f2efe8|#3a3d3f|#26282b|#f2efe8||#8c3b2e"]
+door_design: slab
+porch_posts: box
+grille_top: [1, 1]
+grille_bottom: [1, 1]
 garage_style: wood
-garage_color: "#2b2d2f"
 ---
 # Scandinavian house
 

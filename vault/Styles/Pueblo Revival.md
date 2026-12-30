@@ -35,12 +35,16 @@ front_bay: none
 dormer: none
 parts: [viga]
 chimney: false
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [hood-3, lamp, bsh-2]
+character: [hood-3, cope-4, reja, bsh-2]
+palettes: ["Adobe tan, turquoise|#c49a70|#5a3d2a|#9a8a76|#3f8a8a|#4a3223||#6b4a33", "Red earth, raw wood|#a9754f|#4a3020|#8c7a66|#6b4a33|#3a2a20||#5a3d2a", "Sand, blue-gray door, white sash|#d9c3a0|#6b4b34|#a59680|#4a6a8a|#e9e2d2||#6b4b34"]
+door_design: plank
+porch_posts: log
+grille_top: [2, 3]
+grille_bottom: [2, 3]
 garage_style: wood
-garage_color: "#6b4a33"
 ---
 # Pueblo Revival
 

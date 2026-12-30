@@ -35,16 +35,19 @@ front_bay: none
 dormer: none
 board_batten: true
 roof_cover: metal
-window_color: "#1f2123"
 parts: [wrap]
 chimney: false
 rafter_run_ft: 30
-confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [lamp, bsh]
-garage_style: carriage
-garage_color: "#a8703f"
+character: [goos, shrd, bsh]
+palettes: ["Charcoal metal, wood posts|#4a4e52|#1f2123|#2f3235|#a8703f|#1f2123||#4a4e52", "White, black trim, stone foot|#ece9e0|#26282b|#26282b|#a8703f|#26282b||#26282b", "Barn red|#8a3a2c|#f2efe8|#8a8f92|#f2efe8|#f2efe8||#8a3a2c"]
+door_design: full
+porch_posts: timber
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+garage_style: flush
 ---
 # Barndominium
 

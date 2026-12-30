@@ -33,12 +33,16 @@ porch_depth_ft: 7
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[A Field Guide to American Houses]], [[McHenry County rural survey types]]"
 tags: [style, us]
-character: [hood-1, bsh]
-garage_style: carriage
-garage_color: "#fbf9f2"
+character: [hood-1, gret, bsh]
+palettes: ["White, dark green|#f1ede2|#fbf9f2|#5f5852|#33473a|#fbf9f2|#33473a|#7a3a2c", "Butter yellow, red-brown door|#d8c48c|#f6f1e2|#6a5b50|#5a2f28|#f6f1e2||#7a3a2c"]
+door_design: six
+porch_posts: chamfer
+grille_top: [2, 1]
+grille_bottom: [2, 1]
+garage_style: wood
 ---
 # I-house farmhouse
 

@@ -36,14 +36,17 @@ dormer: none
 front_gable: true
 board_batten: true
 roof_cover: metal
-window_color: "#26282b"
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [lamp, vent, bsh]
+character: [vent, goos, gfil-2, bsh]
+palettes: ["White, black frames, oak|#f4f2ec|#f4f2ec|#3f4347|#a8703f|#1f2123||#a8703f", "All charcoal with oak|#3a3f42|#3a3f42|#2f3235|#c08a52|#1f2123||#c08a52", "Oat, galvanized roof, sage door|#e3ddcf|#f7f4ec|#8a8f92|#4f6355|#2b2d2f||#f7f4ec"]
+door_design: half
+porch_posts: box
+grille_top: [2, 1]
+grille_bottom: [2, 1]
 garage_style: carriage
-garage_color: "#26282b"
 ---
 # Modern farmhouse
 

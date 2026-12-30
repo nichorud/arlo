@@ -33,13 +33,17 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, panels and garage door are typical choices, not measured."
+confidence: "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[NHS Common Conversions]]"
 tags: [style, us]
-character: [hood-1, brk, bsh]
-garage_style: carriage
-garage_color: "#4f3324"
 gable_shingles: "#a8946a"
+character: [hood-1, gret, gfil, bsh]
+palettes: ["Red brick, limestone hoods|#94503d|#e6dcc4|#57504a|#3a4a3a|#e6dcc4||#5a4330", "Buff boards, red door|#c9b98f|#f3eee0|#57504a|#6a2f28|#f3eee0||#4f3324", "Gray-blue boards, rust gable|#6f8583|#f1e8d4|#4a4a4c|#4f3324|#f1e8d4||#4f3324"]
+door_design: pair
+porch_posts: box
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+garage_style: wood
 ---
 # Worker's cottage
 

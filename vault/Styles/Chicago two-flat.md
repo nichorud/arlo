@@ -33,12 +33,16 @@ porch_depth_ft: 6
 porch_piers: brick
 front_bay: {type: angled, width_ft: 10, depth_ft: 3, floors: all}
 dormer: none
-confidence: "Radford plan 25 x 61.5 ft, raised basement 3–6 ft, unit sizes, entry porch on one side and window bay on the other are sourced. Floor height and window sizes are typical values. Character parts, panels and garage door are typical choices, not measured."
+confidence: "Radford plan 25 x 61.5 ft, raised basement 3–6 ft, unit sizes, entry porch on one side and window bay on the other are sourced. Floor height and window sizes are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[NHS Common Conversions]], [[Chicago Architecture Center two- and three-flats]]"
 tags: [style, us]
-character: [hood-2, belt, bsh]
-garage_style: carriage
-garage_color: "#4b2e20"
+character: [belt, wtab-3, bsh]
+palettes: ["Dark red brick|#7a4636|#d8d0bf|#55524e|#4b2e20|#2f2a26||#4b2e20", "Yellow face brick|#c2a679|#e2dac8|#55524e|#3a4a3a|#3a2f28||#3a4a3a", "Brown brick|#5c4a42|#d0c8b6|#4a4a4c|#6a2f28|#d0c8b6||#4a3426"]
+door_design: full
+porch_posts: box
+grille_top: [3, 1]
+grille_bottom: [1, 1]
+garage_style: wood
 ---
 # Chicago two-flat
 

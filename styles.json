@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T23:42:25.465Z",
+  "generated": "2026-12-30T00:07:54.579Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -50,16 +50,30 @@
         "floors": 1
       },
       "dormer": "hip",
-      "confidence": "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Historic Chicago Bungalow Association design guide]], [[Chicago Bungalow Association]], [[Your House Has a History]]",
       "character": [
         "belt",
-        "hood-2",
+        "wtab-3",
         "lamp",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#5f3b25",
+      "palettes": [
+        "Ox-blood brick, limestone, olive glass|#7f4635|#ddd5c3|#5b4a43|#4a2f20|#ddd5c3||#4a2f20",
+        "Buff brick, green tile roof|#b08a5e|#e6dfce|#4f5f4c|#5f3b25|#3a2f28||#5f3b25",
+        "Brown iron-spot brick, red tile roof|#5d3f36|#cfc6b2|#8c4a36|#3a2a20|#cfc6b2||#3a2a20"
+      ],
+      "door_design": "full",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "A long, narrow 1½-story brick house on a full basement. The short end faces the street.",
       "note": "vault/Styles/Chicago bungalow.md"
     },
@@ -111,15 +125,28 @@
         "floors": "all"
       },
       "dormer": "none",
-      "confidence": "Dates, Indiana limestone front, 25 x 125 lot, vertical proportions, cornice and stone stoop are sourced. Raise uses the NHS 3–6 ft range for raised basements. Floor height and window sizes are typical values. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Dates, Indiana limestone front, 25 x 125 lot, vertical proportions, cornice and stone stoop are sourced. Raise uses the NHS 3–6 ft range for raised basements. Floor height and window sizes are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Greystone design guidelines]], [[Chicago Architecture Center two- and three-flats]], [[NHS Common Conversions]]",
       "character": [
         "belt",
         "dent",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#4a2f22",
+      "palettes": [
+        "Weathered limestone, black sash|#b9b4a6|#cdc7b8|#55524e|#3f2a1f|#2f2a26||#3f2a1f",
+        "Cleaned stone, green door|#cfc9ba|#ded8ca|#4a4a4c|#23362f|#ede8dc||#23362f"
+      ],
+      "door_design": "pair",
+      "porch_posts": "round",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "A two- or three-story building with a smooth Bedford (Indiana) limestone front, built on the standard 25 × 125 ft Chicago lot. About 30,000 remain.",
       "note": "vault/Styles/Chicago greystone.md"
     },
@@ -171,15 +198,29 @@
         "floors": "all"
       },
       "dormer": "none",
-      "confidence": "Radford plan 25 x 61.5 ft, raised basement 3–6 ft, unit sizes, entry porch on one side and window bay on the other are sourced. Floor height and window sizes are typical values. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Radford plan 25 x 61.5 ft, raised basement 3–6 ft, unit sizes, entry porch on one side and window bay on the other are sourced. Floor height and window sizes are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[NHS Common Conversions]], [[Chicago Architecture Center two- and three-flats]]",
       "character": [
-        "hood-2",
         "belt",
+        "wtab-3",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#4b2e20",
+      "palettes": [
+        "Dark red brick|#7a4636|#d8d0bf|#55524e|#4b2e20|#2f2a26||#4b2e20",
+        "Yellow face brick|#c2a679|#e2dac8|#55524e|#3a4a3a|#3a2f28||#3a4a3a",
+        "Brown brick|#5c4a42|#d0c8b6|#4a4a4c|#6a2f28|#d0c8b6||#4a3426"
+      ],
+      "door_design": "full",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "Two stacked apartments, one per floor, over a raised basement. It is Chicago's most common small multifamily type.",
       "note": "vault/Styles/Chicago two-flat.md"
     },
@@ -226,16 +267,31 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[NHS Common Conversions]]",
+      "gable_shingles": "#a8946a",
       "character": [
         "hood-1",
-        "brk",
+        "gret",
+        "gfil",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#4f3324",
-      "gable_shingles": "#a8946a",
+      "palettes": [
+        "Red brick, limestone hoods|#94503d|#e6dcc4|#57504a|#3a4a3a|#e6dcc4||#5a4330",
+        "Buff boards, red door|#c9b98f|#f3eee0|#57504a|#6a2f28|#f3eee0||#4f3324",
+        "Gray-blue boards, rust gable|#6f8583|#f1e8d4|#4a4a4c|#4f3324|#f1e8d4||#4f3324"
+      ],
+      "door_design": "pair",
+      "porch_posts": "box",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "A narrow 1½-story house with a steep front-facing gable, built after the 1871 fire for working families. Many were lifted when Chicago raised its streets, so they sit on high basements.",
       "note": "vault/Styles/Workers cottage.md"
     },
@@ -282,16 +338,30 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "hip",
-      "confidence": "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[A Field Guide to American Houses]]",
       "character": [
         "raf",
         "belt",
-        "hood-1",
+        "wtab",
         "bsh"
       ],
+      "palettes": [
+        "Straw siding, brown shingle above|#d2be8e|#f4f0e6|#5a5a5c|#6a3f26|#f4f0e6||#f4f0e6",
+        "Brown brick, cream|#8a5a44|#efe6d2|#55524e|#2f4a3f|#efe6d2||#efe6d2",
+        "Sage below, buff above|#6b7a6a|#efe9d8|#4f4d4a|#7a3428|#efe9d8||#efe9d8"
+      ],
+      "door_design": "half",
+      "porch_posts": "round",
+      "grille_top": [
+        4,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
       "garage_style": "carriage",
-      "garage_color": "#f4f0e6",
       "summary": "A boxy two-story house with a hipped roof, a dormer and a full-width front porch.",
       "note": "vault/Styles/American Foursquare.md"
     },
@@ -338,15 +408,32 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Your House Has a History]], [[A Field Guide to American Houses]]",
       "character": [
-        "belt-2",
         "rib",
+        "belt-2",
+        "wtab-2",
         "bsh-2"
       ],
+      "palettes": [
+        "Buff stucco, walnut bands, red-brown roof|#dccaa0|#5a3f2c|#7a4a38|#5a3a24|#5a3f2c||#5a3f2c",
+        "Roman brick, limestone caps|#9c5b3f|#d5c9ad|#5e4a3c|#4a3223|#4a3223||#4a3223",
+        "Olive stucco, bronze-green bands|#b8b08c|#4f4a34|#5a4a3c|#6d2f22|#4f4a34||#4f4a34"
+      ],
+      "door_design": "full",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        3
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "grille_pattern": "prairie",
       "garage_style": "wood",
-      "garage_color": "#5e4634",
+      "chimney_top": "slab",
       "summary": "The Chicago-born style of Wright and his circle: low, wide and horizontal.",
       "note": "vault/Styles/Prairie.md"
     },
@@ -393,16 +480,31 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "gable",
-      "confidence": "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[A Field Guide to American Houses]], [[Get Your House Right]]",
       "character": [
         "surr-1",
-        "fbox",
+        "gret",
         "lamp",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#fbfaf5",
+      "palettes": [
+        "Weathered shingle, red door, navy|#a9a498|#fbfaf5|#5b5d60|#8a2f2a|#fbfaf5|#33475a|#fbfaf5",
+        "White, bottle green|#f1efe8|#fbfaf5|#5b5d60|#22352c|#fbfaf5|#22352c|#fbfaf5",
+        "Pale yellow, black|#d9c98f|#fbfaf5|#6a6864|#26282b|#fbfaf5|#26282b|#fbfaf5"
+      ],
+      "door_design": "six",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
+      "garage_style": "panel",
+      "chimney_color": "#8a5444",
       "summary": "A compact 1½-story house with a steep side gable and front dormers, common in post-Depression and post-war infill.",
       "note": "vault/Styles/Cape Cod.md"
     },
@@ -449,17 +551,31 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Your House Has a History]], [[A Field Guide to American Houses]], [[Get Your House Right]]",
       "character": [
         "dent",
-        "hood-2",
-        "surr-2",
+        "surr-1",
+        "wtab",
         "lamp",
         "bsh"
       ],
+      "palettes": [
+        "Red brick, white, bottle green|#94503f|#f5f3ec|#4d4f52|#22352c|#f5f3ec|#22352c|#f5f3ec",
+        "White clapboard, black shutters, red door|#f3f1ea|#fbfaf5|#4d4f52|#7a2326|#fbfaf5|#26282b|#fbfaf5",
+        "Putty yellow, navy|#c7bd9f|#f5f1e4|#5a5a5c|#2b3a4a|#f5f1e4|#2b3a4a|#f5f1e4"
+      ],
+      "door_design": "six",
+      "porch_posts": "round",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
       "garage_style": "panel",
-      "garage_color": "#f5f3ec",
       "summary": "A symmetrical two-story house with a prominent centered door.",
       "note": "vault/Styles/Colonial Revival.md"
     },
@@ -506,19 +622,32 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[A Field Guide to American Houses]], [[Illinois SHPO mid-century preservation]]",
-      "character": [
-        "base",
-        "lamp",
-        "raf",
-        "bsh"
-      ],
       "gables": [
         "away|.34|.42"
       ],
+      "character": [
+        "lamp",
+        "bsh-2"
+      ],
+      "palettes": [
+        "Red brick, cream, teal door|#9c5a45|#f0ebdf|#5f5852|#3f6f70|#f0ebdf|#3f4a45|#f0ebdf",
+        "Buff brick, orange door, olive gable|#c7b79a|#f6f2e6|#6a5f58|#c4703a|#f6f2e6||#8c6a48",
+        "Painted brick, charcoal, wood (current remodel)|#e9e4d8|#4a4f52|#4a4c4f|#a8703f|#26282b||#a8703f"
+      ],
+      "door_design": "slab",
+      "porch_posts": "timber",
+      "grille_top": [
+        1,
+        3
+      ],
+      "grille_bottom": [
+        1,
+        3
+      ],
+      "chimney_top": "slab",
       "garage_style": "panel",
-      "garage_color": "#f0ebdf",
       "summary": "A long, low one-story house with its long side to the street, the standard post-war suburban house.",
       "note": "vault/Styles/Ranch.md"
     },
@@ -565,14 +694,28 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[A Field Guide to American Houses]], [[McHenry County rural survey types]]",
       "character": [
         "hood-1",
+        "gret",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#fbf9f2",
+      "palettes": [
+        "White, dark green|#f1ede2|#fbf9f2|#5f5852|#33473a|#fbf9f2|#33473a|#7a3a2c",
+        "Butter yellow, red-brown door|#d8c48c|#f6f1e2|#6a5b50|#5a2f28|#f6f1e2||#7a3a2c"
+      ],
+      "door_design": "six",
+      "porch_posts": "chamfer",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        2,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "Two stories tall, two rooms wide and one room deep. The most common 19th-century farmhouse in the Midwest.",
       "note": "vault/Styles/I-house farmhouse.md"
     },
@@ -619,19 +762,30 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Typical values for current Chicago new builds; not from a style source. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Typical values for current Chicago new builds; not from a style source. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Chicago zoning RS-3 and RT-4]]",
       "character": [
-        "can",
-        "spn",
-        "slat",
         "bsh-2"
       ],
-      "panels": [
-        "door|wood|#a06c43"
+      "palettes": [
+        "Charcoal brick and cedar|#3d3b39|#26282a|#4a4c4e|#a06c43|#1f2123||#a06c43",
+        "Pale brick, black metal, walnut|#d9d3c6|#2b2826|#4a4c4e|#8a5a36|#2b2826||#2b2826",
+        "Limestone tone and bronze|#e4dfd4|#4a4038|#55585b|#5b3a26|#3a322c||#4a4038"
       ],
-      "garage_style": "glass",
-      "garage_color": "#26282b",
+      "door_design": "bar",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "schemes": [
+        "The strip|pal=0|wall=brick|parts=spn-1,shrd-1,port-1,bsh-2|garage=wood",
+        "The stack|pal=1|wall=frame|bb=3|cW=#303234|lo=b|cL=#d9d3c6|parts=shad-1,can-1,spn-1,bsh-2|garage=wood|panels=entry~wood~#8a5a36",
+        "The solid|pal=2|wall=limestone|parts=shrd-2,port-1,bsh-2|garage=wood"
+      ],
       "summary": "The current Chicago new build: three stories over a half-raised garden level, flat roof, large windows.",
       "note": "vault/Styles/Modern infill.md"
     },
@@ -678,18 +832,34 @@
       "porch_piers": "brick",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Footprints (20–40 ft wide, 24–44 ft deep), full or partial front porches on brick piers, rear grade entrances and 9 ft ceilings are measured from the 1921 Sears plans. Pitch and eave depth are typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Footprints (20–40 ft wide, 24–44 ft deep), full or partial front porches on brick piers, rear grade entrances and 9 ft ceilings are measured from the 1921 Sears plans. Pitch and eave depth are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Sears The Rodessa No 7041]], [[Sears The Clyde No 9030]], [[Sears The Osborn No 2050]], [[Sears The Del Rey No 3065]], [[Sears The Columbine]]",
+      "gable_shingles": "#8f7a58",
       "character": [
         "raf",
-        "brk",
-        "truss",
+        "rakb",
+        "gret",
+        "gfil",
         "lamp",
         "bsh"
       ],
+      "palettes": [
+        "Moss, cream, oak|#6f7a5c|#e6dcc2|#5c4a3e|#7a4a28|#e6dcc2||#5a3a26",
+        "Brown shingle, green door|#7a4f36|#d8cba8|#4a4540|#3f5a3c|#d8cba8||#4a3426",
+        "Ochre, dark trim, burgundy|#b99a5e|#4f3a2a|#5a5046|#7d2f28|#efe6cf||#4f3a2a"
+      ],
+      "door_design": "craft",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
       "garage_style": "carriage",
-      "garage_color": "#7a4a28",
-      "gable_shingles": "#8f7a58",
+      "chimney_top": "slab",
       "summary": "A one-story house with a low front gable, deep eaves and a front porch on tapered columns or brick piers, sold nationwide through mail-order catalogs.",
       "note": "vault/Styles/Craftsman bungalow.md"
     },
@@ -736,17 +906,31 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "14 ft 2 in x 45 ft 5 in, three rooms in line, front porch 5 ft 2 in deep and a kitchen side door are measured from HAER ALA-37-THOS-7. Pitch and raise are typical (houses sit on piers). Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "14 ft 2 in x 45 ft 5 in, three rooms in line, front porch 5 ft 2 in deep and a kitchen side door are measured from HAER ALA-37-THOS-7. Pitch and raise are typical (houses sit on piers). Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Shotgun house 355 Third Street Thomas Alabama]]",
+      "gable_shingles": "#d9cba6",
       "character": [
-        "hood-1",
-        "brk",
-        "vent",
+        "fan",
+        "rakb",
+        "gfil",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#8a4a2b",
-      "gable_shingles": "#d9cba6",
+      "palettes": [
+        "Pale aqua, white, teal shutters|#b9cbc6|#fbf8ef|#6f6a66|#8a3f2b|#fbf8ef|#2f5a55|#5a4330",
+        "Mustard, blue shutters|#e0b35c|#fbf8ef|#6f6a66|#2f5a7a|#fbf8ef|#2f5a7a|#5a4330",
+        "Coral, green shutters|#d98f7a|#fbf3e4|#5a5a5c|#33473a|#fbf3e4|#33473a|#5a4330"
+      ],
+      "door_design": "pair",
+      "porch_posts": "chamfer",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        2,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "One room wide and three or more rooms deep, each room opening into the next, under a front-facing gable.",
       "note": "vault/Styles/Shotgun house.md"
     },
@@ -793,15 +977,27 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "28 ft 4 in wide, four main rooms around a central chimney, full front porch 6 ft 9 in deep, side porch off the kitchen are measured (HAER ALA-37-THOS-7). Pitch typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "28 ft 4 in wide, four main rooms around a central chimney, full front porch 6 ft 9 in deep, side porch off the kitchen are measured (HAER ALA-37-THOS-7). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Pyramidal cottage 303 Third Street Thomas Alabama]]",
       "character": [
-        "raf",
-        "hood-1",
+        "gret",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#fbf8ef",
+      "palettes": [
+        "Cream, green door|#e4ddc8|#fbf8ef|#74695f|#3f5a4c|#fbf8ef|#3f5a4c|#fbf8ef",
+        "Mill-village blue, tin roof|#a9bdb8|#fbf8ef|#8a8f92|#8a3f2b|#fbf8ef||#fbf8ef"
+      ],
+      "door_design": "half",
+      "porch_posts": "turned",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        2,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "A nearly square four-room cottage under a steep pyramid roof with a central chimney.",
       "note": "vault/Styles/Pyramidal cottage.md"
     },
@@ -848,16 +1044,31 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Charleston single house 8 Court House Square]]",
       "character": [
-        "hood-1",
-        "dent",
-        "surr-1",
+        "belt",
+        "qn",
+        "surr-2",
+        "gret",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#28413a",
+      "palettes": [
+        "Pale peach, Charleston green|#e8cfae|#fbf8ef|#6b6260|#1f3029|#fbf8ef|#1f3029|#1f3029",
+        "Pale sage, tile roof|#c9d3c4|#fbf8ef|#7a4a3a|#26332c|#fbf8ef|#26332c|#26332c",
+        "Rose stucco|#d9b3a0|#f6f1e6|#5a5a5c|#22302a|#f6f1e6|#22302a|#22302a"
+      ],
+      "door_design": "six",
+      "porch_posts": "round",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
+      "garage_style": "wood",
       "summary": "One room wide, with its narrow end to the street and a tiered piazza along the long side. The street door often opens onto the piazza, not into the house.",
       "note": "vault/Styles/Charleston single house.md"
     },
@@ -904,14 +1115,27 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Two pens either side of a 7 ft 10 in breezeway, about 37 ft across, full front porch about 8 ft deep, separate rear kitchen wing are measured (HABS FLA-1-IGRO-1). ARLO draws the breezeway as a center entry for now. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Two pens either side of a 7 ft 10 in breezeway, about 37 ft across, full front porch about 8 ft deep, separate rear kitchen wing are measured (HABS FLA-1-IGRO-1). ARLO draws the breezeway as a center entry for now. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Crosby House dogtrot Island Grove Florida]]",
       "character": [
-        "raf",
-        "bsh"
+        "raf"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#5a4330",
+      "palettes": [
+        "Bare gray boards, rusted roof|#a89b84|#a89b84|#7d7468|#5a4330|#e6dfce||#6b5a48",
+        "Whitewash, tin roof, blue porch ceiling|#ece7da|#ece7da|#8a8f92|#3f5a4c|#ece7da||#6b5a48"
+      ],
+      "door_design": "plank",
+      "porch_posts": "timber",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
+      "garage_style": "wood",
+      "chimney_wall": "stone",
       "summary": "Two rooms or pens under one side-gabled roof separated by an open breezeway, with a full front porch.",
       "note": "vault/Styles/Dogtrot.md"
     },
@@ -958,17 +1182,30 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Size ranges per type (trinity 400–600 sf; porchfront 1,200–1,500 sf, two stories, garage below) come from the Philadelphia Rowhouse Manual. Widths and depths are typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Size ranges per type (trinity 400–600 sf; porchfront 1,200–1,500 sf, two stories, garage below) come from the Philadelphia Rowhouse Manual. Widths and depths are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Philadelphia porchfront row house]], [[Philadelphia trinity bandbox]]",
       "character": [
         "hood-2",
-        "belt",
         "dent",
         "surr-1",
-        "fbox"
+        "wtab-2"
+      ],
+      "palettes": [
+        "Red brick, marble steps|#98523f|#ece8de|#55524e|#1f3a4a|#ece8de|#26332c|#ece8de",
+        "Dark brick, black shutters|#7e4a3c|#d9d2c2|#4a4a4c|#7a2326|#f3efe6|#26282b|#d9d2c2",
+        "Painted brick|#8fa0a0|#f3efe6|#55524e|#c9a13a|#f3efe6|#33475a|#f3efe6"
+      ],
+      "door_design": "six",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
       ],
       "garage_style": "panel",
-      "garage_color": "#ece8de",
       "summary": "Attached houses sharing party walls, with a flat roof behind a cornice and windows only at the front and rear.",
       "note": "vault/Styles/Row house.md"
     },
@@ -1015,16 +1252,28 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "20–25 ft widths and the floor-by-floor layout (basement dining and kitchen, parlor floor up the stoop, bedrooms above) come from Hatfield’s 1844 and 1867 plans as described by Brownstoner. Raise and floor heights are typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "20–25 ft widths and the floor-by-floor layout (basement dining and kitchen, parlor floor up the stoop, bedrooms above) come from Hatfield’s 1844 and 1867 plans as described by Brownstoner. Raise and floor heights are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[New York row house Hatfield 1844]]",
       "character": [
         "hood-1",
-        "belt",
         "dent",
         "surr-2"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#2e2622",
+      "palettes": [
+        "Brownstone, black sash and iron|#7a5443|#8a6451|#55524e|#241f1c|#241f1c||#241f1c",
+        "Lighter stone, oak-stained doors|#8f6a52|#9d7a62|#4a4a4c|#4a2a20|#33291f||#33291f"
+      ],
+      "door_design": "pair",
+      "porch_posts": "box",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "An attached town house faced in brownstone, with a high stoop up to the parlor floor over a half-sunk basement.",
       "note": "vault/Styles/Brownstone row house.md"
     },
@@ -1076,16 +1325,29 @@
         "floors": "all"
       },
       "dormer": "none",
-      "confidence": "Three identical stacked flats, front bay window on every floor, front and rear porches on each floor, gable/hip/flat roofs are documented (Holy Cross; Wikipedia). Dimensions typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "Three identical stacked flats, front bay window on every floor, front and rear porches on each floor, gable/hip/flat roofs are documented (Holy Cross; Wikipedia). Dimensions typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[New England three-decker]]",
       "character": [
         "hood-1",
-        "belt",
         "dent",
         "bsh"
       ],
+      "palettes": [
+        "Gray-green, white, darker shingle bands|#a9b3a6|#f1eee6|#55524e|#5a3a2a|#f1eee6||#f1eee6",
+        "Yellow, brown bands|#d8c48c|#f6f1e2|#4a4a4c|#33473a|#f6f1e2||#f6f1e2",
+        "Slate blue|#7f8fa0|#f1eee6|#55524e|#7a2f2a|#f1eee6||#f1eee6"
+      ],
+      "door_design": "half",
+      "porch_posts": "round",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
       "garage_style": "panel",
-      "garage_color": "#f1eee6",
       "summary": "A detached wood-frame building with one flat per floor, stacked porches and a bay window on every floor.",
       "note": "vault/Styles/Three-decker.md"
     },
@@ -1137,17 +1399,32 @@
         "floors": "all"
       },
       "dormer": "none",
-      "confidence": "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[Sears The Maytown No 3047]], [[Your House Has a History]]",
+      "gable_shingles": "#b98a6a",
       "character": [
         "hood-1",
-        "belt",
-        "vent",
+        "gfil-5",
+        "gret",
         "bsh"
       ],
+      "palettes": [
+        "Olive, gold trim, brick-red sash|#6f7f6a|#e6d5ac|#50474a|#6b2f2c|#5a2a26|#5a2a26|#5a3f2c",
+        "Blue-gray, cream, russet|#8ea3a0|#f3ead7|#4a4a50|#7a3a2c|#3a4a55||#7a3a2c",
+        "Terracotta, dark green|#a8573f|#efe0bd|#4f4b49|#26382f|#26382f||#26382f"
+      ],
+      "door_design": "half",
+      "porch_posts": "turned",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
       "garage_style": "carriage",
-      "garage_color": "#6b2f2c",
-      "gable_shingles": "#b98a6a",
+      "chimney_top": "pots",
       "summary": "A two-story house with a steep front gable, bay windows and a wide front porch.",
       "note": "vault/Styles/Queen Anne - gable-front two-story.md"
     },
@@ -1194,16 +1471,33 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[A Field Guide to American Houses]]",
       "character": [
-        "arch",
+        "adr",
+        "tedg",
+        "reja",
         "lamp",
-        "raf",
         "bsh"
       ],
+      "palettes": [
+        "Warm white, tile red, walnut, blue tile|#efe5d0|#5a3b28|#b0613f|#5b3822|#3a2c22||#5a3b28",
+        "Honey stucco, green door|#e3c9a0|#4a3223|#a4553a|#2f5a4c|#4a3223||#4a3223",
+        "White, black steel, cobalt|#f5f1e6|#26282b|#9c5a40|#3f2a1c|#26282b||#3f2a1c"
+      ],
+      "door_design": "plank",
+      "porch_posts": "round",
+      "grille_top": [
+        2,
+        4
+      ],
+      "grille_bottom": [
+        2,
+        4
+      ],
       "garage_style": "wood",
-      "garage_color": "#6b4a33",
+      "chimney_top": "hood",
+      "chimney_wall": "stucco",
       "summary": "Stucco walls, low red-tile roofs, arched openings, small entry porch or courtyard.",
       "note": "vault/Styles/Spanish Revival.md"
     },
@@ -1253,15 +1547,30 @@
       "front_gable": true,
       "half_timber": true,
       "side_chimney": true,
-      "confidence": "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[A Field Guide to American Houses]]",
       "character": [
-        "hood-2",
+        "adr",
         "lamp",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#4a382c",
+      "palettes": [
+        "Red-brown brick, oak timbers, cream stucco|#84503f|#46352a|#4f4a48|#5a3a25|#3a2f28||#46352a",
+        "Tan stone, dark timber, green door|#a08a72|#3d2f26|#5a5650|#3f4a3a|#3d2f26||#3d2f26",
+        "Clinker brick, black timbers, slate|#6e4438|#2f2a28|#45474a|#6d2f28|#2f2a28||#2f2a28"
+      ],
+      "door_design": "plank",
+      "porch_posts": "timber",
+      "grille_top": [
+        2,
+        3
+      ],
+      "grille_bottom": [
+        2,
+        3
+      ],
+      "garage_style": "wood",
+      "chimney_top": "pots",
       "summary": "Brick below, stucco and dark timber above, a steep roof with a front gable, and a large outside chimney.",
       "note": "vault/Styles/Tudor Revival.md"
     },
@@ -1311,17 +1620,31 @@
       "front_gable": true,
       "board_batten": true,
       "roof_cover": "metal",
-      "window_color": "#26282b",
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
-        "lamp",
         "vent",
+        "goos",
+        "gfil-2",
         "bsh"
       ],
+      "palettes": [
+        "White, black frames, oak|#f4f2ec|#f4f2ec|#3f4347|#a8703f|#1f2123||#a8703f",
+        "All charcoal with oak|#3a3f42|#3a3f42|#2f3235|#c08a52|#1f2123||#c08a52",
+        "Oat, galvanized roof, sage door|#e3ddcf|#f7f4ec|#8a8f92|#4f6355|#2b2d2f||#f7f4ec"
+      ],
+      "door_design": "half",
+      "porch_posts": "box",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        2,
+        1
+      ],
       "garage_style": "carriage",
-      "garage_color": "#26282b",
       "summary": "White board-and-batten walls, black windows, a metal gable roof and a porch across the front: the look most people picked in a nationwide vote.",
       "note": "vault/Styles/Modern farmhouse.md"
     },
@@ -1369,19 +1692,32 @@
       "front_bay": "none",
       "dormer": "none",
       "clean_panes": true,
-      "window_color": "#3a2f28",
-      "side_chimney": true,
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "rib",
-        "raf",
-        "slat",
+        "bblk",
         "bsh-2"
       ],
-      "garage_style": "wood",
-      "garage_color": "#a8703f",
+      "palettes": [
+        "Olive siding, walnut beams, orange door|#7d8471|#4a3a2e|#5d5650|#d9682b|#3a2f28||#7d8471",
+        "Stained redwood, turquoise door|#a8703f|#4a3527|#5d5650|#2f8f8f|#3a2f28||#8c5a33",
+        "White, charcoal beams, yellow door|#e4dfd2|#33302c|#6a6864|#e0a526|#33302c||#6f7a78"
+      ],
+      "door_design": "slab",
+      "porch_posts": "timber",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "flush",
+      "side_chimney": "stone",
+      "chimney_top": "slab",
       "summary": "One low story under a shallow gable with deep eaves, wide panes of glass and warm wood.",
       "note": "vault/Styles/Mid-century modern.md"
     },
@@ -1431,18 +1767,31 @@
       "roof_form": "shed",
       "modern": true,
       "clean_panes": true,
-      "window_color": "#26282b",
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
-        "slat",
+        "rib",
         "bsh-2"
       ],
-      "panels": [
-        "door|wood|#9b6a45"
+      "palettes": [
+        "Warm white, cedar, dark bronze|#e8e4da|#2f2c29|#3f4245|#9b6a45|#26282b||#9b6a45",
+        "Dark cladding, pale stone, oak|#5a5650|#2a2826|#3a3c3e|#c08a52|#1f2123||#2a2826",
+        "Sand stone, bronze, walnut|#b9ad99|#3a322c|#4a4038|#5d3a22|#3a322c||#5d3a22"
       ],
-      "garage_style": "glass",
-      "garage_color": "#26282b",
+      "door_design": "bar",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "schemes": [
+        "Two blocks|pal=0|wall=stucco|parts=spn-1,shrd-1,bsh-2|panels=box~wood~#9b6a45|garage=wood",
+        "The dark shed|pal=1|wall=frame|bb=3|parts=port-1,shrd-1,bsh-2|panels=entry~wood~#c08a52|garage=glass",
+        "The long line|pal=2|wall=stucco|lo=1|parts=rib-1,port-1,bsh-2|garage=wood"
+      ],
       "summary": "A calm stucco box under one low sloping roof, large dark-framed windows and no applied ornament.",
       "note": "vault/Styles/Contemporary.md"
     },
@@ -1489,21 +1838,37 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
+      "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
+      "character": [
+        "adr",
+        "qn",
+        "reja",
+        "lamp",
+        "bsh"
+      ],
+      "palettes": [
+        "Cream stucco, slate, blue-gray|#e6d9bf|#d8cbb0|#4f5257|#5a6f78|#efe8d8|#6b7d86|#5a4636",
+        "Limewashed stone, sage|#cbbfa6|#e6dcc6|#5a5048|#3f2f24|#efe8d8|#7a7a64|#3f2f24",
+        "White painted brick, black sash|#f0ebe0|#e0d8c8|#45474a|#26282b|#26282b|#3a3f42|#8c6a48"
+      ],
+      "door_design": "plank",
+      "porch_posts": "box",
+      "grille_top": [
+        2,
+        3
+      ],
+      "grille_bottom": [
+        2,
+        3
+      ],
+      "garage_style": "wood",
+      "chimney_wall": "stucco",
+      "chimney_top": "pots",
       "parts": [
         "arch",
         "base"
       ],
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
-      "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
-      "character": [
-        "qn",
-        "belt",
-        "dent",
-        "lamp",
-        "bsh"
-      ],
-      "garage_style": "carriage",
-      "garage_color": "#4a3426",
       "summary": "A tall, steep hip roof over stucco and stone walls, with arched windows and shutters. It has no gable toward the street, which sets it apart from a Tudor.",
       "note": "vault/Styles/French country.md"
     },
@@ -1552,20 +1917,34 @@
       "dormer": "none",
       "board_batten": true,
       "roof_cover": "metal",
-      "window_color": "#1f2123",
       "parts": [
         "wrap"
       ],
       "chimney": false,
       "rafter_run_ft": 30,
-      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
-        "lamp",
+        "goos",
+        "shrd",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#a8703f",
+      "palettes": [
+        "Charcoal metal, wood posts|#4a4e52|#1f2123|#2f3235|#a8703f|#1f2123||#4a4e52",
+        "White, black trim, stone foot|#ece9e0|#26282b|#26282b|#a8703f|#26282b||#26282b",
+        "Barn red|#8a3a2c|#f2efe8|#8a8f92|#f2efe8|#f2efe8||#8a3a2c"
+      ],
+      "door_design": "full",
+      "porch_posts": "timber",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "flush",
       "summary": "A plain long barn shape made into a house: upright boards, a metal roof and a deep porch that turns the corner where the lot has room.",
       "note": "vault/Styles/Barndominium.md"
     },
@@ -1616,16 +1995,29 @@
         "brk",
         "arch"
       ],
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "belt",
-        "qn",
         "surr-1",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#2f3b34",
+      "palettes": [
+        "Red brick, stone buff, green|#8f4a3a|#e6dcc4|#4f4b49|#2f3b34|#3a2f28||#2f3b34",
+        "Drab ochre and brown, period look|#b8a77c|#7a5a3c|#55524e|#4a2320|#4a2320||#7a5a3c",
+        "Gray-green boards, cream|#7f8f86|#efe6d0|#4a4a4c|#5a2f28|#efe6d0||#efe6d0"
+      ],
+      "door_design": "pair",
+      "porch_posts": "chamfer",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
       "summary": "Tall narrow windows with arched heads and a low hip roof whose wide eaves rest on pairs of brackets.",
       "note": "vault/Styles/Italianate.md"
     },
@@ -1676,15 +2068,30 @@
         "viga"
       ],
       "chimney": false,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "hood-3",
-        "lamp",
+        "cope-4",
+        "reja",
         "bsh-2"
       ],
+      "palettes": [
+        "Adobe tan, turquoise|#c49a70|#5a3d2a|#9a8a76|#3f8a8a|#4a3223||#6b4a33",
+        "Red earth, raw wood|#a9754f|#4a3020|#8c7a66|#6b4a33|#3a2a20||#5a3d2a",
+        "Sand, blue-gray door, white sash|#d9c3a0|#6b4b34|#a59680|#4a6a8a|#e9e2d2||#6b4b34"
+      ],
+      "door_design": "plank",
+      "porch_posts": "log",
+      "grille_top": [
+        2,
+        3
+      ],
+      "grille_bottom": [
+        2,
+        3
+      ],
       "garage_style": "wood",
-      "garage_color": "#6b4a33",
       "summary": "Earth-colored stucco walls with a flat roof behind a parapet, small windows and a row of log ends (vigas) in the wall.",
       "note": "vault/Styles/Pueblo Revival.md"
     },
@@ -1733,27 +2140,41 @@
       "dormer": "none",
       "front_gable": true,
       "clean_panes": true,
-      "window_color": "#2b2622",
       "roof_cover": "metal",
-      "parts": [
-        "base",
-        "truss"
-      ],
-      "side_chimney": true,
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
-      "character": [
-        "raf",
-        "lamp",
-        "bsh"
-      ],
       "gables": [
         "away|.38|.9"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#5b3822",
       "gable_shingles": "#8a6243",
+      "character": [
+        "raf",
+        "rakb",
+        "lamp",
+        "bsh"
+      ],
+      "palettes": [
+        "Chocolate, dark green roof, stone|#5b4030|#3f2f26|#3f4a45|#7a4f2e|#2b2622||#4a3223",
+        "Honey cedar, charcoal roof, green door|#8c6a48|#4b3529|#4a4c4e|#33473a|#2b2622||#5b3822",
+        "Mountain modern: black-brown, rusted roof, fir|#3a3835|#3a3835|#5a4436|#b07a45|#1f2123||#3a3835"
+      ],
+      "door_design": "plank",
+      "porch_posts": "timber",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "side_chimney": "stone",
+      "chimney_top": "slab",
+      "garage_style": "wood",
+      "parts": [
+        "base"
+      ],
       "summary": "Dark wood walls on a stone base, a metal gable roof with deep eaves and a timber truss in the front gable.",
       "note": "vault/Styles/Mountain house.md"
     },
@@ -1805,17 +2226,32 @@
         "lo-b"
       ],
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
+      "gable_shingles": "#b7a988",
       "character": [
-        "lamp",
         "vent",
-        "belt",
+        "gret",
+        "gfil",
+        "lamp",
         "bsh"
       ],
+      "palettes": [
+        "Sage-gray siding, brown brick, wine door|#b9b8a8|#f4f0e6|#54524f|#5f2830|#f4f0e6|#3a4650|#f4f0e6",
+        "Linen siding, tan stone, blue door|#d9d2bf|#faf7ef|#5a5a5c|#2f4a5a|#faf7ef|#4a4f45|#6b4b36",
+        "Slate blue siding, light stone, oak door|#5f6b73|#f2efe8|#3f4245|#a8703f|#f2efe8||#f2efe8"
+      ],
+      "door_design": "half",
+      "porch_posts": "round",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
       "garage_style": "carriage",
-      "garage_color": "#f4f0e6",
-      "gable_shingles": "#b7a988",
       "summary": "The usual builder house: brick on the first floor of the front, siding above, a gable toward the street and a small porch at the door.",
       "note": "vault/Styles/Traditional suburban.md"
     },
@@ -1867,15 +2303,29 @@
         "pent"
       ],
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "surr-1",
         "lamp",
         "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#fbfaf5",
+      "palettes": [
+        "White, green shutters|#e4e2da|#fbfaf5|#5b5d60|#2f4a3f|#fbfaf5|#2f4a3f|#fbfaf5",
+        "Gray shingle, red door|#8c8f86|#f6f3ea|#4f4d4a|#7a2f2a|#f6f3ea|#3a3a38|#f6f3ea",
+        "Ochre, stone first floor|#b89a5c|#f4eeda|#55524e|#26332c|#f4eeda|#26332c|#f4eeda"
+      ],
+      "door_design": "dutch",
+      "porch_posts": "round",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "panel",
       "summary": "A Colonial house under a barn-shaped (gambrel) roof, with the door in the middle and shutters at the windows.",
       "note": "vault/Styles/Dutch Colonial.md"
     },
@@ -1927,15 +2377,29 @@
         "giant-2"
       ],
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "surr-1",
-        "hood-1",
+        "gret",
         "bsh"
       ],
+      "palettes": [
+        "White, dark green|#f6f5f0|#fbfaf6|#4f5153|#1f2a24|#fbfaf6|#26332c|#fbfaf6",
+        "Pale straw, black|#e6dcc0|#fbfaf6|#5a5a5c|#26282b|#fbfaf6|#26282b|#fbfaf6",
+        "Stone gray, oxblood door|#c9cbc4|#f6f5f0|#4f5153|#4a2320|#f6f5f0|#33403a|#f6f5f0"
+      ],
+      "door_design": "six",
+      "porch_posts": "round",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
       "garage_style": "panel",
-      "garage_color": "#fbfaf6",
       "summary": "A white house made to look like a temple: a gable toward the street, columns across the front and tall windows with dark shutters.",
       "note": "vault/Styles/Greek Revival.md"
     },
@@ -1985,20 +2449,35 @@
       "dormer": "none",
       "front_gable": true,
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
-      "character": [
-        "raf",
-        "lamp",
-        "surr-1",
-        "bsh"
-      ],
       "gables": [
         "away|.36|.8"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#f7f6f1",
       "gable_shingles": "#b9b6ac",
+      "character": [
+        "vent",
+        "gret",
+        "gfil",
+        "lamp",
+        "bsh"
+      ],
+      "palettes": [
+        "Silvered cedar, white, sea blue|#a39c8f|#f7f6f1|#6a6864|#2f5573|#f7f6f1||#f7f6f1",
+        "Harbor blue shingle, yellow door|#5f6f78|#f7f6f1|#55585b|#c9a13a|#f7f6f1||#f7f6f1",
+        "Old Shingle Style: brown, dark green trim, red door|#6d5a45|#33473a|#4a4540|#7a2f2a|#33473a||#5a4a3a"
+      ],
+      "door_design": "dutch",
+      "porch_posts": "round",
+      "grille_top": [
+        4,
+        3
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "carriage",
       "summary": "Weathered gray walls, white trim and a wide front porch under a gable roof.",
       "note": "vault/Styles/Coastal shingle house.md"
     },
@@ -2046,18 +2525,32 @@
       "front_bay": "none",
       "dormer": "none",
       "roof_cover": "metal",
-      "window_color": "#3a2f28",
       "clean_panes": true,
       "rafter_run_ft": 30,
-      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin). Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. The limestone walls, metal roof and deep porch are; the demand is regional (San Antonio and Austin). Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
         "raf",
         "lamp",
-        "bsh-2"
+        "bsh"
       ],
-      "garage_style": "carriage",
-      "garage_color": "#6b4b34",
+      "palettes": [
+        "Cream stone, cedar, mill metal|#d6c6a2|#6b4b34|#9aa0a2|#5d3a22|#3a2f28||#6b4b34",
+        "Limewashed stone, rusted roof, teal door|#e6dfce|#4a3a2e|#7c5a48|#3f6f70|#26282b||#4a3a2e"
+      ],
+      "door_design": "half",
+      "porch_posts": "timber",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "garage_style": "wood",
+      "chimney_wall": "stone",
+      "chimney_top": "slab",
       "summary": "Limestone walls under a metal gable roof, with a deep porch across the front for shade.",
       "note": "vault/Styles/Hill Country house.md"
     },
@@ -2106,22 +2599,34 @@
       "dormer": "none",
       "board_batten": true,
       "roof_cover": "metal",
-      "window_color": "#1f2123",
       "clean_panes": true,
       "modern": true,
       "chimney": false,
       "rafter_run_ft": 21,
-      "confidence": "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list. Character parts, panels and garage door are typical choices, not measured.",
+      "confidence": "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
       "sources": "[[House style popularity surveys]], [[A Field Guide to American Houses]]",
       "character": [
-        "slat",
-        "bsh-2"
+        "port",
+        "shrd",
+        "bsh"
       ],
-      "panels": [
-        "door|wood|#b98a5c"
+      "palettes": [
+        "Pale cedar, black roof|#c9b28c|#2b2d2f|#2b2d2f|#d2a56e|#1f2123||#2b2d2f",
+        "Black stained boards, oak|#2a2b2c|#2a2b2c|#26282a|#d2a56e|#1a1b1c||#2a2b2c",
+        "White boards, gray roof|#efece4|#3a3d3f|#3a3d3f|#b98a5c|#26282b||#efece4",
+        "Falun red, white frames (traditional)|#8c3b2e|#f2efe8|#3a3d3f|#26282b|#f2efe8||#8c3b2e"
+      ],
+      "door_design": "slab",
+      "porch_posts": "box",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
       ],
       "garage_style": "wood",
-      "garage_color": "#2b2d2f",
       "summary": "A plain steep gable with almost no eaves, light upright boards, a dark metal roof and large plain windows.",
       "note": "vault/Styles/Scandinavian house.md"
     }

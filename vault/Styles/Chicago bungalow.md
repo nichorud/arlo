@@ -33,12 +33,16 @@ porch_depth_ft: 6
 porch_piers: brick
 front_bay: {type: angled, width_ft: 14, depth_ft: 3, floors: 1}
 dormer: hip
-confidence: "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet. Character parts, panels and garage door are typical choices, not measured."
+confidence: "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[Historic Chicago Bungalow Association design guide]], [[Chicago Bungalow Association]], [[Your House Has a History]]"
 tags: [style, us]
-character: [belt, hood-2, lamp, bsh]
-garage_style: carriage
-garage_color: "#5f3b25"
+character: [belt, wtab-3, lamp, bsh]
+palettes: ["Ox-blood brick, limestone, olive glass|#7f4635|#ddd5c3|#5b4a43|#4a2f20|#ddd5c3||#4a2f20", "Buff brick, green tile roof|#b08a5e|#e6dfce|#4f5f4c|#5f3b25|#3a2f28||#5f3b25", "Brown iron-spot brick, red tile roof|#5d3f36|#cfc6b2|#8c4a36|#3a2a20|#cfc6b2||#3a2a20"]
+door_design: full
+porch_posts: box
+grille_top: [3, 1]
+grille_bottom: [1, 1]
+garage_style: wood
 ---
 # Chicago bungalow
 

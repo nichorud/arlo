@@ -36,12 +36,16 @@ dormer: none
 roof_form: gambrel
 parts: [pent]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [surr-1, lamp, bsh]
-garage_style: carriage
-garage_color: "#fbfaf5"
+palettes: ["White, green shutters|#e4e2da|#fbfaf5|#5b5d60|#2f4a3f|#fbfaf5|#2f4a3f|#fbfaf5", "Gray shingle, red door|#8c8f86|#f6f3ea|#4f4d4a|#7a2f2a|#f6f3ea|#3a3a38|#f6f3ea", "Ochre, stone first floor|#b89a5c|#f4eeda|#55524e|#26332c|#f4eeda|#26332c|#f4eeda"]
+door_design: dutch
+porch_posts: round
+grille_top: [3, 2]
+grille_bottom: [1, 1]
+garage_style: panel
 ---
 # Dutch Colonial
 

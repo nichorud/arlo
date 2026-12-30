@@ -33,12 +33,17 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: gable
-confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[A Field Guide to American Houses]], [[Get Your House Right]]"
 tags: [style, us]
-character: [surr-1, fbox, lamp, bsh]
-garage_style: carriage
-garage_color: "#fbfaf5"
+character: [surr-1, gret, lamp, bsh]
+palettes: ["Weathered shingle, red door, navy|#a9a498|#fbfaf5|#5b5d60|#8a2f2a|#fbfaf5|#33475a|#fbfaf5", "White, bottle green|#f1efe8|#fbfaf5|#5b5d60|#22352c|#fbfaf5|#22352c|#fbfaf5", "Pale yellow, black|#d9c98f|#fbfaf5|#6a6864|#26282b|#fbfaf5|#26282b|#fbfaf5"]
+door_design: six
+porch_posts: box
+grille_top: [3, 2]
+grille_bottom: [3, 2]
+garage_style: panel
+chimney_color: "#8a5444"
 ---
 # Cape Cod
 

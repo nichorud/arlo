@@ -36,14 +36,18 @@ front_bay: none
 dormer: none
 front_gable: true
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [raf, lamp, surr-1, bsh]
 gables: ["away|.36|.8"]
-garage_style: carriage
-garage_color: "#f7f6f1"
 gable_shingles: "#b9b6ac"
+character: [vent, gret, gfil, lamp, bsh]
+palettes: ["Silvered cedar, white, sea blue|#a39c8f|#f7f6f1|#6a6864|#2f5573|#f7f6f1||#f7f6f1", "Harbor blue shingle, yellow door|#5f6f78|#f7f6f1|#55585b|#c9a13a|#f7f6f1||#f7f6f1", "Old Shingle Style: brown, dark green trim, red door|#6d5a45|#33473a|#4a4540|#7a2f2a|#33473a||#5a4a3a"]
+door_design: dutch
+porch_posts: round
+grille_top: [4, 3]
+grille_bottom: [1, 1]
+garage_style: carriage
 ---
 # Coastal shingle house
 

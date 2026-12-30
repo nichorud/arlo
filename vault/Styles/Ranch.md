@@ -33,13 +33,18 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, panels and garage door are typical choices, not measured."
+confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[A Field Guide to American Houses]], [[Illinois SHPO mid-century preservation]]"
 tags: [style, us]
-character: [base, lamp, raf, bsh]
 gables: ["away|.34|.42"]
+character: [lamp, bsh-2]
+palettes: ["Red brick, cream, teal door|#9c5a45|#f0ebdf|#5f5852|#3f6f70|#f0ebdf|#3f4a45|#f0ebdf", "Buff brick, orange door, olive gable|#c7b79a|#f6f2e6|#6a5f58|#c4703a|#f6f2e6||#8c6a48", "Painted brick, charcoal, wood (current remodel)|#e9e4d8|#4a4f52|#4a4c4f|#a8703f|#26282b||#a8703f"]
+door_design: slab
+porch_posts: timber
+grille_top: [1, 3]
+grille_bottom: [1, 3]
+chimney_top: slab
 garage_style: panel
-garage_color: "#f0ebdf"
 ---
 # Ranch
 

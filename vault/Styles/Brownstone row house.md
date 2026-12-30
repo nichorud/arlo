@@ -33,12 +33,16 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "20–25 ft widths and the floor-by-floor layout (basement dining and kitchen, parlor floor up the stoop, bedrooms above) come from Hatfield’s 1844 and 1867 plans as described by Brownstoner. Raise and floor heights are typical. Character parts, panels and garage door are typical choices, not measured."
+confidence: "20–25 ft widths and the floor-by-floor layout (basement dining and kitchen, parlor floor up the stoop, bedrooms above) come from Hatfield’s 1844 and 1867 plans as described by Brownstoner. Raise and floor heights are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[New York row house Hatfield 1844]]"
 tags: [style, us]
-character: [hood-1, belt, dent, surr-2]
-garage_style: carriage
-garage_color: "#2e2622"
+character: [hood-1, dent, surr-2]
+palettes: ["Brownstone, black sash and iron|#7a5443|#8a6451|#55524e|#241f1c|#241f1c||#241f1c", "Lighter stone, oak-stained doors|#8f6a52|#9d7a62|#4a4a4c|#4a2a20|#33291f||#33291f"]
+door_design: pair
+porch_posts: box
+grille_top: [1, 1]
+grille_bottom: [1, 1]
+garage_style: wood
 ---
 # Brownstone row house
 

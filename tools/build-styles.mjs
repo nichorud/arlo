@@ -14,7 +14,7 @@ const scalar = v => {
   if (v === 'true') return true;
   if (v === 'false') return false;
   if (/^-?\d+(\.\d+)?$/.test(v)) return +v;
-  if (v.startsWith('[') && v.endsWith(']')) return v.slice(1, -1).split(',').map(scalar).filter(x => x !== null);
+  if (v.startsWith('[') && v.endsWith(']')) return (v.slice(1, -1).match(/(?:"[^"]*"|'[^']*'|[^,])+/g) || []).map(x => scalar(x.trim())).filter(x => x !== null);
   if (v.startsWith('{') && v.endsWith('}')) {
     const o = {};
     v.slice(1, -1).split(',').forEach(p => { const i = p.indexOf(':'); if (i > 0) o[p.slice(0, i).trim()] = scalar(p.slice(i + 1)); });

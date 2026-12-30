@@ -33,12 +33,16 @@ porch_depth_ft: 7
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "28 ft 4 in wide, four main rooms around a central chimney, full front porch 6 ft 9 in deep, side porch off the kitchen are measured (HAER ALA-37-THOS-7). Pitch typical. Character parts, panels and garage door are typical choices, not measured."
+confidence: "28 ft 4 in wide, four main rooms around a central chimney, full front porch 6 ft 9 in deep, side porch off the kitchen are measured (HAER ALA-37-THOS-7). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[Pyramidal cottage 303 Third Street Thomas Alabama]]"
 tags: [style, us]
-character: [raf, hood-1, bsh]
-garage_style: carriage
-garage_color: "#fbf8ef"
+character: [gret, bsh]
+palettes: ["Cream, green door|#e4ddc8|#fbf8ef|#74695f|#3f5a4c|#fbf8ef|#3f5a4c|#fbf8ef", "Mill-village blue, tin roof|#a9bdb8|#fbf8ef|#8a8f92|#8a3f2b|#fbf8ef||#fbf8ef"]
+door_design: half
+porch_posts: turned
+grille_top: [2, 1]
+grille_bottom: [2, 1]
+garage_style: wood
 ---
 # Pyramidal cottage
 

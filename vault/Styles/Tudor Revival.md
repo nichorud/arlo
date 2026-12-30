@@ -36,12 +36,17 @@ dormer: none
 front_gable: true
 half_timber: true
 side_chimney: true
-confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, panels and garage door are typical choices, not measured."
+confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [hood-2, lamp, bsh]
-garage_style: carriage
-garage_color: "#4a382c"
+character: [adr, lamp, bsh]
+palettes: ["Red-brown brick, oak timbers, cream stucco|#84503f|#46352a|#4f4a48|#5a3a25|#3a2f28||#46352a", "Tan stone, dark timber, green door|#a08a72|#3d2f26|#5a5650|#3f4a3a|#3d2f26||#3d2f26", "Clinker brick, black timbers, slate|#6e4438|#2f2a28|#45474a|#6d2f28|#2f2a28||#2f2a28"]
+door_design: plank
+porch_posts: timber
+grille_top: [2, 3]
+grille_bottom: [2, 3]
+garage_style: wood
+chimney_top: pots
 ---
 # Tudor Revival
 

@@ -33,12 +33,18 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, panels and garage door are typical choices, not measured."
+confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [arch, lamp, raf, bsh]
+character: [adr, tedg, reja, lamp, bsh]
+palettes: ["Warm white, tile red, walnut, blue tile|#efe5d0|#5a3b28|#b0613f|#5b3822|#3a2c22||#5a3b28", "Honey stucco, green door|#e3c9a0|#4a3223|#a4553a|#2f5a4c|#4a3223||#4a3223", "White, black steel, cobalt|#f5f1e6|#26282b|#9c5a40|#3f2a1c|#26282b||#3f2a1c"]
+door_design: plank
+porch_posts: round
+grille_top: [2, 4]
+grille_bottom: [2, 4]
 garage_style: wood
-garage_color: "#6b4a33"
+chimney_top: hood
+chimney_wall: stucco
 ---
 # Spanish Revival
 

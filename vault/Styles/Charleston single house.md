@@ -33,12 +33,16 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical. Character parts, panels and garage door are typical choices, not measured."
+confidence: "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
 sources: "[[Charleston single house 8 Court House Square]]"
 tags: [style, us]
-character: [hood-1, dent, surr-1, bsh]
-garage_style: carriage
-garage_color: "#28413a"
+character: [belt, qn, surr-2, gret, bsh]
+palettes: ["Pale peach, Charleston green|#e8cfae|#fbf8ef|#6b6260|#1f3029|#fbf8ef|#1f3029|#1f3029", "Pale sage, tile roof|#c9d3c4|#fbf8ef|#7a4a3a|#26332c|#fbf8ef|#26332c|#26332c", "Rose stucco|#d9b3a0|#f6f1e6|#5a5a5c|#22302a|#f6f1e6|#22302a|#22302a"]
+door_design: six
+porch_posts: round
+grille_top: [3, 2]
+grille_bottom: [3, 2]
+garage_style: wood
 ---
 # Charleston single house
 

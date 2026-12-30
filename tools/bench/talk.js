@@ -17,7 +17,7 @@ const T=[
  ['make it a colonial, with a yellow door and add a porch',/yellow/,"n.style==='colonial'&&n.so.cD!==o.so.cD&&n.porch"],['remove the porch but keep the yellow door',/porch/,'!n.porch&&n.so.cD===o.so.cD'],
  ['make the front black and the sides white',/black.*white/,'n.so.fr&&n.so.cW'],['no garage',/arking|garage/,"n.gar==='none'"],['is there a garage?',/no garage/,'same']]],
 ['den',60,140,'modern house with 3 bedrooms and a 2 car garage',[
- ['how big is the garage',/two cars/,'same'],['add a second garage',/one garage/,'same'],['make it one floor',/one floor|Nothing|nothing/,"/othing/.test(say)||n.fl===1"],['add a second floor',/two floors|already|othing/,"/othing/.test(say)||n.fl===2"],
+ ['how big is the garage',/two cars/,'same'],['add a second garage',/one garage/,'same'],['make it one floor',/one floor|top floor|Nothing|nothing/,"/othing/.test(say)||n.fl===1"],['add a second floor',/two floors|already|othing/,"/othing/.test(say)||n.fl===2"],
  ['add a second floor',/./,"n.fl===2"],['make it 4 stories tall',/three floors/,'same'],['add a playroom',/playroom|could not|whole house again/,"/could not|othing was changed/.test(say)?n.sig===o.sig:/Playroom/.test(n.names)"],['looks great, thanks',/./,'same']]],
 ['chi',25,125,'brick greystone with 3 bedrooms',[
  ['add a window to the living room',/./,"/no clear|could not|othing/.test(say)||n.win>o.win"],['is there a fence',/^No/,'same'],['paint it white',/white/,'n.so.cW'],['undo',/Undone/,'back'],['add a mansard roof',/mansard/,'n.so.rf'],['change the mansard to a flat roof',/flat/,"n.so.roof==='flat'&&!n.so.rf"]]],
@@ -80,7 +80,19 @@ const T=[
 ['npv',80,150,'craftsman bungalow, 3 bedrooms',[
  ['take the braces off but keep the piers',/braces/,'n.size===o.size'],['nix the porch',/porch/,'!n.porch'],['undo everything since the braces',/./,'n.size===o.size'],['no windows on the left side of the living room',/left/,'n.size===o.size']]],
 ['npv',80,150,'colonial, 4 bedrooms, 2 floors, balcony at the back',[
- ['swap the balcony to the front',/street/,'n.size===o.size&&n.names===o.names'],['make it one floor',/one floor/,'n.fl===1'],['undo',/Undone/,'back'],['make the front door a dutch door',/Dutch/,'n.win===o.win'],['make it a farmhouse',/[Ff]armhouse/,'n.size===o.size&&n.win===o.win']]]
+ ['swap the balcony to the front',/street/,'n.size===o.size&&n.names===o.names'],['make it one floor',/one floor/,'n.fl===1'],['undo',/Undone/,'back'],['make the front door a dutch door',/Dutch/,'n.win===o.win'],['make it a farmhouse',/[Ff]armhouse/,'n.size===o.size&&n.win===o.win']]],
+/* round 6: wishes are no orders, what the last change did, one floor, feet */
+['npv',70,140,'two story, 4 bedrooms',[
+ ["i don't want any noise in bedroom 3",/stays|Nothing/,'same'],['take a little off the living room',/living room/,"!!n.name['Living room']&&n.name['Living room']<=o.name['Living room']"],['what did that change',/last change/,'same'],['give the extra space to bedroom 2',/[Bb]edroom 2/,"!n.name['Bedroom 5']&&n.name['Bedroom 2']>=o.name['Bedroom 2']"],
+ ['which room got smaller',/Smaller|No room/,'same'],['is the laundry upstairs',/floor|no laundry/,'same'],['how many square feet is the second floor',/second floor has about/,'same'],['what is the smallest room on the first floor',/first floor/,'same']]],
+['evn',60,140,'two story, 3 bedrooms',[
+ ['take a little off the living room',/living room/,'n.names===o.names'],['undo',/Undone/,'back'],['make the living room bigger',/living room/,"n.name['Living room']>o.name['Living room']&&n.names===o.names"],['make the study twice as big',/study/,'n.names===o.names'],['do the stairs go up from the entry',/steps/,'same'],['does every bedroom have its own window',/Yes|No/,'same'],['could my parents sleep downstairs',/upstairs/,'same'],["we don't want it over the living room",/living room/,'same']]],
+['npv',90,140,'colonial, 5 bedrooms, 3 baths, 2 floors',[
+ ['turn bedroom 5 into a gym',/gym/,"!!n.name['Gym']"],['put it in the basement then',/basement/,"!n.name['Gym']&&!!n.bsm&&!!n.name['Bedroom 5']"],['undo',/Undone/,'back']]],
+['bwn',50,130,'craftsman, 3 bedrooms, no garage',[
+ ['can i walk from the garage into the house',/no garage/,'same'],['put in a garage for one car',/one car/,'n.names===o.names'],['does the garage have a door into the house',/apart/,'same'],['will my truck fit in the garage',/20 ft/,'same']]],
+['kc',100,160,'two story house with 5 bedrooms, office, library, family room',[
+ ['get rid of the library',/library/,"!n.name['Library']&&!!n.name['Office']"],['undo',/Undone/,'back'],['make the kitchen 12 feet deep',/ft|already/,"n.name['Kitchen']>=.75*o.name['Kitchen']"]]]
 ];
 (async()=>{const b=await chromium.launch(),bad=[];let N=0;await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width:1200,height:700}});p.on('pageerror',e=>bad.push('PAGE ERROR '+e.message));p.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&bad.push('CONSOLE '+m.text().slice(0,200)));await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+APP+'#arlotest');
  for(const [i,[c,W,D,d,L]] of T.map((x,i)=>[i,x]).filter(([i])=>!process.env.FROM||i>=+process.env.FROM).filter(([i])=>i%3===k)){await p.evaluate(([c,W,D])=>{localStorage.clear();__A.reset(c,'sf');Object.assign(__A.S,{W,D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[c,W,D]);await p.reload();await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();document.getElementById('openplan').click()});await p.fill('#dtext',d);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:60000});

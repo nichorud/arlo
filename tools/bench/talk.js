@@ -9,7 +9,7 @@ const T=[
  ['is the garage attached',/^(Yes|No)/,'same'],['how many cars fit in the garage',/(one|two) cars?/,'same'],["what's the biggest room",/sf/,'same'],['does the kitchen have a window',/^Yes/,'same'],['what color are the walls',/walls/,'same'],
  ['could the front door be dark green?',/green/,'n.so.cD&&n.so.cD!==o.so.cD'],['put it back',/Undone/,'back'],['redo',/again/,'n.so.cD'],
  ['paint the walls blue',/blue/,'n.so.cW'],['make it a craftsman',/[Cc]raftsman/,"n.style==='craftsman'&&n.so.cW===o.so.cW&&n.size===o.size"],
- ['swap bedroom 2 and bedroom 3',/same kind/,'same'],['add a roof deck',/can't/,'same'],['add a balcony at the back',/street side/,'same'],
+ ['swap bedroom 2 and bedroom 3',/same kind/,'same'],['add a roof deck',/can't/,'same'],['add a balcony at the back',/balcony at the back/,'n.size===o.size&&n.names===o.names'],['undo',/Undone/,'back'],
  ['make the front yard bigger',/back from the street/,'n.fs>o.fs'],['start over',/first described/,'first']]],
 ['npv',60,140,'3 bedrooms, tudor with dormers',[
  ['remove the dormers',/dormers/,'!n.dorm'],['put them back',/Undone/,'n.dorm'],['make the kitchen smaller and paint the front door red',/red/,'n.so.cD&&n.r.Kitchen<o.r.Kitchen'],

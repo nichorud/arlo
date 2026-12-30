@@ -34,8 +34,8 @@ porch_piers: none
 front_bay: none
 dormer: none
 front_gable: true
-gables: ["away|.4|1.15", "door|.28|1.25"]
-side_chimney: stone
+gables: ["away|.4|1.15"]
+side_chimney: brick
 chimney_top: pots
 rafter_run_ft: 21
 parts: [base]

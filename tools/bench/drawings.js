@@ -39,7 +39,7 @@ const LOTS = [[50, 125], [25, 125], [37, 125], [70, 150], [30, 100], [60, 90], [
             const top = d.top; if (!top || top.F.length < 30) out.push(id + ': the cut shows no construction');
             if (d.walls < 2) out.push(id + ': only ' + d.walls + ' cut walls');
             const A = d.long, cc = d.cut - (A ? hb.x : hb.y); if (cc < 1 || cc > (A ? hb.w : hb.d) - 1) out.push(id + ': the cut misses the house');
-            /* a cut that runs along inside a wall fills whole rooms with grey */ top.F.filter(q => q[0] === '#cfcfcc').forEach(q => { const xs = q[1].map(p => p[0]), zs = q[1].map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...zs) - Math.min(...zs); if (w > 2.4 && h > 5 && Math.min(...zs) > M.zF - .4 && Math.max(...zs) < M.H + .2) out.push(id + ': the cut runs along inside a wall') });
+            /* a cut that runs along inside a wall fills whole rooms with grey */ top.F.filter(q => q[0] === '#cfcfcc').forEach(q => { const xs = q[1].map(p => p[0]), zs = q[1].map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...zs) - Math.min(...zs), ar = Math.abs(q[1].reduce((t, p, i, A) => { const n = A[(i + 1) % A.length]; return t + p[0] * n[1] - n[0] * p[1] }, 0)) / 2; if (w > 2.4 && h > 5 && ar > w * h * .5/* a thin sloping roof is not a filled room */ && Math.min(...zs) > M.zF - .4 && Math.max(...zs) < M.H + .2) out.push(id + ': the cut runs along inside a wall') });
             if (!top.O.some(q => q[0] === '#ff6a1a')) out.push(id + ': no orange figure');
             if (!d.room.length) out.push(id + ': no room is named');
           }

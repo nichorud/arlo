@@ -2589,7 +2589,7 @@
 "D": 125,
 "city": "den",
 "want": {
-"style": "mountainh",
+"style": "logcabin",
 "bed": 2
 },
 "set": "tune"
@@ -3134,6 +3134,61 @@
 "D": 140,
 "want": {
 "style": "medit",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "log home on two floors, 4 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "logcabin",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "transitional house with 4 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "transit",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "art deco house, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "moderne",
+"bed": 3
+}
+},
+{
+"set": "tune",
+"t": "mission style home, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "mission",
+"bed": 3
+}
+},
+{
+"set": "tune",
+"t": "second empire house with a mansard roof, 4 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "empire",
 "bed": 4
 }
 }

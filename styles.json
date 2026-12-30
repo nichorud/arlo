@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T19:54:01.353Z",
+  "generated": "2026-12-30T20:24:18.213Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -267,7 +267,7 @@
       "porch_piers": "none",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured.",
+      "confidence": "Steep front-facing gable, off-center door, 1.5 stories on a raised basement, rectangular plan, 20–22 ft wide and 20 x 42 ft reference plan are sourced. Older raised cottages sit 6–12 ft up; 4 ft is used here as an average and should be checked per block. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical.",
       "sources": "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[NHS Common Conversions]]",
       "gable_shingles": "#a8946a",
       "character": [
@@ -292,6 +292,11 @@
         1
       ],
       "garage_style": "wood",
+      "schemes": [
+        "The brick one|pal=0|wall=brick|parts=hood-1,bsh-1",
+        "The buff board one|pal=1|wall=frame|parts=hood-1,gret-1,gfil-1,bsh-1",
+        "The gray board one|pal=2|wall=frame|parts=hood-1,gret-1,gfil-1,bsh-1"
+      ],
       "summary": "A narrow 1½-story house with a steep front-facing gable, built after the 1871 fire for working families. Many were lifted when Chicago raised its streets, so they sit on high basements.",
       "note": "vault/Styles/Workers cottage.md"
     },
@@ -321,7 +326,7 @@
       "roof": "hip",
       "roof_pitch_in_12": 7,
       "ridge": "side",
-      "eave_ft": 1.5,
+      "eave_ft": 2,
       "parapet_ft": 0,
       "cornice": false,
       "wall": "frame",
@@ -338,7 +343,7 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "hip",
-      "confidence": "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured.",
+      "confidence": "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical. The 2 ft eave is typical.",
       "sources": "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[A Field Guide to American Houses]]",
       "character": [
         "raf",
@@ -363,6 +368,11 @@
         1
       ],
       "garage_style": "carriage",
+      "schemes": [
+        "The straw board one|pal=0|wall=frame|parts=raf-1,belt-1,wtab-1,bsh-1,cbd-1",
+        "The brick one|pal=1|wall=brick|parts=belt-1,wtab-2,bsh-1",
+        "The sage board one|pal=2|wall=frame|parts=raf-1,belt-1,wtab-1,bsh-1,cbd-1"
+      ],
       "summary": "A boxy two-story house with a hipped roof, a dormer and a full-width front porch.",
       "note": "vault/Styles/American Foursquare.md"
     },
@@ -406,10 +416,10 @@
       "stoop": false,
       "porch": "entry",
       "porch_depth_ft": 8,
-      "porch_piers": "brick",
+      "porch_piers": "stone",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured.",
+      "confidence": "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical.",
       "sources": "[[Your House Has a History]], [[A Field Guide to American Houses]]",
       "character": [
         "rib",
@@ -436,6 +446,11 @@
       "garage_style": "wood",
       "chimney_top": "slab",
       "gable_portico": false,
+      "schemes": [
+        "The buff stucco one|pal=0|wall=stucco|parts=rib-1,belt-2,wtab-2,bsh-2",
+        "The Roman brick one|pal=1|wall=brick|parts=rib-1,belt-2,wtab-2,bsh-2",
+        "The olive stucco one|pal=2|wall=stucco|parts=rib-1,belt-2,wtab-2,bsh-2"
+      ],
       "summary": "The Chicago-born style of Wright and his circle: low, wide and horizontal.",
       "note": "vault/Styles/Prairie.md"
     },
@@ -558,7 +573,7 @@
       "porch_piers": "columns",
       "front_bay": "none",
       "dormer": "none",
-      "confidence": "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured.",
+      "confidence": "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical.",
       "sources": "[[Your House Has a History]], [[A Field Guide to American Houses]], [[Get Your House Right]]",
       "character": [
         "dent",
@@ -585,6 +600,11 @@
       ],
       "garage_style": "panel",
       "rafter_run_ft": 21,
+      "schemes": [
+        "The brick one|pal=0|wall=brick|parts=dent-1,surr-2,wtab-1,lamp-1,bsh-1,gpr-3",
+        "The white clapboard one|pal=1|wall=frame|parts=dent-1,surr-2,cbd-2,lamp-1,bsh-1,gpr-3",
+        "The yellow clapboard one|pal=2|wall=frame|parts=dent-1,surr-2,cbd-2,lamp-1,bsh-1,gpr-3"
+      ],
       "summary": "A symmetrical two-story house with a prominent centered door.",
       "note": "vault/Styles/Colonial Revival.md"
     },
@@ -1577,10 +1597,11 @@
       "front_gable": true,
       "half_timber": true,
       "side_chimney": true,
-      "confidence": "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured.",
+      "confidence": "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical.",
       "sources": "[[A Field Guide to American Houses]]",
       "character": [
         "adr",
+        "latt",
         "lamp",
         "bsh",
         "gpr-2"
@@ -1605,6 +1626,11 @@
       "rafter_run_ft": 21,
       "gables": [
         "away|.42|1.05"
+      ],
+      "schemes": [
+        "The brick one|pal=0|wall=brick|parts=adr-1,latt-1,lamp-1,bsh-1,gpr-2",
+        "The stone one|pal=1|wall=limestone|parts=adr-1,latt-1,lamp-1,bsh-1,gpr-2",
+        "The clinker brick one|pal=2|wall=brick|parts=adr-1,latt-1,wtab-3,lamp-1,bsh-1,gpr-2"
       ],
       "summary": "Brick below, stucco and dark timber above, a steep roof with a front gable, and a large outside chimney.",
       "note": "vault/Styles/Tudor Revival.md"
@@ -2730,10 +2756,9 @@
       "dormer": "none",
       "front_gable": true,
       "gables": [
-        "away|.4|1.15",
-        "door|.28|1.25"
+        "away|.4|1.15"
       ],
-      "side_chimney": "stone",
+      "side_chimney": "brick",
       "chimney_top": "pots",
       "rafter_run_ft": 21,
       "parts": [
@@ -3247,6 +3272,439 @@
       "sources": "Pages listed below",
       "summary": "The plain farmhouse shape, one gable to the street and a wing beside it, with factory-made trim on the porch and in the gable.",
       "note": "vault/Styles/Folk Victorian.md"
+    },
+    "transit": {
+      "id": "transit",
+      "order": 44,
+      "name": "Transitional",
+      "state": "US",
+      "era": "2005–today",
+      "region": "New houses in suburbs nationwide",
+      "program": "sf",
+      "stories": 2,
+      "width_ft": [
+        36,
+        54
+      ],
+      "depth_ft": [
+        28,
+        40
+      ],
+      "lot_width_ft": [
+        50,
+        90
+      ],
+      "first_floor_raise_ft": 1,
+      "floor_to_floor_ft": 10.5,
+      "roof": "hip",
+      "roof_pitch_in_12": 8,
+      "ridge": "side",
+      "eave_ft": 1,
+      "parapet_ft": 0,
+      "cornice": false,
+      "wall": "brick",
+      "wall_sides": "brick",
+      "party_walls": false,
+      "front_bays": 4,
+      "window_w_ft": 3.5,
+      "window_h_ft": 6,
+      "sill_ft": 1.6,
+      "door": "center",
+      "stoop": true,
+      "porch": "none",
+      "porch_depth_ft": 0,
+      "porch_piers": "none",
+      "front_bay": "none",
+      "dormer": "none",
+      "front_gable": true,
+      "half_timber": false,
+      "roof_cover": "shingle",
+      "rafter_run_ft": 21,
+      "board_batten": false,
+      "shingle_walls": false,
+      "window_color": "#26282b",
+      "clean_panes": true,
+      "modern": false,
+      "character": [
+        "plate",
+        "lamp",
+        "bsh",
+        "gpr-2"
+      ],
+      "gables": [
+        "away|.36|.9"
+      ],
+      "garage_style": "wood",
+      "palettes": [
+        "White painted brick, black sash, oak door|#efebe1|#e4ded1|#3f4245|#a06c43|#1f2123||#a06c43",
+        "Warm greige stucco, bronze, walnut|#cfc5b4|#e3dccd|#4a4540|#6b452d|#3a322c||#6b452d",
+        "Soft gray brick, charcoal, black door|#b4b0a8|#d8d4cb|#3a3d40|#22262a|#26282b||#3a3d40"
+      ],
+      "schemes": [
+        "The painted brick one|pal=0|wall=brick|parts=plate-1,lamp-1,bsh-1,gpr-2",
+        "The stucco one|pal=1|wall=stucco|parts=plate-1,lamp-1,bsh-1",
+        "The gray brick one|pal=2|wall=brick|parts=plate-1,wtab-2,lamp-1,bsh-1,gpr-3"
+      ],
+      "door_design": "pair",
+      "grille_top": [
+        1,
+        1
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "chimney_top": "slab",
+      "chimney_wall": "brick",
+      "confidence": "Demand is sourced; the shape is not: plan sellers and photo captions describe it loosely and give no sizes. The 21 ft rafter run is the drawing limit used for newer houses. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "sources": "Pages listed below",
+      "summary": "A calm new house between traditional and modern: the familiar roof and even windows, but painted brick or stucco, large plain panes in dark frames and hardly any trim.",
+      "note": "vault/Styles/Transitional.md"
+    },
+    "moderne": {
+      "id": "moderne",
+      "order": 45,
+      "name": "Streamline Moderne",
+      "state": "US",
+      "era": "1930–1950",
+      "region": "Florida, California and scattered houses nationwide",
+      "program": "sf",
+      "stories": 2,
+      "width_ft": [
+        28,
+        44
+      ],
+      "depth_ft": [
+        26,
+        38
+      ],
+      "lot_width_ft": [
+        40,
+        70
+      ],
+      "first_floor_raise_ft": 1,
+      "floor_to_floor_ft": 10,
+      "roof": "flat",
+      "roof_pitch_in_12": 0,
+      "ridge": "side",
+      "eave_ft": 0,
+      "parapet_ft": 1.5,
+      "cornice": false,
+      "wall": "stucco",
+      "wall_sides": "stucco",
+      "party_walls": false,
+      "front_bays": 3,
+      "window_w_ft": 4.5,
+      "window_h_ft": 4.8,
+      "sill_ft": 2.6,
+      "door": "offset",
+      "stoop": true,
+      "porch": "none",
+      "porch_depth_ft": 0,
+      "porch_piers": "none",
+      "front_bay": "none",
+      "dormer": "none",
+      "front_gable": false,
+      "half_timber": false,
+      "chimney": false,
+      "board_batten": false,
+      "shingle_walls": false,
+      "clean_panes": false,
+      "modern": true,
+      "character": [
+        "rib",
+        "spdl",
+        "ebw",
+        "bsh"
+      ],
+      "garage_style": "flush",
+      "palettes": [
+        "White, sea green|#f1eee6|#dfe5df|#8b8f91|#3f7a72|#4f6f6a||#dfe5df",
+        "Shell pink, cream, navy|#e6c3b4|#f4ecdc|#8f8a86|#2b3a4a|#f4ecdc||#f4ecdc",
+        "Pale yellow, white, dark red|#ecdca8|#f6f2e6|#8b8f91|#7a2f2a|#5a5e61||#f6f2e6"
+      ],
+      "schemes": [
+        "The streamline one|pal=0|wall=stucco|parts=rib-1,spdl-1,ebw-1,bsh-1",
+        "The stepped Deco one|pal=1|wall=stucco|parts=cope-4,spn-1,port-1,bsh-1",
+        "The canopy one|pal=2|wall=stucco|parts=rib-1,shad-1,ebw-1,bsh-1"
+      ],
+      "door_design": "bar",
+      "grille_top": [
+        1,
+        2
+      ],
+      "grille_bottom": [
+        1,
+        2
+      ],
+      "grille_pattern": "ladder",
+      "confidence": "The two Google lists count what was trending for Art Deco as a whole, not houses of this kind. The field modern is set so that window bands and the door plate are drawn plain instead of in wood. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO. The three thin bands are typical for the style.",
+      "sources": "Pages listed below",
+      "summary": "A smooth white or pastel box with a flat roof, windows in level bands and a long canopy: the house version of Art Deco.",
+      "note": "vault/Styles/Streamline Moderne.md"
+    },
+    "logcabin": {
+      "id": "logcabin",
+      "order": 46,
+      "name": "Log cabin",
+      "state": "US",
+      "era": "1780–1880, and new houses since",
+      "region": "The Appalachians, the Rockies and lake country",
+      "program": "sf",
+      "stories": 1.5,
+      "width_ft": [
+        28,
+        44
+      ],
+      "depth_ft": [
+        24,
+        34
+      ],
+      "lot_width_ft": [
+        50,
+        100
+      ],
+      "first_floor_raise_ft": 1.5,
+      "floor_to_floor_ft": 9,
+      "roof": "gable",
+      "roof_pitch_in_12": 9,
+      "ridge": "side",
+      "eave_ft": 2,
+      "parapet_ft": 0,
+      "cornice": false,
+      "wall": "frame",
+      "wall_sides": "frame",
+      "party_walls": false,
+      "front_bays": 3,
+      "window_w_ft": 3,
+      "window_h_ft": 4.6,
+      "sill_ft": 2.4,
+      "door": "center",
+      "stoop": true,
+      "porch": "full",
+      "porch_depth_ft": 8,
+      "porch_piers": "columns",
+      "front_bay": "none",
+      "dormer": "none",
+      "front_gable": false,
+      "half_timber": false,
+      "side_chimney": "stone",
+      "roof_cover": "metal",
+      "rafter_run_ft": 21,
+      "board_batten": false,
+      "shingle_walls": false,
+      "clean_panes": false,
+      "modern": false,
+      "parts": [
+        "logs",
+        "half"
+      ],
+      "character": [
+        "raf",
+        "lamp",
+        "bsh"
+      ],
+      "garage_style": "wood",
+      "palettes": [
+        "Honey logs, green roof|#b0824f|#6b4a2e|#3f5145|#4a3223|#6b4a2e||#6b4a2e",
+        "Dark brown logs, red windows|#5f4330|#3f2d22|#4a4c4e|#7a2f2a|#7a2f2a||#3f2d22",
+        "Gray weathered logs, rust roof|#9a8f7e|#5a4c3e|#7c5a48|#3f5a4c|#5a4c3e||#5a4c3e"
+      ],
+      "door_design": "plank",
+      "porch_posts": "log",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        3,
+        2
+      ],
+      "chimney_top": "slab",
+      "confidence": "The logs are drawn 0.85 ft high with ends 0.8 ft past the corners, both typical. On two floors the half part limits the eaves to 0.7 ft and leaves out the rafter ends. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "sources": "Pages listed below",
+      "summary": "Stacked logs that cross at the corners, a plain metal gable roof, a deep porch and a stone chimney outside.",
+      "note": "vault/Styles/Log cabin.md"
+    },
+    "empire": {
+      "id": "empire",
+      "order": 47,
+      "name": "Second Empire",
+      "state": "US",
+      "era": "1860–1900",
+      "region": "Older neighborhoods in the Northeast and Midwest",
+      "program": "sf",
+      "stories": 2,
+      "width_ft": [
+        26,
+        40
+      ],
+      "depth_ft": [
+        28,
+        40
+      ],
+      "lot_width_ft": [
+        35,
+        60
+      ],
+      "first_floor_raise_ft": 2.5,
+      "floor_to_floor_ft": 10.5,
+      "roof": "flat",
+      "roof_form": "mansard",
+      "roof_pitch_in_12": 0,
+      "ridge": "side",
+      "eave_ft": 0,
+      "parapet_ft": 1,
+      "cornice": false,
+      "wall": "brick",
+      "wall_sides": "brick",
+      "party_walls": false,
+      "front_bays": 3,
+      "window_w_ft": 2.8,
+      "window_h_ft": 6,
+      "sill_ft": 1.6,
+      "door": "center",
+      "stoop": true,
+      "porch": "entry",
+      "porch_depth_ft": 6,
+      "porch_piers": "columns",
+      "front_bay": "none",
+      "dormer": "none",
+      "front_gable": false,
+      "half_timber": false,
+      "board_batten": false,
+      "shingle_walls": false,
+      "clean_panes": false,
+      "modern": false,
+      "parts": [
+        "arch-f",
+        "brk"
+      ],
+      "character": [
+        "hood-1",
+        "surr-1",
+        "bsh"
+      ],
+      "garage_style": "wood",
+      "palettes": [
+        "Red brick, cream trim, slate|#8c4a3a|#e8dec8|#4a4d52|#33261f|#3a2f28||#33473a",
+        "Buff brick, brown trim, purple slate|#c0a47c|#5f4636|#54494f|#3f2a22|#5f4636||#5f4636",
+        "Gray-green boards, cream, plum door|#8a958a|#efe6d0|#4d4f52|#4f2a35|#efe6d0||#efe6d0"
+      ],
+      "schemes": [
+        "The red brick one|pal=0|wall=brick|parts=hood-1,surr-1,bsh-1",
+        "The buff brick one|pal=1|wall=brick|parts=hood-1,surr-1,bsh-1",
+        "The board one|pal=2|wall=frame|parts=hood-1,surr-1,bsh-1"
+      ],
+      "door_design": "pair",
+      "porch_posts": "chamfer",
+      "grille_top": [
+        2,
+        1
+      ],
+      "grille_bottom": [
+        2,
+        1
+      ],
+      "confidence": "No figure for demand was found; the style is here because its roof is unmistakable and ARLO draws it already. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "sources": "Pages listed below",
+      "summary": "A brick house whose top floor hides inside a steep mansard roof with windows cut through it, over tall arched windows and a small porch.",
+      "note": "vault/Styles/Second Empire.md"
+    },
+    "mission": {
+      "id": "mission",
+      "order": 48,
+      "name": "Mission Revival",
+      "state": "US",
+      "era": "1890–1920",
+      "region": "California and the Southwest, then scattered nationwide",
+      "program": "sf",
+      "stories": 2,
+      "width_ft": [
+        32,
+        48
+      ],
+      "depth_ft": [
+        28,
+        38
+      ],
+      "lot_width_ft": [
+        45,
+        80
+      ],
+      "first_floor_raise_ft": 1.5,
+      "floor_to_floor_ft": 10,
+      "roof": "gable",
+      "roof_pitch_in_12": 4,
+      "ridge": "side",
+      "eave_ft": 1,
+      "parapet_ft": 0,
+      "cornice": false,
+      "wall": "stucco",
+      "wall_sides": "stucco",
+      "party_walls": false,
+      "front_bays": 4,
+      "window_w_ft": 3,
+      "window_h_ft": 5.5,
+      "sill_ft": 2,
+      "door": "offset",
+      "stoop": true,
+      "porch": "entry",
+      "porch_depth_ft": 8,
+      "porch_piers": "columns",
+      "front_bay": "none",
+      "dormer": "none",
+      "gable_portico": false,
+      "front_gable": true,
+      "half_timber": false,
+      "roof_cover": "tile",
+      "rafter_run_ft": 21,
+      "board_batten": false,
+      "shingle_walls": false,
+      "clean_panes": false,
+      "modern": false,
+      "parts": [
+        "arch-f",
+        "mgab"
+      ],
+      "character": [
+        "arcd",
+        "adr",
+        "tedg",
+        "lamp",
+        "bsh",
+        "gpr-3"
+      ],
+      "gables": [
+        "away|.42|.5"
+      ],
+      "garage_style": "wood",
+      "palettes": [
+        "White stucco, red tile, dark oak|#f2ede1|#e6dcc6|#b0593b|#4a3223|#4a3a2e||#4a3223",
+        "Warm sand, green sash|#dcc9a4|#efe4ca|#a4553a|#5a3a24|#3f5648||#5a3a24",
+        "Pale ochre, brown sash|#e2c68e|#f1e6cc|#a85f42|#3f2a1c|#5a4030||#3f2a1c"
+      ],
+      "schemes": [
+        "The white one|pal=0|wall=stucco|parts=arcd-1,adr-1,tedg-1,lamp-1,bsh-1,gpr-3",
+        "The sand one|pal=1|wall=stucco|parts=arcd-1,adr-1,tedg-1,bnet-1,lamp-1,bsh-1,gpr-2",
+        "The iron one|pal=2|wall=stucco|parts=arcd-1,adr-1,tedg-1,reja-1,lamp-1,bsh-1,gpr-3"
+      ],
+      "door_design": "plank",
+      "porch_posts": "box",
+      "grille_top": [
+        3,
+        2
+      ],
+      "grille_bottom": [
+        1,
+        1
+      ],
+      "chimney_top": "hood",
+      "chimney_wall": "stucco",
+      "confidence": "No figure for demand was found. The outline of the curved gable is typical. The 21 ft rafter run is a drawing limit, not a historic size. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "sources": "Pages listed below",
+      "summary": "A white stucco house under a red tile roof with a curved wall top on its street gable and an arched porch.",
+      "note": "vault/Styles/Mission Revival.md"
     }
   }
 }

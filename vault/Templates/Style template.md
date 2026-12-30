@@ -38,15 +38,15 @@ half_timber: false   # true: stucco and dark boards on the top floor of the fron
 side_chimney: false  # true (brick) | stone | stucco: a chimney outside a side wall
 chimney: true        # false: no chimney
 roof_cover: shingle  # shingle | metal | tile
-roof_form: ""        # gambrel: a barn roof on a gable; shed: one slope (with roof: flat)
+roof_form: ""        # gambrel: a barn roof on a gable; shed or mansard (both with roof: flat)
 rafter_run_ft:       # 21 for newer houses with roof trusses: a gable stays a gable on deeper houses
 board_batten: false  # true: siding with upright boards
 shingle_walls: false  # true: wood shingles in place of siding boards
 window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars
 modern: false        # true: plain modern doors, rails and garage door
-parts: []            # small parts from XTL: base, arch, truss, brk, viga, spout, wrap, half, up, tower (round, at the front corner), arch-f (arches on the first floor only), lo-b (brick first floor)
-character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox, and gfil, gret, rakb, shrd, port, wtab, shad, jnt, bblk, reja, goos, tedg, cope
+parts: []            # small parts from XTL: base, arch, truss, brk, viga, spout, logs (log walls), mgab (curved gable), wrap, half, up, tower (round, at the front corner), arch-f (arches on the first floor only), lo-b (brick first floor)
+character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox, and gfil, gret, rakb, shrd, port, wtab, shad, jnt, bblk, reja, goos, tedg, cope, plate (level metal plate over the door), spdl (three thin bands)
 panels: []           # part of the front in another material: "door|wood|#a06c43" (place door/upper/lower/box, material, color)
 gables: []           # gables toward the street: "away|.34|.42" (place away/door/middle, width as a share of the front, slope)
 garage_style: panel  # panel | glass | wood | carriage | flush

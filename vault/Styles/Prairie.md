@@ -30,10 +30,10 @@ door: side
 stoop: false
 porch: entry
 porch_depth_ft: 8
-porch_piers: brick
+porch_piers: stone
 front_bay: none
 dormer: none
-confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
+confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured. Fronts by color set, so each set has its own wall material (2026-12-30); which goes with which is typical."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [rib, belt-2, wtab-2, bsh-2]
@@ -46,6 +46,7 @@ grille_pattern: prairie
 garage_style: wood
 chimney_top: slab
 gable_portico: false
+schemes: ["The buff stucco one|pal=0|wall=stucco|parts=rib-1,belt-2,wtab-2,bsh-2", "The Roman brick one|pal=1|wall=brick|parts=rib-1,belt-2,wtab-2,bsh-2", "The olive stucco one|pal=2|wall=stucco|parts=rib-1,belt-2,wtab-2,bsh-2"]
 ---
 # Prairie
 

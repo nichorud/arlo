@@ -511,5 +511,9 @@ Three testers again: rooms in the chat, the outside in the chat, the Describe pa
 - **Reworked styles:** Cape Cod, Queen Anne (hip roof, tower, front gable, wraparound porch), Spanish (gables, tile, arches below), Prairie, Pueblo (spouts), Ranch, Mid-century, Coastal, Italianate (cupola), Dogtrot, Dutch Colonial. Same plans and window places as before.
 - **New in style notes:** `tower`, `arch-f` and `spout` in `parts`.
 - A style's own side chimney makes way for a wraparound porch someone asks for.
-- **Not done:** log cabin (needs a log wall), the open passage of the dogtrot, a bay beside the stacked porches of a three-decker, the English cottage's front chimney and sweeping entry gable.
+- **Five more notes after that:** Transitional, Streamline Moderne (art deco), Log cabin, Mission Revival, Second Empire. New parts: `logs` (round courses on all sides, clear of every opening), `mgab` (curved gable), `spdl` (speed lines), `plate`; mansards have caps over their windows and can have brackets (`brk`).
+- **Color sets name the right material:** Workers cottage, Tudor, Foursquare, Prairie and Colonial Revival have a front for each color set. Asked-for colors take the front they belong to (`by` in `styChar`), except on modern styles.
+- A lowered roof is a shell with room under it, no longer solid in the sections.
+- **Left out for lack of evidence:** Japanese house (a draft exists), Monterey, Gothic Revival, Googie. Rounded corners for Streamline are not drawn.
+- **Not done:** the open passage of the dogtrot, a bay beside the stacked porches of a three-decker, the English cottage's front chimney and sweeping entry gable.
 - **Question for the owner:** should plain "cottage" mean the English cottage instead of the Chicago worker's cottage?

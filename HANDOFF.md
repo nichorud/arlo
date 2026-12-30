@@ -74,6 +74,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
     - On an alley: a detached rear garage with its door facing the alley.
     - No alley, and the neighbors have detached garages with side driveways: suggest that.
     - Otherwise: an attached garage, or one built into the first floor. Either one changes the first-floor plan and how much of the lot the house can use.
+    - A garage beside a house of two or three floors gets rooms above it wherever a plan allows (owner, 30 Dec 2026: "it looks nicer"). One-story houses, alley lots and houses read from a photo keep their garage.
 
 ## What has been done
 - **Precedent library:** 32 sourced, transcribed real plans. `precScore` picks one automatically from location, lot, bubbles and style.
@@ -162,7 +163,7 @@ These came from his plan reviews. Each one is in the planner and in the vault no
 ## Centre-hall planners and benchmark state (latest)
 - `centerPlan` (one story) and `centerMulti` (2–3 stories, plus a narrow one-column variant under 21.5 ft wide) in `index.html` lay out every floor on one skeleton: a 3.5 ft hall, a stair cell with a hall closet, entry below and landing above, a rear row (kitchen, dining or family room, mudroom). Output arrays carry `tm` and `ctr` flags. They are tried before `tmplPlan`/`firstPlan` and fall back to them when a program does not fit.
 - Closets belong to a bedroom (`owner`) and open only into it; two bedrooms may share a back-to-back closet wall. Closets and pantries are capped (`capSmall`) on the older planner paths; centre-hall output is exempt.
-- An integral garage is never picked automatically (it cuts the ground floor into pieces); it is drawn only when chosen.
+- (Replaced on 30 December 2026.) An integral garage is now picked automatically by `garUp`; see review rule 21 and round 5 below.
 - `bandMulti` (two-story houses, 14–31 ft wide, at least about 40 ft deep) lays out bands from the rear: kitchen and mudroom, a middle band (stair, 3.5 ft hall, dining or a bedroom beside it), then entry and living room at the front. The ground floor is walked through room to room (living, dining, kitchen), as in real narrow houses; the only hall is the short one upstairs, with a landing at the stair's front end. `centerMulti` builds both plans and keeps the one with the lower circulation share.
 - Benchmark (`tools/bench`): 0 issues, 20 of 20 clean. The shallow case (#10, 28 x 25 ft) got there with three rules in `centerMulti`: no ground hall when only the entry and stair stand beside it (walk-through), a 5 x 5 ft mudroom with the kitchen wrapping under it when the rear row is 10 ft or deeper, and a 7 ft wide entry or landing with the closet running along the outer wall beside the stair for both depths.
 - Still to write in the vault: `Layouts/Center hall plan.md`, `Layouts/Band plan.md`, `Spaces/Primary suite.md`; update `Spaces/Stairs and circulation.md` with IRC R311.7 numbers.
@@ -476,3 +477,13 @@ Three agents talk to the site as visitors: rooms and general changes, the outsid
 - Added after round 4 (30 December 2026): basements (`PL.bsm`, own plan and section), roof decks (`PL.rdk`), balconies at the back, arched doors and windows, glass from floor to ceiling, metal siding, and **split levels** (`splitSide`, `splitFind`, `splitUp`; `PL.vol` with `sp:1`; see `vault/Layouts/Wings.md`). A split level needs about 43 ft between the side yards; taking it off gives back the house it was made from.
 - Styles have more character: color sets by lot (`palettes`), three fronts each for Modern infill and Contemporary (`schemes`; "show me another version"), front doors, porch posts, garage doors and chimney tops by style, and 12 new façade parts in `XTL`. Sources and what is only typical: `vault/Sources/Style character research.md`.
 - Partitions inside wings are drawn now in plan, model and sections (they were clipped to the main box), and wings have foundations in the sections.
+
+### Round 5 (30 December 2026)
+Three testers: rooms in the chat, the outside in the chat, the Describe page. Their failures were replayed after the fixes; the messages worth keeping are in `tools/bench/talk.js` ("round 5") and the last 24 cases of `tools/bench/brief.json`.
+- **Rooms over the garage:** `garUp(B)` runs after the plan. It keeps every room, tries up to about 26 sizes, and leaves the garage beside the house when none works. `PL.gup` marks ARLO's own choice, `PL.nup` a wish against it. When something asked for does not fit with it (double front doors, for example) `briefFinish` tries the garage beside the house. A photo's garage is read from the photo.
+- **Chat:** two more layers read a message first: `ear8` (the outside: taking things off in other words, colors and fronts of a style, "put it back but…", "everything except…") and `ear7` (rooms: sizes, turning rooms into others, taking them out). An `Office` over 240 sf is stored as a flex room with the name Office.
+- **Describe:** `brTurn0` runs before everything else: a no in other words, a home they live in now, street and school names, two kinds of house ("ranch or split level"), family sizes, short forms. A balcony or roof deck gives the house a second floor. A roof deck may add an office upstairs, which brings the hall to the stair.
+- **Speed:** `roomFit` remembers its answers (`FITMEM`), keyed by the exact rooms, doors and windows nearby.
+- **Phones:** the drawings button sits beside the logo, the house fits between the bar and the message box on short screens, "Read all" brings the answer to the top.
+- **Still not drawn, and said so:** a bedroom or bath in the basement, a dining nook, an outdoor kitchen, tall glass only at the back, the material of the front steps, a roof deck's glass railing.
+- **Waiting for the owner:** may a two-story house have its primary suite on the first floor when someone asks? Until then it is refused.

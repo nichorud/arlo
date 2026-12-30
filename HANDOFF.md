@@ -487,3 +487,14 @@ Three testers: rooms in the chat, the outside in the chat, the Describe page. Th
 - **Phones:** the drawings button sits beside the logo, the house fits between the bar and the message box on short screens, "Read all" brings the answer to the top.
 - **Still not drawn, and said so:** a bedroom or bath in the basement, a dining nook, an outdoor kitchen, tall glass only at the back, the material of the front steps, a roof deck's glass railing.
 - **Waiting for the owner:** may a two-story house have its primary suite on the first floor when someone asks? Until then it is refused.
+
+### Round 6 (30 December 2026)
+Three testers again: rooms in the chat, the outside in the chat, the Describe page. The messages worth keeping are in `tools/bench/talk.js` ("round 6") and the last 11 cases of `tools/bench/brief.json`.
+- **One change taken back:** "go back to the original walls", "I take back the red", "undo just the shutters" (`ear10`: `e10Undo`, `e10Drop`). The later changes are played again without that one, and the history stays right.
+- **A wish that changes nothing says why** (`soWhy`) and is not stored.
+- **Styles:** corner boards, garage trellises and heads, arcades, long canopies and gable skins (`cbd`, `gpr`, `entb`, `arcd`, `ebw`, `S.so.gsh`), chosen by style. Their sizes are typical, not measured.
+- **Describe reads** other people's homes, corrections, people for each bedroom, where a room should be, and some German, French and Portuguese (`brTurn1`).
+- **Describe plans:** an office asked for on the first floor stands upstairs when the first floor has no room (`briefBuild`); "no family room" on a narrow lot keeps the bedrooms and makes the room a study (`briefBuild3`); rooms nobody asked for take the uses still missing (`brUse`). "Narrow" is held on three floors too.
+- **Speed:** `runLen`, `big`, `sum` and `fmt` are about a quarter faster with the same results. Plans must still be drawn while they are only tried: leaving that out changed one of the houses.
+- **Open:** three floors on narrow lots take 15 to 30 seconds; a bedroom in the basement and a dining nook are still not drawn; "bigger kitchen" after taking out the dining room adds little.
+- **Waiting for the owner:** the primary suite on the first floor (see round 5).

@@ -2937,6 +2937,124 @@
 "adr": 1
 },
 "set": "tune"
+},
+{
+"t": "Two-story house with an office on the first floor, 3 bedrooms upstairs",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"fl": 2,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "two floors, study on the main floor, 4 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 2,
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "4 bedrooms, no family room",
+"W": 30,
+"D": 120,
+"city": "nola",
+"want": {
+"bed": 4
+},
+"set": "tune"
+},
+{
+"t": "Prairie, 4 bedrooms and a library, no family room",
+"W": 30,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 4,
+"style": "prairie"
+},
+"set": "tune"
+},
+{
+"t": "narrow house, three floors, 3 bedrooms",
+"W": 70,
+"D": 150,
+"city": "npv",
+"want": {
+"fl": 3,
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, no garage door facing the street",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "Three stories, 5 bedrooms, 4 baths, home gym",
+"W": 62,
+"D": 110,
+"city": "den",
+"want": {
+"fl": 3,
+"bed": 5
+},
+"set": "tune"
+},
+{
+"t": "mid-century with a pitched roof, not low, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "midcentury",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, yes to the porch, yes to the deck",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "a duplex feel but it's just for us, 3 bedrooms",
+"W": 50,
+"D": 130,
+"city": "kc",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "Craftsman bungalow, yellow, with 3 bedrooms and a basement rec room",
+"W": 50,
+"D": 130,
+"city": "kc",
+"want": {
+"bed": 3,
+"style": "craftsman",
+"bsm": "Rec room"
+},
+"set": "tune"
 }
 ]
 }

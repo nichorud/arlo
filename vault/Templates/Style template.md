@@ -35,7 +35,7 @@ front_bay: none      # or {type: angled, width_ft: 12, depth_ft: 3, floors: 1}
 dormer: none         # none | hip | gable
 front_gable: false   # true: a second gable toward the street
 half_timber: false   # true: stucco and dark boards on the top floor of the front and in the gables
-side_chimney: false  # true: a brick chimney outside a side wall
+side_chimney: false  # true (brick) | stone | stucco: a chimney outside a side wall
 chimney: true        # false: no chimney
 roof_cover: shingle  # shingle | metal | tile
 roof_form: ""        # gambrel: a barn roof on a gable; shed: one slope (with roof: flat)
@@ -46,12 +46,22 @@ window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars
 modern: false        # true: plain modern doors, rails and garage door
 parts: []            # small parts from XTL: base, arch, truss, brk, viga, wrap, lo-b (brick first floor)
-character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox
+character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox, and gfil, gret, rakb, shrd, port, wtab, shad, jnt, bblk, reja, goos, tedg, cope
 panels: []           # part of the front in another material: "door|wood|#a06c43" (place door/upper/lower/box, material, color)
 gables: []           # gables toward the street: "away|.34|.42" (place away/door/middle, width as a share of the front, slope)
 garage_style: panel  # panel | glass | wood | carriage | flush
 garage_color: "#ebe7dd"
 gable_shingles: null # color of shingles in the gables, or nothing
+palettes: []         # color sets, one chosen by lot: "name|wall|trim|roof|door|window|shutter|garage"; empty = keep
+schemes: []          # whole fronts (modern styles): "name|pal=0|wall=brick|parts=spn-1,port-1|panels=box~wood~#9b6a45|garage=wood"
+door_design: ""      # six | craft | half | plank | slab | full | dutch | pair | bar
+porch_posts: ""      # box | round | turned | chamfer | timber | log
+grille_top: []       # panes [across, up] in the upper sash
+grille_bottom: []    # and in the lower one
+grille_pattern: ""   # prairie | ladder | diamond
+chimney_top: ""      # pots | slab | hood | round
+chimney_wall: ""     # brick | stone | stucco
+chimney_color: ""
 confidence: ""
 sources: ""
 tags: [style, illinois]

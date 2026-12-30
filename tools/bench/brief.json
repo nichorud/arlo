@@ -2610,6 +2610,73 @@
 "bed": 1
 },
 "set": "tune"
+},
+{
+"t": "split level house with 3 bedrooms and 2.5 baths",
+"W": 80,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"bath": 2.5,
+"split": 1
+},
+"set": "tune"
+},
+{
+"t": "brick split foyer, 3 beds",
+"W": 75,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"split": 1,
+"wall": "brick"
+},
+"set": "held"
+},
+{
+"t": "a tri-level home for a family of five with a two car garage",
+"W": 60,
+"D": 130,
+"city": "evn",
+"want": {
+"split": 1
+},
+"set": "held"
+},
+{
+"t": "mid century split-level with 4 bedrooms",
+"W": 90,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 4,
+"style": "midcentury",
+"split": 1
+},
+"set": "tune"
+},
+{
+"t": "split level on a narrow city lot",
+"W": 37,
+"D": 125,
+"city": "chi",
+"want": {
+"split": 1
+},
+"set": "tune"
+},
+{
+"t": "not a split level, a two story house with 4 bedrooms",
+"W": 70,
+"D": 140,
+"city": "npv",
+"want": {
+"fl": 2,
+"bed": 4
+},
+"set": "held"
 }
 ]
 }

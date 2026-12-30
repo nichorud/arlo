@@ -25,7 +25,7 @@ tags: [precedent]
 **Entrances:** front (front), side (right)
 **Garage:** attached-side
 
-Three staggered levels: garage and family room partly below grade, living, dining and kitchen at the entry level, bedrooms half a level up over the garage wing. Low-pitched roof. Dimensions are typical; ARLO draws it as two levels for now.
+Three staggered levels: garage and family room partly below grade, living, dining and kitchen at the entry level, bedrooms half a level up over the garage wing. Low-pitched roof. Dimensions are typical; ARLO lays split levels out with rules of its own, see [[Wings]].
 
 ## Rooms
 

@@ -18,4 +18,13 @@ How ARLO builds a house of two or three volumes (`volAdd()` and `volFind()` in `
 - It stands on the side away from the garage and inside the side yard. With the garage behind the house, or none, there can be one on each side: an office in one, a family room or second office in the other.
 - Rooms of the main house that lose their side window to the wing need another one, or the wing moves.
 
+## Split level
+A side wing that hangs half a flight up (`splitSide()`, `splitFind()`). The type is [[Split-level 1950s-1970s]]; the sizes are typical values chosen for ARLO.
+- Main part, two stories, 27 to 31 ft wide and 34 to 40 ft deep: entry, U-shaped stair, powder room and a built-in garage toward the street; family room, laundry and mudroom behind them; all bedrooms above.
+- Living level, one story, 16 to 22 ft wide: living room toward the street, kitchen and dining room behind it. Its floor is level with the half landing of the stair (about 5 ft up), and it is entered from that landing.
+- It needs about 43 ft of width between the side yards. Kitchen and dining room are 11.5 to 13 ft deep.
+- On a tight side yard the mudroom takes the back corner, so its steps are behind the house.
+- No upstairs window looks into the roof of the living level.
+- Any style can be drawn over it; without one it is a ranch.
+
 Related: [[General layout principles]], [[First floor template]], [[Ranch linear plan]]

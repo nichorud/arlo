@@ -33,9 +33,13 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: {type: angled, width_ft: 9, depth_ft: 3, floors: all}
 dormer: none
-confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical."
+confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Sears The Maytown No 3047]], [[Your House Has a History]]"
 tags: [style, us]
+character: [hood-1, belt, vent, bsh]
+garage_style: carriage
+garage_color: "#6b2f2c"
+gable_shingles: "#b98a6a"
 ---
 # Queen Anne / gable-front two-story
 

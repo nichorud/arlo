@@ -36,9 +36,12 @@ dormer: none
 front_gable: true
 half_timber: true
 side_chimney: true
-confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan."
+confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [hood-2, lamp, bsh]
+garage_style: carriage
+garage_color: "#4a382c"
 ---
 # Tudor Revival
 

@@ -33,9 +33,13 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions."
+confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[A Field Guide to American Houses]], [[Illinois SHPO mid-century preservation]]"
 tags: [style, us]
+character: [base, lamp, raf, bsh]
+gables: ["away|.34|.42"]
+garage_style: panel
+garage_color: "#f0ebdf"
 ---
 # Ranch
 

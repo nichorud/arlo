@@ -37,9 +37,13 @@ roof_form: shed
 modern: true
 clean_panes: true
 window_color: "#26282b"
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [slat, bsh-2]
+panels: ["door|wood|#9b6a45"]
+garage_style: glass
+garage_color: "#26282b"
 ---
 # Contemporary
 

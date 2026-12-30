@@ -33,9 +33,12 @@ porch_depth_ft: 6
 porch_piers: brick
 front_bay: {type: angled, width_ft: 14, depth_ft: 3, floors: 1}
 dormer: hip
-confidence: "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet."
+confidence: "Stories, basement, low hipped roof, wide eaves, face brick with stone trim and art-glass bay are sourced. Raise, pitch, widths and window sizes are typical values, not from a source yet. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Historic Chicago Bungalow Association design guide]], [[Chicago Bungalow Association]], [[Your House Has a History]]"
 tags: [style, us]
+character: [belt, hood-2, lamp, bsh]
+garage_style: carriage
+garage_color: "#5f3b25"
 ---
 # Chicago bungalow
 

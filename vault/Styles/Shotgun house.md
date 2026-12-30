@@ -33,9 +33,13 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "14 ft 2 in x 45 ft 5 in, three rooms in line, front porch 5 ft 2 in deep and a kitchen side door are measured from HAER ALA-37-THOS-7. Pitch and raise are typical (houses sit on piers)."
+confidence: "14 ft 2 in x 45 ft 5 in, three rooms in line, front porch 5 ft 2 in deep and a kitchen side door are measured from HAER ALA-37-THOS-7. Pitch and raise are typical (houses sit on piers). Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Shotgun house 355 Third Street Thomas Alabama]]"
 tags: [style, us]
+character: [hood-1, brk, vent, bsh]
+garage_style: carriage
+garage_color: "#8a4a2b"
+gable_shingles: "#d9cba6"
 ---
 # Shotgun house
 

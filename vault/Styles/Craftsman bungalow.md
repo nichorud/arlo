@@ -33,9 +33,13 @@ porch_depth_ft: 8
 porch_piers: brick
 front_bay: none
 dormer: none
-confidence: "Footprints (20–40 ft wide, 24–44 ft deep), full or partial front porches on brick piers, rear grade entrances and 9 ft ceilings are measured from the 1921 Sears plans. Pitch and eave depth are typical."
+confidence: "Footprints (20–40 ft wide, 24–44 ft deep), full or partial front porches on brick piers, rear grade entrances and 9 ft ceilings are measured from the 1921 Sears plans. Pitch and eave depth are typical. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Sears The Rodessa No 7041]], [[Sears The Clyde No 9030]], [[Sears The Osborn No 2050]], [[Sears The Del Rey No 3065]], [[Sears The Columbine]]"
 tags: [style, us]
+character: [raf, brk, truss, lamp, bsh]
+garage_style: carriage
+garage_color: "#7a4a28"
+gable_shingles: "#8f7a58"
 ---
 # Craftsman bungalow
 

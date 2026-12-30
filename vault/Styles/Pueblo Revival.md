@@ -35,9 +35,12 @@ front_bay: none
 dormer: none
 parts: [viga]
 chimney: false
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [hood-3, lamp, bsh-2]
+garage_style: wood
+garage_color: "#6b4a33"
 ---
 # Pueblo Revival
 

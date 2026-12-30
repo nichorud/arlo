@@ -33,9 +33,12 @@ porch_depth_ft: 7
 porch_piers: columns
 front_bay: {type: angled, width_ft: 10, depth_ft: 3, floors: all}
 dormer: none
-confidence: "Three identical stacked flats, front bay window on every floor, front and rear porches on each floor, gable/hip/flat roofs are documented (Holy Cross; Wikipedia). Dimensions typical."
+confidence: "Three identical stacked flats, front bay window on every floor, front and rear porches on each floor, gable/hip/flat roofs are documented (Holy Cross; Wikipedia). Dimensions typical. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[New England three-decker]]"
 tags: [style, us]
+character: [hood-1, belt, dent, bsh]
+garage_style: panel
+garage_color: "#f1eee6"
 ---
 # Three-decker
 

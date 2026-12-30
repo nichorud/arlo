@@ -46,6 +46,12 @@ window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars
 modern: false        # true: plain modern doors, rails and garage door
 parts: []            # small parts from XTL: base, arch, truss, brk, viga, wrap, lo-b (brick first floor)
+character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox
+panels: []           # part of the front in another material: "door|wood|#a06c43" (place door/upper/lower/box, material, color)
+gables: []           # gables toward the street: "away|.34|.42" (place away/door/middle, width as a share of the front, slope)
+garage_style: panel  # panel | glass | wood | carriage | flush
+garage_color: "#ebe7dd"
+gable_shingles: null # color of shingles in the gables, or nothing
 confidence: ""
 sources: ""
 tags: [style, illinois]

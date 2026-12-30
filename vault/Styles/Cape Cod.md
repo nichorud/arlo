@@ -33,9 +33,12 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: gable
-confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book."
+confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[A Field Guide to American Houses]], [[Get Your House Right]]"
 tags: [style, us]
+character: [surr-1, fbox, lamp, bsh]
+garage_style: carriage
+garage_color: "#fbfaf5"
 ---
 # Cape Cod
 

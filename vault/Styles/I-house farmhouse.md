@@ -33,9 +33,12 @@ porch_depth_ft: 7
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions."
+confidence: "All values are typical. Check against county rural surveys (McHenry, Will) for local proportions. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[A Field Guide to American Houses]], [[McHenry County rural survey types]]"
 tags: [style, us]
+character: [hood-1, bsh]
+garage_style: carriage
+garage_color: "#fbf9f2"
 ---
 # I-house farmhouse
 

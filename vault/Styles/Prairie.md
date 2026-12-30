@@ -33,9 +33,12 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values."
+confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [belt-2, rib, bsh-2]
+garage_style: wood
+garage_color: "#5e4634"
 ---
 # Prairie
 

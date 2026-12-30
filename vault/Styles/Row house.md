@@ -33,9 +33,12 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "Size ranges per type (trinity 400–600 sf; porchfront 1,200–1,500 sf, two stories, garage below) come from the Philadelphia Rowhouse Manual. Widths and depths are typical."
+confidence: "Size ranges per type (trinity 400–600 sf; porchfront 1,200–1,500 sf, two stories, garage below) come from the Philadelphia Rowhouse Manual. Widths and depths are typical. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Philadelphia porchfront row house]], [[Philadelphia trinity bandbox]]"
 tags: [style, us]
+character: [hood-2, belt, dent, surr-1, fbox]
+garage_style: panel
+garage_color: "#ece8de"
 ---
 # Row house
 

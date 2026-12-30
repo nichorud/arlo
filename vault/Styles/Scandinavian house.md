@@ -40,9 +40,13 @@ clean_panes: true
 modern: true
 chimney: false
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list."
+confidence: "All sizes are typical values, not taken from a source. The demand rests on one plan seller's list. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [slat, bsh-2]
+panels: ["door|wood|#b98a5c"]
+garage_style: wood
+garage_color: "#2b2d2f"
 ---
 # Scandinavian house
 

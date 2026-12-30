@@ -36,9 +36,12 @@ dormer: none
 roof_form: gambrel
 parts: [pent]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [surr-1, lamp, bsh]
+garage_style: carriage
+garage_color: "#fbfaf5"
 ---
 # Dutch Colonial
 

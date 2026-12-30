@@ -36,9 +36,13 @@ dormer: none
 front_gable: true
 parts: [lo-b]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [lamp, vent, belt, bsh]
+garage_style: carriage
+garage_color: "#f4f0e6"
+gable_shingles: "#b7a988"
 ---
 # Traditional suburban
 

@@ -33,9 +33,12 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "Two pens either side of a 7 ft 10 in breezeway, about 37 ft across, full front porch about 8 ft deep, separate rear kitchen wing are measured (HABS FLA-1-IGRO-1). ARLO draws the breezeway as a center entry for now."
+confidence: "Two pens either side of a 7 ft 10 in breezeway, about 37 ft across, full front porch about 8 ft deep, separate rear kitchen wing are measured (HABS FLA-1-IGRO-1). ARLO draws the breezeway as a center entry for now. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Crosby House dogtrot Island Grove Florida]]"
 tags: [style, us]
+character: [raf, bsh]
+garage_style: carriage
+garage_color: "#5a4330"
 ---
 # Dogtrot
 

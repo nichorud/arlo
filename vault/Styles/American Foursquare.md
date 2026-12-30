@@ -33,9 +33,12 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: none
 dormer: hip
-confidence: "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values."
+confidence: "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [raf, belt, hood-1, bsh]
+garage_style: carriage
+garage_color: "#f4f0e6"
 ---
 # American Foursquare
 

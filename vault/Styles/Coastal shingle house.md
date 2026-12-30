@@ -36,9 +36,14 @@ front_bay: none
 dormer: none
 front_gable: true
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced."
+confidence: "All sizes are typical values, not taken from a source. The demand for coastal houses is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [raf, lamp, surr-1, bsh]
+gables: ["away|.36|.8"]
+garage_style: carriage
+garage_color: "#f7f6f1"
+gable_shingles: "#b9b6ac"
 ---
 # Coastal shingle house
 

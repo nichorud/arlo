@@ -39,9 +39,12 @@ window_color: "#1f2123"
 parts: [wrap]
 chimney: false
 rafter_run_ft: 30
-confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced."
+confidence: "All sizes are typical values, not taken from a source. The 30 ft roof run stands for the clear-span trusses such houses are built with. That people ask for the style is sourced. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [lamp, bsh]
+garage_style: carriage
+garage_color: "#a8703f"
 ---
 # Barndominium
 

@@ -33,9 +33,12 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values."
+confidence: "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]], [[Get Your House Right]]"
 tags: [style, us]
+character: [dent, hood-2, surr-2, lamp, bsh]
+garage_style: panel
+garage_color: "#f5f3ec"
 ---
 # Colonial Revival
 

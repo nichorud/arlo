@@ -33,9 +33,13 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "Typical values for current Chicago new builds; not from a style source."
+confidence: "Typical values for current Chicago new builds; not from a style source. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Chicago zoning RS-3 and RT-4]]"
 tags: [style, us]
+character: [can, spn, slat, bsh-2]
+panels: ["door|wood|#a06c43"]
+garage_style: glass
+garage_color: "#26282b"
 ---
 # Modern infill
 

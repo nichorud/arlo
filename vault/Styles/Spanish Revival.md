@@ -33,9 +33,12 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it."
+confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
+character: [arch, lamp, raf, bsh]
+garage_style: wood
+garage_color: "#6b4a33"
 ---
 # Spanish Revival
 

@@ -33,9 +33,12 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical."
+confidence: "20 ft wide, one room wide and two deep with a central side-entered stair hall, rooms 13–16 ft deep and 17 ft wide, are measured (HABS SC-10-CHAR-240). Piazza depth and floor height are typical. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Charleston single house 8 Court House Square]]"
 tags: [style, us]
+character: [hood-1, dent, surr-1, bsh]
+garage_style: carriage
+garage_color: "#28413a"
 ---
 # Charleston single house
 

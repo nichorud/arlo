@@ -33,9 +33,12 @@ porch_depth_ft: 5
 porch_piers: stone
 front_bay: {type: angled, width_ft: 10, depth_ft: 3, floors: all}
 dormer: none
-confidence: "Dates, Indiana limestone front, 25 x 125 lot, vertical proportions, cornice and stone stoop are sourced. Raise uses the NHS 3–6 ft range for raised basements. Floor height and window sizes are typical values."
+confidence: "Dates, Indiana limestone front, 25 x 125 lot, vertical proportions, cornice and stone stoop are sourced. Raise uses the NHS 3–6 ft range for raised basements. Floor height and window sizes are typical values. Character parts, panels and garage door are typical choices, not measured."
 sources: "[[Greystone design guidelines]], [[Chicago Architecture Center two- and three-flats]], [[NHS Common Conversions]]"
 tags: [style, us]
+character: [belt, dent, bsh]
+garage_style: carriage
+garage_color: "#4a2f22"
 ---
 # Chicago greystone
 

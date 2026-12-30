@@ -11,12 +11,12 @@ stories: 1.5
 width_ft: [26, 34]
 depth_ft: [24, 30]
 lot_width_ft: [30, 50]
-first_floor_raise_ft: 2
-floor_to_floor_ft: 9
+first_floor_raise_ft: 1
+floor_to_floor_ft: 8.5
 roof: gable
 roof_pitch_in_12: 10
 ridge: side
-eave_ft: 0.75
+eave_ft: 0.4
 parapet_ft: 0
 cornice: false
 wall: frame
@@ -33,7 +33,7 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: gable
-confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
+confidence: "All values are typical. Confirm with McAlester (Minimal Traditional and Colonial Revival sections) when you have the book. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[A Field Guide to American Houses]], [[Get Your House Right]]"
 tags: [style, us]
 character: [surr-1, gret, lamp, bsh, cbd]
@@ -45,6 +45,7 @@ grille_bottom: [3, 2]
 garage_style: panel
 chimney_color: "#8a5444"
 rafter_run_ft: 21
+parts: [half]
 ---
 # Cape Cod
 

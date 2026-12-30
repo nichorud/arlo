@@ -28,12 +28,12 @@ window_h_ft: 4.5
 sill_ft: 3
 door: side
 stoop: false
-porch: none
-porch_depth_ft: 0
-porch_piers: none
+porch: entry
+porch_depth_ft: 8
+porch_piers: brick
 front_bay: none
 dormer: none
-confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "Low-pitched hipped roof, wide overhanging eaves and horizontal detailing are sourced. Dimensions, pitch and eave depth are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [rib, belt-2, wtab-2, bsh-2]
@@ -45,6 +45,7 @@ grille_bottom: [1, 1]
 grille_pattern: prairie
 garage_style: wood
 chimney_top: slab
+gable_portico: false
 ---
 # Prairie
 

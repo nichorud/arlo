@@ -35,10 +35,10 @@ front_bay: none
 dormer: none
 clean_panes: true
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [rib, bblk, bsh-2]
+character: [raf, rib, bblk, bsh-2]
 palettes: ["Olive siding, walnut beams, orange door|#7d8471|#4a3a2e|#5d5650|#d9682b|#3a2f28||#7d8471", "Stained redwood, turquoise door|#a8703f|#4a3527|#5d5650|#2f8f8f|#3a2f28||#8c5a33", "White, charcoal beams, yellow door|#e4dfd2|#33302c|#6a6864|#e0a526|#33302c||#6f7a78"]
 door_design: slab
 porch_posts: timber

@@ -16,7 +16,7 @@ floor_to_floor_ft: 9.5
 roof: gable
 roof_pitch_in_12: 7
 ridge: side
-eave_ft: 0.5
+eave_ft: 0.7
 parapet_ft: 0
 cornice: false
 wall: frame
@@ -34,9 +34,9 @@ porch_piers: none
 front_bay: none
 dormer: none
 roof_form: gambrel
-parts: [pent]
+parts: []
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured. On two floors the barn roof holds the upper floor, with one long dormer (typical for the style; sizes not measured)."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [surr-1, lamp, bsh, cbd]

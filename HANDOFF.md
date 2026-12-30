@@ -486,7 +486,6 @@ Three testers: rooms in the chat, the outside in the chat, the Describe page. Th
 - **Speed:** `roomFit` remembers its answers (`FITMEM`), keyed by the exact rooms, doors and windows nearby.
 - **Phones:** the drawings button sits beside the logo, the house fits between the bar and the message box on short screens, "Read all" brings the answer to the top.
 - **Still not drawn, and said so:** a bedroom or bath in the basement, a dining nook, an outdoor kitchen, tall glass only at the back, the material of the front steps, a roof deck's glass railing.
-- **Waiting for the owner:** may a two-story house have its primary suite on the first floor when someone asks? Until then it is refused.
 
 ### Round 6 (30 December 2026)
 Three testers again: rooms in the chat, the outside in the chat, the Describe page. The messages worth keeping are in `tools/bench/talk.js` ("round 6") and the last 11 cases of `tools/bench/brief.json`.
@@ -497,7 +496,6 @@ Three testers again: rooms in the chat, the outside in the chat, the Describe pa
 - **Describe plans:** an office asked for on the first floor stands upstairs when the first floor has no room (`briefBuild`); "no family room" on a narrow lot keeps the bedrooms and makes the room a study (`briefBuild3`); rooms nobody asked for take the uses still missing (`brUse`). "Narrow" is held on three floors too.
 - **Speed:** `runLen`, `big`, `sum` and `fmt` are about a quarter faster with the same results. Plans must still be drawn while they are only tried: leaving that out changed one of the houses.
 - **Open:** three floors on narrow lots take 15 to 30 seconds; a bedroom in the basement and a dining nook are still not drawn; "bigger kitchen" after taking out the dining room adds little.
-- **Waiting for the owner:** the primary suite on the first floor (see round 5).
 
 ### Primary suite on the first floor (30 December 2026)
 - Only when asked for, in the description or the chat ("primary suite on the first floor"). The other bedrooms stay upstairs, and a house nobody asked this of never has a bedroom below.
@@ -505,3 +503,13 @@ Three testers again: rooms in the chat, the outside in the chat, the Describe pa
 - It compares a few plans that break no rule and prefers one whose primary bedroom is not much smaller than the bedrooms upstairs. "Back upstairs" is the same search with `off`.
 - It takes a front of about 27 ft. On narrower houses the answer gives the width as the reason.
 - The rule in `tools/bench/rules.js` allows exactly one primary bedroom there, and only with the mark. Check with `node bench/suite.js <0-2>/3`.
+
+### More styles (30 December 2026)
+- **Seven new notes:** English cottage, Mediterranean, Acadian, Lowcountry house, Georgian and Federal, Folk Victorian, Minimal Traditional. The research behind them came mostly from search extracts, so most numbers are typical and each note says so. Their words are in `STAL`, shared by the chat and the description.
+- **Barn roofs on two floors** (`st.bq`, set in `stOf`): the steep part comes down over the upper floor with one long dormer at the street, instead of a barn roof on top of two full floors. It is the story and a half's geometry; walls, rooms and windows stay. One-floor houses, fronts with two heights and row houses keep the old barn roof.
+- **A story and a half on one floor** keeps the dormers of its style.
+- **Reworked styles:** Cape Cod, Queen Anne (hip roof, tower, front gable, wraparound porch), Spanish (gables, tile, arches below), Prairie, Pueblo (spouts), Ranch, Mid-century, Coastal, Italianate (cupola), Dogtrot, Dutch Colonial. Same plans and window places as before.
+- **New in style notes:** `tower`, `arch-f` and `spout` in `parts`.
+- A style's own side chimney makes way for a wraparound porch someone asks for.
+- **Not done:** log cabin (needs a log wall), the open passage of the dogtrot, a bay beside the stacked porches of a three-decker, the English cottage's front chimney and sweeping entry gable.
+- **Question for the owner:** should plain "cottage" mean the English cottage instead of the Chicago worker's cottage?

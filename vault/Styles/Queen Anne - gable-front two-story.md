@@ -13,9 +13,9 @@ depth_ft: [28, 40]
 lot_width_ft: [30, 50]
 first_floor_raise_ft: 2.5
 floor_to_floor_ft: 10
-roof: gable
-roof_pitch_in_12: 10
-ridge: front
+roof: hip
+roof_pitch_in_12: 12
+ridge: side
 eave_ft: 1
 parapet_ft: 0
 cornice: false
@@ -31,9 +31,9 @@ stoop: true
 porch: full
 porch_depth_ft: 8
 porch_piers: columns
-front_bay: {type: angled, width_ft: 9, depth_ft: 3, floors: all}
+front_bay: none
 dormer: none
-confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
+confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[Sears The Maytown No 3047]], [[Your House Has a History]]"
 tags: [style, us]
 gable_shingles: "#b98a6a"
@@ -45,6 +45,10 @@ grille_top: [1, 1]
 grille_bottom: [1, 1]
 garage_style: carriage
 chimney_top: pots
+front_gable: true
+gables: ["away|.42|1.1"]
+parts: [wrap, tower]
+rafter_run_ft: 21
 ---
 # Queen Anne / gable-front two-story
 

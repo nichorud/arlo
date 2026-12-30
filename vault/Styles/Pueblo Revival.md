@@ -28,14 +28,14 @@ window_h_ft: 4.2
 sill_ft: 2.6
 door: offset
 stoop: true
-porch: none
-porch_depth_ft: 0
-porch_piers: none
+porch: entry
+porch_depth_ft: 7
+porch_piers: columns
 front_bay: none
 dormer: none
-parts: [viga]
+parts: [viga, spout, up]
 chimney: false
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [hood-3, cope-4, reja, bsh-2, gpr-2]
@@ -45,6 +45,7 @@ porch_posts: log
 grille_top: [2, 3]
 grille_bottom: [2, 3]
 garage_style: wood
+gable_portico: false
 ---
 # Pueblo Revival
 

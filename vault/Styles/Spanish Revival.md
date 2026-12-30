@@ -13,7 +13,7 @@ depth_ft: [30, 50]
 lot_width_ft: [40, 60]
 first_floor_raise_ft: 1
 floor_to_floor_ft: 10
-roof: hip
+roof: gable
 roof_pitch_in_12: 4
 ridge: side
 eave_ft: 0.5
@@ -33,7 +33,7 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
+confidence: "No measured precedent in the vault yet; all values are typical. Add HABS sheets (e.g. Hanchett Residence Park, San Jose) to sharpen it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [adr, tedg, reja, lamp, bsh, arcd, gpr-2]
@@ -45,6 +45,11 @@ grille_bottom: [2, 4]
 garage_style: wood
 chimney_top: hood
 chimney_wall: stucco
+front_gable: true
+gables: ["away|.4|.36"]
+rafter_run_ft: 21
+roof_cover: tile
+parts: [arch-f]
 ---
 # Spanish Revival
 

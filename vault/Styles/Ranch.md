@@ -11,12 +11,12 @@ stories: 1
 width_ft: [40, 60]
 depth_ft: [26, 32]
 lot_width_ft: [60, 80]
-first_floor_raise_ft: 1.5
+first_floor_raise_ft: 0.8
 floor_to_floor_ft: 9
 roof: gable
-roof_pitch_in_12: 5
+roof_pitch_in_12: 4
 ridge: side
-eave_ft: 1.5
+eave_ft: 2
 parapet_ft: 0
 cornice: false
 wall: brick
@@ -33,10 +33,10 @@ porch_depth_ft: 0
 porch_piers: none
 front_bay: none
 dormer: none
-confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All values are typical. The IL SHPO mid-century page covers ranch history but not dimensions. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[A Field Guide to American Houses]], [[Illinois SHPO mid-century preservation]]"
 tags: [style, us]
-gables: ["away|.34|.42"]
+gables: ["away|.34|.34"]
 character: [lamp, bsh-2]
 palettes: ["Red brick, cream, teal door|#9c5a45|#f0ebdf|#5f5852|#3f6f70|#f0ebdf|#3f4a45|#f0ebdf", "Buff brick, orange door, olive gable|#c7b79a|#f6f2e6|#6a5f58|#c4703a|#f6f2e6||#8c6a48", "Painted brick, charcoal, wood (current remodel)|#e9e4d8|#4a4f52|#4a4c4f|#a8703f|#26282b||#a8703f"]
 door_design: slab
@@ -45,6 +45,8 @@ grille_top: [1, 3]
 grille_bottom: [1, 3]
 chimney_top: slab
 garage_style: panel
+rafter_run_ft: 21
+side_chimney: brick
 ---
 # Ranch
 

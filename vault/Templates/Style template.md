@@ -45,7 +45,7 @@ shingle_walls: false  # true: wood shingles in place of siding boards
 window_color: ""     # "#26282b" for dark frames
 clean_panes: false   # true: windows without bars
 modern: false        # true: plain modern doors, rails and garage door
-parts: []            # small parts from XTL: base, arch, truss, brk, viga, wrap, lo-b (brick first floor)
+parts: []            # small parts from XTL: base, arch, truss, brk, viga, spout, wrap, half, up, tower (round, at the front corner), arch-f (arches on the first floor only), lo-b (brick first floor)
 character: []        # what gives the style its look, laid out from the plan: belt, dent, hood-1/2/3, surr-1/2, qn, raf, spn, rib, slat, bsh-1/2, lamp, vent, can, brk, fbox, and gfil, gret, rakb, shrd, port, wtab, shad, jnt, bblk, reja, goos, tedg, cope
 panels: []           # part of the front in another material: "door|wood|#a06c43" (place door/upper/lower/box, material, color)
 gables: []           # gables toward the street: "away|.34|.42" (place away/door/middle, width as a share of the front, slope)

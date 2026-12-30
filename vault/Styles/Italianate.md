@@ -33,11 +33,12 @@ porch_depth_ft: 6
 porch_piers: columns
 front_bay: none
 dormer: none
-parts: [brk, arch]
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+parts: [brk, arch, cup]
+side_chimney: brick
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. Fields changed on 2026-12-30 after the style review (roof shape, porch, eaves, raise and parts) are typical for the style, not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [belt, surr-1, bsh]
+character: [hood-1, belt, surr-1, bsh]
 palettes: ["Red brick, stone buff, green|#8f4a3a|#e6dcc4|#4f4b49|#2f3b34|#3a2f28||#2f3b34", "Drab ochre and brown, period look|#b8a77c|#7a5a3c|#55524e|#4a2320|#4a2320||#7a5a3c", "Gray-green boards, cream|#7f8f86|#efe6d0|#4a4a4c|#5a2f28|#efe6d0||#efe6d0"]
 door_design: pair
 porch_posts: chamfer

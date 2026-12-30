@@ -9,7 +9,7 @@ Live site: https://nichorud.github.io/arlo/ (GitHub Pages serves `index.html` fr
 - `photo-eye.js` – weights of the larger photo network (30 MB), loaded only when a photo is uploaded; made by `tools/photo/train/eye/eyeheads.py`, never edited by hand. The app works without it.
 - `vault/` – the Obsidian vault and ARLO's knowledge base. Open this folder in Obsidian.
   - `Precedents/` – real house plans (Sears 1921, HABS, NHS Chicago, 1940s–50s plan books, documented types). Each has front matter plus an `arlo-plan` JSON block with rooms in feet (x from the left seen from the street, y rear→front), entries and garage. `_Rules from precedents.md` is generated.
-  - `Styles/` – one note per house type (36, nationwide). **The YAML front matter drives how ARLO draws the house.** Field names must match `vault/Templates/Style template.md`.
+  - `Styles/` – one note per house type (43, nationwide). **The YAML front matter drives how ARLO draws the house.** Field names must match `vault/Templates/Style template.md`.
   - `Layouts/` – typical plans and the layout principles behind the floor-plan rules.
   - `Code/` – IRC basics, Chicago zoning, town presets.
   - `Spaces/` – room sizes and clearances (should match the `RT`, `MINW` and `RULE` tables in `index.html`).

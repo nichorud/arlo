@@ -435,7 +435,7 @@
 "D": 140,
 "city": "npv",
 "want": {
-"style": "spanish",
+"style": "medit",
 "wall": "stucco",
 "bed": 4
 },
@@ -754,7 +754,8 @@
 "want": {
 "wall": "brick",
 "cW": "red",
-"bed": 4
+"bed": 4,
+"style": "georgian"
 },
 "set": "tune"
 },
@@ -1518,7 +1519,8 @@
 "W": 60,
 "D": 140,
 "want": {
-"bed": 3
+"bed": 3,
+"style": "georgian"
 }
 },
 {
@@ -2556,7 +2558,7 @@
 "D": 140,
 "city": "npv",
 "want": {
-"style": "spanish",
+"style": "medit",
 "bed": 4
 },
 "set": "tune"
@@ -2567,7 +2569,7 @@
 "D": 140,
 "city": "npv",
 "want": {
-"style": "tudor"
+"style": "englishc"
 },
 "set": "tune"
 },
@@ -3057,6 +3059,83 @@
 "bsm": "Rec room"
 },
 "set": "tune"
+},
+{
+"set": "tune",
+"t": "Storybook cottage with 2 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "englishc",
+"bed": 2
+}
+},
+{
+"set": "tune",
+"t": "lowcountry house, 4 bedrooms, two porches",
+"city": "aus",
+"W": 70,
+"D": 140,
+"want": {
+"style": "lowcountry",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "An Acadian style home with 3 bedrooms",
+"city": "aus",
+"W": 70,
+"D": 140,
+"want": {
+"style": "acadian",
+"bed": 3
+}
+},
+{
+"set": "tune",
+"t": "federal style house, 4 bedrooms",
+"city": "evn",
+"W": 70,
+"D": 140,
+"want": {
+"style": "georgian",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "folk victorian with a front porch, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "folkvic",
+"bed": 3
+}
+},
+{
+"set": "tune",
+"t": "1940s house, minimal traditional, 2 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "mintrad",
+"bed": 2
+}
+},
+{
+"set": "tune",
+"t": "italian style house, 4 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "medit",
+"bed": 4
+}
 }
 ]
 }

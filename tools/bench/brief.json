@@ -2677,6 +2677,266 @@
 "bed": 4
 },
 "set": "held"
+},
+{
+"t": "leave off the shutters",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"shut": 0
+},
+"set": "tune"
+},
+{
+"t": "Colonial, but hold the shutters",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "colonial",
+"shut": 0
+},
+"set": "tune"
+},
+{
+"t": "lose the garage",
+"W": 45,
+"D": 130,
+"city": "evn",
+"want": {
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "metal siding but not a metal roof, 3 bedrooms",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 3,
+"norm": "metal"
+},
+"set": "tune"
+},
+{
+"t": "I hate garages. And porches. And brick. 3 bedrooms.",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 3,
+"gt": "none",
+"porch": 0
+},
+"set": "tune"
+},
+{
+"t": "I used to have a basement and a roof deck and hated both. 4 bedrooms.",
+"W": 45,
+"D": 130,
+"city": "evn",
+"want": {
+"bed": 4,
+"bsm": 0,
+"rdk": 0
+},
+"set": "tune"
+},
+{
+"t": "not a ranch, not a colonial, three bedrooms",
+"W": 50,
+"D": 125,
+"city": "den",
+"want": {
+"bed": 3,
+"notstyle": "colonial"
+},
+"set": "tune"
+},
+{
+"t": "casa de 3 dormitorios, no quiero garaje",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3,
+"gt": "none"
+},
+"set": "tune"
+},
+{
+"t": "we rent a two bedroom now and want three bedrooms",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "we live in a one-bedroom apartment, we need 3 bedrooms",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "I live on Brick Church Road and work at Forest Green school. Three bedrooms, white siding.",
+"W": 60,
+"D": 130,
+"city": "bwn",
+"want": {
+"bed": 3,
+"cW": "white"
+},
+"set": "tune"
+},
+{
+"t": "2 bedrooms and a balcony at the back",
+"W": 40,
+"D": 120,
+"city": "nola",
+"want": {
+"bed": 2,
+"balr": 1,
+"fl": 2
+},
+"set": "tune"
+},
+{
+"t": "2 bedrooms and a roof deck",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 2,
+"rdk": 1
+},
+"set": "tune"
+},
+{
+"t": "either a ranch or a split level, whichever fits, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "two couples, each with a private bath",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"bed": 2,
+"bath": 2
+},
+"set": "tune"
+},
+{
+"t": "a home for 7 people",
+"W": 60,
+"D": 130,
+"city": "bwn",
+"want": {
+"bed": 5
+},
+"set": "tune"
+},
+{
+"t": "same number of bathrooms as bedrooms, 3",
+"W": 50,
+"D": 125,
+"city": "den",
+"want": {
+"bed": 3,
+"bath": 3
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, stone chimney",
+"W": 50,
+"D": 120,
+"city": "sea",
+"want": {
+"bed": 3,
+"chm": "stone"
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, double front doors",
+"W": 60,
+"D": 130,
+"city": "bwn",
+"want": {
+"bed": 3,
+"ddr": 1
+},
+"set": "tune"
+},
+{
+"t": "2,000 sqft tops, 3 bed, 2.5 bath, no basement",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"bed": 3,
+"bath": 2.5,
+"bsm": 0
+},
+"set": "tune"
+},
+{
+"t": "3 bedrooms, 2 car gar, scrn porch, FP",
+"W": 80,
+"D": 150,
+"city": "kc",
+"want": {
+"bed": 3,
+"cars": 2
+},
+"set": "tune"
+},
+{
+"t": "modern Tudor, 3 bedrooms",
+"W": 60,
+"D": 140,
+"city": "npv",
+"want": {
+"style": "tudor",
+"bed": 3
+},
+"set": "tune"
+},
+{
+"t": "basement",
+"W": 45,
+"D": 130,
+"city": "evn",
+"want": {
+"bsm": 1
+},
+"set": "tune"
+},
+{
+"t": "arched front door",
+"W": 25,
+"D": 125,
+"city": "chi",
+"want": {
+"adr": 1
+},
+"set": "tune"
 }
 ]
 }

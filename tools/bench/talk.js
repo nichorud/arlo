@@ -92,7 +92,23 @@ const T=[
 ['bwn',50,130,'craftsman, 3 bedrooms, no garage',[
  ['can i walk from the garage into the house',/no garage/,'same'],['put in a garage for one car',/one car/,'n.names===o.names'],['does the garage have a door into the house',/apart/,'same'],['will my truck fit in the garage',/20 ft/,'same']]],
 ['kc',100,160,'two story house with 5 bedrooms, office, library, family room',[
- ['get rid of the library',/library/,"!n.name['Library']&&!!n.name['Office']"],['undo',/Undone/,'back'],['make the kitchen 12 feet deep',/ft|already/,"n.name['Kitchen']>=.75*o.name['Kitchen']"]]]
+ ['get rid of the library',/library/,"!n.name['Library']&&!!n.name['Office']"],['undo',/Undone/,'back'],['make the kitchen 12 feet deep',/ft|already/,"n.name['Kitchen']>=.75*o.name['Kitchen']"]]],
+/* round 6 */
+['kc',80,140,'craftsman house, 3 bedrooms, front porch',[
+ ['paint the walls sage',/sage/,'n.so.cW'],['make the porch deeper',/deeper/,'n.so.pd>(o.so.pd||0)'],['paint the door red',/red/,'n.so.cD'],
+ ['go back to the original color of the walls',/Took back/,'!n.so.cW&&n.so.cD===o.so.cD&&n.so.pd===o.so.pd'],['i take back the red',/Took back/,'!n.so.cD&&n.so.pd===o.so.pd']]],
+['sea',80,150,'hamptons style shingle house w/ 4 bedrooms',[
+ ['crisp white trim + navy door. and columns, the round kind, in pairs',/navy/,'n.so.cT&&n.so.cD'],['anything but gray for the trim',/Which color/,'same'],['make the gable white',/gables/,'n.so.gsh&&!n.so.cW']]],
+['kc',100,160,'modern farmhouse 4 bdrm',[
+ ['board and batten in black, windows white not black',/white/,'n.so.bb&&n.so.cW&&n.so.cF&&n.so.cW!==n.so.cF'],['metal roof on the porch only',/porch/,"n.so.prm==='metal'&&!n.so.rm"]]],
+['npv',70,140,'colonial, 4 bedrooms, 2 car garage',[
+ ['add a trellis over the garage',/trellis/,'n.so.xt.gpr'],['remove the garage trellis',/trellis/,'!n.so.xt.gpr'],['make it 3 dormers',/three/,'n.so.dn===3&&n.dorm'],['only two of them',/two/,'n.so.dn===2']]],
+['npv',60,140,'scandinavian house, black, 3 bedrooms',[
+ ['wood on the sides, black on the front',/black/,'n.so.fr&&n.sig!==o.sig'],['undo',/Undone/,'back']]],
+['nola',30,120,'coastal house',[
+ ['add dormers',/no room/,'same'],['gables on the sides',/runs along the street already/,'same']]],
+['npv',60,140,'dutch colonial',[['add dormers',/barn roof/,'same']]],
+['npv',60,140,'ranch 3 bedrooms',[['add two dormers',/dormers/,'n.dorm'],['remove the dormers',/dormers/,'!n.dorm']]]
 ];
 (async()=>{const b=await chromium.launch(),bad=[];let N=0;await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width:1200,height:700}});p.on('pageerror',e=>bad.push('PAGE ERROR '+e.message));p.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&bad.push('CONSOLE '+m.text().slice(0,200)));await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+APP+'#arlotest');
  for(const [i,[c,W,D,d,L]] of T.map((x,i)=>[i,x]).filter(([i])=>!process.env.FROM||i>=+process.env.FROM).filter(([i])=>i%3===k)){await p.evaluate(([c,W,D])=>{localStorage.clear();__A.reset(c,'sf');Object.assign(__A.S,{W,D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[c,W,D]);await p.reload();await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();document.getElementById('openplan').click()});await p.fill('#dtext',d);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:60000});

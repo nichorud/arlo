@@ -17,6 +17,7 @@ ARLO furnishes every room, and uses the furniture as a test: a bedroom without a
 | Coffee table | up to 4 × 1.9 | – | same, p. 555 |
 | Lounge chair | 2.7 × 2.7 | 1.5 | same, p. 555 |
 | Tub | 5 × 2.5 | 1.7 | [[Architectural Graphic Standards for Residential Construction]] p. 25 |
+| Shower | 3 × 3, at the least 3 × 2.5 | 1.7 | smallest size: [[Illinois residential code basics]] (900 sq in, 30 in) |
 | Toilet space | 2.5 × 2.3 | 1.75 | typical; see [[Bathroom]] |
 | Sink cabinet | 1.75 deep | 1.75 | typical |
 

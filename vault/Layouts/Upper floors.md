@@ -33,3 +33,6 @@ Related: [[Circulation and room access]], [[Stairs and circulation]]
 
 ## The primary suite
 The primary bedroom should be the largest bedroom, with its bath directly beside it and the hall bath next to that, so the two baths share plumbing (typical practice, not a code rule). ARLO tries the suite at the rear end of its side of the hall, then at the front end, and keeps either only when no plan rule breaks. A primary over 240 sf gives space to bedrooms less than 11 ft long (typical values).
+
+## The primary suite on the first floor
+When someone asks for it, the primary bedroom stands in the front corner of the first floor (about 12 to 18 ft wide, 19.5 to 24 ft deep with its rooms), the bath and the walk-in closet between it and the dining room, and the living room moves to the rear beside the kitchen. The other bedrooms stay upstairs around one bath. All sizes are typical values, set by ARLO.

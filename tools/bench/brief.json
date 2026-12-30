@@ -1389,7 +1389,8 @@
 "D": 140,
 "want": {
 "bed": 3,
-"bath": 2
+"bath": 2,
+"down": 1
 }
 },
 {
@@ -1899,7 +1900,8 @@
 "city": "npv",
 "want": {
 "bed": 3,
-"fl": 2
+"fl": 2,
+"down": 1
 },
 "set": "held"
 },

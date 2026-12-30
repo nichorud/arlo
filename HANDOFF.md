@@ -28,7 +28,7 @@ Longer-term wishes he has stated:
 These came from his plan reviews. Each one is in the planner and in the vault notes. Don't undo any of them.
 
 **Floors and room placement**
-1. No bedrooms on the first floor of a multi-story house.
+1. No bedrooms on the first floor of a multi-story house. One exception, approved by the owner on 30 December 2026: the primary suite, when someone asks for it (`PL.sd`).
 2. No kitchen, dining, living or family room upstairs.
 3. A suggested 2-story house is a single-family house. It is never a two-flat, three-decker or greystone unless the user picks one.
 
@@ -498,3 +498,10 @@ Three testers again: rooms in the chat, the outside in the chat, the Describe pa
 - **Speed:** `runLen`, `big`, `sum` and `fmt` are about a quarter faster with the same results. Plans must still be drawn while they are only tried: leaving that out changed one of the houses.
 - **Open:** three floors on narrow lots take 15 to 30 seconds; a bedroom in the basement and a dining nook are still not drawn; "bigger kitchen" after taking out the dining room adds little.
 - **Waiting for the owner:** the primary suite on the first floor (see round 5).
+
+### Primary suite on the first floor (30 December 2026)
+- Only when asked for, in the description or the chat ("primary suite on the first floor"). The other bedrooms stay upstairs, and a house nobody asked this of never has a bedroom below.
+- `PL.sd` marks it. `suiteFind` tries widths and depths; `centerMulti0(…, 2)` puts the bedroom in the front corner where a built-in garage would stand, with the bath and walk-in closet behind it and the living room at the back beside the kitchen. The garage then stands beside or behind the house.
+- It compares a few plans that break no rule and prefers one whose primary bedroom is not much smaller than the bedrooms upstairs. "Back upstairs" is the same search with `off`.
+- It takes a front of about 27 ft. On narrower houses the answer gives the width as the reason.
+- The rule in `tools/bench/rules.js` allows exactly one primary bedroom there, and only with the mark. Check with `node bench/suite.js <0-2>/3`.

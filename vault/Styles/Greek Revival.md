@@ -36,10 +36,10 @@ dormer: none
 gable_portico: true
 parts: [giant-2]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. The low gable toward the street and the row of columns are; no survey was found that says how many people ask for it. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [surr-1, gret, bsh]
+character: [surr-2, gret, bsh, cbd-2, entb]
 palettes: ["White, dark green|#f6f5f0|#fbfaf6|#4f5153|#1f2a24|#fbfaf6|#26332c|#fbfaf6", "Pale straw, black|#e6dcc0|#fbfaf6|#5a5a5c|#26282b|#fbfaf6|#26282b|#fbfaf6", "Stone gray, oxblood door|#c9cbc4|#f6f5f0|#4f5153|#4a2320|#f6f5f0|#33403a|#f6f5f0"]
 door_design: six
 porch_posts: round

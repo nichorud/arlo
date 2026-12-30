@@ -36,7 +36,7 @@ dormer: none
 roof_form: shed
 modern: true
 clean_panes: true
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 character: [rib, bsh-2]
@@ -44,7 +44,7 @@ palettes: ["Warm white, cedar, dark bronze|#e8e4da|#2f2c29|#3f4245|#9b6a45|#2628
 door_design: bar
 grille_top: [1, 1]
 grille_bottom: [1, 1]
-schemes: ["Two blocks|pal=0|wall=stucco|parts=spn-1,shrd-1,bsh-2|panels=box~wood~#9b6a45|garage=wood", "The dark shed|pal=1|wall=frame|bb=3|parts=port-1,shrd-1,bsh-2|panels=entry~wood~#c08a52|garage=glass", "The long line|pal=2|wall=stucco|lo=1|parts=rib-1,port-1,bsh-2|garage=wood"]
+schemes: ["Two blocks|pal=0|wall=stucco|parts=spn-1,shrd-1,bsh-2|panels=box~wood~#9b6a45|garage=wood", "The dark shed|pal=1|wall=frame|bb=3|parts=ebw-1,shrd-1,bsh-2|panels=entry~wood~#c08a52|garage=glass", "The long line|pal=2|wall=stucco|lo=1|parts=rib-1,ebw-1,bsh-2|garage=wood"]
 ---
 # Contemporary
 

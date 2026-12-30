@@ -33,16 +33,17 @@ porch_depth_ft: 5
 porch_piers: columns
 front_bay: none
 dormer: none
-confidence: "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "Gabled roof, symmetrical façade, cube shape and prominent front door are sourced. Dimensions are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[Your House Has a History]], [[A Field Guide to American Houses]], [[Get Your House Right]]"
 tags: [style, us]
-character: [dent, surr-1, wtab, lamp, bsh]
+character: [dent, surr-2, wtab, lamp, bsh, gpr-3]
 palettes: ["Red brick, white, bottle green|#94503f|#f5f3ec|#4d4f52|#22352c|#f5f3ec|#22352c|#f5f3ec", "White clapboard, black shutters, red door|#f3f1ea|#fbfaf5|#4d4f52|#7a2326|#fbfaf5|#26282b|#fbfaf5", "Putty yellow, navy|#c7bd9f|#f5f1e4|#5a5a5c|#2b3a4a|#f5f1e4|#2b3a4a|#f5f1e4"]
 door_design: six
 porch_posts: round
 grille_top: [3, 2]
 grille_bottom: [3, 2]
 garage_style: panel
+rafter_run_ft: 21
 ---
 # Colonial Revival
 

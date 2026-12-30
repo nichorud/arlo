@@ -37,12 +37,12 @@ front_gable: true
 clean_panes: true
 roof_cover: metal
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 gables: ["away|.38|.9"]
 gable_shingles: "#8a6243"
-character: [raf, rakb, lamp, bsh]
+character: [raf, rakb, lamp, bsh, truss, gpr-2]
 palettes: ["Chocolate, dark green roof, stone|#5b4030|#3f2f26|#3f4a45|#7a4f2e|#2b2622||#4a3223", "Honey cedar, charcoal roof, green door|#8c6a48|#4b3529|#4a4c4e|#33473a|#2b2622||#5b3822", "Mountain modern: black-brown, rusted roof, fir|#3a3835|#3a3835|#5a4436|#b07a45|#1f2123||#3a3835"]
 door_design: plank
 porch_posts: timber
@@ -51,7 +51,7 @@ grille_bottom: [1, 1]
 side_chimney: stone
 chimney_top: slab
 garage_style: wood
-parts: [base]
+parts: [lo-s]
 ---
 # Mountain house
 

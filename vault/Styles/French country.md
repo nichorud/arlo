@@ -32,20 +32,20 @@ porch: none
 porch_depth_ft: 0
 porch_piers: none
 front_bay: none
-dormer: none
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+dormer: gable
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [adr, qn, reja, lamp, bsh]
+character: [adr, qn, reja, lamp, bsh, gpr-3]
 palettes: ["Cream stucco, slate, blue-gray|#e6d9bf|#d8cbb0|#4f5257|#5a6f78|#efe8d8|#6b7d86|#5a4636", "Limewashed stone, sage|#cbbfa6|#e6dcc6|#5a5048|#3f2f24|#efe8d8|#7a7a64|#3f2f24", "White painted brick, black sash|#f0ebe0|#e0d8c8|#45474a|#26282b|#26282b|#3a3f42|#8c6a48"]
 door_design: plank
 porch_posts: box
 grille_top: [2, 3]
 grille_bottom: [2, 3]
-garage_style: wood
+garage_style: carriage
 chimney_wall: stucco
 chimney_top: pots
-parts: [arch, base]
+parts: [arch, lo-s]
 ---
 # French country
 

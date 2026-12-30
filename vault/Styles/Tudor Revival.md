@@ -36,10 +36,10 @@ dormer: none
 front_gable: true
 half_timber: true
 side_chimney: true
-confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "No measured precedent in the vault yet; all values are typical. Confirm with McAlester (Tudor section) when you have the book, and add a measured plan. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [adr, lamp, bsh]
+character: [adr, lamp, bsh, gpr-2]
 palettes: ["Red-brown brick, oak timbers, cream stucco|#84503f|#46352a|#4f4a48|#5a3a25|#3a2f28||#46352a", "Tan stone, dark timber, green door|#a08a72|#3d2f26|#5a5650|#3f4a3a|#3d2f26||#3d2f26", "Clinker brick, black timbers, slate|#6e4438|#2f2a28|#45474a|#6d2f28|#2f2a28||#2f2a28"]
 door_design: plank
 porch_posts: timber
@@ -47,6 +47,8 @@ grille_top: [2, 3]
 grille_bottom: [2, 3]
 garage_style: wood
 chimney_top: pots
+rafter_run_ft: 21
+gables: ["away|.42|1.05"]
 ---
 # Tudor Revival
 

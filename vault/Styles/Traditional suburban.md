@@ -36,11 +36,11 @@ dormer: none
 front_gable: true
 parts: [lo-b]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
 gable_shingles: "#b7a988"
-character: [vent, gret, gfil, lamp, bsh]
+character: [vent, gret, gfil, lamp, bsh, cbd, gpr-3]
 palettes: ["Sage-gray siding, brown brick, wine door|#b9b8a8|#f4f0e6|#54524f|#5f2830|#f4f0e6|#3a4650|#f4f0e6", "Linen siding, tan stone, blue door|#d9d2bf|#faf7ef|#5a5a5c|#2f4a5a|#faf7ef|#4a4f45|#6b4b36", "Slate blue siding, light stone, oak door|#5f6b73|#f2efe8|#3f4245|#a8703f|#f2efe8||#f2efe8"]
 door_design: half
 porch_posts: round

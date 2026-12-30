@@ -33,10 +33,10 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: none
 dormer: hip
-confidence: "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "Cube shape, hipped roof with dormers, broad front porch, little ornament, wood/brick/stucco and 1900–1930 dates are sourced. Dimensions and pitch are typical values. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
 sources: "[[Your House Has a History]], [[Chicago Landmarks style guide]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [raf, belt, wtab, bsh]
+character: [raf, belt, wtab, bsh, cbd]
 palettes: ["Straw siding, brown shingle above|#d2be8e|#f4f0e6|#5a5a5c|#6a3f26|#f4f0e6||#f4f0e6", "Brown brick, cream|#8a5a44|#efe6d2|#55524e|#2f4a3f|#efe6d2||#efe6d2", "Sage below, buff above|#6b7a6a|#efe9d8|#4f4d4a|#7a3428|#efe9d8||#efe9d8"]
 door_design: half
 porch_posts: round

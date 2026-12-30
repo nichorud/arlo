@@ -36,10 +36,10 @@ dormer: none
 roof_form: gambrel
 parts: [pent]
 rafter_run_ft: 21
-confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "All sizes are typical values, not taken from a source. That people ask for the style is sourced. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins, and the 21 ft rafter run) are typical for the style; their sizes are not measured."
 sources: "[[House style popularity surveys]], [[A Field Guide to American Houses]]"
 tags: [style, us]
-character: [surr-1, lamp, bsh]
+character: [surr-1, lamp, bsh, cbd]
 palettes: ["White, green shutters|#e4e2da|#fbfaf5|#5b5d60|#2f4a3f|#fbfaf5|#2f4a3f|#fbfaf5", "Gray shingle, red door|#8c8f86|#f6f3ea|#4f4d4a|#7a2f2a|#f6f3ea|#3a3a38|#f6f3ea", "Ochre, stone first floor|#b89a5c|#f4eeda|#55524e|#26332c|#f4eeda|#26332c|#f4eeda"]
 door_design: dutch
 porch_posts: round

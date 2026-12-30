@@ -33,11 +33,11 @@ porch_depth_ft: 8
 porch_piers: columns
 front_bay: {type: angled, width_ft: 9, depth_ft: 3, floors: all}
 dormer: none
-confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured."
+confidence: "23 ft 6 in x 30 ft 6 in two-story plan with bays and a full porch is measured from Sears 1921 (Maytown). Pitch typical. Character parts, colors, doors, posts and garage doors follow [[Style character research]]; their sizes and all colors are typical, not measured. The facade parts added on 2026-12-30 (corner boards, garage trellises and heads, arcades, canopies, gable skins) are typical for the style; their sizes are not measured."
 sources: "[[Sears The Maytown No 3047]], [[Your House Has a History]]"
 tags: [style, us]
 gable_shingles: "#b98a6a"
-character: [hood-1, gfil-5, gret, bsh]
+character: [hood-1, gfil-5, gret, bsh, belt, cbd]
 palettes: ["Olive, gold trim, brick-red sash|#6f7f6a|#e6d5ac|#50474a|#6b2f2c|#5a2a26|#5a2a26|#5a3f2c", "Blue-gray, cream, russet|#8ea3a0|#f3ead7|#4a4a50|#7a3a2c|#3a4a55||#7a3a2c", "Terracotta, dark green|#a8573f|#efe0bd|#4f4b49|#26382f|#26382f||#26382f"]
 door_design: half
 porch_posts: turned

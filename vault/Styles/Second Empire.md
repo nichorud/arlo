@@ -40,7 +40,7 @@ board_batten: false
 shingle_walls: false
 clean_panes: false
 modern: false
-parts: [arch-f, brk]
+parts: [arch-f, brk, crst]
 character: [hood-1, surr-1, bsh]
 garage_style: wood
 palettes: ["Red brick, cream trim, slate|#8c4a3a|#e8dec8|#4a4d52|#33261f|#3a2f28||#33473a", "Buff brick, brown trim, purple slate|#c0a47c|#5f4636|#54494f|#3f2a22|#5f4636||#5f4636", "Gray-green boards, cream, plum door|#8a958a|#efe6d0|#4d4f52|#4f2a35|#efe6d0||#efe6d0"]
@@ -49,7 +49,7 @@ door_design: pair
 porch_posts: chamfer
 grille_top: [2, 1]
 grille_bottom: [2, 1]
-confidence: "No figure for demand was found; the style is here because its roof is unmistakable and ARLO draws it already. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO."
+confidence: "No figure for demand was found; the style is here because its roof is unmistakable and ARLO draws it already. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. The iron cresting along the roof edge is typical for the style."
 sources: "Pages listed below"
 tags: [style, us]
 ---

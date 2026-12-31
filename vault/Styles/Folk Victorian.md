@@ -39,6 +39,7 @@ gable_shingles: "#c9b48a"
 rafter_run_ft: 21
 character: [gfil-3, gret, hood-1, cbd, bsh]
 palettes: ["White, green trim|#f1ede2|#f8f5ea|#5f5852|#33473a|#f8f5ea|#33473a|#6b4a33", "Pale yellow, white, brick-red door|#dfcb92|#fbf6e8|#5a5550|#7a3a2c|#fbf6e8||#7a3a2c", "Dusty blue, cream, dark red|#93a6ab|#f3ecd8|#4f4d4f|#6a2f2c|#f3ecd8|#4a3a3c|#6a2f2c"]
+schemes: ["The green trim one|pal=0|wall=frame|parts=gfil-3,gret-1,hood-2,cbd-1,bsh-1", "The yellow one|pal=1|wall=frame|parts=gfil-2,gret-1,hood-1,cbd-1,bsh-1", "The blue one|pal=2|wall=frame|parts=gfil-1,gret-1,hood-2,cbd-2,bsh-1"]
 door_design: half
 porch_posts: turned
 grille_top: [2, 1]

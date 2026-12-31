@@ -114,7 +114,33 @@ const T=[
 ['npv',70,150,'english cottage, two floors, 3 bedrooms',[
  ['put my bedroom on the first floor',/first floor now/,'n.sig!==o.sig'],['can the garage go under the second floor',/primary suite/,'same'],['move the primary suite back up',/upstairs again/,'n.sig!==o.sig']]],
 ['npv',60,140,'dutch colonial',[['add dormers',/barn roof/,'same']]],
-['npv',60,140,'ranch 3 bedrooms',[['add two dormers',/dormers/,'n.dorm'],['remove the dormers',/dormers/,'!n.dorm']]]
+['npv',60,140,'ranch 3 bedrooms',[['add two dormers',/dormers/,'n.dorm'],['remove the dormers',/dormers/,'!n.dorm']]],
+/* round 7: rooms and floors */
+['kc',80,150,'modern farmhouse, 3 floors, 6 bedrooms',[
+ ['i dont need three floors, two is plenty but i do still want the 6 beds',/two floors now/,'n.fl===2&&(n.names.match(/bedroom/gi)||[]).length===6']]],
+['bwn',80,140,'2 story farmhouse, 4 bedrooms, 3.5 baths, office, pantry, 3 car garage',[
+ ['go from a 3 car garage to a 1 car garage',/one car/,"n.gar!=='none'"],['is it far from the kitchen to the garage?',/ft|beside/,'same']]],
+['npv',90,150,'contemporary two story, 3 bedrooms, detached garage',[
+ ['remove the window in the powder room',/no window|Nothing was changed|window/,'n.names===o.names'],['make the whole house bigger',/now about/,'n.area>o.area&&!!n.r.Laundry'],['make it a little smaller again',/now about/,'n.area<o.area']]],
+['npv',90,150,'modern farmhouse, 4 bedrooms',[
+ ['remove the attached garage',/No garage/,"n.gar==='none'&&!!n.r.Laundry"],['how many kitchens are there?',/^One/,'same'],['how many staircases are there',/^One/,'same']]],
+['evn',60,140,'colonial, two floors, 4 bedrooms, library, no garage',[
+ ['two offices, we both work from home',/office/,'n.sig!==o.sig'],['get the library out of the plan',/library/,'!/library/i.test(n.names)']]],
+['den',60,130,'ranch, 2 bedrooms',[
+ ['add a door from the primary bedroom to the back yard',/sliding glass door/,'n.size===o.size&&n.names===o.names&&n.sig!==o.sig'],['undo',/Undone/,'back']]],
+['npv',80,150,'colonial, two stories, 3 bedrooms, gym',[
+ ['the gym shud be in the basement not up here',/basement/,'!!n.bsm'],['how tall is the house?',/ft to the eave/,'same']]],
+/* round 7: the outside */
+['npv',80,140,'craftsman 4 bedrooms',[
+ ['make it an english cottage',/English cottage/,"n.style==='englishc'&&n.size===o.size"],['go back to the craftsman style',/raftsman/,"n.style==='craftsman'&&n.size===o.size"]]],
+['npv',80,150,'log cabin, one story, 3 bedrooms',[
+ ['white siding instead of logs',/without logs/,'!(n.so.xt||{}).logs&&n.size===o.size'],['make the walls logs again',/logs/,'n.so.xt.logs'],['add a round window near the front door',/don't draw round/,'same']]],
+['npv',80,150,'colonial 4 bedrooms',[
+ ['add a wing on the right',/wing on the right/,'n.sig!==o.sig'],['put the garage on the left',/on the left/,'n.sig!==o.sig'],['is the wing on the right?',/No, the wing stands on the left/,'same']]],
+['npv',80,150,'second empire house, 4 bedrooms',[
+ ['paint the walls light yellow',/yellow/,'n.size===o.size&&n.names===o.names'],['are the walls yellow?',/^Yes/,'same'],['no iron cresting',/cresting/,'!(n.so.xt||{}).crst&&n.size===o.size'],['add iron cresting',/cresting/,'n.so.xt.crst']]],
+['npv',80,150,'colonial 3 bedrooms, blue',[
+ ['paint it all charcoal, not the trim though',/charcoal/,'n.size===o.size&&n.names===o.names'],['a dutch door in sage',/Dutch door/,'n.size===o.size'],['make the walls sage',/sage/,'n.size===o.size'],['undo. also a red door',/red/,'n.size===o.size']]]
 ];
 (async()=>{const b=await chromium.launch(),bad=[];let N=0;await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width:1200,height:700}});p.on('pageerror',e=>bad.push('PAGE ERROR '+e.message));p.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&bad.push('CONSOLE '+m.text().slice(0,200)));await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+APP+'#arlotest');
  for(const [i,[c,W,D,d,L]] of T.map((x,i)=>[i,x]).filter(([i])=>!process.env.FROM||i>=+process.env.FROM).filter(([i])=>i%3===k)){await p.evaluate(([c,W,D])=>{localStorage.clear();__A.reset(c,'sf');Object.assign(__A.S,{W,D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[c,W,D]);await p.reload();await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();document.getElementById('openplan').click()});await p.fill('#dtext',d);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:60000});

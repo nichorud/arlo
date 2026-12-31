@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T20:24:18.213Z",
+  "generated": "2026-12-31T01:09:58.726Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -3257,6 +3257,11 @@
         "Pale yellow, white, brick-red door|#dfcb92|#fbf6e8|#5a5550|#7a3a2c|#fbf6e8||#7a3a2c",
         "Dusty blue, cream, dark red|#93a6ab|#f3ecd8|#4f4d4f|#6a2f2c|#f3ecd8|#4a3a3c|#6a2f2c"
       ],
+      "schemes": [
+        "The green trim one|pal=0|wall=frame|parts=gfil-3,gret-1,hood-2,cbd-1,bsh-1",
+        "The yellow one|pal=1|wall=frame|parts=gfil-2,gret-1,hood-1,cbd-1,bsh-1",
+        "The blue one|pal=2|wall=frame|parts=gfil-1,gret-1,hood-2,cbd-2,bsh-1"
+      ],
       "door_design": "half",
       "porch_posts": "turned",
       "grille_top": [
@@ -3356,7 +3361,7 @@
       ],
       "chimney_top": "slab",
       "chimney_wall": "brick",
-      "confidence": "Demand is sourced; the shape is not: plan sellers and photo captions describe it loosely and give no sizes. The 21 ft rafter run is the drawing limit used for newer houses. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "confidence": "Demand is sourced; the shape is not: plan sellers and photo captions describe it loosely and give no sizes. The 21 ft rafter run is the drawing limit used for newer houses. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting.",
       "sources": "Pages listed below",
       "summary": "A calm new house between traditional and modern: the familiar roof and even windows, but painted brick or stucco, large plain panes in dark frames and hardly any trim.",
       "note": "vault/Styles/Transitional.md"
@@ -3426,7 +3431,7 @@
       "schemes": [
         "The streamline one|pal=0|wall=stucco|parts=rib-1,spdl-1,ebw-1,bsh-1",
         "The stepped Deco one|pal=1|wall=stucco|parts=cope-4,spn-1,port-1,bsh-1",
-        "The canopy one|pal=2|wall=stucco|parts=rib-1,shad-1,ebw-1,bsh-1"
+        "The canopy one|pal=2|wall=stucco|parts=rib-1,shad-1,spdl-1,ebw-1,bsh-1"
       ],
       "door_design": "bar",
       "grille_top": [
@@ -3438,7 +3443,7 @@
         2
       ],
       "grille_pattern": "ladder",
-      "confidence": "The two Google lists count what was trending for Art Deco as a whole, not houses of this kind. The field modern is set so that window bands and the door plate are drawn plain instead of in wood. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO. The three thin bands are typical for the style.",
+      "confidence": "The two Google lists count what was trending for Art Deco as a whole, not houses of this kind. The field modern is set so that window bands and the door plate are drawn plain instead of in wood. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. The three thin bands are typical for the style.",
       "sources": "Pages listed below",
       "summary": "A smooth white or pastel box with a flat roof, windows in level bands and a long canopy: the house version of Art Deco.",
       "note": "vault/Styles/Streamline Moderne.md"
@@ -3578,7 +3583,8 @@
       "modern": false,
       "parts": [
         "arch-f",
-        "brk"
+        "brk",
+        "crst"
       ],
       "character": [
         "hood-1",
@@ -3606,7 +3612,7 @@
         2,
         1
       ],
-      "confidence": "No figure for demand was found; the style is here because its roof is unmistakable and ARLO draws it already. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO.",
+      "confidence": "No figure for demand was found; the style is here because its roof is unmistakable and ARLO draws it already. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. The iron cresting along the roof edge is typical for the style.",
       "sources": "Pages listed below",
       "summary": "A brick house whose top floor hides inside a steep mansard roof with windows cut through it, over tall arched windows and a small porch.",
       "note": "vault/Styles/Second Empire.md"

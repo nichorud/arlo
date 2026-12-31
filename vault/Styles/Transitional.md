@@ -52,7 +52,7 @@ grille_top: [1, 1]
 grille_bottom: [1, 1]
 chimney_top: slab
 chimney_wall: brick
-confidence: "Demand is sourced; the shape is not: plan sellers and photo captions describe it loosely and give no sizes. The 21 ft rafter run is the drawing limit used for newer houses. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO."
+confidence: "Demand is sourced; the shape is not: plan sellers and photo captions describe it loosely and give no sizes. The 21 ft rafter run is the drawing limit used for newer houses. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting."
 sources: "Pages listed below"
 tags: [style, us]
 ---

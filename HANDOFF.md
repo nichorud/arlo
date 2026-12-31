@@ -517,3 +517,13 @@ Three testers again: rooms in the chat, the outside in the chat, the Describe pa
 - **Left out for lack of evidence:** Japanese house (a draft exists), Monterey, Gothic Revival, Googie. Rounded corners for Streamline are not drawn.
 - **Not done:** the open passage of the dogtrot, a bay beside the stacked porches of a three-decker, the English cottage's front chimney and sweeping entry gable.
 - **Question for the owner:** should plain "cottage" mean the English cottage instead of the Chicago worker's cottage?
+
+### Round 7 (31 December 2026)
+Three testers: rooms in the chat (`ear11`), the outside in the chat (`ear12`), the Describe page (`brTurn2`). The conversations worth keeping are in `tools/bench/talk.js` ("round 7"), the descriptions are the last 22 cases of `brief.json` (they also check what the answer says: `say`, `unsay`).
+- Primary suite, guests or a parent downstairs, spelling slips in style names, "no dining room", "study downstairs", stone or siding on part of the front, two-story and wraparound porches are read in many more wordings.
+- A bigger or smaller house, or another garage, keeps its rooms where any size nearby allows it (`roomsKeep`). "Remove the attached garage" used to add one.
+- A wraparound porch goes with a corner tower, and looks like one porch in the fixed view. Iron cresting (`xt.crst`), a glass door to the yard when asked for (`PL.yd`).
+- More character: Folk Victorian has three fronts, Second Empire its cresting, Moderne its speed lines on two fronts. Walls asked for in words pick a front made for them.
+- Phones: labels in one row that slides, a 44 px answer line, more of the house above the keyboard.
+- Not done: loft, courtyard, elevator, casita, half bath of another kind; round windows, square towers, sidelights; styles modern Spanish, A-frame, Creole, desert modern, Monterey, Usonian, Japanese. A slightly smaller contemporary house can still lose its laundry and powder room (ARLO says so). A story and a half is refused on deep houses.
+- Open question for the user: should plain "cottage" mean the English cottage instead of the Chicago worker's cottage?

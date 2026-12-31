@@ -43,12 +43,12 @@ modern: true
 character: [rib, spdl, ebw, bsh]
 garage_style: flush
 palettes: ["White, sea green|#f1eee6|#dfe5df|#8b8f91|#3f7a72|#4f6f6a||#dfe5df", "Shell pink, cream, navy|#e6c3b4|#f4ecdc|#8f8a86|#2b3a4a|#f4ecdc||#f4ecdc", "Pale yellow, white, dark red|#ecdca8|#f6f2e6|#8b8f91|#7a2f2a|#5a5e61||#f6f2e6"]
-schemes: ["The streamline one|pal=0|wall=stucco|parts=rib-1,spdl-1,ebw-1,bsh-1", "The stepped Deco one|pal=1|wall=stucco|parts=cope-4,spn-1,port-1,bsh-1", "The canopy one|pal=2|wall=stucco|parts=rib-1,shad-1,ebw-1,bsh-1"]
+schemes: ["The streamline one|pal=0|wall=stucco|parts=rib-1,spdl-1,ebw-1,bsh-1", "The stepped Deco one|pal=1|wall=stucco|parts=cope-4,spn-1,port-1,bsh-1", "The canopy one|pal=2|wall=stucco|parts=rib-1,shad-1,spdl-1,ebw-1,bsh-1"]
 door_design: bar
 grille_top: [1, 2]
 grille_bottom: [1, 2]
 grille_pattern: ladder
-confidence: "The two Google lists count what was trending for Art Deco as a whole, not houses of this kind. The field modern is set so that window bands and the door plate are drawn plain instead of in wood. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. Not yet drawn in ARLO. The three thin bands are typical for the style."
+confidence: "The two Google lists count what was trending for Art Deco as a whole, not houses of this kind. The field modern is set so that window bands and the door plate are drawn plain instead of in wood. No measured precedent in the vault yet. Every size, slope, eave, window and color not named under Sources is a typical value, not measured; era dates not named there are approximate. Pages marked (extract) were read only as the summary a search returned: open them before quoting. The three thin bands are typical for the style."
 sources: "Pages listed below"
 tags: [style, us]
 ---

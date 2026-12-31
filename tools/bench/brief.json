@@ -3191,6 +3191,250 @@
 "style": "empire",
 "bed": 4
 }
+},
+{
+"set": "tune",
+"t": "We'd love a master on main so we never have to climb stairs, with three more bedrooms upstairs for the kids.",
+"city": "npv",
+"W": 70,
+"D": 150,
+"want": {
+"bed": 4,
+"fl": 2
+},
+"say": "primary suite on the first floor"
+},
+{
+"set": "tune",
+"t": "master on main",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {},
+"say": "primary suite on the first floor"
+},
+{
+"set": "tune",
+"t": "We'd like an elevator and a guest suite on the ground floor, 4 bedrooms total",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 4
+},
+"say": "suite on the first floor for your guests"
+},
+{
+"set": "tune",
+"t": "I'd rather not have a garage, 3 bedrooms",
+"city": "npv",
+"W": 60,
+"D": 140,
+"want": {
+"bed": 3,
+"gt": "none"
+},
+"say": "no garage"
+},
+{
+"set": "tune",
+"t": "We are done with stairs. Three bedrooms.",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 3,
+"fl": 1
+}
+},
+{
+"set": "tune",
+"t": "Queen Anne, wraparound porch, turret",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "queenanne"
+},
+"say": "wraparound porch"
+},
+{
+"set": "tune",
+"t": "two story porch with columns, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 150,
+"want": {
+"bed": 3
+},
+"say": "two-story porch|porch on both floors|stacked"
+},
+{
+"set": "tune",
+"t": "trim white, siding green",
+"city": "npv",
+"W": 60,
+"D": 140,
+"want": {
+"cW": "green"
+}
+},
+{
+"set": "tune",
+"t": "mediteranean vila w terracota roof 4 bed",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "medit",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "We're expecting twins and already have a toddler. Everybody gets their own room eventually.",
+"city": "npv",
+"W": 70,
+"D": 150,
+"want": {
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "no dining room, no family room, 3 bedrooms",
+"city": "npv",
+"W": 90,
+"D": 150,
+"want": {
+"bed": 3
+},
+"say": "no family room and no dining room|no dining room and no family room"
+},
+{
+"set": "tune",
+"t": "barn style home",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "barndo"
+}
+},
+{
+"set": "tune",
+"t": "me and my roommate, each our own suite",
+"city": "npv",
+"W": 70,
+"D": 150,
+"want": {
+"bed": 2,
+"bath": 2
+}
+},
+{
+"set": "tune",
+"t": "Craftsman, 3 bedrooms, main floor laundry",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "craftsman",
+"bed": 3
+},
+"say": "laundry on the first floor",
+"unsay": "suite on the first floor"
+},
+{
+"set": "tune",
+"t": "siding on top and stone on the bottom, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"bed": 3
+},
+"say": "stone at the bottom"
+},
+{
+"set": "tune",
+"t": "my parents love the ranch they own. We want a modern farmhouse, 4 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "farmhouse",
+"bed": 4
+}
+},
+{
+"set": "tune",
+"t": "a bungalow with 2 bedrooms downstairs and 1 up",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 3,
+"fl": 2
+},
+"say": "More than one bedroom downstairs"
+},
+{
+"set": "tune",
+"t": "kitchen maybe blue, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"bed": 3
+},
+"unsay": "blue walls"
+},
+{
+"set": "tune",
+"t": "My dad uses a wheelchair and needs a room and bath on the first floor. Three kids upstairs.",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 5,
+"fl": 2
+},
+"say": "suite on the first floor for your dad"
+},
+{
+"set": "tune",
+"t": "modern, white + black, attached garage left side",
+"city": "npv",
+"W": 90,
+"D": 150,
+"want": {
+"cW": "white"
+},
+"say": "on the left"
+},
+{
+"set": "tune",
+"t": "pueblo house with wood beams sticking out, 3 bedrooms",
+"city": "npv",
+"W": 90,
+"D": 150,
+"want": {
+"style": "pueblo",
+"bed": 3
+},
+"say": "wood beam ends"
+},
+{
+"set": "tune",
+"t": "traditional house, stone front, siding on the sides, 3 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"bed": 3
+},
+"say": "stone front"
 }
 ]
 }

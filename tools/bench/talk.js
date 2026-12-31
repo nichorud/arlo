@@ -45,7 +45,7 @@ const T=[
  ['put bedroom 3 back',/./,"n.names.match(/edroom/g).length===3||/othing/.test(say)"],['make the bedrooms bigger',/./,"n.names.match(/edroom/g).length>=o.names.match(/edroom/g).length"],['what did i change?',/hanges/,'same'],['put everything back to how it was at the start',/first described/,'first']]],
 ['npv',80,150,'two story colonial with 4 bedrooms, shutters and a front porch',[
  ['make the shutters go away',/shutters/,'!n.so.shut'],['paint the house navy',/navy/,'n.so.cW'],['add dormers',/dormer/,'n.dorm'],['take away the dormers',/dormer/,'!n.dorm&&n.so.cW===o.so.cW'],
- ['change the siding to shingles',/shingles/,'n.so.bb===2'],['make the garage one car',/one car/,'n.so.gc===1&&n.size===o.size'],['paint the front door coral',/coral/,'n.so.cD'],['add a black iron fence in front',/fence/,'n.so.xt.fence===2'],['add a pergola in the back',/pergola/,'n.so.xt.perg'],
+ ['change the siding to shingles',/shingle/,'n.so.bb===2'],['make the garage one car',/one car/,'n.so.gc===1&&n.size===o.size'],['paint the front door coral',/coral/,'n.so.cD'],['add a black iron fence in front',/fence/,'n.so.xt.fence===2'],['add a pergola in the back',/pergola/,'n.so.xt.perg'],
  ['make it a craftsman, same colors',/[Cc]raftsman/,"n.style==='craftsman'&&n.so.cW===o.so.cW&&n.size===o.size"],['put the chimney on the front',/front/,'same'],['go back to how it was at the beginning',/first described/,'first']]],
 ['sea',50,120,'four bedroom foursquare, dining room',[
  ['raise the house 3 feet',/raised|ft/,'n.size===o.size'],['add a third floor with a playroom and a bedroom',/third floor|could not/,"/could not/.test(say)||n.fl===3"],['move the office upstairs',/./,"!n.bad.some(x=>!/real|circulation/.test(x))||n.bad.length<=o.bad.length"],['is it still raised?',/^(Yes|No)/,'same']]],
@@ -58,11 +58,11 @@ const T=[
  ['make the roof pitch lower n the porch deeper',/roof[^]*porch/,'n.so.pitch&&n.so.pd>(o.so.pd||0)&&n.porch'],['nah the red is too dark, one shade lighter',/lighter/,'n.so.cW!==o.so.cW&&n.win===o.win'],['paint just the columns grey',/columns/,'n.so.cCl&&n.so.cW===o.so.cW'],
  ['paint it gray and make the windows black',/black/,'n.so.cF'],['go back to the red but keep the black windows',/red again/,'n.so.cW!==o.so.cW&&n.so.cF===o.so.cF'],['revert to before the wing',/did not ask/,'same'],['what stayed the same when u changed the style',/plan/,'same']]],
 ['npv',60,140,'dutch colonial, 2 floors, 3 bedrooms',[
- ['add dormers',/barn roof/,'same'],['make the gambrel green',/green/,'n.so.cR'],['what color is the roof',/green/,'same'],['forget the green',/roof/,'!n.so.cR'],['make it a federal style house',/Georgian/,"n.style==='georgian'&&n.size===o.size"],['make it cape dutch',/nearest/,"n.style==='dutchcol'"]]],
+ ['add dormers',/comes down over the second floor, with one dormer/,'same'],['make the gambrel green',/green/,'n.so.cR'],['what color is the roof',/green/,'same'],['forget the green',/roof/,'!n.so.cR'],['make it a federal style house',/Georgian/,"n.style==='georgian'&&n.size===o.size"],['make it cape dutch',/nearest/,"n.style==='dutchcol'"]]],
 ['npv',90,140,'brick colonial, 5 bedrooms, 2 floors, 2 car garage',[
  ['add a sunroom on the back',/sunroom/,"n.so.xt.bp==='g'&&n.names===o.names&&n.r['Living room']===o.r['Living room']"],['undo',/Undone/,'back'],['add a deck behind the house',/deck/,"n.so.deck==='deck'&&n.names===o.names"],['make the front windows arched',/arch/,'n.so.xt.arch'],['i changed my mind about the arches, make them regular',/straight/,'!n.so.xt.arch']]],
 ['npv',60,140,'colonial, 4 bedrooms, office',[
- ['the office should be as far as possible from the kitchen',/office/,'n.size===o.size'],['i do want a laundry, upstairs, near the bedrooms, small is fine',/laundry on floor 2/,'/Laundry/.test(n.names)'],['remove the nursery',/no nursery/,'same'],['add an office downstairs',/already/,'same'],['add a laundry chute',/chute/,'same']]],
+ ['the office should be as far as possible from the kitchen',/Moved the office/,'n.size===o.size&&n.names===o.names'],['i do want a laundry, upstairs, near the bedrooms, small is fine',/upstairs already/,'/Laundry/.test(n.names)'],['remove the nursery',/no nursery/,'same'],['add an office downstairs',/already/,'same'],['add a laundry chute',/chute/,'same']]],
 /* split levels, basements, roof decks, and the parts that give a style its character */
 ['npv',75,140,'split level house with 3 bedrooms and 2.5 baths',[
  ['is it a split level?',/^Yes/,'same'],['make the kitchen bigger',/up from/,'n.split&&n.r.Kitchen>o.r.Kitchen'],['make the living room smaller',/down from|can't/,'n.split'],['make it a craftsman',/[Cc]raftsman/,"n.split&&n.style==='craftsman'&&n.size===o.size"],['make it modern',/[Mm]odern/,'n.split&&n.size===o.size'],['remove the garage',/bedrooms stand over the garage/,'same'],['add a basement',/basement/,'n.bsm&&n.split'],['no basement',/basement/,'!n.bsm&&n.split'],['move the garage to the left',/left/,'n.split&&n.size===o.size'],['remove the split level',/over each other/,'!n.split&&!n.bad.length'],['make it a split foyer',/split level/,'n.split'],['undo',/Undone/,'back']]],
@@ -90,7 +90,7 @@ const T=[
 ['npv',90,140,'colonial, 5 bedrooms, 3 baths, 2 floors',[
  ['turn bedroom 5 into a gym',/gym/,"!!n.name['Gym']"],['put it in the basement then',/basement/,"!n.name['Gym']&&!!n.bsm&&!!n.name['Bedroom 5']"],['undo',/Undone/,'back']]],
 ['bwn',50,130,'craftsman, 3 bedrooms, no garage',[
- ['can i walk from the garage into the house',/no garage/,'same'],['put in a garage for one car',/one car/,'n.names===o.names'],['does the garage have a door into the house',/apart/,'same'],['will my truck fit in the garage',/20 ft/,'same']]],
+ ['can i walk from the garage into the house',/no garage/,'same'],['put in a garage for one car',/one car/,'n.names===o.names'],['does the garage have a door into the house',/behind the house/,'same'],['will my truck fit in the garage',/20 ft/,'same']]],
 ['kc',100,160,'two story house with 5 bedrooms, office, library, family room',[
  ['get rid of the library',/library/,"!n.name['Library']&&!!n.name['Office']"],['undo',/Undone/,'back'],['make the kitchen 12 feet deep',/ft|already/,"n.name['Kitchen']>=.75*o.name['Kitchen']"]]],
 /* round 6 */
@@ -113,7 +113,8 @@ const T=[
  ['add log walls',/logs/,'n.so.xt.logs&&n.size===o.size'],['remove the log walls',/log/,'!n.so.xt.logs'],['make it a log cabin',/Log cabin/,"n.style==='logcabin'&&n.size===o.size"],['make it art deco',/Streamline/,"n.style==='moderne'&&n.size===o.size"],['show me other colors',/./,'n.size===o.size'],['make it second empire',/Second Empire/,"n.style==='empire'&&n.size===o.size"],['make it a transitional house',/Transitional/,"n.style==='transit'"],['make it mission style',/Mission/,"n.style==='mission'&&n.size===o.size"],['remove the curved gable',/curved gable/,'!n.so.xt.mgab'],['add speed lines',/bands/,'n.so.xt.spdl']]],
 ['npv',70,150,'english cottage, two floors, 3 bedrooms',[
  ['put my bedroom on the first floor',/first floor now/,'n.sig!==o.sig'],['can the garage go under the second floor',/primary suite/,'same'],['move the primary suite back up',/upstairs again/,'n.sig!==o.sig']]],
-['npv',60,140,'dutch colonial',[['add dormers',/barn roof/,'same']]],
+['npv',60,140,'colonial, 4 bedrooms',[['bedroom 2 should be a nursery',/nursery/,'/Nursery/.test(n.names)'],['the dining room should be a bit lighter',/./,'same'],['i really want to paint the house blue',/blue/,'n.so.cW'],['stone on the first floor and siding above',/stone/,'n.sig!==o.sig'],['paint the front door red',/red/,'n.so.cD'],['no stone on the first floor',/as they were before/,'n.so.cD&&n.so.cW']]],
+['npv',60,140,'dutch colonial',[['add dormers',/comes down over the second floor, with one dormer/,'same']]],
 ['npv',60,140,'ranch 3 bedrooms',[['add two dormers',/dormers/,'n.dorm'],['remove the dormers',/dormers/,'!n.dorm']]],
 /* round 7: rooms and floors */
 ['kc',80,150,'modern farmhouse, 3 floors, 6 bedrooms',[

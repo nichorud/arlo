@@ -31,6 +31,26 @@ const HOUSES = [['chi', 25, 125], ['chi', 37, 125], ['npv', 70, 130], ['phl', 30
   // grows with area, and a finished basement counts
   const s = got.slice().sort((a, c) => a.sf - c.sf); ok(s.length > 1 && s[s.length - 1].sf > s[0].sf && s[s.length - 1].low > s[0].low && s[s.length - 1].high > s[0].high, 'a larger house should cost more');
   const base = await cost(), bsm = await p.evaluate(() => { __A.PL.bsm = {}; return __A.costRange() }); console.log(`with a basement: ${base.sf} to ${bsm.sf} sf`); ok(bsm.sf > base.sf && bsm.high > base.high && /basement/.test(bsm.lines[0]), 'a finished basement should add area');
+  // every place the old estimate stood shows the range, or nothing
+  await p.goto(url); await p.evaluate(() => { __A.reset('chi', 'sf'); localStorage.clear(); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }); await p.reload(); await p.waitForTimeout(150);
+  await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.click('#openplan'); await p.waitForTimeout(150);
+  await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(600);
+  const kk = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1000).toLocaleString('en-US') + 'k', range = c => `${kk(c.low)} to ${kk(c.high)}`;
+  const rows = () => p.evaluate(() => [...document.querySelectorAll('#rows .mrow')].map(r => [r.querySelector('.k').textContent, r.querySelector('.v').textContent]));
+  const costs = async () => (await rows()).filter(r => /cost/i.test(r[0]));
+  const same = async when => { const c = await cost(), r = await costs(); ok(r.length === 1 && /without land/.test(r[0][0]) && r[0][1] === range(c), `${when}: table shows ${JSON.stringify(r)}, not ${range(c)}`); return c };
+  const c1 = await same('after generating');
+  const say = t => p.evaluate(t => { document.getElementById('min').value = t; document.getElementById('mform').requestSubmit() }, t), last = () => p.evaluate(() => [...document.querySelectorAll('.ai')].pop().textContent);
+  await p.evaluate(() => document.querySelector('#stepsP [data-st="2"]').click()); await p.waitForTimeout(300);
+  await say('make the house 10% smaller'); await p.waitForTimeout(1500); const c2 = await same('after a change in the chat'); ok(c2.sf !== c1.sf, 'the change should have changed the area');
+  await say('how much would it cost'); await p.waitForTimeout(500); const said = await last(); ok(said.includes(range(c2)) && /without land/.test(said), 'chat: ' + said);
+  // the site note and the shortlist
+  const md = await p.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: x => (t = x, Promise.resolve()) } }); document.getElementById('copy').click(); await new Promise(r => setTimeout(r, 100)); return t });
+  ok(md.includes(`cost_low: ${c2.low}\ncost_high: ${c2.high}\n`) && md.includes(range(c2) + ' to build, without land') && !/cost_total|construction \$/.test(md), 'site note: ' + md.split('\n').filter(l => /cost/i.test(l)).join(' | '));
+  const list = () => p.evaluate(() => [...document.querySelectorAll('#sl tbody tr')].map(r => r.children[6].textContent));
+  await p.evaluate(() => document.getElementById('save').click()); let L = await list(); ok(L[L.length - 1] === range(c2) + ', without land', 'shortlist: ' + L);
+  const key = await p.evaluate(() => Object.keys(localStorage).find(k => /"cpu"/.test(localStorage.getItem(k))));
+  await p.evaluate(k => { const a = JSON.parse(localStorage.getItem(k)); delete a[0].cost; a[0].cpu = 777000; localStorage.setItem(k, JSON.stringify(a)) }, key); await p.reload(); await p.waitForTimeout(400); L = await list(); ok(L[0] === '–', 'a lot saved before the range should show a dash, not ' + L[0]);
   ok(await p.evaluate(() => { __A.S.prog = 'mf'; return __A.costRange() }) === null, 'multifamily has no house cost');
   console.log(`cost: problems ${bad.length}`); bad.forEach(x => console.log('   - ' + x)); await b.close(); process.exit(bad.length ? 1 : 0);
 })();

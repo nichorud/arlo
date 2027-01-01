@@ -544,3 +544,12 @@ Asked for by the owner. The eye was trained further (`tools/photo/README.md`): i
 - The A-frame style and its roof always go together.
 - New checks: `bench/elements.js` (every style and part reaches the house), `bench/names.sh` (names that do not exist; found two crashes in the chat and the primary suite search). `bench/parts.js` now measures the real window glass.
 - Still weak: barn roofs, tall modern gables read as A-frames, walls in shade read too dark. Glass gables, round windows, square towers, courtyards, low decks and slats are not read from photos.
+
+### Saved versions, US lots, summary and cost (1 January 2027)
+Asked for by the owner, built by four agents and merged. Replaces "Nominatim and Photon limited to Illinois" above.
+- Versions: name, keep, compare and open houses; a link carries the design (`#h=`), lot included, no photos. Checks: `bench/versions.js`.
+- Lots anywhere in the US: without lot lines the person clicks the lot and sets width, depth and street side. Outside the preset cities the zoning is "Other US town", round values with no source, labeled assumed. Live services were never called from the build container. Checks: `bench/lots.js`.
+- Summary: one letter page, each limit pass or fail, measured on the model. Checks: `bench/summary.js`.
+- Cost: single family shows a range without land (`vault/Sources/Construction cost.md`; figures read from search results only, the source pages need a look). Multifamily still uses unsourced city rates with land.
+- A front bay or gable no longer stands past the front setback.
+- Open: a 60 ft Naperville lot gets a one-car garage where the preset asks two (owner to decide); a roof deck's stair house passes the Chicago height; height reads low on slopes; the chat's coverage answer counts the main box only.

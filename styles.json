@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T04:20:33.829Z",
+  "generated": "2027-01-01T04:33:09.760Z",
   "state": "IL",
   "styles": {
     "bungalow": {
@@ -3354,7 +3354,7 @@
         "The wood portal|pal=3|wall=stucco|parts=port-1,lamp-1,bsh-2|garage=wood",
         "The brick below|pal=3|wall=stucco|lo=b|cL=#b9afa0|parts=plate-1,lamp-1,bsh-1|garage=wood",
         "The arched door|pal=1|wall=brick|parts=adr-1,lamp-1,wtab-2,bsh-1|garage=wood|door=pair",
-        "The twin gables|pal=0|wall=brick|parts=plate-1,lamp-1,wtab-2,bsh-1|gables=near~.34~1.17,away~.34~1.17|garage=wood"
+        "The two gables|pal=0|wall=brick|parts=plate-1,lamp-1,wtab-2,bsh-1|gables=near~.34~1.17,away~.34~1.17|garage=wood"
       ],
       "door_design": "pair",
       "grille_top": [

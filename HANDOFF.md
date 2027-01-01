@@ -525,5 +525,14 @@ Three testers: rooms in the chat (`ear11`), the outside in the chat (`ear12`), t
 - A wraparound porch goes with a corner tower, and looks like one porch in the fixed view. Iron cresting (`xt.crst`), a glass door to the yard when asked for (`PL.yd`).
 - More character: Folk Victorian has three fronts, Second Empire its cresting, Moderne its speed lines on two fronts. Walls asked for in words pick a front made for them.
 - Phones: labels in one row that slides, a 44 px answer line, more of the house above the keyboard.
-- Not done: loft, courtyard, elevator, casita, half bath of another kind; round windows, square towers, sidelights; styles modern Spanish, A-frame, Creole, desert modern, Monterey, Usonian, Japanese. A slightly smaller contemporary house can still lose its laundry and powder room (ARLO says so). A story and a half is refused on deep houses.
+- Not done: loft, courtyard, elevator, casita, half bath of another kind; round windows, square towers, sidelights; styles modern Spanish, A-frame, Creole, desert modern, Monterey, Usonian, Japanese (most of these came on 1 January 2027, see below). A slightly smaller contemporary house can still lose its laundry and powder room (ARLO says so). A story and a half is refused on deep houses.
 - Open question for the user: should plain "cottage" mean the English cottage instead of the Chicago worker's cottage?
+
+### What round 7 left open (1 January 2027)
+- **Now drawn:** lofts, elevators, walled courtyards, guest houses, round windows, square towers. In the chat, the description, the plans, the model and the drawings.
+- **Six styles:** A-frame, Modern Spanish, French Creole, Monterey, Usonian, Japanese-inspired modern. New parts: `agl`, `alegs`, `hbal`, `hiro`, `eng` (see the style template). Transitional has a steeper roof, four color sets and seven fronts, one with two gables beside each other (`near` and `away`; their edges move off the windows, so they are not always the same width).
+- **An A-frame keeps upright walls:** the plan is not cut by the roof. At the sides the roof runs to the ground only at the front and rear ends, with rafters between that miss the windows, and only where the side yard has room.
+- **Laundry and powder room** are put back after a change that lost them (`smallKeep`), also in a corner of a loft. Rule change in `rules.js`: a laundry, bath or closet may open onto a loft, because a loft has no wall to the hall. Very small houses can still lose one; ARLO says so.
+- **Speed:** the same plans as before in about half the time or less (checked plan by plan). Three floors down to two, and very large houses, are still the slowest.
+- **Not in every house:** a loft or an elevator needs a place that breaks no rule; otherwise ARLO says what to try.
+- **Not done:** the box window and stone door frame of Transitional, the dogtrot's passage, the bay beside a three-decker's porches, a wing on a chosen side from the description.

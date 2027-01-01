@@ -143,7 +143,19 @@ const T=[
 ['npv',80,150,'second empire house, 4 bedrooms',[
  ['paint the walls light yellow',/yellow/,'n.size===o.size&&n.names===o.names'],['are the walls yellow?',/^Yes/,'same'],['no iron cresting',/cresting/,'!(n.so.xt||{}).crst&&n.size===o.size'],['add iron cresting',/cresting/,'n.so.xt.crst']]],
 ['npv',80,150,'colonial 3 bedrooms, blue',[
- ['paint it all charcoal, not the trim though',/charcoal/,'n.size===o.size&&n.names===o.names'],['a dutch door in sage',/Dutch door/,'n.size===o.size'],['make the walls sage',/sage/,'n.size===o.size'],['undo. also a red door',/red/,'n.size===o.size']]]
+ ['paint it all charcoal, not the trim though',/charcoal/,'n.size===o.size&&n.names===o.names'],['a dutch door in sage',/Dutch door/,'n.size===o.size'],['make the walls sage',/sage/,'n.size===o.size'],['undo. also a red door',/red/,'n.size===o.size']]],
+/* round 8: rooms and parts that were not drawn before, and the newest styles */
+['npv',70,140,'two story colonial with 4 bedrooms',[
+ ['add an elevator',/elevator/,"/Elevator/.test(n.names)&&n.fl===2"],['is there an elevator?',/^Yes/,'same'],['take the elevator out',/Took the elevator out/,"!/Elevator/.test(n.names)"],
+ ['turn bedroom 2 into a loft',/is a loft now/,"/Loft/.test(n.names)"],['make it smaller',/now about/,"n.area<o.area&&/Loft/.test(n.names)&&!!n.r.Laundry"],['make the loft bigger',/space the rooms upstairs leave/,'same']]],
+['npv',70,150,'craftsman with 3 bedrooms',[
+ ['add a guest house',/guest house in the back yard/,'n.size===o.size&&n.names===o.names&&n.obj!==o.obj'],['remove the guest house',/./,'n.obj!==o.obj&&n.size===o.size'],['add a courtyard',/courtyard/,'n.size===o.size&&n.names===o.names&&n.obj!==o.obj'],['remove the courtyard',/./,'n.size===o.size&&n.obj!==o.obj']]],
+['npv',70,140,'monterey house with 3 bedrooms',[
+ ['is there a balcony?',/^Yes/,'same'],['remove the balcony',/Took off/,'n.size===o.size&&!n.so.xt.hbal'],['undo',/Undone/,'back'],['make it an a-frame',/A-frame/,"n.style==='aframe'&&n.size===o.size"],['make it japanese',/Japanese/,"n.style==='japanmod'&&n.size===o.size"],['make it usonian',/Usonian/,"n.style==='usonian'&&n.size===o.size"],['make it french creole',/Creole/,"n.style==='creole'&&n.size===o.size"],['make it modern spanish',/Modern Spanish/,"n.style==='modspan'&&n.size===o.size"]]],
+['npv',70,140,'one story modern house',[
+ ['raise the roof over the living room',/Raised the roof/,'n.so.xt.hiro&&n.size===o.size&&n.names===o.names'],['no raised roof',/Took off/,'!n.so.xt.hiro'],['paint the balcony green',/no balcony/,'same']]],
+['npv',80,150,'victorian with 4 bedrooms',[
+ ['add a square tower',/tower/,"n.so.tur==='q'&&n.size===o.size&&n.names===o.names"],['add round windows',/round/,'n.so.xt.ocu&&n.size===o.size']]]
 ];
 (async()=>{const b=await chromium.launch(),bad=[];let N=0;await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({viewport:{width:1200,height:700}});p.on('pageerror',e=>bad.push('PAGE ERROR '+e.message));p.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&bad.push('CONSOLE '+m.text().slice(0,200)));await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+APP+'#arlotest');
  for(const [i,[c,W,D,d,L]] of T.map((x,i)=>[i,x]).filter(([i])=>!process.env.FROM||i>=+process.env.FROM).filter(([i])=>i%3===k)){await p.evaluate(([c,W,D])=>{localStorage.clear();__A.reset(c,'sf');Object.assign(__A.S,{W,D});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))},[c,W,D]);await p.reload();await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();document.getElementById('openplan').click()});await p.fill('#dtext',d);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:60000});

@@ -3435,6 +3435,146 @@
 "bed": 3
 },
 "say": "stone front"
+},
+{
+"set": "held",
+"t": "a-frame cabin in the woods with 2 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "aframe",
+"bed": 2
+}
+},
+{
+"set": "held",
+"t": "Two story a-frame, 4 bedrooms, lots of glass",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "aframe",
+"bed": 4,
+"fl": 2
+}
+},
+{
+"set": "held",
+"t": "Modern Spanish house with arches, 4 bedrooms and a 2 car garage",
+"city": "npv",
+"W": 80,
+"D": 140,
+"want": {
+"style": "modspan",
+"bed": 4
+}
+},
+{
+"set": "held",
+"t": "french creole house with a deep porch, 3 bedrooms",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"style": "creole",
+"bed": 3,
+"porch": 1
+}
+},
+{
+"set": "held",
+"t": "Monterey colonial with a long balcony, 4 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 140,
+"want": {
+"style": "monterey",
+"bed": 4,
+"fl": 2
+}
+},
+{
+"set": "held",
+"t": "a usonian house like Frank Lloyd Wright, 3 bedrooms",
+"city": "npv",
+"W": 90,
+"D": 150,
+"want": {
+"style": "usonian",
+"bed": 3
+}
+},
+{
+"set": "held",
+"t": "japanese inspired house, calm, lots of wood, 3 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 140,
+"want": {
+"style": "japanmod",
+"bed": 3
+}
+},
+{
+"set": "held",
+"t": "two stories, 3 bedrooms and an elevator for my mother",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"bed": 3,
+"fl": 2
+},
+"say": "elevator"
+},
+{
+"set": "held",
+"t": "modern house, 3 bedrooms, two floors, with a loft",
+"city": "npv",
+"W": 70,
+"D": 140,
+"want": {
+"bed": 3,
+"fl": 2
+},
+"say": "loft"
+},
+{
+"set": "held",
+"t": "craftsman with 3 bedrooms and a guest house out back",
+"city": "npv",
+"W": 80,
+"D": 160,
+"want": {
+"style": "craftsman",
+"bed": 3
+},
+"say": "guest house"
+},
+{
+"set": "held",
+"t": "spanish house around a courtyard, 3 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "spanish",
+"bed": 3
+},
+"say": "courtyard"
+},
+{
+"set": "held",
+"t": "Italianate villa with a square tower, 4 bedrooms",
+"city": "npv",
+"W": 80,
+"D": 150,
+"want": {
+"style": "italianate",
+"bed": 4
+},
+"say": "tower"
 }
 ]
 }

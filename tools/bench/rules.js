@@ -7,7 +7,7 @@ const share=(a,b)=>{let L=0;for(const p of a.parts)for(const q of b.parts){const
   if(Math.abs(p.y+p.h-q.y)<t||Math.abs(q.y+q.h-p.y)<t)L+=Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))}return L};
 // normalise: floors -> [[{type,name,parts}]] ; frame: y=0 rear? we report front = side where Living sits most often
 const fromPrec=P=>P.floors.map(f=>f.map(r=>({type:r.t,name:r.n,parts:[{x:r.x,y:r.y,w:r.w,h:r.h}]})));
-const fromGen=g=>g.map(f=>f.rooms.filter(r=>!r.dead).map(r=>({type:r.type,name:r.name,parts:r.parts})));
+const fromGen=g=>g.map(f=>f.rooms.filter(r=>!r.dead).map(r=>({type:r.type,name:r.name,parts:r.parts,...(r.loft?{loft:1}:{})})));
 
 const CIRC_T=['Hall','Stair','Entry','Landing','Foyer','Vestibule','Mudroom'],PUBL_T=['Living room','Dining','Family room','Kitchen'],HALLS=CIRC_T.filter(t=>t!=='Stair');
 const PARENT={'Bedroom':['Hall','Landing','Foyer'],'Primary bedroom':['Hall','Landing','Foyer'],'Bathroom':['Hall','Landing','Foyer'],'Primary bath':['Primary bedroom',...HALLS],'Powder room':[...HALLS,'Stair'],'Closet':[...HALLS,'Bedroom','Primary bedroom','Office','Living room','Family room','Dining'],'Walk-in closet':['Primary bedroom','Primary bath',...HALLS],'Pantry':['Kitchen',...HALLS,'Dining'],'Laundry':[...HALLS,'Kitchen'],'Office':[...HALLS,'Living room','Family room','Dining'],'Flex room':[...HALLS,'Living room','Family room','Dining','Kitchen']};
@@ -20,7 +20,7 @@ function unreached(floors,doorPts){const out=[];floors.forEach((f,fi)=>{let st=n
   if(fi===0)f.forEach((r,i)=>{if(r.hl&&r.type==='Living room'&&f.some(o=>o.type==='Stair'&&share(o,r)>=2.9))st.add(i)});/* a split level: the living room opens onto the half landing */
   if(!st.size)f.forEach((r,i)=>{if(HALLS.includes(r.type)||(fi===0&&r.type==='Living room'))st.add(i)});
   const acc=new Set(st),q=[...st],pass=new Set(st);while(q.length){const a=q.pop(),ta=f[a].type;if(!pass.has(a)&&!(fi>0&&ta==='Stair')&&!['Kitchen','Dining'].includes(ta))continue;if(ta==='Stair'&&fi===0)continue;f.forEach((r,b)=>{if(acc.has(b)||!isNet(r.type)||r.type==='Stair')return;if(share(f[a],r)<3)return;if(ta==='Dining'&&r.type!=='Kitchen')return;if(ta==='Kitchen'&&!['Mudroom','Entry','Vestibule'].includes(r.type))return;acc.add(b);q.push(b);if(!['Dining','Kitchen'].includes(ta)&&!['Dining','Kitchen'].includes(r.type))pass.add(b);else if(r.type==='Dining'&&ta!=='Kitchen')pass.add(b)})}
-  let grew=true;while(grew){grew=false;f.forEach((r,b)=>{if(acc.has(b)||isNet(r.type))return;const need=/Closet|Pantry/.test(r.type)?2:2.75;if(par(r.type).some(pt=>f.some((o,a)=>acc.has(a)&&o.type===pt&&share(o,r)>=need))){acc.add(b);grew=true}})}
+  let grew=true;while(grew){grew=false;f.forEach((r,b)=>{if(acc.has(b)||isNet(r.type))return;const need=/Closet|Pantry/.test(r.type)?2:2.75;if(par(r.type).some(pt=>f.some((o,a)=>acc.has(a)&&(o.type===pt||o.loft&&!/edroom/.test(r.type)/* a loft has no wall to the hall: it is part of it */)&&share(o,r)>=need))){acc.add(b);grew=true}})}
   f.forEach((r,i)=>{if(!acc.has(i)&&r.type!=='Stair')out.push((floors.length>1?'F'+(fi+1)+' ':'')+r.name)})});return out}
 function bathShape(floors){const bad=[];floors.flat().filter(r=>/Bath|Powder/.test(r.type)).forEach(r=>{const xs=r.parts.flatMap(q=>[q.x,q.x+q.w]),ys=r.parts.flatMap(q=>[q.y,q.y+q.h]);const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),s=Math.min(w,h),l=Math.max(w,h),full=r.type!=='Powder room';
   if(s<(full?4.75:2.75)||l>Math.max(full?8.75:6.25,s*(full?2:2.3)))bad.push(`${r.name} ${s.toFixed(1)}×${l.toFixed(1)} ft`)});return bad}

@@ -403,10 +403,10 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 #sum .res{white-space:nowrap;color:var(--mute)}#sum .res.fail{color:var(--ink);font-weight:600}
 #sum .res.fail::before{content:'';display:inline-block;width:8px;height:8px;margin-right:4px;background:var(--red);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #sum ul{margin:0;padding-left:16px}#sum li{margin:0 0 4px}
-#sum .under{display:none}
+#sum .under{display:none}#sum .cols{columns:2;column-gap:32px}
 @media screen and (max-width:900px){#sum{right:0;z-index:25;padding:8px}#sum .sheet{padding:20px 16px}}
 @media screen and (max-width:600px){body.massview .mbar .steps{flex:1 1 calc(100% - 116px);min-width:0;overflow:hidden}body.massview .mbar .pgrow{display:none}.mbar #sum2{padding:0 12px;margin-left:auto}}
-@media screen and (max-width:600px){#sum .sheet{padding:16px 12px}#sum .sumtwo{grid-template-columns:1fr}#sum .lim th:nth-child(4),#sum .lim td:nth-child(4){display:none}#sum .under{display:block}#sum th,#sum td{padding-right:8px}#sum .lim td.n{white-space:normal}}
+@media screen and (max-width:600px){#sum .sheet{padding:16px 12px}#sum .sumtwo{grid-template-columns:1fr}#sum .cols{columns:1}#sum .lim th:nth-child(4),#sum .lim td:nth-child(4){display:none}#sum .under{display:block}#sum th,#sum td{padding-right:8px}#sum .lim td.n{white-space:normal}}
 @page sumpg{size:letter;margin:.5in}
 @media print{
 :root{color-scheme:light}
@@ -414,7 +414,7 @@ html:has(body.sumopen),body.sumopen{background:#fff!important;margin:0!important
 body.sumopen>*:not(#sum){display:none!important}
 body.sumopen #sum{position:static;overflow:visible;padding:0;background:#fff;page:sumpg}
 #sum .sumbar{display:none}
-#sum .sheet{width:720px;max-width:none;margin:0;padding:0;border:0;border-radius:0;zoom:var(--sumk,1)}
+#sum .sheet{width:calc(720px / var(--sumk,1));max-width:none;margin:0;padding:0;border:0;border-radius:0;zoom:var(--sumk,1)}
 }
 /*SUM:END*/
 </style>
@@ -8054,7 +8054,7 @@ const sumData=()=>{const o=last,s=S,p=S.plan,main=o&&o.b.find(b=>b.main);if(s.pr
  const farOwn=Math.abs(s.far-z.far)>1e-6;
  row('Floor area ratio',o.farU.toFixed(2),(+s.far).toFixed(2)+' ('+fmt(o.maxG)+' sf)',farOwn?own:preset,o.gfa>o.maxG+1);
  /* height: the highest point of the walls and roof above the average grade, brought to the town's way of measuring. A stair house on a roof deck (its roof is filed with the eaves) gets a row of its own */
- const hut=G.stair_house?sumUnion(G,/^(stair_house|eaves)$/):null,top=sumUnion(G,hut?/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|parapet|dormers|wall_tops|front_panel_.*)$/:/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|roof_boards|roof_tiles|parapet|dormers|wall_tops|eaves|front_panel_.*)$/),zb=place(o,1).zb,peak=top.z1-zb,h=peak-(o.top-o.h),mid=o.top-o.h>.05,hFrom=s.ht!==z.ht?own:preset;
+ const hut=G.stair_house?sumUnion(G,/^(stair_house|eaves)$/):null,top=sumUnion(G,hut?/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|parapet|dormers|wall_tops|front_panel_.*)$/:/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|roof_boards|roof_tiles|parapet|dormers|wall_tops|eaves|front_panel_.*)$/),zb=place(o,1).zb,peak=top.z1-zb,h=peak-Math.max(0,o.top-o.h)/* a shed roof adds its rise to o.h only, and the peak has it already */,mid=o.top-o.h>.05,hFrom=s.ht!==z.ht?own:preset;
  row('Height',sumFt(h),sumFt(s.ht),hFrom,h>s.ht+.1,mid?'to the middle of the roof':'to the highest point');
  if(hut)row('Stair house on the roof',sumFt(hut.z1-zb),sumFt(s.ht),hFrom,hut.z1-zb>s.ht+.1,'many towns let it stand higher');
  const Y=sumYards(walls),corner={left:s.fx?FR.right:FR.left,right:s.fx?FR.left:FR.right},yard=(k,nm,lim,from)=>row(nm,sumFt(Y[k]),lim==null?null:sumFt(lim),from,lim!=null&&Y[k]<lim-.05),lims={};
@@ -8074,9 +8074,8 @@ const sumData=()=>{const o=last,s=S,p=S.plan,main=o&&o.b.find(b=>b.main);if(s.pr
  /* what to ask the town */
  const ask=['The zoning district of this lot and its limits: ARLO uses typical values for '+town+(site&&site.kind==='live'?', the nearest preset':'')+', not a lookup of the parcel'];
  const bad=T.filter(r=>r.bad).map(r=>r.k.toLowerCase());if(bad.length)ask.push('Over or under the limit: '+bad.join(', ')+'. Change the house or ask about a variance');
- if(hut)ask.push('Whether the stair house to the roof deck counts toward height');
  if(c.id==='chi'&&fOwn==null)ask.push('Front setback: Chicago uses 20 ft or the average of the block, whichever is less');
- ask.push('How height is measured: this page measures from the average grade '+(mid?'to the middle between eaves and ridge':'to the highest point'));
+ ask.push('How height is measured (here from the average grade '+(mid?'to the middle between eaves and ridge':'to the highest point')+')'+(p.rdk?', and whether the roof deck, its railing'+(hut?' and the stair house':'')+' are allowed and count':''));
  if(proj.length)ask.push('What may project into a setback. '+proj.join('. '));
  if(acc.length)ask.push('Rules for a '+acc.map(a=>a[0].toLowerCase()).join(' and a ')+', which are not checked here');
  if(guest)ask.push('Whether the guest house counts as floor area; with it the ratio is '+((o.gfa+guest.w*guest.d)/lotA).toFixed(2));
@@ -8084,7 +8083,6 @@ const sumData=()=>{const o=last,s=S,p=S.plan,main=o&&o.b.find(b=>b.main);if(s.pr
  o.warn.filter(w=>/lot line and has windows|of the .* wall|corner lot/i.test(w)).forEach(w=>ask.push(w.replace(/\.$/,'')));
  if(site&&site.sfha)ask.push('The flood elevation: the lot is in the 100-year floodplain');
  if(s.parcel&&s.parcel.area/(s.W*s.D)<.95)ask.push('Setbacks on this irregular lot: they are measured here from a '+s.W+' × '+s.D+' ft rectangle');
- if(p.rdk)ask.push('Whether the roof deck and its railing are allowed and count toward height');
  ask.push('Lot lines, easements and grade, from a survey');
  const gar=lk&&o.gt==='integral'?area(p.gen[0],'Garage'):0;
  return{o,town,floors,total:o.gfa,beds,bath,rows:T,lotA,cover,guest,acc,ask,gar,peak,walls,Y,bsm:!!p.bsm,style:main.sty&&main.sty.n||'House'}};
@@ -8096,7 +8094,7 @@ const sumHTML=d=>{const sf=n=>fmt(n)+' sf',tr=(k,v)=>'<tr><td>'+esc(k)+'</td><td
  if(d.acc.length)h+='<h3>Separate buildings</h3><table><thead><tr><th>Building</th><th class="n">Front</th><th class="n">Left</th><th class="n">Right</th><th class="n">Rear</th></tr></thead><tbody>'+d.acc.map(([k,y])=>'<tr><td>'+k+'</td>'+['front','left','right','rear'].map(q=>'<td class="n">'+sumFt(y[q])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  h+='<h3>Confirm with the town</h3><ul>'+d.ask.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>';
  let cost=null;try{cost=typeof costRange==='function'?costRange():null}catch(e){console.error(e)}
- if(cost)h+='<h3>Rough cost</h3><p><b>$'+fmt(cost.low)+' to $'+fmt(cost.high)+'</b>'+(cost.sf?' for '+sf(cost.sf):'')+'</p>'+(cost.lines||[]).map(l=>'<p>'+esc(l)+'</p>').join('')+(cost.note?'<p class="sm">'+esc(cost.note)+'</p>':'');
+ if(cost)h+='<h3>Rough cost</h3><p><b>$'+fmt(cost.low)+' to $'+fmt(cost.high)+'</b>'+(cost.sf?' for '+sf(cost.sf):'')+'</p>'+'<div'+((cost.lines||[]).length>8?' class="cols"':'')+'>'+(cost.lines||[]).map(l=>'<p>'+esc(l)+'</p>').join('')+'</div>'+(cost.note?'<p class="sm">'+esc(cost.note)+'</p>':'');
  return h+'<p class="sm" style="margin-top:24px">Drawn by ARLO from its model of the house. Not a survey or a permit review</p>'};
 /* one page: when it runs long it is printed smaller. A letter page with half-inch margins holds 720 × 960 px */
 const sumFit=()=>{const e=$('sumsheet'),st=e.style.cssText;e.style.cssText='width:720px;max-width:none;padding:0;border:0;zoom:1';const h=e.offsetHeight;e.style.cssText=st;$('sum').style.setProperty('--sumk',h>940?(940/h).toFixed(3):'1')};

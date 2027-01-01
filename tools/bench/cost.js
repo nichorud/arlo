@@ -51,6 +51,17 @@ const HOUSES = [['chi', 25, 125], ['chi', 37, 125], ['npv', 70, 130], ['phl', 30
   await p.evaluate(() => document.getElementById('save').click()); let L = await list(); ok(L[L.length - 1] === range(c2) + ', without land', 'shortlist: ' + L);
   const key = await p.evaluate(() => Object.keys(localStorage).find(k => /"cpu"/.test(localStorage.getItem(k))));
   await p.evaluate(k => { const a = JSON.parse(localStorage.getItem(k)); delete a[0].cost; a[0].cpu = 777000; localStorage.setItem(k, JSON.stringify(a)) }, key); await p.reload(); await p.waitForTimeout(400); L = await list(); ok(L[0] === '–', 'a lot saved before the range should show a dash, not ' + L[0]);
+  // a house with a basement keeps one figure after a reload, and after Open from the shortlist
+  await p.goto(url); await p.evaluate(() => { __A.reset('chi', 'sf'); localStorage.clear(); localStorage.setItem('siteTest3', JSON.stringify(__A.S)) }); await p.reload(); await p.waitForTimeout(150);
+  await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#bFlat'); await p.click('#openplan'); await p.waitForTimeout(150);
+  await p.evaluate(() => { document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(600);
+  await p.evaluate(() => document.querySelector('#stepsP [data-st="2"]').click()); await p.waitForTimeout(300);
+  const dry = await cost(); await say('add a basement'); await p.waitForTimeout(2000); const wet = await same('with a basement'); ok(wet.sf > dry.sf, 'the basement asked for in the chat should count');
+  await p.evaluate(() => document.getElementById('save').click()); L = await list(); ok(L[L.length - 1] === range(wet) + ', without land', 'saved with a basement: ' + L);
+  await p.reload(); await p.waitForTimeout(600); await same('basement, after a reload');
+  await p.evaluate(() => { document.getElementById('start').hidden = true }); await p.click('#openplan'); await p.waitForTimeout(150);
+  await p.evaluate(() => { delete __A.S.plan.bsm; document.getElementById('preset').click(); document.getElementById('pgen').click() }); await p.waitForTimeout(600);
+  await p.evaluate(() => document.querySelector('#sl tbody tr:last-child [data-o]').click()); await p.waitForTimeout(600); await same('basement, after Open from the shortlist');
   ok(await p.evaluate(() => { __A.S.prog = 'mf'; return __A.costRange() }) === null, 'multifamily has no house cost');
   console.log(`cost: problems ${bad.length}`); bad.forEach(x => console.log('   - ' + x)); await b.close(); process.exit(bad.length ? 1 : 0);
 })();

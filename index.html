@@ -4624,7 +4624,7 @@ const chFace=raw=>{const t=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+
 const chTalk=t=>{const sf=PL.gen&&PL.gen[0]&&PL.gen[0].rooms?Math.round(PL.w*PL.d*PL.gen.length):0,say=x=>{chSay('ai',x);return true};
  if(/\b(photo|picture|image|inspo|inspiration|pinterest)\b/.test(t))return say(document.body.classList.contains('massview')?'Use the Photo button beside the message box, or drag a picture onto this chat. I read its style, floors, width, materials and colors, put them on the house and redraw the plan to fit. The picture stays on your device.':'You can add photos on the mass screen. Generate the mass, then use the Photo button beside the message box.');
  if(/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(t)&&t.split(' ').length<=4)return say('Hello. Tell me what to change, for example "add a bedroom upstairs", "paint the house white" or "make the kitchen bigger".');
- if(/\b(cost|price|budget|expensive|cheap(er)?|afford(able)?)\b/.test(t))return say(costSay()+' Floor area drives it, and this one is about '+sf.toLocaleString()+' sf. To bring it down, try "make the house smaller", "remove the office" or "hip roof" in place of dormers and extra gables.');
+ if(/\b(cost|price|budget|expensive|cheap(er)?|afford(able)?)\b/.test(t))return say(costSay()+' Floor area drives it, and this one is about '+costSf(sf).toLocaleString()+' sf. To bring it down, try "make the house smaller", "remove the office" or "hip roof" in place of dormers and extra gables.');
  if(/\b(legal|code|permit|zoning ok|allowed|comply|compliant)\b/.test(t)&&!/\b(add|make|remove)\b/.test(t)){const is=chIssues();return say((is.length?'ARLO\'s own checks find '+is.length+' open problem'+(is.length>1?'s':'')+':\n• '+is.slice(0,4).join('\n• '):'It passes ARLO\'s own checks, which follow the 2021 IRC for room sizes, stairs, halls and bedroom windows, plus the setbacks and height you set.')+'\nThat is not a permit review. An architect or your building department has to confirm it, and Chicago uses its own code.')}
  if(/\b(what|which) (style|kind of house)\b|\bstyle is (this|it)\b/.test(t))return say('It is drawn as a '+curSty().n+'. Say "make it a craftsman" to switch, or "list the styles" to see them all.');
  if(/\b(how many|total|what) (sf|area)\b|\bhow (big|large) is (it|this|the house|the home)\b|\bfloor area\b/.test(t)&&!chKind(t))return say('About '+sf.toLocaleString()+' sf: '+Math.round(PL.w)+' × '+Math.round(PL.d)+' ft on '+PL.gen.length+' floor'+(PL.gen.length>1?'s':'')+', measured to the outside of the walls. Say "list the rooms" for each one.');
@@ -4728,7 +4728,7 @@ const chPlus=t=>{const G=PL.gen;if(!G||!G[0]||!G[0].rooms)return null;const st=c
  if(/\bwindows?\b/.test(t)&&/\b(taller|higher|longer)\b/.test(t)&&!/\bsill/.test(t))return t.replace(/\b(taller|higher|longer)\b/,'bigger');
  if(/\bfewer windows?\b/.test(t)&&!ty){const sd=(/\b(front|street|rear|back|left|right)\b/.exec(t)||[])[1],V=sd&&({street:'front',back:'rear'}[sd]||sd);let bst=null;all.forEach(x=>{const n=winOf(x.f,x.r,V).length;if(n>1&&(!bst||n>bst.n))bst={x,n}});return bst?'remove one window in the '+bst.x.r.name.toLowerCase()+(V?' on the '+V:''):{say:'No room has more than one window'+(V?' on the '+V:'')+', so I left them. Say "no windows on the '+(V||'left')+'" to take them all out.'}}
  if((m=/\b(?:like|love|want|prefer) (?:really |very )?(?:big|large|huge) (front |rear |street |left |right )?windows?\b/.exec(t)))return 'bigger windows'+(ty?' in the '+ty.toLowerCase():m[1]?' on the '+m[1].trim():'');
- if(/\bcheap|\bcost|\bbudget|\bafford/.test(t)&&!/\?$/.test(t))return {say:costSay()+' Floor area drives it, and this one has '+fmt(Math.round(W*D*NF))+' sf. "Make the house 10% smaller", "gable roof" and "remove the dormers" all bring it down.'};
+ if(/\bcheap|\bcost|\bbudget|\bafford/.test(t)&&!/\?$/.test(t))return {say:costSay()+' Floor area drives it, and this one has '+fmt(costSf(Math.round(W*D*NF)))+' sf. "Make the house 10% smaller", "gable roof" and "remove the dormers" all bring it down.'};
  return null};
 /* parts of the house that shape its front: balcony, slab roof, glass front, stepped volumes, front deck, side chimney, railing. Returns what to do, or null */
 const planPart=(k,v,msg,no)=>{const snap=chSnap(),was=PL[k];PL[k]=v;chRegen();const w=no&&PL[no];if(w){PL[k]=was;chRegen();chSay('ai','I can\'t do that here: '+w+'.');return false}chHist.push(snap);chReport(msg);return true};
@@ -5016,7 +5016,9 @@ const costDiv=(lat,lon)=>{if(!costP)costP=COSTG.split('|').map(s=>{const[k,v]=s.
 function costRange(){
  if(S.prog!=='sf'||!hasGen()||!planLock(S))return null;const o=calc(S);if(!(o.gfa>0))return null;
  /* finished space only, as the Census counts floor area: a finished basement room and a guest house are added, utility and storage are not */
- const B=PL===S.plan&&PL.bsm?basNow():null,bs=B?B.rooms.filter(r=>!/^(Utility|Storage|Unexcavated)$/.test(r.type)).reduce((t,r)=>t+r.parts.reduce((a,q)=>a+q.w*q.h,0),0):0,G=S.plan.gst?ghNow(o):null,gh=G&&!G.no?G.w*G.d:0,sf=Math.round(o.gfa+bs+gh);
+ /* basNow reads the planner's plan, which after a reload or an Open is not this one yet */
+ let B=null;if(S.plan.bsm){const P0=PL;PL=S.plan;try{B=basNow()}finally{PL=P0}}
+ const bs=B?B.rooms.filter(r=>!/^(Utility|Storage|Unexcavated)$/.test(r.type)).reduce((t,r)=>t+r.parts.reduce((a,q)=>a+q.w*q.h,0),0):0,G=S.plan.gst?ghNow(o):null,gh=G&&!G.no?G.w*G.d:0,sf=Math.round(o.gfa+bs+gh);
  /* only a lot picked on the map has a place: the sample and flat lots can still carry the last one's coordinates */
  const live=S.mode==='live'&&S.lat!=null&&S.lon!=null,k=live?costDiv(+S.lat,+S.lon):null,own=k&&COSTR[k][1],rate=own||COSTR.us[1],f=x=>Math.round(x).toLocaleString('en-US'),to5=x=>Math.round(x/5000)*5000;
  const lines=[`${f(sf)} sf of finished floor area${bs?`, with ${f(bs)} sf of it in the basement`:''}${gh?`${bs?' and':', with'} ${f(gh)} sf in the guest house`:''}.`,
@@ -5028,6 +5030,7 @@ function costRange(){
 /* the one cost a single-family house shows, everywhere: the range, without land. Null before there is a plan, or while the page is still loading */
 function costText(){try{const c=costRange();return c?`${money(c.low)} to ${money(c.high)}`:null}catch(e){return null}}
 function costSay(){const t=costText();return t?`Building this house would cost roughly ${t}, without land. That is a wide estimate, not a bid.`:'I can\'t price this house yet.'}
+function costSf(sf){try{const c=costRange();if(c)return c.sf}catch(e){}return sf}
 function costMd(o){if(S.prog!=='sf')return`land ${money(o.land)}${S.price>0?' (asking price)':''}, construction ${money(o.build)}`;const t=costText();return(t?`${t} to build, without land (a rough range, not a bid)`:'no figure without a plan')+(S.price>0?`. Land: asking price ${money(S.price)}, not in that range`:'')}
 if(window.__A){window.__A.costRange=costRange;window.__A.costDiv=costDiv}
 /*COST:END*/

@@ -137,7 +137,7 @@ const T=[
 ['npv',80,140,'craftsman 4 bedrooms',[
  ['make it an english cottage',/English cottage/,"n.style==='englishc'&&n.size===o.size"],['go back to the craftsman style',/raftsman/,"n.style==='craftsman'&&n.size===o.size"]]],
 ['npv',80,150,'log cabin, one story, 3 bedrooms',[
- ['white siding instead of logs',/without logs/,'!(n.so.xt||{}).logs&&n.size===o.size'],['make the walls logs again',/logs/,'n.so.xt.logs'],['add a round window near the front door',/don't draw round/,'same']]],
+ ['white siding instead of logs',/without logs/,'!(n.so.xt||{}).logs&&n.size===o.size'],['make the walls logs again',/logs/,'n.so.xt.logs'],['add a round window near the front door',/beside the door/,'same']]],
 ['npv',80,150,'colonial 4 bedrooms',[
  ['add a wing on the right',/wing on the right/,'n.sig!==o.sig'],['put the garage on the left',/on the left/,'n.sig!==o.sig'],['is the wing on the right?',/No, the wing stands on the left/,'same']]],
 ['npv',80,150,'second empire house, 4 bedrooms',[

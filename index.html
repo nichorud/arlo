@@ -424,6 +424,20 @@ body.sumopen #sum{position:static;overflow:visible;padding:0;background:#fff;pag
 #sum .sheet{width:calc(720px / var(--sumk,1));max-width:none;margin:0;padding:0;border:0;border-radius:0;zoom:var(--sumk,1)}
 }
 /*SUM:END*/
+/*VERS:BEGIN*/
+.ask.vers{width:calc(100vw - 32px);max-width:720px;max-height:calc(100vh - 32px);padding:24px;overflow:auto}
+.vers header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.vers header h2{margin:0}.vers p{margin:0;color:var(--mute);font-size:14px;line-height:20px}.vers p:empty{display:none}
+.vers input[type=text]{min-width:0;flex:1;height:40px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--bg);color:var(--ink);font:400 16px "IBM Plex Sans",sans-serif}
+.vrow{display:flex;gap:8px;align-items:center}#vsaid{margin:12px 0 0;color:var(--ink)}#vurl{display:flex;margin:8px 0 0}#vurl[hidden]{display:none}#vnote{margin:8px 0 0}
+.vlist{list-style:none;margin:16px 0 0;padding:0}.vlist li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.vlist img,.vlist .vnone{grid-row:1/3;width:96px;height:64px;border-radius:8px;background:var(--pan);object-fit:cover}.vlist input[type=text]{height:32px;border-color:transparent;padding:0 8px;margin-left:-8px;font-weight:500}.vlist input[type=text]:hover{border-color:var(--line)}
+.vacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}.vacts label{display:flex;gap:8px;align-items:center;margin-right:auto;min-height:40px;font-size:14px;cursor:pointer}.vacts input{width:16px;height:16px;accent-color:var(--red)}
+.vcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vcmp h3{margin:0 0 8px;font:600 16px/24px "IBM Plex Sans",sans-serif;overflow-wrap:anywhere}.vcmp img{display:block;width:100%;aspect-ratio:3/2;border-radius:12px;margin:0 0 8px}
+.vcmp dl{margin:0;font-size:14px;line-height:20px}.vcmp dl div{padding:8px 0;border-top:1px solid var(--line)}.vcmp dt{color:var(--mute)}.vcmp dd{margin:0;font-variant-numeric:tabular-nums}.vcmp .dif dd{font-weight:600}.vcmp .dif dt::after{content:'';display:inline-block;width:4px;height:4px;margin-left:8px;border-radius:2px;background:var(--red);vertical-align:middle}
+.vcmp figure{margin:16px 0 0}.vcmp figcaption{color:var(--mute);font-size:12px;margin:0 0 4px}.vcmp svg{display:block;width:100%;height:auto;overflow:visible}.vcmp rect{fill:var(--bg);stroke:var(--ink);vector-effect:non-scaling-stroke}.vcmp text{fill:var(--ink);font-family:"IBM Plex Sans",sans-serif;text-anchor:middle;dominant-baseline:central}.vcmp .btn{margin-top:16px;width:100%}
+@media(max-width:900px){.mbar #vbtn{order:-1}}@media(max-width:600px){.ask.vers{padding:16px}.vcmp{gap:8px}.vacts label{flex:1 0 100%}}
+.ask p:empty{display:none}
+/*VERS:END*/
 </style>
 </head>
 <body>
@@ -471,7 +485,7 @@ body.sumopen #sum{position:static;overflow:visible;padding:0;background:#fff;pag
 </section>
 <dialog class="ask" id="askredo" aria-labelledby="askr"><h2 id="askr">Make a new house?</h2><p>It replaces this one and the changes you made to it.</p><form method="dialog"><button class="btn" value="">Keep this house</button><button class="btn dark" value="go">Make a new one</button></form></dialog>
 <!--SUM:BEGIN--><section id="sum" aria-label="Summary of the house and its lot" hidden><div class="sumbar"><button class="btn" type="button" id="sumx">Back to the house</button><button class="btn dark" type="button" id="sumpr">Print</button></div><div class="sheet" id="sumsheet"></div></section><!--SUM:END-->
-<div class="pbar mbar"><button class="logo" type="button" data-home title="Home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#0b0b0c" fill-rule="evenodd"/><path d="M42.5 16H57.5L84 84H69L61.6 61H38.4L31 84H16ZM50 31L43 50H57Z" fill="#fff" fill-rule="evenodd"/><path d="M39.6 64.5H48.4V84H39.6Z" fill="#ff6a1a"/><path d="M40.9 66H43.4V72.6H40.9ZM44.6 66H47.1V72.6H44.6ZM40.9 76H43.4V82.5H40.9ZM44.6 76H47.1V82.5H44.6Z" fill="#ff8a4a" stroke="#c84a0c" stroke-width=".45"/><circle cx="47.2" cy="74.3" r=".75" fill="#0b0b0c"/></svg>ARLO</button><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn mo" id="sum2" type="button">Summary</button><button class="pill go mo" id="dwg2" type="button">Generate drawings</button><button class="btn dwo" id="mass2" type="button">Back to the house</button><button class="btn dwo" id="obj2" type="button">Download OBJ for Rhino</button><button class="pill go dwo" type="button" data-dl="pdf">Download PDF</button><button class="btn" id="newsearch" type="button">New search</button></div>
+<div class="pbar mbar"><button class="logo" type="button" data-home title="Home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#0b0b0c" fill-rule="evenodd"/><path d="M42.5 16H57.5L84 84H69L61.6 61H38.4L31 84H16ZM50 31L43 50H57Z" fill="#fff" fill-rule="evenodd"/><path d="M39.6 64.5H48.4V84H39.6Z" fill="#ff6a1a"/><path d="M40.9 66H43.4V72.6H40.9ZM44.6 66H47.1V72.6H44.6ZM40.9 76H43.4V82.5H40.9ZM44.6 76H47.1V82.5H44.6Z" fill="#ff8a4a" stroke="#c84a0c" stroke-width=".45"/><circle cx="47.2" cy="74.3" r=".75" fill="#0b0b0c"/></svg>ARLO</button><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn mo" id="sum2" type="button">Summary</button><button class="btn mo" id="vbtn" type="button">Versions</button><button class="pill go mo" id="dwg2" type="button">Generate drawings</button><button class="btn dwo" id="mass2" type="button">Back to the house</button><button class="btn dwo" id="obj2" type="button">Download OBJ for Rhino</button><button class="pill go dwo" type="button" data-dl="pdf">Download PDF</button><button class="btn" id="newsearch" type="button">New search</button></div>
 <section class="band">
 <div class="wrap">
 <div class="top">
@@ -677,14 +691,14 @@ const nearest=(lat,lon)=>C.filter(c=>c.id!=='us').reduce((b,c)=>{const d=Math.hy
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+220)/FT;
  if(!keepOff)S.off=[0,0];site={kind:'live',lat,lon,elevW:null,bl:[],rd:[],flood:'Loading…',addr:lat.toFixed(5)+', '+lon.toFixed(5),fails:0};S.mode='live';
- const pc=presetFor(lat,lon);if(pc.id!==S.city){S.city=pc.id;Object.assign(S,zon(pc,S.prog));S.rsU=S.ssU=0;S.fsU=null;setRear()}
+ const pc=presetFor(lat,lon);if(pc.id!==S.city&&!versHeld()){S.city=pc.id;Object.assign(S,zon(pc,S.prog));S.rsU=S.ssU=0;S.fsU=null;setRear()}
  msg('Loading terrain, buildings and flood data… '+(away()?'Zoning here is assumed, check it with the town.':`Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nearest(lat,lon).d)} mi).`));sync();rebuild();
  const fail=()=>{if(id!==reqId)return;site.fails++;if(site.fails>=3)msg('Live data could not load here. Claude\'s preview blocks outside data; open the HTML file from your computer or GitHub Pages to fetch real terrain, buildings and flood zones.')};
  loadTerrain(lat,lon,Rm).then(f=>{if(id!==reqId)return;site.elevW=f;rebuild()}).catch(()=>{fail();if(id===reqId){site.terrFail=1;rebuild()}});
  overpass(`[out:json][timeout:25];(way["building"](around:${Math.round(Rm)},${lat},${lon});way["highway"](around:${Math.round(Rm)},${lat},${lon}););out geom;`).then(j=>{if(id!==reqId)return;
   const toF=g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT];
   site.rd=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.highway&&e.geometry&&e.geometry.length>1).map(e=>{const t=e.tags,hw=t.highway,alley=hw==='service'&&t.service==='alley';if(!(RW[hw]||alley))return null;const wd=parseFloat(t.width),ln=parseFloat(t.lanes);
-   return {p:e.geometry.map(toF),name:t.name||t.ref||'',cls:alley?'alley':hw,alley,w:wd>0?wd*FT:ln>0?ln*11+(hw==='residential'?8:0):alley?16:RW[hw]}}).filter(Boolean);site.sw=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.geometry&&e.geometry.length>1&&(e.tags.highway==='footway'||e.tags.highway==='pedestrian'||(e.tags.highway==='path'&&e.tags.footway))).map(e=>{const t=e.tags,wd=parseFloat(t.width);return {p:e.geometry.map(toF),cross:t.footway==='crossing',w:wd>0?wd*FT:t.footway==='crossing'?10:6}});site.rdOk=1;if(S.auto&&!S.parcel)autoAlign();
+   return {p:e.geometry.map(toF),name:t.name||t.ref||'',cls:alley?'alley':hw,alley,w:wd>0?wd*FT:ln>0?ln*11+(hw==='residential'?8:0):alley?16:RW[hw]}}).filter(Boolean);site.sw=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.geometry&&e.geometry.length>1&&(e.tags.highway==='footway'||e.tags.highway==='pedestrian'||(e.tags.highway==='path'&&e.tags.footway))).map(e=>{const t=e.tags,wd=parseFloat(t.width);return {p:e.geometry.map(toF),cross:t.footway==='crossing',w:wd>0?wd*FT:t.footway==='crossing'?10:6}});site.rdOk=1;if(S.auto&&!S.parcel&&!versHeld())autoAlign();
   site.bl=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.building).filter(e=>e.geometry&&e.geometry.length>3).map(e=>{const p=e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]);p.pop();const t=e.tags||{},ht=parseFloat(t.height),lv=parseFloat(t['building:levels']);
    const h=ht>0?ht:lv>0?lv*3.2:(['garage','garages','shed','carport'].includes(t.building)?3.2:7);return {p,h:h*FT,est:!(ht>0||lv>0),tag:t.building}});site.drv=(j.elements||[]).filter(e=>e.type==='way'&&e.tags&&e.tags.highway==='service'&&e.tags.service==='driveway'&&e.geometry&&e.geometry.length>1).map(e=>e.geometry.map(g=>[(g.lon-lon)*111320*cl*FT,(g.lat-lat)*111320*FT]));site.blOk=1;rebuild();resync()}).catch(()=>{fail();if(id===reqId){site.blFail=1;rebuild()}});
  retry(()=>getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`)).then(j=>{if(id!==reqId)return;
@@ -877,7 +891,7 @@ const garType=(s,ew)=>{const t=s.gt||(s.gar===false?'none':'auto'),deep=s.D-s.fs
 /* once a floor plan exists, the house is exactly the plan's size and keeps the garage it was planned with: street data that loads later, or a new style, can't make the mass narrower than its plan (plan.lock is null only while a plan is being made) */
 const planLock=s=>{const p=s.plan;if(!p||p.lock===null||!p.gen||!p.gen[0]||!p.gen[0].rooms)return null;const l=p.lock;return {w:p.w,d:p.d,gt:l&&l.sel===(s.gt||'auto')?l.gt:null}};
 /* when street data arrives after the plan and calls for another garage arrangement (a side driveway takes 11 ft), the plan is made again with the same rooms and edits */
-const resync=()=>{if(S.prog!=='sf'||!planLock(S))return;const c=calc(S),gt=garType(S,S.W-c.xl-c.xr);if(S.plan.lock&&S.plan.lock.gt===gt)return;const had=S.plan.lock,open=!!PBIG;const pin0=S.plan.pin;try{PL=S.plan;PL.pin=PL.prec;planFromBubbles();PL.pin=pin0;rebuild();mPlans();if(open){pDraw();pSide()}save()}catch(e){console.error(e);return}
+const resync=()=>{if(S.prog!=='sf'||!planLock(S)||versHeld())return;const c=calc(S),gt=garType(S,S.W-c.xl-c.xr);if(S.plan.lock&&S.plan.lock.gt===gt)return;const had=S.plan.lock,open=!!PBIG;const pin0=S.plan.pin;try{PL=S.plan;PL.pin=PL.prec;planFromBubbles();PL.pin=pin0;rebuild();mPlans();if(open){pDraw();pSide()}save()}catch(e){console.error(e);return}
  if(had){const m='The street data finished loading, so I redrew the plan'+({driveway:' to leave room for a driveway along the right side.',detached:' for a garage off the alley.',attached:' for an attached garage.',none:' without a garage.'}[gt]||'.');['mlog'].forEach(k=>{const el=$(k);if(el)chSayTo(el,'ai',m)})}};
 /*VOL:BEGIN*/
 /* houses of more than one volume. PL.vol = what was asked for: {k:'side'} a one-story wing beside the house with a room of its own (t), {k:'front'} a wing that carries the front room and its gable toward the street, which makes an L. The main house is planned as before, as one rectangle; volAdd then joins the wing to it and keeps it only if no rule breaks. PL.vx = where they stand, in plan feet (x under 0 or past PL.w beside the house, y past PL.d in front of it) */
@@ -8142,7 +8156,7 @@ const sumUnion=(G,re)=>Object.keys(G).filter(k=>re.test(k)).reduce((a,k)=>{const
 const sumYards=q=>({front:S.D-q.y1,rear:q.y0,left:S.W-q.x1,right:q.x0});
 const sumFt=n=>(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'').replace(/^-0$/,'0')+' ft';
 const sumData=()=>{const o=last,s=S,p=S.plan,main=o&&o.b.find(b=>b.main);if(s.prog!=='sf'||!hasGen()||!main)return null;
- const c=o.c,z=zon(c,'sf'),town=c.n.split(',')[0],preset=town+' preset',own='Your setting',G=sumBoxes(),attached=o.gt!=='detached'&&o.gt!=='driveway';
+ const c=o.c,z=zon(c,'sf'),town=c.n.split(',')[0],preset=away()?'Assumed, check with the town':town+' preset',own='Your setting',G=sumBoxes(),attached=o.gt!=='detached'&&o.gt!=='driveway';
  const walls=sumUnion(G,new RegExp('^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls'+(attached?'|garage_walls':'')+')$')),skin=sumUnion(G,/^front_panel_/);
  /* a front in another material lies on the wall, an inch or two proud; only a part that stands out as a wall of its own moves the yard line */
  if(skin){for(const k of ['x0','y0'])if(skin[k]<walls[k]-.25)walls[k]=skin[k];for(const k of ['x1','y1'])if(skin[k]>walls[k]+.25)walls[k]=skin[k]}
@@ -8209,9 +8223,149 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySele
 /* leaving the House screen puts it away */
 new MutationObserver(()=>{const c=document.body.classList;if(!c.contains('massview')||c.contains('drawview')||c.contains('planbig')||!$('desc').hidden||!$('start').hidden)sumShut()}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
 /*SUM:END*/
+/*VERS:BEGIN*/
+/* Saved versions and share links. A version is the whole of S (site, plan, style, chat edits), so a house that is reopened is drawn as it was and never planned again.
+   A link carries the same, deflated, after #h=1. in the address. What comes out of a link is not trusted: its size is capped, every value is checked, and it is only ever shown as text */
+const VKEY='arloVersions',VLIVE='https://nichorud.github.io/arlo/',VMAX_IN=200000,VMAX_OUT=1500000;
+const vLot=s=>s.lat+','+s.lon;
+/* a reopened house stands on its lot as it was: street data that arrives late must not draw it again, turn it or change its city */
+function versHeld(){return!!(S.plan&&S.plan.held&&S.plan.held===S.lat+','+S.lon)}
+const VDROP=['desc','dft','listing','price','edited'];
+const vCopy=()=>{const o=JSON.parse(JSON.stringify(S));delete o.dft;return o};
+const vSig=s=>{const p=Object.assign({},s.plan);delete p.held;return JSON.stringify([p,s.so||null,s.style,s.W,s.D,s.lat||null,s.lon||null,s.fx||0])};
+/* ---- storage ---- */
+const vCan=()=>{try{localStorage.setItem(VKEY+'?','1');localStorage.removeItem(VKEY+'?');return true}catch(e){try{/* full is not the same as shut */return localStorage.length>0&&localStorage.getItem(VKEY)!=null}catch(x){return false}}};
+const vList=()=>{try{const L=JSON.parse(localStorage.getItem(VKEY)||'[]');return Array.isArray(L)?L.filter(v=>v&&typeof v.id==='string'&&typeof v.name==='string'&&v.S&&v.S.plan&&Array.isArray(v.S.plan.gen)):[]}catch(e){return[]}};
+const vPut=L=>{try{localStorage.setItem(VKEY,JSON.stringify(L));return true}catch(e){return false}};
+const vNo=()=>vCan()?'Storage is full. Delete a version, then try again':'This browser will not keep versions here, as in a private window or a preview. Links still work';
+/* a small picture of the house from the street, for the list and for comparing. It stays in this browser */
+const vShot=()=>{try{if(!window.orbShow||!window.ORB)return'';const was=ORB.on,cam={az:ORB.az,el:ORB.el,zoom:ORB.zoom,px:ORB.px,py:ORB.py};if(!was)orbShow('orbit');Object.assign(ORB,{az:S.fx?205:155,el:12,zoom:1.4,px:0,py:0});orbDraw(true);const o=$('orb'),c=document.createElement('canvas');c.width=480;c.height=320;const k=Math.max(480/o.width,320/o.height);c.getContext('2d').drawImage(o,(480-o.width*k)/2,(320-o.height*k)/2,o.width*k,o.height*k);const u=c.toDataURL('image/jpeg',.72);Object.assign(ORB,cam);if(was)orbDraw(true);else orbShow('fixed');return u}catch(e){return''}};
+const vKeep=name=>{if(!hasGen())return null;planBig(null);const L=vList(),v={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:(name||'').trim().slice(0,60)||'House '+(L.length+1),t:Date.now(),S:vCopy(),img:vShot()};L.unshift(v);if(vPut(L))return v;v.img='';return vPut(L)?v:null};
+/* ---- links ---- */
+const vScrub=t=>t.replace(/"/g,'”').replace(/</g,'‹').replace(/>/g,'›').replace(/`/g,'’');
+/* the planner keeps a few records of a plan as JSON in a string (never shown): they are cleaned and checked from the inside */
+const vIsSig=(k,up)=>k==='sg'||k==='sig'||k==='all'&&up==='fk'||k==='was'&&up==='vol',vJson=t=>{if(!/^[\[{]/.test(t))return undefined;try{return JSON.parse(t)}catch(e){return undefined}};
+const vClean=(v,k,up)=>{if(typeof v==='string'){const j=vIsSig(k,up)?vJson(v):undefined;return j===undefined?vScrub(v):JSON.stringify(vClean(j))}return Array.isArray(v)?v.map(q=>vClean(q,k,up)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(q=>q[1]!==undefined).map(([n,q])=>[vScrub(n),vClean(q,n,k)])):v};
+const vCanLink=()=>typeof CompressionStream==='function'&&typeof DecompressionStream==='function';
+const vLink=async s=>{const o=vClean(JSON.parse(JSON.stringify(s)));VDROP.forEach(k=>delete o[k]);/* the neighbors' outlines are only drawn around the house: to a tenth of a foot is plenty, and the link stays short */if(o.parcel&&o.parcel.nb)o.parcel.nb=o.parcel.nb.map(r=>r.map(q=>q.map(c=>Math.round(c*10)/10)));const z=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';for(let i=0;i<z.length;i+=8192)b+=String.fromCharCode.apply(null,z.subarray(i,i+8192));
+ const own=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);return(own?location.href.split('#')[0]:VLIVE)+'#h=1.'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const vInflate=async z=>{const rd=new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),out=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>VMAX_OUT){rd.cancel();throw new Error('big')}out.push(value)}return new Blob(out).text()};
+const vFail=()=>{throw new Error('bad')},vNum=(v,a,b)=>{if(typeof v!=='number'||!(v>=a&&v<=b))vFail()},vObj=v=>{if(!v||typeof v!=='object'||Array.isArray(v))vFail();return v},vArr=(v,a,b)=>{if(!Array.isArray(v)||v.length<a||v.length>b)vFail();return v},vStr=(v,n)=>{if(typeof v!=='string'||v.length>n)vFail()};
+const VBADK=/^(?:__proto__|constructor|prototype|toString|valueOf|hasOwnProperty|toJSON|then)$/;
+/* every value: plain data only, no markup or addresses in any text, numbers in range */
+const vWalk=(v,k,so,d,n,up)=>{if(++n.n>150000||d>20)vFail();if(v===null||typeof v==='boolean')return;
+ if(typeof v==='number'){vNum(v,-1e7,1e7);if(so&&Math.abs(v)>2000)vFail();if(/^(x|y|w|h|d|x[0-9]|y[0-9])$/.test(k)&&Math.abs(v)>5000)vFail();if(/^(plank|tile)$/.test(k)&&v!==0&&!(v>=.5&&v<=200))vFail();return}
+ if(typeof v==='string'){if(vIsSig(k,up)){const j=v.length<=40000?vJson(v):undefined;if(j!==undefined){vWalk(j,'',so,d+1,n);return}}if(v.length>600||/[<>"`\u0000-\u0008\u000b\u000c\u000e-\u001f]|url\s*\(|javascript:|data:/i.test(v)||v[0]==='#'&&!/^#[0-9a-f]{3,8}$/i.test(v)||so&&/^c[A-Z]/.test(k)&&v&&!/^#[0-9a-f]{3,8}$/i.test(v))vFail();return}
+ if(Array.isArray(v)){if(v.length>3000)vFail();v.forEach(q=>vWalk(q,k,so,d+1,n,up));return}
+ if(typeof v!=='object')vFail();const K=Object.keys(v);if(K.length>300)vFail();K.forEach(q=>{if(q.length>80||VBADK.test(q)||/[<>"`]/.test(q))vFail();vWalk(v[q],q,so||q==='so',d+1,n,k)})};
+const VKEYS='prog mode city style styleAuto gt gar W D lat lon br off fx fs ss sss rs far ht pr rsU ssU sfst hd hw hh uw ud fill auto typ pk us eff mfst ftf len ex lotsf addr dw _pb _ov _gt _igw uwA lotU fsU so plan parcel'.split(' ');
+/* the type each value must have, by name: n number, s text, b yes or no, o record, a list. Nothing at all (null) is always allowed */
+const vType=(v,T)=>{if(v==null)return;const t=Array.isArray(v)?'a':typeof v==='object'?'o':typeof v[Symbol.iterator]==='function'?'s':(typeof v)[0];if(!T.includes(t))vFail()};
+/* a record or list of a known kind, and the numbers in it */
+const vEach=(L,max,f)=>{if(L==null)return;vArr(L,0,max).forEach(q=>f(vObj(q)))},vHas=(q,keys,a,b)=>keys.split(' ').forEach(k=>vNum(q[k],a,b));
+const VRANGE={ftf:[7,24],pitch:[0,4],pd:[0,30],over:[0,8],raise:[0,12],par:[0,10],slab:[0,8],dn:[0,8],gd:[0,3],deckW:[0,100],deckD:[0,100],stories:[0,6],ww:[0,20],wh:[0,20],sill:[0,12],bays:[0,12],run:[0,80],wmax:[0,300],ped:[0,40]};
+const vLook=so=>{if(so==null)return;const T={};Object.values(STY).forEach(s=>{for(const k in s){const v=s[k];if(v!=null)T[k]=(T[k]||'')+(Array.isArray(v)?'a':(typeof v)[0])}});
+ /* set only by the chat or a photo, or in more ways than a style note uses */Object.assign(T,{gbs:'a',fr:'a',xt:'o',ask:'o',loB:'o',fb:'o',chr:'o',gp:'ns',chim:'bs',tur:'bns',chx:'snb',gf:'n',pd:'n',dn:'n',gd:'n'});
+ for(const k in so){const v=so[k],t=T[k];if(t)vType(v,/[nbs]/.test(t)?t+'b':t);else if(v&&typeof v==='object')vFail();if(VRANGE[k]&&typeof v==='number')vNum(v,...VRANGE[k]);if(/^(ftf|pitch|pd|over|raise|par|slab|dn|deckW|deckD)$/.test(k))vType(v,'nb')}
+ vEach(so.gbs,12,g=>vHas(g,'u w',-3,300));vEach(so.fr,60,f=>vHas(f,'u0 u1 v0 v1',-3,4));
+ for(const k in so.xt||{}){const v=so.xt[k];if(v&&typeof v==='object'&&Array.isArray(v))vFail()}};
+const vPlanCheck=p=>{for(const [t,keys] of [['nb','bsm cd gst gup nup hs nf rdk glz spine sd fb'],['s','fd prec seed pin wingNo balrNo balcNo fdNo'],['b','gd mg mir mw kpOn'],['o','balc balr fin fk kp lock precInfo wing wx'],['a','floors gen ops mv vol vx yd opMsg opNote']])keys.split(' ').forEach(k=>{if(k==='fd'||k==='pin')vType(p[k],'sb');else if(k==='fb')vType(p[k],'nbo');else vType(p[k],t==='b'?'bn':t)});
+ vEach(p.ops,300,o=>vStr(o.k,20));vEach(p.mv,100,()=>{});vEach(p.vol,6,v=>{if(v.k!=='side'&&v.k!=='front')vFail();for(const k of ['w','d'])if(v[k]!=null)vNum(v[k],0,200)});
+ vEach(p.vx,6,v=>{if(v.k!=='side'&&v.k!=='front')vFail();vHas(v,'x0 x1 y0 y1',-300,600);vNum(v.n,1,6)});if(p.wx){vHas(p.wx,'w m j',-300,300)}if(p.lock){vType(p.lock.gt,'s');vType(p.lock.sel,'s')}
+ if(p.fin)for(const k of ['types','names','fl'])vType(p.fin[k],'o');for(const k of ['opMsg','opNote'])(p[k]||[]).forEach(t=>vStr(t,600))};
+const vCheck=raw=>{vWalk(raw,'',false,0,{n:0});const s=vObj(raw),o={};VKEYS.forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});
+ if(o.prog!=='sf'||!['live','sample','flat'].includes(o.mode)||!C.some(c=>c.id===o.city)||!Object.prototype.hasOwnProperty.call(STY,o.style))vFail();
+ if(o.gt!=null&&!['auto','attached','detached','driveway','integral','breezeway','none'].includes(o.gt))vFail();
+ vNum(o.W,10,2000);vNum(o.D,20,3000);[['br',-360,720],['fs',0,200],['ss',0,200],['sss',0,200],['rs',0,300],['far',0,30],['ht',0,600],['uw',0,300],['ud',0,300],['sfst',1,4],['hw',0,300],['hd',0,300]].forEach(([k,a,b])=>{if(o[k]!=null)vNum(o[k],a,b)});
+ if(o.mode==='live'){vNum(o.lat,-90,90);vNum(o.lon,-180,180)}else{if(o.lat!=null)vNum(o.lat,-90,90);if(o.lon!=null)vNum(o.lon,-180,180)}
+ if(o.off!=null)vArr(o.off,2,2).forEach(q=>vNum(q,-1e5,1e5));if(o.so!=null)vObj(o.so);vLook(o.so);
+ for(const k in o)if(!/^(so|plan|parcel|off)$/.test(k))vType(o[k],/^(prog|mode|city|style|gt|typ|pk|addr|_gt)$/.test(k)?'s':k==='_pb'?'a':k==='dw'?'nbsoa':'nb');
+ const pts=(L,max)=>vArr(L,3,max).forEach(q=>vArr(q,2,2).forEach(c=>vNum(c,-1e6,1e6)));
+ if(o.parcel!=null){const P=vObj(o.parcel);pts(P.ring,3000);pts(P.ll,3000);vStr(P.pin,40);vStr(P.src,120);vObj(P.g);['front','rear','left','right'].forEach(k=>vNum(P.g[k],0,1000));if(P.nb!=null)vArr(P.nb,0,600).forEach(r=>pts(r,3000))}
+ const p=vObj(o.plan);delete p.held;vNum(p.w,8,300);vNum(p.d,8,300);vPlanCheck(p);
+ const room=r=>{vObj(r);vStr(r.type,30);vStr(r.name,80);if(!/^[A-Za-z][A-Za-z -]*$/.test(r.type))vFail()};
+ vArr(p.floors,1,6).forEach(f=>vArr(f,0,120).forEach(r=>{room(r);vNum(r.id,0,1e7);vNum(r.sf,0,1e5);vNum(r.x,-1000,1000);vNum(r.y,-1000,1000)}));
+ vArr(p.gen,1,6).forEach(g=>{vObj(g);vArr(g.rooms,1,150).forEach(r=>{room(r);vArr(r.parts,1,40).forEach(q=>{vObj(q);['x','y','w','h'].forEach(k=>vNum(q[k],-1000,1000))})});['doors','wins'].forEach(k=>{if(g[k]!=null)vArr(g[k],0,400).forEach(q=>{vObj(q);['x1','y1','x2','y2'].forEach(c=>vNum(q[c],-1000,1000))})})});
+ return o};
+const vRead=async code=>{if(!vCanLink())throw new Error('old');if(code.length>VMAX_IN)throw new Error('big');const m=/^1\.([A-Za-z0-9_-]+)$/.exec(code);if(!m)vFail();const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),z=new Uint8Array(b.length);for(let i=0;i<b.length;i++)z[i]=b.charCodeAt(i);return vCheck(JSON.parse(await vInflate(z)))};
+const vSay={old:'This browser cannot open ARLO links. Try a current Chrome, Safari or Firefox',big:'This link is too large to open',bad:'This link is damaged or was not made by ARLO'};
+/* ---- putting a house back ---- */
+const vShow=s=>{reqId++;closeSiteC();$('desc').hidden=true;planBig(null);setDrawView(false);setMassView(false);
+ S=s;PL=S.plan;PL.held=vLot(S);PL.floors.forEach(f=>f.forEach(r=>{if(r.id>=pid)pid=r.id+1}));
+ /* the chat and Undo belong to the house that was here */
+ chLotNo++;chFresh();$('mlog').innerHTML='';chHist=[];chLogs=[];chLast=null;chRedo=[];MB=null;FARQ=null;mSaid=true;dSaid=false;voSig='';pFloor=0;pSel=null;pMode='p';
+ sync();drawPrec();if(window.ORB)ORB.az=S.fx?215:145;
+ if(S.mode==='live'){if(map)map.setView([S.lat,S.lon],18);loadLive(true)}else{site=S.mode==='sample'?{kind:'sample'}:null;rebuild()}
+ showStart(false);goStep(2);
+ /* drawn once more outside the guards of the screen, so that a house that cannot be drawn is noticed */
+ calc(S);mPlans();buildOBJ()};
+const vOpen=(s,said)=>{const was=S,wasPL=PL,wasSite=site,next=Object.assign(defs(s.city,'sf'),JSON.parse(JSON.stringify(s)),{edited:1});delete next.dft;
+ try{vShow(next);HOUSE0=massSnap();save();chSay('ai',said,true);return true}
+ catch(e){console.warn(e);reqId++;S=was;PL=wasPL;site=wasSite;try{save();sync();if(S.mode==='live'&&S.lat!=null)loadLive(true);else rebuild();setMassView(false);showStart(true)}catch(x){console.error(x)}return false}};
+/* ---- dialogs ---- */
+const vEl=(t,c,w)=>{const e=document.createElement(t);if(c)e.className=c;if(w!=null)e.textContent=w;return e},vBtn=(w,f,c)=>{const b=vEl('button','btn'+(c?' '+c:''),w);b.type='button';b.onclick=f;return b};
+const vDlg=cls=>{const d=vEl('dialog','ask '+(cls||''));document.body.append(d);d.addEventListener('close',()=>d.remove());return d};
+const vTell=t=>{const d=vDlg(),f=vEl('form');f.method='dialog';f.append(vEl('button','btn dark','Close'));d.append(vEl('p','',t),f);d.showModal()};
+/* asks before the house on screen gives way to another. Nothing to ask when there is none, or it is saved already */
+const vAsk=(title,fromLink)=>new Promise(done=>{const own=hasGen(),mine=own||!!S.dft||S.lat!=null,saved=own&&vList().some(v=>vSig(v.S)===vSig(S));if(!mine||!fromLink&&(!own||saved))return done(true);
+ const d=vDlg(),row=vEl('div','vrow'),note=vEl('p');let ok=false;d.setAttribute('aria-label',title);row.style.cssText='flex-wrap:wrap;justify-content:flex-end';note.style.margin='0';note.setAttribute('aria-live','polite');
+ const go=()=>{ok=true;d.close()};
+ row.append(vBtn(own?'Keep mine':'Not now',()=>d.close()),vBtn(own&&!saved?'Open without saving':'Open it',go,own&&!saved?'':'dark'));
+ if(own&&!saved)row.append(vBtn('Save mine, then open',()=>{if(vKeep('My house'))go();else note.textContent=vNo()},'dark'));
+ const p=vEl('p','',!own?'It replaces the lot on your screen':saved?'Your house on screen is saved in Versions':'Your house on screen is not saved yet');p.style.marginBottom='16px';
+ d.append(vEl('h2','',title),p,row,note);d.addEventListener('close',()=>done(ok));d.showModal()});
+const vCopyLink=async(s,say,box)=>{if(!vCanLink()){say.textContent='This browser cannot make links. Try a current Chrome, Safari or Firefox';return}
+ const u=await vLink(s);box.hidden=true;try{await vRead(u.split('#h=')[1])}catch(e){console.warn(e);say.textContent=e.message==='big'?'This house is too large for a link':'ARLO could not make a link for this house';return}try{await navigator.clipboard.writeText(u);say.textContent='Link copied. It includes your lot’s location, not your photos'}catch(e){box.hidden=false;box.firstChild.value=u;box.firstChild.focus();box.firstChild.select();say.textContent='Copy this link. It includes your lot’s location, not your photos'}};
+/* ---- the list ---- */
+const vFacts=s=>{const p=s.plan,R=p.gen.flatMap(g=>g.rooms).filter(r=>!r.dead),n=re=>R.filter(r=>re.test(r.type)).length,full=n(/^(Bathroom|Primary bath)$/),half=n(/^Powder room$/),
+ sf=R.filter(r=>!/^(Garage|Open to below)$/i.test(r.type)&&!/open to below/i.test(r.name)).reduce((t,r)=>t+r.parts.reduce((a,q)=>a+q.w*q.h,0),0),gt=(p.lock&&p.lock.gt)||s.gt;
+ return[['Style',(STY[s.style]||{}).n||s.style],['Stories',p.gen.length],['Bedrooms',n(/edroom$/)],['Baths',full+(half?' and '+half+' half':'')],['Floor area',fmt(sf)+' sf'],['House',Math.round(p.w)+' × '+Math.round(p.d)+' ft'],['Basement',p.bsm?'Yes':'No'],['Garage',{attached:'Beside the house',detached:'Detached',driveway:'Behind, off a drive',integral:'Under the house',breezeway:'On a breezeway',none:'None'}[gt]||'Automatic'],['Lot',Math.round(s.W)+' × '+Math.round(s.D)+' ft']]};
+const vPlan=(g,s,box)=>{const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e},[x0,y0,w,h]=box,svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,'aria-hidden':'true'});
+ g.rooms.filter(r=>!r.dead).forEach(r=>{const Q=r.parts.map(q=>s.fx?Object.assign({},q,{x:s.plan.w-q.x-q.w}):q);Q.forEach(q=>svg.append(el('rect',{x:q.x,y:q.y,width:q.w,height:q.h})));const b=Q.slice().sort((a,c)=>c.w*c.h-a.w*a.h)[0];const t=el('text',{x:b.x+b.w/2,y:b.y+b.h/2});t.textContent=r.name;t.fit=[b.w,b.h];svg.append(t)});return svg};
+/* room names at 11 px whatever the width of the column, and only where they fit */
+const vNames=(g,w)=>g.querySelectorAll('svg').forEach(s=>{const fs=11*w/s.clientWidth;s.querySelectorAll('text').forEach(t=>{t.setAttribute('font-size',fs);if(t.textContent.length*fs*.55>t.fit[0]||fs*1.2>t.fit[1])t.remove()})});
+const versPanel=()=>{const d=vDlg('vers'),head=vEl('header'),title=vEl('h2','','Versions'),body=vEl('div'),say=vEl('p'),url=vEl('div','vrow'),pick=new Set();d.setAttribute('aria-label','Versions');say.id='vsaid';say.setAttribute('aria-live','polite');url.id='vurl';url.hidden=true;{const i=vEl('input');i.type='text';i.readOnly=true;i.setAttribute('aria-label','Link');url.append(i)}
+ head.append(title,vBtn('Close',()=>d.close()));d.append(head,body,say,url);
+ const list=()=>{const L=vList(),can=vCan(),top=vEl('div','vrow'),name=vEl('input'),note=vEl('p','','A link includes your lot’s location, not your photos'),ul=vEl('ul','vlist'),cmp=vBtn('Compare two',()=>compare([...pick]),'dark');title.textContent='Versions';body.innerHTML='';
+  name.type='text';name.maxLength=60;name.placeholder='Name this house';name.setAttribute('aria-label','Name this house');name.disabled=!can;note.id='vnote';
+  const keep=()=>{const v=vKeep(name.value);list();say.textContent=v?'Saved as '+v.name:vNo()};name.onkeydown=e=>{if(e.key==='Enter')keep()};
+  const sv=vBtn('Save',keep,'dark');sv.disabled=!can;top.append(name,sv,vBtn('Copy link',()=>vCopyLink(S,say,url)));
+  if(!hasGen())top.hidden=note.hidden=true;body.append(top,note);if(!can)say.textContent=vNo();
+  L.forEach(v=>{const li=vEl('li'),img=v.img&&/^data:image\/jpeg;base64,/.test(v.img)?vEl('img'):vEl('div','vnone'),nm=vEl('input'),meta=vEl('p'),acts=vEl('div','vacts'),lab=vEl('label'),ck=vEl('input'),F=Object.fromEntries(vFacts(v.S));
+   if(img.tagName==='IMG'){img.src=v.img;img.alt=''}nm.type='text';nm.maxLength=60;nm.defaultValue=v.name;nm.setAttribute('aria-label','Name of this version');nm.onchange=()=>{const A=vList(),q=A.find(q=>q.id===v.id);if(q){q.name=nm.value.trim()||q.name;if(!vPut(A))say.textContent=vNo();else v.name=q.name}nm.value=v.name};
+   meta.textContent=[F.Style,F.Stories+(F.Stories===1?' story':' stories'),F.Bedrooms+' bed',F['Floor area']].join(', ');
+   ck.type='checkbox';ck.checked=pick.has(v.id);ck.onchange=()=>{ck.checked?pick.add(v.id):pick.delete(v.id);cmp.disabled=pick.size!==2;ul.querySelectorAll('[type=checkbox]').forEach(c=>c.disabled=!c.checked&&pick.size>=2)};lab.append(ck,'Compare');
+   const del=vBtn('Delete',()=>{if(del.textContent!=='Delete for good'){del.textContent='Delete for good';return}pick.delete(v.id);if(vPut(vList().filter(q=>q.id!==v.id))){list();say.textContent='Deleted'}else say.textContent=vNo()});
+   acts.append(lab,vBtn('Open',()=>open(v),'dark'),vBtn('Copy link',()=>vCopyLink(v.S,say,url)),del);li.append(img,nm,meta,acts);ul.append(li)});
+  if(L.length){if(L.length>1){const r=vEl('div','vrow');r.style.justifyContent='flex-end';cmp.disabled=pick.size!==2;r.append(cmp);body.append(ul,r)}else body.append(ul);ul.querySelectorAll('[type=checkbox]').forEach(c=>c.disabled=!c.checked&&pick.size>=2)}
+  else if(can){const p=vEl('p','','No saved versions yet');p.style.marginTop='16px';body.append(p)}};
+ const open=async v=>{say.textContent='';if(!await vAsk('Open '+v.name+'?'))return;d.close();if(!vOpen(v.S,'This is '+v.name+', as you saved it'))vTell('That version could not be drawn. Your house is unchanged')};
+ const compare=ids=>{const L=ids.map(i=>vList().find(v=>v.id===i)).filter(Boolean);if(L.length!==2)return list();title.textContent='Compare';say.textContent='';url.hidden=true;body.innerHTML='';
+  const F=L.map(v=>vFacts(v.S)),B=L.flatMap(v=>v.S.plan.gen.flatMap(g=>g.rooms.filter(r=>!r.dead).flatMap(r=>r.parts.map(q=>{const x=v.S.fx?v.S.plan.w-q.x-q.w:q.x;return[x,q.y,x+q.w,q.y+q.h]})))),box=[Math.min(...B.map(q=>q[0]))-1,Math.min(...B.map(q=>q[1]))-1];box.push(Math.max(...B.map(q=>q[2]))+1-box[0],Math.max(...B.map(q=>q[3]))+1-box[1]);
+  const g=vEl('div','vcmp');L.forEach((v,k)=>{const c=vEl('section'),dl=vEl('dl');c.append(vEl('h3','',v.name));if(v.img&&/^data:image\/jpeg;base64,/.test(v.img)){const i=vEl('img');i.src=v.img;i.alt=v.name+' from the street';c.append(i)}
+   F[k].forEach(([a,b],j)=>{const r=vEl('div',String(F[0][j][1])===String(F[1][j][1])?'':'dif');r.append(vEl('dt','',a),vEl('dd','',String(b)));dl.append(r)});c.append(dl);
+   v.S.plan.gen.forEach((f,i)=>{const fig=vEl('figure');fig.append(vEl('figcaption','',v.S.plan.gen.length>1?'Floor '+(i+1):'Floor plan'),vPlan(f,v.S,box));c.append(fig)});c.append(vBtn('Open',()=>open(v),'dark'));g.append(c)});
+  const back=vBtn('Back to versions',list);back.style.marginBottom='16px';body.append(back,g);vNames(g,box[2]);d.scrollTop=0};
+ list();d.showModal()};
+$('vbtn').addEventListener('click',versPanel);
+/* with no house on screen the saved ones are reached from the first page */
+const vFront=()=>{let b=$('vfront');const on=!hasGen()&&vList().length>0;if(!b&&on){b=vBtn('Saved versions',versPanel);b.id='vfront';$('resume').after(b)}if(b)b.hidden=!on};
+/* ---- a link that was followed ---- */
+let vBusy=false;
+const vHash=async()=>{const m=/(?:^#|&)h=([^&]*)/.exec(location.hash);if(!m||vBusy)return;vBusy=true;
+ /* taken out of the address at once, so a refresh does not open it again over later changes */
+ try{history.replaceState(null,'',location.pathname+location.search+(location.hash.replace(/(^#|&)h=[^&]*/,'').replace(/^&/,'#')))}catch(e){}
+ try{let s;try{s=await vRead(m[1])}catch(e){vTell(vSay[e.message]||vSay.bad);return}
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(await vAsk('Open the shared house?',true)&&!vOpen(s,'This house came from a link. Change it here, and save it in Versions to keep it'))vTell(vSay.bad)}
+ finally{vBusy=false}};
+if(window.__A)Object.assign(window.__A,{vLink,vRead,vOpen,styles:()=>Object.values(STY).map(s=>[s.id,s.n])});
+function versBoot(){vFront();new MutationObserver(vFront).observe($('start'),{attributes:true,attributeFilter:['hidden']});addEventListener('hashchange',vHash);vHash()}
+/*VERS:END*/
+
 /* ---------- start ---------- */
 sync();
 if(S.mode==='live'&&S.lat!=null){mapLot();loadLive(true)}else{if(S.mode==='sample')site={kind:'sample'};rebuild()}
+versBoot();
 }
 </script>
 </body>

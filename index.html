@@ -234,6 +234,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:var(--glow)}
 #scmap{min-height:0;height:100%;background:#111}
 .scf{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px max(3vw,14px);border-top:1px solid var(--line)}
 .scf p{margin:0;color:var(--mute);font-size:14px;max-width:60ch}
+/* a lot with no lot lines: size and street side, on the lot check */
+.sced{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;width:100%}.sced[hidden]{display:none}
+.sced label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sced input[type=number]{width:88px;height:40px;padding:0 12px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sced input[type=range]{width:144px;height:40px;margin:0;accent-color:#ff6a1a}
+#scz[hidden]{display:none}.scf .pill:disabled{opacity:.4;cursor:default}
+.leaflet-tooltip.scstreet{font:500 12px "IBM Plex Sans",sans-serif}
 .sitec .ib{font-size:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .sitec .ib:hover{border-color:var(--ink)}
 .sel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;margin:8px 0}.sel select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:62%}
@@ -400,7 +407,7 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 </div>
 <div id="build" hidden>
 <h2 class="sh"><span>Where do you want</span>to build?</h2>
-<form id="sform" class="sq"><div class="ac"><input id="sq" type="search" value="Chicago, IL" aria-label="City and state" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sqlist" spellcheck="false"><ul id="sqlist" role="listbox" hidden></ul></div></form>
+<form id="sform" class="sq"><div class="ac"><input id="sq" type="search" value="Chicago, IL" aria-label="Address or town" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sqlist" spellcheck="false"><ul id="sqlist" role="listbox" hidden></ul></div></form>
 <div class="cards" id="pcards">
 <button class="pc" data-v="sf" type="button"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 40V20L28 6l20 14v20z" class="i1"/><path d="M28 6l20 14h8L36 6z" class="i2"/><path d="M48 20h8v20h-8z" class="i3"/><rect x="23" y="27" width="9" height="13" class="i4"/><path d="M2 40h60" class="i5"/></svg><span><b>Single family</b>One house and a garage</span></button>
 <button class="pc" data-v="mf" type="button"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M12 40V9h28v31z" class="i1"/><path d="M40 9l12-5v31l-12 5z" class="i3"/><path d="M12 9l12-5h28l-12 5z" class="i2"/><g class="i4"><rect x="16" y="14" width="6" height="5"/><rect x="30" y="14" width="6" height="5"/><rect x="16" y="23" width="6" height="5"/><rect x="30" y="23" width="6" height="5"/><rect x="23" y="31" width="6" height="9"/></g><path d="M2 40h60" class="i5"/></svg><span><b>Multifamily</b>Flats or a small apartment building</span></button>
@@ -416,7 +423,7 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 <section id="sitec" class="sitec" hidden aria-label="Confirm the lot">
 <div class="sch"><div><b id="sct">Selected lot</b><span id="scs"></span></div><button class="ib" id="scx" type="button" aria-label="Back to site selection" title="Back to site selection">×</button></div>
 <div id="scmap"></div>
-<div class="scf"><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><button class="pill go" id="scgo" type="button">Describe the house</button></div>
+<div class="scf"><div class="sced" id="sced" hidden><label for="scw">Width (ft)<input id="scw" type="number" min="15" max="400" inputmode="numeric"></label><label for="scd">Depth (ft)<input id="scd" type="number" min="30" max="400" inputmode="numeric"></label><button class="btn" type="button" id="scturn">Turn street side</button><label for="scbr"><span id="scbrl">Street faces N</span><input id="scbr" type="range" min="0" max="359" step="1"></label></div><div><p id="scn">Check the outline against the satellite photo. Close to pick a different lot.</p><p id="scz" hidden></p></div><button class="pill go" id="scgo" type="button">Describe the house</button></div>
 </section>
 <section id="desc" class="desc" hidden aria-label="Describe the house">
 <div class="pbar"><button class="logo" type="button" data-home title="Home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#0b0b0c" fill-rule="evenodd"/><path d="M42.5 16H57.5L84 84H69L61.6 61H38.4L31 84H16ZM50 31L43 50H57Z" fill="#fff" fill-rule="evenodd"/><path d="M39.6 64.5H48.4V84H39.6Z" fill="#ff6a1a"/><path d="M40.9 66H43.4V72.6H40.9ZM44.6 66H47.1V72.6H44.6ZM40.9 76H43.4V82.5H40.9ZM44.6 76H47.1V82.5H44.6Z" fill="#ff8a4a" stroke="#c84a0c" stroke-width=".45"/><circle cx="47.2" cy="74.3" r=".75" fill="#0b0b0c"/></svg>ARLO</button><nav class="steps" id="stepsP" aria-label="Steps"></nav><span class="pgrow"></span></div>
@@ -517,7 +524,7 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 </div>
 </div>
 <div id="slw" style="margin-top:30px"><h3>Shortlist</h3><p class="note" id="slnote">Save candidate lots to compare them side by side.</p><div class="tw"><table class="sl stack" id="sl"></table></div></div>
-<p class="fine">Live data: terrain from USGS-based AWS Terrain Tiles (about 3–5 m detail), buildings from OpenStreetMap, flood zones from FEMA's National Flood Hazard Layer, search from Nominatim, lot lines from the Cook County Assessor's parcel map (2021) via the county open data portal. Listing links are read only for the address in the link; the page does not pull anything from Zillow, so enter the price and lot size from the listing. It loads only when this page runs from a file or a site like GitHub Pages; Claude's preview blocks outside data, so it shows the sample hillside instead. Zoning, land and construction figures are typical sample values for the nearest preset city; check the actual ordinance before relying on any number. Map data © OpenStreetMap contributors.</p>
+<p class="fine">Live data: terrain from USGS-based AWS Terrain Tiles (about 3–5 m detail), buildings from OpenStreetMap, flood zones from FEMA's National Flood Hazard Layer, search from Nominatim, lot lines (Cook County, IL only) from the County Assessor's parcel map (2021) via the county open data portal. Listing links are read only for the address in the link; the page does not pull anything from Zillow, so enter the price and lot size from the listing. It loads only when this page runs from a file or a site like GitHub Pages; Claude's preview blocks outside data, so it shows the sample hillside instead. Zoning, land and construction figures are assumed sample values, not any town's rules; check the actual ordinance before relying on any number. Map data © OpenStreetMap contributors.</p>
 </div>
 </section>
 
@@ -563,6 +570,8 @@ const C=[
 {id:'la',n:'Los Angeles, CA',ll:[34.05,-118.24],cz:'3B',lot:[50,150],sb:[20,5,15],sf:[0.45,33],mf:[1.5,45],pk:1,land:180,cs:[420,400],note:'R1 limits house size by floor area ratio, about 0.45.'},
 {id:'msp',n:'Minneapolis, MN',ll:[44.98,-93.27],cz:'6A',lot:[40,128],sb:[20,5,10],sf:[0.6,35],mf:[1.2,42],pk:0,land:25,cs:[260,270],note:'Minneapolis dropped parking minimums in 2021.'},
 {id:'bna',n:'Nashville, TN',ll:[36.16,-86.78],cz:'4A',lot:[50,150],sb:[30,5,20],sf:[0.6,35],mf:[1.0,45],pk:1,land:40,cs:[235,245],note:'Typical lot is 50 × 150 ft.'}];
+/* a lot far from every town above: round middle values, assumed, no town's rules (see presetFor) */
+C.push({id:'us',n:'Other US town',ll:[39.8,-98.6],cz:'',lot:[50,120],sb:[25,5,20],sf:[0.5,35],mf:[1.0,40],pk:1,land:30,cs:[250,255],note:'No preset for this town.'});
 const F={site:[['W','Lot width',20,300,5,' ft'],['D','Lot depth',60,400,5,' ft']],
 zon:[['fs','Front setback',0,60,1,' ft'],['ss','Side setback (each)',0,25,.1,' ft'],['sss','Side-street setback (corner lots)',0,40,1,' ft'],['rs','Rear setback',0,60,1,' ft'],['ht','Height limit (from average grade)',20,120,1,' ft'],['far','Max FAR',0.2,6,0.05,''],['pr','Parking required per unit',0,2,0.25,'']],
 sf:[['sfst','Stories',1,3,1,''],['hd','House depth',20,90,1,' ft']],
@@ -574,7 +583,7 @@ const city=id=>C.find(c=>c.id===id)||C[0];
 /* a rear yard set as a share of the lot depth (Chicago: 28%, at most 50 ft; see vault/Code), else a fixed depth */
 const rearYd=(c,D)=>c.rp?Math.min(50,Math.round(D*c.rp)):c.sb[2],sideYd=(c,W)=>c.sp?Math.max(2,Math.ceil(W*c.sp*10-1e-6)/10):c.sb[1]||(W>=24?3:0)/* no side yard asked for: a row house on a narrow lot, else 3 ft, so the sides may have windows *//* Chicago: the two sides together 20% of the lot width, at least 2 ft each */,setRear=()=>{const c=city(S.city);if(!S.rsU)S.rs=rearYd(c,S.D);if(!S.ssU)S.ss=sideYd(c,S.W)};
 const zon=(c,prog)=>({fs:c.sb[0],ss:c.sb[1],sss:Math.max(5,Math.round(c.sb[0]*0.6)),rs:c.sb[2],far:c[prog][0],ht:c[prog][1],pr:c.pk});
-const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&keep.parcel?keep.D:c.lot[1]},zon(c,prog),{rsU:0,ssU:0,rs:rearYd(c,keep&&keep.parcel?keep.D:c.lot[1]),ss:sideYd(c,keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0])})};
+const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&(keep.parcel||keep.lotU)?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&(keep.parcel||keep.lotU)?keep.D:c.lot[1]},zon(c,prog),{rsU:0,ssU:0,rs:rearYd(c,keep&&(keep.parcel||keep.lotU)?keep.D:c.lot[1]),ss:sideYd(c,keep&&(keep.parcel||keep.lotU)?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0])})};
 let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=null}
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
@@ -588,7 +597,7 @@ const show=k=>{const v=S[k],o=$('o-'+k);if(!o)return;
  o.textContent=k==='eff'?Math.round(v*100)+'%':k==='br'?dirs[Math.round(v/22.5)%16]+' ('+v+'°)':k==='ex'?v+'×':(v%1?(+v).toFixed(2).replace(/0+$/,''):fmt(v))+(U[k]||'')};
 $('city').innerHTML=C.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
 const setSeg=(id,v)=>{for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===v)};
-const sync=()=>{const c=city(S.city);['W','D'].forEach(k=>{$('i-'+k).disabled=!!S.parcel});$('city').value=S.city;$('cnote').textContent=c.note+' Climate zone '+c.cz+'.';
+const sync=()=>{const c=city(S.city);['W','D'].forEach(k=>{$('i-'+k).disabled=!!S.parcel});$('city').value=S.city;$('cnote').textContent=away()?cityNote(c):c.note+(c.cz?' Climate zone '+c.cz+'.':'');
  allF.forEach(([k])=>{$('i-'+k).value=S[k];show(k)});['br','ex'].forEach(k=>{$('i-'+k).value=S[k];show(k)});
  $('garT').value=S.gt||(S.gar===false?'none':'auto');$('auto').checked=!!S.auto;setSeg('prog',S.prog);setSeg('typ',S.typ);setSeg('pk',S.pk);$('p-sf').hidden=S.prog!=='sf';$('p-mf').hidden=S.prog!=='mf'};
 
@@ -631,12 +640,12 @@ const getJSON=(u,ms=20000)=>{const c=new AbortController(),t=setTimeout(()=>c.ab
 const retry=async(fn,n=2)=>{let e;for(let i=0;i<n;i++){try{return await fn()}catch(x){e=x}}throw e};
 const OVP=['https://overpass.openstreetmap.fr/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const overpass=async q=>{let e;for(const h of OVP){try{const j=await getJSON(h+'?data='+encodeURIComponent(q),18000);if(j&&Array.isArray(j.elements))return j}catch(x){e=x}}throw e||new Error('overpass')};
-const nearest=(lat,lon)=>C.reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1]-lon)*Math.cos(lat*R))*69;return d<b.d?{c,d}:b},{c:null,d:1e9});
+const nearest=(lat,lon)=>C.filter(c=>c.id!=='us').reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1]-lon)*Math.cos(lat*R))*69;return d<b.d?{c,d}:b},{c:null,d:1e9});
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+220)/FT;
  if(!keepOff)S.off=[0,0];site={kind:'live',lat,lon,elevW:null,bl:[],rd:[],flood:'Loading…',addr:lat.toFixed(5)+', '+lon.toFixed(5),fails:0};S.mode='live';
- const nr=nearest(lat,lon);if(nr&&nr.c.id!==S.city){S.city=nr.c.id;Object.assign(S,zon(nr.c,S.prog));S.rsU=S.ssU=0;setRear()}
- msg(`Loading terrain, buildings and flood data… Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nr.d)} mi).`);sync();rebuild();
+ const pc=presetFor(lat,lon);if(pc.id!==S.city){S.city=pc.id;Object.assign(S,zon(pc,S.prog));S.rsU=S.ssU=0;setRear()}
+ msg('Loading terrain, buildings and flood data… '+(away()?'Zoning here is assumed, check it with the town.':`Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nearest(lat,lon).d)} mi).`));sync();rebuild();
  const fail=()=>{if(id!==reqId)return;site.fails++;if(site.fails>=3)msg('Live data could not load here. Claude\'s preview blocks outside data; open the HTML file from your computer or GitHub Pages to fetch real terrain, buildings and flood zones.')};
  loadTerrain(lat,lon,Rm).then(f=>{if(id!==reqId)return;site.elevW=f;rebuild()}).catch(()=>{fail();if(id===reqId){site.terrFail=1;rebuild()}});
  overpass(`[out:json][timeout:25];(way["building"](around:${Math.round(Rm)},${lat},${lon});way["highway"](around:${Math.round(Rm)},${lat},${lon}););out geom;`).then(j=>{if(id!==reqId)return;
@@ -648,7 +657,7 @@ const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat
  retry(()=>getJSON(`https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=${lon},${lat}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY,STATIC_BFE&returnGeometry=false&f=json`)).then(j=>{if(id!==reqId)return;
   const a=(j.features||[])[0]?.attributes;if(!a){site.flood='No mapped flood zone at this point';site.sfha=0}else{const z=String(a.FLD_ZONE||''),sub=String(a.ZONE_SUBTY||'');site.sfha=/^(A|V)/.test(z);
    site.flood='Zone '+z+(site.sfha?', 100-year floodplain':/0\.2/.test(sub)?', 500-year floodplain':', minimal risk')+(a.STATIC_BFE>0&&a.STATIC_BFE<9000?`, BFE ${a.STATIC_BFE} ft`:'')}rebuild()}).catch(()=>{fail();if(id===reqId){site.flood='Unavailable right now; try Reload live data';rebuild()}});
- getJSON(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${lat}&lon=${lon}`).then(j=>{if(id!==reqId)return;const a=j.address||{};
+ nomi(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${lat}&lon=${lon}`,()=>id===reqId).then(j=>{if(id!==reqId)return;const a=j.address||{};
   site.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.city||a.town||a.village||a.county,a.state].filter(Boolean).join(', ')||site.addr;renderSite()}).catch(()=>{})};
 
 /* ---------- parcels (county lot lines) ---------- */
@@ -681,21 +690,77 @@ const selectParcel=async(f,src)=>{const ring=ringOf(f.geometry);if(!ring)return 
  const by=n=>sides.find(sd=>Math.abs(sd.n[0]-n[0])<1e-6&&Math.abs(sd.n[1]-n[1])<1e-6);const rear=by([-fn[0],-fn[1]]),right=by(rr),left=by([-rr[0],-rr[1]]);
  S.lat=+lat.toFixed(7);S.lon=+lon.toFixed(7);S.off=c;S.br=Math.round(((Math.atan2(fn[0],fn[1])/R)%360+360)%360);S.W=Math.round(fr.len);S.D=Math.round(fr.h*2);setRear();
  S.parcel={ll:ring.map(q=>[+q[0].toFixed(7),+q[1].toFixed(7)]),ring:W0,pin:String(f.properties.pin10||''),cls:String(f.properties.assessorbldgclass||''),v2:1,area:areaOf(W0),src:src.name+' parcels ('+src.yr+')',g:{front:fr.g,rear:rear.g,left:left.g,right:right.g},nb:nb.filter(r=>Math.hypot(r[0][0],r[0][1])<450)};
- S.auto=false;reqId++;msg('');sync();loadLive(true);afterSite();return true};
+ S.auto=false;S.lotU=0;reqId++;msg('');sync();loadLive(true);afterSite();return true};
 /* a new lot starts from the typical house for its place: a style picked for an earlier lot (saved in the browser) must not carry over */
 const autoStyle=()=>{S.styleAuto=true;try{const ps=$('pstyle');if(ps)ps.value='auto'}catch(e){}};
 const afterSite=()=>{chLotNo++;setFx(0);S.hw=0;S.so=null;S.uw=0;S.ud=0;autoStyle();if(S.prog==='sf')S.plan=null;openSiteC()};
 let cmap=null,cLay=null,fromStart=false;
 const lotLL=()=>{if(S.parcel&&S.parcel.ll)return S.parcel.ll.map(q=>[q[1],q[0]]);if(S.lat==null)return null;const k=364000,c=Math.cos(S.lat*R);return [[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(([x,y])=>{const w=toWorld(x,y);return [S.lat+w[1]/k,S.lon+w[0]/(k*c)]})};
 const scText=()=>{const a=S.parcel?Math.round(S.parcel.area):S.W*S.D;$('sct').textContent=site&&site.kind==='live'&&site.addr?site.addr:(S.parcel?'Lot '+S.parcel.pin:'Selected lot');$('scs').textContent=`${S.W} × ${S.D} ft · ${a.toLocaleString()} sf${S.parcel&&S.parcel.cls&&typeof CLS!=='undefined'&&CLS[S.parcel.cls]?' · '+CLS[S.parcel.cls]:''}`};
-const openSiteC=()=>{if(typeof L==='undefined'||S.lat==null)return;const el=$('sitec');el.hidden=false;$('scgo').textContent=S.prog==='sf'?'Describe the house':'Continue to massing';scText();
- if(!cmap){cmap=L.map('scmap',{zoomControl:true});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(cmap);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.85}).addTo(cmap)}
- setTimeout(()=>{cmap.invalidateSize();if(cLay){cLay.remove();cLay=null}const r=lotLL();if(r){cLay=L.polygon(r,{color:'#ff6a1a',weight:3,fillColor:'#ff6a1a',fillOpacity:.18}).addTo(cmap);cmap.fitBounds(cLay.getBounds(),{padding:[80,80],maxZoom:20})}else cmap.setView([S.lat,S.lon],19)},60);$('scgo').focus()};
-const closeSiteC=()=>{$('sitec').hidden=true};
+const initCmap=()=>{if(!cmap){cmap=L.map('scmap',{zoomControl:true});cmap.on('click',e=>scClick(e.latlng));L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}).addTo(cmap);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.85}).addTo(cmap)}};
+const openSiteC=()=>{if(typeof L==='undefined'||S.lat==null)return;const el=$('sitec');el.hidden=false;scPicking=null;$('scgo').textContent=S.prog==='sf'?'Describe the house':'Continue to massing';scText();
+ initCmap();
+ setTimeout(()=>{cmap.invalidateSize();drawSC(true)},60);edSync();$('scgo').focus()};
+const closeSiteC=()=>{$('sitec').hidden=true;scPicking=null};
 $('scx').addEventListener('click',()=>{closeSiteC();showStart(true);window.scrollTo(0,0)});
-$('scgo').addEventListener('click',()=>{closeSiteC();if(S.prog==='sf')openDescribe();else{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}}});
+$('scgo').addEventListener('click',()=>{scDone();closeSiteC();if(S.prog==='sf')openDescribe();else{try{document.querySelector('.figw').scrollIntoView({behavior:'smooth'})}catch(e){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sitec').hidden)$('scx').click()});
 const tryParcel=async(la,lo)=>{const src=pSrc(la,lo);if(!src)return false;try{const j=await pQuery(src,`intersects(the_geom,'POINT(${lo} ${la})')`,5);const f=(j.features||[])[0];if(!f)return false;return await selectParcel(f,src)}catch(e){return false}};
+/* USLOT:BEGIN ---------- lots anywhere in the US: one way in without lot lines, the lot check's controls, assumed zoning ---------- */
+/* Nominatim's usage policy: at most one request a second. Every call takes a turn here; a turn whose lot is gone is dropped */
+let nomAt=0,nomQ=Promise.resolve();
+const nomi=(u,ok,ms)=>{const turn=nomQ.then(()=>new Promise(r=>setTimeout(r,Math.max(0,nomAt+1100-Date.now())))).then(()=>{if(ok&&!ok())return false;nomAt=Date.now();return true});nomQ=turn;return turn.then(go=>{if(!go)throw new Error('stale');return getJSON(u,ms)})};
+/* away: a real lot outside the county with lot lines. Its zoning is assumed and said so */
+const away=()=>S.mode==='live'&&S.lat!=null&&!pSrc(S.lat,S.lon);
+/* in the parcel county, the nearest preset, as ever; elsewhere a town's typical values only within 12 miles of it */
+const presetFor=(lat,lon)=>{const n=nearest(lat,lon);return pSrc(lat,lon)||n.d<=12?n.c:city('us')};
+const cityNote=c=>'Assumed values, not the town\'s rules'+(c.id==='us'?'':`, typical of ${c.n}`)+'. Check setbacks, height and floor area with the town.';
+const zw=()=>away()?'assumed zoning':'zoning';
+/* precedents for a lot with no preset go by the part of the country */
+const regionOf=()=>{if(S.city!=='us')return REGION[S.city];if(!away())return null;const la=S.lat,lo=S.lon;
+ return lo<-114&&la<42?/California/:lo<-116?/Pacific|California|National/:lo<-104?/National|West|Arizona/:la<37?/South|Texas|Charleston/:lo>-80.5&&la>39?/New England|Boston|East Coast|New York|Massachusetts/:/Midwest/};
+/* Chicago's own types stay near Chicago unless somebody asks for one */
+const notHere=p=>away()&&S.styleAuto!==false&&Math.hypot(S.lat-41.88,(S.lon+87.63)*.74)*69>150&&(p.style==='bungalow'||/^Chicago/.test(p.region));
+/* a searched place that is one spot, not a town or a whole street */
+const isAddr=g=>!!(g.exact||g.address&&g.address.house_number)||['building','house','amenity','shop','office'].includes(g.addresstype);
+/* a lot with no lot lines at a point: a typical size and the street side found from the roads, both to be confirmed */
+const placeLot=(la,lo,o={})=>{const out=!pSrc(la,lo),had=S.lotU;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);S.off=[0,0];
+ if(out){const c=presetFor(la,lo);S.city=c.id;Object.assign(S,zon(c,S.prog));S.br=0;S.rsU=S.ssU=0}
+ if((out||had)&&!o.size){const c=city(presetFor(la,lo).id);S.W=S.prog==='mf'?c.lot[0]*2:c.lot[0];S.D=c.lot[1]}
+ S.lotU=o.size?1:0;if(out||had)setRear();S.mode='live';sync();loadLive();afterSite()};
+const boxFits=()=>{const c=city(S.city);return S.W-2*(S.ssU?S.ss:sideYd(c,S.W))>=14&&S.D-S.fs-(S.rsU?S.rs:rearYd(c,S.D))>=24};
+let scPicking=null,scFront=null;
+const ll=(e,n)=>[S.lat+n/FT/111320,S.lon+e/FT/(111320*Math.cos(S.lat*R))];
+/* the lot on the satellite photo; without lot lines the street side is marked too */
+const drawSC=fit=>{if(!cmap||scPicking)return;if(cLay){cLay.remove();cLay=null}if(scFront){scFront.remove();scFront=null}const r=S.parcel?lotLL():[[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(q=>ll(...toWorld(...q)));
+ if(!r){cmap.setView([S.lat,S.lon],19);return}cLay=L.polygon(r,{color:'#ff6a1a',weight:3,fillColor:'#ff6a1a',fillOpacity:.18,interactive:!!S.parcel}).addTo(cmap);
+ if(!S.parcel)scFront=L.polyline([r[3],r[2]],{color:'#ff6a1a',weight:8,interactive:false}).bindTooltip('Street',{permanent:true,direction:'center',className:'scstreet'}).addTo(cmap);
+ if(fit||!cmap.getBounds().contains(cLay.getBounds()))cmap.fitBounds(cLay.getBounds(),{padding:[80,80],maxZoom:20})};
+const edSync=()=>{const box=!scPicking&&!S.parcel&&S.mode==='live';$('sced').hidden=!box;const z=$('scz');
+ if(scPicking){z.hidden=true;return}
+ const fit=!box||boxFits();$('scgo').disabled=!fit;
+ $('scn').textContent=!box?'Check the outline against the satellite photo. Close to pick a different lot.':fit?'No lot lines here. Enter your lot\'s size and click the photo to move it':'No house fits this size after setbacks. Check the size and the street side';
+ z.hidden=!(box&&away());if(!z.hidden)z.textContent=`Assumed zoning, check with the town: ${S.fs} ft front, ${+(+S.ss).toFixed(1)} ft side, ${S.rs} ft rear, ${S.ht} ft high, FAR ${S.far}`;
+ if(!box)return;for(const [id,v] of [['scw',S.W],['scd',S.D],['scbr',S.br]])if(document.activeElement!==$(id))$(id).value=v;$('scbrl').textContent='Street faces '+dirs[Math.round(S.br/22.5)%16]};
+const scRefresh=()=>{if($('sitec').hidden||scPicking)return;scText();edSync();if(!S.parcel&&S.mode==='live')drawSC(false)};
+const scApply=()=>{S.lotU=1;setRear();sync();rebuild();scRefresh()};
+/* a typed size keeps the front on the street */
+const scSize=(k,v)=>{v=Math.round(Math.max(k==='W'?15:30,Math.min(400,+v||S[k])));const d=v-S[k];if(!d)return edSync();S[k]=v;
+ if(!(S.auto&&autoAlign())&&k==='D'){const f=axes()[1],o=off();S.off=[o[0]-f[0]*d/2,o[1]-f[1]*d/2]}scApply()};
+$('scw').addEventListener('change',e=>scSize('W',e.target.value));
+$('scd').addEventListener('change',e=>scSize('D',e.target.value));
+/* the next side becomes the front: the same ground, width and depth trade places */
+$('scturn').addEventListener('click',()=>{S.auto=false;S.br=(S.br+90)%360;[S.W,S.D]=[S.D,S.W];scApply()});
+$('scbr').addEventListener('input',e=>{S.auto=false;S.br=+e.target.value;scApply()});
+const scClick=p=>{if(scPicking){if(cmap.getZoom()<17){cmap.setView(p,18);return}placeLot(p.lat,p.lng);return}
+ if(S.parcel||S.mode!=='live')return;S.auto=false;S.off=[(p.lng-S.lon)*111320*Math.cos(S.lat*R)*FT,(p.lat-S.lat)*111320*FT];scApply()};
+/* on Continue: a lot moved well away from where the data was read is read again around itself */
+const scDone=()=>{if(S.parcel||S.mode!=='live')return;S.lotU=1;const o=off();if(Math.hypot(o[0],o[1])<=60){save();return}
+ const [la,lo]=ll(o[0],o[1]);S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);S.off=[0,0];S.auto=false;loadLive(true)};
+/* a town without lot lines: the lot check opens on it, and a click places the lot */
+const openPick=(bb,name)=>{if(typeof L==='undefined')return false;const el=$('sitec');el.hidden=false;scPicking={name};$('sct').textContent=name;$('scs').textContent='';$('sced').hidden=true;$('scz').hidden=true;$('scn').textContent='Zoom in and click your lot';$('scgo').textContent=S.prog==='sf'?'Describe the house':'Continue to massing';$('scgo').disabled=true;initCmap();
+ setTimeout(()=>{cmap.invalidateSize();if(cLay){cLay.remove();cLay=null}if(scFront){scFront.remove();scFront=null}cmap.fitBounds([[bb[0],bb[2]],[bb[1],bb[3]]])},60);return true};
+/* USLOT:END */
 const parcelFR=()=>{if(!S.parcel.v2){/* lots saved before left and right were counted from the street */const q=S.parcel.g;[q.left,q.right]=[q.right,q.left];S.parcel.v2=1}const g=S.parcel.g,cd=x=>x>=58?33:x/2;FR={};FR.front={d:g.front>=28?cd(g.front):20,name:'',cls:'street',w:30};
  if(g.left>=36)FR.left={d:cd(g.left),name:'',cls:'street',w:30};if(g.right>=36)FR.right={d:cd(g.right),name:'',cls:'street',w:30};if(g.rear>=10&&g.rear<36)FR.rear={d:g.rear/2,name:'',alley:true,cls:'alley',w:16};else if(g.rear>=36)FR.rearSt={d:cd(g.rear),name:'',cls:'street',w:30}};
 
@@ -896,7 +961,7 @@ const calc=s=>{
  if(site&&site.rdOk&&o.sp>0&&!FR.rear&&!FR.left&&!FR.right)o.warn.push('No alley at the rear: parking needs a driveway and curb cut from the street, which some codes restrict.');
  if(s.parcel&&s.parcel.area/(W*D)<0.9)o.warn.push(`Irregular lot (${Math.round(s.parcel.area/(W*D)*100)}% of its bounding rectangle): the buildable envelope is approximated as a rectangle, so check the corners.`);
  o.req=Math.ceil(o.units*s.pr);o.maxG=s.far*lotA;o.farU=o.gfa/lotA;o.cov=o.fp/lotA;o.dua=o.units/(lotA/43560);
- if(o.gfa>o.maxG+1)o.warn.push(`Floor area is ${fmt(o.gfa-o.maxG)} sf over the FAR limit. Needs a variance, bonus or rezoning.`);
+ if(o.gfa>o.maxG+1)o.warn.push(`Floor area is ${fmt(o.gfa-o.maxG)} sf over the FAR limit. Needs a variance, bonus or rezoning.${away()?' The limit is assumed, check it with the town.':''}`);
  if(o.h>s.ht+0.1)o.warn.push(`Height is ${(o.h-s.ht).toFixed(1).replace('.0','')} ft over the limit.`);
  if(o.sp<o.req)o.warn.push(`Parking is short by ${o.req-o.sp} space${o.req-o.sp===1?'':'s'}.`);
  if(s.prog==='mf'&&o.units<2)o.warn.push('Fewer than two units fit. Try more stories, a longer building or smaller units.');
@@ -1556,7 +1621,7 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
  svg.innerHTML=h};
 
 /* ---------- panels ---------- */
-const renderSite=()=>{try{if(!$('sitec').hidden)scText()}catch(e){}const tg=$('srcTag');
+const renderSite=()=>{try{scRefresh()}catch(e){}const tg=$('srcTag');
  tg.textContent=!site?'Flat':site.kind==='sample'?'Sample data':'Live data';tg.style.color=site&&site.kind==='sample'?'var(--red)':'';
  $('s-addr').textContent=site?site.addr:'No site placed. Click the map, or try the sample hillside.';
  if(T&&T.ok){const fall=T.lotHi-T.lotLo,sl=Math.hypot(T.gx,T.gy)*100,dw=[-T.gx,-T.gy],dir=sl<1?'essentially flat':Math.abs(dw[1])>=Math.abs(dw[0])?(dw[1]>0?'falls toward the street':'falls toward the rear'):'falls to the side';
@@ -1575,13 +1640,13 @@ const render=()=>{const o=calc(S),s=S,c=o.c,pl=place(o,1);
  if(T&&T.ok){const sl=Math.hypot(T.gx,T.gy)*100;if(sl>15)o.warn.push(`Steep site (${sl.toFixed(0)}% average slope): expect retaining walls or a stepped section.`);
   if(pl.fall>=6)o.warn.push(`Grade drops ${pl.fall.toFixed(0)} ft under the building: consider a walk-out lower level.`)}
  if(site&&site.sfha)o.warn.push('In FEMA\'s 100-year floodplain: the lowest floor must sit above base flood elevation, and flood insurance is required with a mortgage.');
- $('hd').textContent=`${o.units} ${o.units===1?'home':'homes'} on a ${s.W} × ${s.D} ft lot ${site&&site.kind==='live'?'at this site':site&&site.kind==='sample'?'on the sample hillside':'in '+c.n.split(',')[0]}`;
+ $('hd').textContent=`${o.units} ${o.units===1?'home':'homes'} on a ${s.W} × ${s.D} ft lot ${site&&site.kind==='live'?'at this site':site&&site.kind==='sample'?'on the sample hillside':c.id==='us'?'':'in '+c.n.split(',')[0]}`;
  $('hs').textContent=o.desc||'Adjust the setbacks to open up a buildable area.';
  $('mu').textContent=o.units;$('mul').textContent=(o.units===1?'dwelling unit':'dwelling units')+', '+o.dua.toFixed(1)+' per acre';
  const pct=(a,b)=>Math.min(100,b?a/b*100:0);
  const RW=[['Gross floor area',fmt(o.gfa)+' sf'],['FAR used / max',o.farU.toFixed(2)+' / '+(+s.far).toFixed(2),pct(o.farU,s.far),o.gfa>o.maxG+1],[o.top>o.h+.05?'Height to mid-roof / limit':'Height / limit',o.h.toFixed(0)+' / '+s.ht+' ft',pct(o.h,s.ht),o.h>s.ht+0.1],['Parking provided / required',o.sp+' / '+o.req,o.req?pct(o.sp,o.req):100,o.sp<o.req],['Lot coverage',Math.round(o.cov*100)+'%',o.cov*100],['Lot area',fmt(o.lotA)+' sf'],[s.price>0?'Estimated total cost (asking price as land)':'Estimated total cost',money(o.tot)],['Cost per unit',o.units?money(o.tot/o.units):'–'],...(o.code?[['Construction (IBC 2021)',o.code.wood],['Exit stairs / elevator',o.code.st+' / '+(o.code.el?'required':'optional')],...(o.code.ap?[['Accessible parking spaces',''+o.code.ap]]:[])]:[])];
  $('rows').innerHTML=RW.map(([k,v,b,bad])=>`<div class="mrow${bad?' bad':''}"><div class="k">${k}</div><div class="v">${v}</div>${b!=null?`<div class="bar"><b style="width:${b.toFixed(1)}%"></b></div>`:''}</div>`).join('');
- $('warn').innerHTML=o.warn.length?o.warn.map(w=>`<li>${esc(w)}</li>`).join(''):'<li style="color:var(--mute);list-style:none;margin-left:-14px">Meets the zoning entered above.</li>';
+ $('warn').innerHTML=o.warn.length?o.warn.map(w=>`<li>${esc(w)}</li>`).join(''):'<li style="color:var(--mute);list-style:none;margin-left:-14px">'+(away()?'Meets the assumed zoning above. Check it with the town':'Meets the zoning entered above.')+'</li>';
  const iv=[1,2,5,10,20,50].find(v=>T&&T.range/v<=14)||100;$('ctl').textContent=T&&T.ok&&T.range>0.5?`Contours every ${iv} ft`:'Contours (none on a flat site)';
  last=o;o.pl=pl;draw(o);if(window.ORB&&ORB.on&&window.orbBuild)orbBuild();renderSite();$('openplan').hidden=S.prog!=='sf';if(typeof drawSteps==='function')drawSteps();save();if(window.dwgRefresh&&!QUIET)dwgRefresh()};
 let QUIET=false;/* while several plans are tried, nothing is drawn */
@@ -1597,20 +1662,21 @@ if(window.L){map=L.map('map',{zoomControl:true}).setView(S.lat!=null?[S.lat,S.lo
  L.control.layers({'Satellite':satG,'Street map':osm},null,{position:'topright'}).addTo(map);map.on('baselayerchange',e=>{satOn=e.name==='Satellite';if(pLayer)pLayer.setStyle(pStyle())});let te=0;
  tl.on('tileerror',()=>{if(++te===3){$('mapmsg').hidden=false;$('mapmsg').textContent='Map tiles can\'t load in Claude\'s preview. Open this page from a file or GitHub Pages to use the map.'}});
  let pLayer=null,pTok=0;const loadOverlay=()=>{const z=map.getZoom(),c=map.getCenter(),src=pSrc(c.lat,c.lng);if(pLayer){pLayer.remove();pLayer=null}
-  if(!src){$('pnote').textContent='Lot lines are available in Cook County for now. Elsewhere, click to place a lot box.';return}if(z<17){$('pnote').textContent='Zoom in to see lot lines, then click inside a lot.';return}
+  if(!src){$('pnote').textContent='Lot lines show in Cook County only. Elsewhere, click your lot and set its size';return}if(z<17){$('pnote').textContent='Zoom in to see lot lines, then click inside a lot.';return}
   const b=map.getBounds(),tk=++pTok;$('pnote').textContent='Loading lot lines…';pQuery(src,`within_box(the_geom,${b.getNorth()},${b.getWest()},${b.getSouth()},${b.getEast()})`,3000).then(j=>{if(tk!==pTok)return;
    const all=(j.features||[]).length;j={type:'FeatureCollection',features:(j.features||[]).filter(f=>f.geometry&&lotFits(f.geometry))};const hid=all-j.features.length;pLayer=L.geoJSON(j,{interactive:false,style:pStyle()}).addTo(map);if(lotPoly)lotPoly.bringToFront();$('pnote').textContent=`Lot lines: ${src.name} (${src.yr}). Click inside a lot to select it.${hid?` ${hid} lots too small for a house are hidden.`:''}`}).catch(()=>{if(tk===pTok)$('pnote').textContent='Lot lines could not load right now.'})};
  map.on('moveend',loadOverlay);
  map.on('click',async e=>{fromStart=false;const la=e.latlng.lat,lo=e.latlng.lng;if(map.getZoom()<17&&pSrc(la,lo)){map.setView(e.latlng,18);return}
-  msg('Finding the lot…');if(await tryParcel(la,lo))return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);if(map.getZoom()<17)map.setView(e.latlng,18);sync();loadLive();afterSite()});
+  msg('Finding the lot…');if(await tryParcel(la,lo))return;if(map.getZoom()<17)map.setView(e.latlng,18);placeLot(la,lo)});
  setTimeout(loadOverlay,300)}
 else{$('mapmsg').hidden=false;$('mapmsg').textContent='The map library did not load.'}
 $('srch').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;msg('Searching…');
- getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(q)).then(j=>{if(!j[0]){msg('No US match for that search.');return}
-  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
+ nomi('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q='+encodeURIComponent(q)).then(j=>{if(!j[0]){msg('No US match for that search.');return}
+  const la=+j[0].lat,lo=+j[0].lon;if(!pSrc(la,lo)&&!isAddr(j[0])){const b=(j[0].boundingbox||[]).map(Number);if(map){if(b.length===4)map.fitBounds([[b[0],b[2]],[b[1],b[3]]]);else map.setView([la,lo],15)}msg('Click your lot on the map');return}
+  if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(!ok)placeLot(la,lo)})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
 
 /* ---------- controls ---------- */
-allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(k==='rs')S.rsU=1;if(k==='ss')S.ssU=1;if(k==='D'||k==='W'){setRear();show('rs');show('ss')}if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
+allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(k==='rs')S.rsU=1;if(k==='ss')S.ssU=1;if(k==='D'||k==='W'){if(away())S.lotU=1;setRear();show('rs');show('ss')}if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
 $('city').addEventListener('change',e=>{const keep=Object.assign({},S);S=defs(e.target.value,S.prog,keep);sync();rebuild()});
 $('garT').addEventListener('change',e=>{S.gt=e.target.value;if(S.plan&&S.plan.prec&&S.fill&&precById(S.plan.prec)){fromPrec(precById(S.plan.prec));if(PBIG){PL=S.plan;pDraw();pSide()}}render();save()});
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto&&site&&site.kind==='live'&&autoAlign())rebuild();else save()});
@@ -1621,7 +1687,7 @@ $('bFlat').addEventListener('click',()=>{autoStyle();reqId++;S.mode='flat';S.off
 $('bReload').addEventListener('click',()=>{if(S.lat==null){msg('Place the lot on the map first.');return}loadLive(true)});
 $('copy').addEventListener('click',()=>{const o=last,s=S,c=o.c;
  const sl=T&&T.ok?`\n- Grade: ${(T.lotHi-T.lotLo).toFixed(1)} ft fall across the lot, about ${(Math.hypot(T.gx,T.gy)*100).toFixed(1)}% slope`:'';
- const md=`---\ntags: [arlo]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# ARLO test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- Zoning entered: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}${s.prog==='sf'&&s.plan&&s.plan.gen?`- Rooms: ${s.plan.gen.filter(g=>g.rooms).map((g,i)=>'Floor '+(i+1)+': '+g.rooms.filter(r=>!r.spine).map(r=>r.name+' '+Math.round(r.parts.reduce((a,p)=>a+p.w*p.h,0))+' sf').join(', ')).join('; ')}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
+ const md=`---\ntags: [arlo]\nsite: ${site?site.addr.replace(/[:\n]/g,' '):'flat test lot'}\n${s.lat!=null&&site&&site.kind==='live'?`lat: ${s.lat}\nlon: ${s.lon}\n`:''}${s.parcel?`pin: ${s.parcel.pin}\nlot_area_sf: ${Math.round(s.parcel.area)}\n`:''}zoning_preset: ${away()?'assumed, check with the town':c.n}\nprogram: ${s.prog==='sf'?'single family':'multifamily'}\nlot: ${s.W} x ${s.D} ft\nunits: ${o.units}\ngfa_sf: ${Math.round(o.gfa)}\nfar: ${o.farU.toFixed(2)}\nheight_ft: ${o.h.toFixed(0)}\nparking: ${o.sp}\ncost_total: ${Math.round(o.tot)}\n---\n# ARLO test, ${site?site.addr:c.n}\n\n${o.desc}\n\n- ${away()?'Assumed zoning, check with the town':'Zoning entered'}: setbacks ${s.fs}/${s.ss}/${s.rs} ft (front/side/rear), height ${s.ht} ft, FAR ${s.far}, parking ${s.pr} per unit\n- Density: ${o.dua.toFixed(1)} units per acre, lot coverage ${Math.round(o.cov*100)}%${sl}${site?`\n- Streets: ${$('s-rd').textContent}\n- Flood: ${site.flood}`:''}\n${s.listing?`- Listing: ${s.listing}\n`:''}${s.prog==='sf'&&s.plan&&s.plan.gen?`- Rooms: ${s.plan.gen.filter(g=>g.rooms).map((g,i)=>'Floor '+(i+1)+': '+g.rooms.filter(r=>!r.spine).map(r=>r.name+' '+Math.round(r.parts.reduce((a,p)=>a+p.w*p.h,0))+' sf').join(', ')).join('; ')}\n`:''}- Cost: land ${money(o.land)}${s.price>0?' (asking price)':''}, construction ${money(o.build)}\n${o.warn.length?'\n## Issues\n'+o.warn.map(w=>'- '+w).join('\n')+'\n':''}`;
  const done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',3000)};
  try{navigator.clipboard.writeText(md).then(()=>done('Copied. Paste into a new note in Obsidian.'),()=>done('Copy was blocked by the browser.'))}catch(e){done('Copy was blocked by the browser.')}});
 
@@ -2086,8 +2152,8 @@ $('lst').addEventListener('submit',e=>{e.preventDefault();const raw=$('lurl').va
  S.price=price;S.listing=/^https?:/i.test(raw.trim())?raw.trim():'';
  if(sf>0){let D=S.D;if(sf/D<20)D=Math.max(60,Math.round(Math.sqrt(sf*2.5)/5)*5);S.D=Math.min(400,D);S.W=Math.max(20,Math.min(300,Math.round(sf/S.D/5)*5));S.lotsf=sf;setRear()}
  msg('Finding '+addr+'…');
- getJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(addr)).then(j=>{if(!j[0]){msg('Could not find that address. Try typing it as street, city, state.');return}
-  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()});
+ nomi('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q='+encodeURIComponent(addr)).then(j=>{if(!j[0]){msg('Could not find that address. Try typing it as street, city, state.');return}
+  const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(!ok)placeLot(la,lo,{size:sf>0})});
   if(sf>0)setTimeout(()=>msg(`Listing placed. Lot drawn as ${S.W} × ${S.D} ft to match ${fmt(sf)} sf; adjust width, depth and street side to match the real lot.`),50)})
  .catch(()=>{sync();rebuild();msg('Could not reach the geocoder. In Claude\'s preview outside data is blocked; the price and lot size are applied, and the address search works from a file or GitHub Pages.')})});
 let SL;try{SL=JSON.parse(localStorage.getItem('siteTestSL')||'[]')}catch(e){SL=[]}
@@ -2113,12 +2179,13 @@ const drawSug=()=>{const html=SUG.length?`<div class="sl2">${SUG.map(sugCard).jo
 const pick=async i=>{const g=SUG[+i];if(!g)return;fromStart=!startEl.hidden;showStart(false);reqId++;S=defs(S.city,g.prog,Object.assign({},S,{parcel:null}));if(map)map.setView([g.lat,g.lon],19);await selectParcel(g.f,g.src);try{document.querySelector('.site').scrollIntoView({behavior:'smooth'})}catch(e){}};
 $('sres').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)pick(b.dataset.i)});
-const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and state.');return}SUG=[];drawSug();sm('Finding '+q+'…');
- let geo=acPick&&acPick.display_name===q?acPick:null;if(!geo)try{geo=(await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q='+encodeURIComponent(q)))[0]}catch(e){sm('Could not reach the place search. Open ARLO from nichorud.github.io/arlo to search; Claude\'s preview blocks outside data.');return}
- if(!geo){sm('No US place matched. Try "City, ST".');return}const la=+geo.lat,lo=+geo.lon,bb=geo.boundingbox.map(Number),src=pSrc(la,lo),nr=nearest(la,lo);
- S.city=nr.c.id;S=defs(S.city,sProg,Object.assign({},S,{parcel:null}));sync();
+const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type an address or a town');return}SUG=[];drawSug();sm('Finding '+q+'…');
+ let geo=acPick&&acPick.display_name===q?acPick:null;if(!geo)try{geo=(await nomi('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=1&countrycodes=us&q='+encodeURIComponent(q)))[0]}catch(e){sm('Could not reach the place search. Open ARLO from nichorud.github.io/arlo to search; Claude\'s preview blocks outside data.');return}
+ if(!geo){sm('No US place matched. Try an address or "City, ST"');return}const la=+geo.lat,lo=+geo.lon,bb=geo.boundingbox.map(Number),src=pSrc(la,lo);
+ S.city=presetFor(la,lo).id;S=defs(S.city,sProg,Object.assign({},S,{parcel:null,lotU:0}));sync();
+ if(isAddr(geo)){sm('');fromStart=true;showStart(false);reqId++;if(map)map.setView([la,lo],19);if(!(await tryParcel(la,lo)))placeLot(la,lo);return}
  if(map)map.fitBounds([[bb[0],bb[2]],[bb[1],bb[3]]]);
- if(!src){sm(`Lot suggestions work in Cook County, IL for now. You can still test any lot in ${geo.display_name.split(',')[0]}: click "Skip to the tool" and click the map.`);return}
+ if(!src){const name=[geo.display_name.split(',')[0],geo.address&&geo.address.state].filter(Boolean).join(', ');sm('Suggested lots cover Cook County, IL only. Type a street address, or find your lot on the map');openPick(bb,name);return}
  sm('Searching vacant lots…');const cls=["'100'"].concat($('tear').checked?["'202'"]:[]).join(',');
  const ad=geo.address||{},town=ad.city||ad.town||ad.village||ad.hamlet||'',where=`assessorbldgclass in(${cls}) AND within_box(the_geom,${bb[1]},${bb[2]},${bb[0]},${bb[3]})`+(town?` AND upper(municipality)='${town.toUpperCase().replace(/'/g,"''")}'`:''),base=src.url.replace('.geojson','');
  let j,total=0;try{total=+((await getJSON(base+'.json?'+encodeURI(`$select=count(*) as n&$where=${where}`),20000))[0]||{}).n||0;
@@ -2137,7 +2204,7 @@ const findLots=async()=>{const q=$('sq').value.trim();if(!q){sm('Type a city and
  for(let i=0;i<pool.length&&keep.length<8;i+=6){const batch=pool.slice(i,i+6),res=await Promise.all(batch.map(check));batch.forEach((g,k)=>{if(res[k]&&keep.length<8)keep.push(g);else if(!res[k])rej++})}
  const sv=FR;keep.forEach(g=>{FR={};const o=calc(Object.assign({},S,{prog:sProg,W:g.w,D:g.d,parcel:{area:g.area}}));g.units=sProg==='sf'?1:Math.max(1,Math.min(o.units,Math.floor(S.far*g.area*S.eff/S.us)));g.st=S.sfst});FR=sv;
  SUG=keep;drawSug();sm(keep.length?`${keep.length} lots with street frontage that suit ${sProg==='sf'?'a single-family house':'multifamily'} in ${geo.display_name.split(',')[0]}.${total>1500?` ${town||'This area'} has ${fmt(total)} vacant lots, so these are picked from across it; search a neighborhood, like "Logan Square, Chicago, IL", to focus.`:''} Vacant land from the county assessor (2021), skipping side yards, slivers and lots without a street in front; check a lot on the satellite view and confirm it is for sale before relying on it.`:'No vacant lots matched here. Try another town, include teardown candidates, or switch building type.');
- for(let i=0;i<keep.length;i++){await new Promise(r=>setTimeout(r,1100));const g=keep[i];if(SUG!==keep)return;try{const a=(await getJSON(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${g.lat}&lon=${g.lon}`)).address||{};g.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.neighbourhood||a.suburb||a.city||a.town||a.village].filter(Boolean).join(', ');
+ for(let i=0;i<keep.length;i++){await new Promise(r=>setTimeout(r,1100));const g=keep[i];if(SUG!==keep)return;try{const a=(await nomi(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${g.lat}&lon=${g.lon}`,()=>SUG===keep)).address||{};g.addr=[[a.house_number,a.road].filter(Boolean).join(' '),a.neighbourhood||a.suburb||a.city||a.town||a.village].filter(Boolean).join(', ');
   document.querySelectorAll('#sa-'+i).forEach(el=>{el.textContent=g.addr||('Lot '+g.pin)})}catch(e){}}};
 /* town autocomplete (Photon, built for search-as-you-type) */
 const STA={Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
@@ -2150,10 +2217,10 @@ const acCache=new Map();let acCtl=null;
 let acItems=[],acSel=-1,acTimer=0,acTok=0,acPick=null;const sqI=$('sq'),acBox=$('sqlist');
 const acClose=()=>{acBox.hidden=true;acSel=-1;sqI.setAttribute('aria-expanded','false');sqI.removeAttribute('aria-activedescendant')};
 const acDraw=()=>{acBox.innerHTML=acItems.map((it,i)=>`<li role="option" id="ac-${i}" data-i="${i}" aria-selected="${i===acSel}"><small>${esc(it.kind)}</small><b>${esc(it.name)}</b><span>${esc(it.rest)}</span></li>`).join('');acBox.hidden=!acItems.length;sqI.setAttribute('aria-expanded',String(!!acItems.length));if(acSel>=0){sqI.setAttribute('aria-activedescendant','ac-'+acSel);const el=$('ac-'+acSel);if(el)el.scrollIntoView({block:'nearest'})}};
-const acFetch=async v=>{const tk=++acTok,key=v.toLowerCase();let j=acCache.get(key);if(!j){if(acCtl)acCtl.abort();acCtl=new AbortController();try{j=await fetch('https://photon.komoot.io/api/?limit=12&lang=en&layer=city&layer=district&layer=locality&lat=41.88&lon=-87.63&location_bias_scale=0.2&q='+encodeURIComponent(v),{signal:acCtl.signal}).then(r=>r.json());acCache.set(key,j)}catch(e){return}}if(tk!==acTok)return;const loc=localMatch(v);
- const seen=new Set();acItems=(j.features||[]).filter(f=>f.properties.countrycode==='US').map(f=>{const p=f.properties,ab=STA[p.state]||p.state||'',ex=p.extent,[lo,la]=f.geometry.coordinates,city=p.type==='city'?p.name:(p.city||''),pad=p.type==='city'?0.05:0.015;
-  const rest=(p.type!=='city'&&p.city?', '+p.city:'')+(ab?', '+ab:''),label=p.name+rest;
-  return {name:p.name,rest,label,kind:p.type==='city'?'Town':'Neighborhood',geo:{lat:la,lon:lo,display_name:label,address:{city},boundingbox:ex?[ex[3],ex[1],ex[0],ex[2]]:[la-pad,la+pad,lo-pad*1.35,lo+pad*1.35]}}}).filter(it=>{if(seen.has(it.label))return false;seen.add(it.label);return true});const remote=acItems;acItems=remote.concat(loc.filter(l=>!seen.has(l.label))).slice(0,7);if(loc.length&&remote.length){const top=loc.filter(l=>!remote.some(r=>r.label===l.label));acItems=remote.slice(0,5).concat(top).slice(0,7)}acDraw()};
+const acFetch=async v=>{const tk=++acTok,key=v.toLowerCase();let j=acCache.get(key);if(!j){if(acCtl)acCtl.abort();acCtl=new AbortController();try{j=await fetch('https://photon.komoot.io/api/?limit=12&lang=en&layer=city&layer=district&layer=locality&layer=street&layer=house'+(/\d/.test(v)?'':'&lat=41.88&lon=-87.63&location_bias_scale=0.2')+'&q='+encodeURIComponent(v),{signal:acCtl.signal}).then(r=>r.json());acCache.set(key,j)}catch(e){return}}if(tk!==acTok)return;const loc=localMatch(v);
+ const seen=new Set();acItems=(j.features||[]).filter(f=>f.properties.countrycode==='US').map(f=>{const p=f.properties,ab=STA[p.state]||p.state||'',ex=p.extent,[lo,la]=f.geometry.coordinates,city=p.type==='city'?p.name:(p.city||''),pad=p.type==='city'?0.05:p.type==='house'?0.002:0.015,nm=p.name||[p.housenumber,p.street].filter(Boolean).join(' '),spot=p.type==='house';
+  const rest=(p.type!=='city'&&p.city?', '+p.city:'')+(ab?', '+ab:''),label=nm+rest;
+  return {name:nm,rest,label,kind:p.type==='city'?'Town':spot?'Address':p.type==='street'?'Street':'Neighborhood',geo:{lat:la,lon:lo,display_name:label,exact:spot,address:{city},boundingbox:ex?[ex[3],ex[1],ex[0],ex[2]]:[la-pad,la+pad,lo-pad*1.35,lo+pad*1.35]}}}).filter(it=>{if(!it.name||seen.has(it.label))return false;seen.add(it.label);return true});const remote=acItems;acItems=remote.concat(loc.filter(l=>!seen.has(l.label))).slice(0,7);if(loc.length&&remote.length){const top=loc.filter(l=>!remote.some(r=>r.label===l.label));acItems=remote.slice(0,5).concat(top).slice(0,7)}acDraw()};
 const acChoose=i=>{const it=acItems[i];if(!it)return;acPick=it.geo?Object.assign(it.geo,{display_name:it.label}):null;sqI.value=it.label;acClose()};
 sqI.addEventListener('input',()=>{acPick=null;clearTimeout(acTimer);const v=sqI.value.trim();if(!v){acItems=[];acClose();return}acItems=localMatch(v);acSel=-1;acDraw();if(v.length>=2)acTimer=setTimeout(()=>acFetch(v),110)});
 let warmed=false;const warm=()=>{if(warmed)return;warmed=true;fetch('https://photon.komoot.io/api/?limit=1&q=chicago').catch(()=>{})};sqI.addEventListener('focus',warm);
@@ -2281,7 +2348,7 @@ const STYLE_FAM={bungalow:['bungalow','craftsman'],craftsman:['craftsman','bunga
 const REGION={chi:/Chicago|Midwest/,opk:/Chicago|Midwest/,evn:/Chicago|Midwest/,bwn:/Chicago|Midwest/,npv:/Midwest|suburb/i,cmi:/Midwest/,spi:/Midwest/,pia:/Midwest/,rfd:/Midwest/,kc:/Midwest|National/,den:/National|West/,aus:/South|Texas/,phx:/California|Arizona|West/,sea:/Pacific|California|West/,atl:/South/,bos:/Massachusetts|New England|Boston/,phl:/Philadelphia|East Coast/,nola:/South|Louisiana/,la:/California/,msp:/Midwest/,bna:/South/};
 const precScore=(p,prog)=>{const o0=calc(Object.assign({},S,{hw:999,plan:{prec:p.id}})),hb=o0.b.find(q=>q.main),ew=hb?hb.w:S.W-6,ed=S.D-S.fs-S.rs,pw=p.plan.W,pd=p.plan.D,wf=Math.min(ew,pw*1.35),pp=progOf(p.plan.floors),why=[];
  const lotA=S.parcel?S.parcel.area:S.W*S.D,tgt=S.fill!==false?Math.min(S.far*lotA/Math.max(1,pp.fl),0.4*lotA,ew*ed):pw*pd;let sc=Math.abs(Math.log(tgt/(pw*pd)))*3+Math.abs(Math.log(wf/pw))*4+(pw>ew+1?(pw-ew)*0.8:0)+(pd*wf/pw>ed?(pd*wf/pw-ed)*0.3:0)+Math.max(0,ew-wf)/Math.max(ew,1)*6;
- const rg=REGION[S.city];if(rg&&rg.test(p.region)){sc-=S.styleAuto===false?1.5:4;why.push('common where this lot is')}
+ const rg=regionOf();if(rg&&rg.test(p.region)){sc-=S.styleAuto===false?1.5:4;why.push('common where this lot is')}if(notHere(p))sc+=6;
  if(prog){const d=Math.abs(prog.fl-pp.fl)*3+Math.abs(prog.bed-pp.bed)*1.5+Math.abs(prog.bath-pp.bath);sc+=d;prog.types.forEach(t=>{if(!pp.types.has(t))sc+=0.6});if(d<1.5)why.push(`same program (${pp.bed} bedrooms, ${pp.fl} floor${pp.fl>1?'s':''})`)}
  if(S.styleAuto===false&&S.style){const f=STYLE_FAM[S.style]||[S.style],i=f.indexOf(p.style);sc+=i===0?-9:i>0?-3:5;if(i===0)why.push('your chosen style')}
  if(p.plan.floors.length>1&&!FLATS.includes(p.style))sc+=p.plan.floors[0].filter(r=>BEDZ.includes(r.t)).length*0.8;if(!FLATS.includes(p.style)&&!p.plan.floors[0].some(r=>r.t==='Kitchen'))sc+=8;if(S.styleAuto!==false&&p.plan.floors.length===1&&S.W>=30)sc+=3;/* a one-story house on a narrow lot has no width for a bedroom, a hall and a room beside it: narrow lots build up (2-story cottages and bungalows on 25-30 ft Chicago lots) */if(S.styleAuto!==false&&p.plan.floors.length===1&&ew<24)sc+=(24-ew)*1.5;if(p.kind==='measured')sc-=0.5;if(wf/pw>0.85&&wf/pw<1.25)why.push('fits the lot width');return {sc,why}};
@@ -2466,8 +2533,8 @@ const pDraw=()=>{if(PL)partyWins(PL,S._pb);const sv=$('psvg'),W=sv.clientWidth,H
  $('psvg').innerHTML=h};
 const pSide=()=>{pFloor=Math.min(pFloor,PL.floors.length-1);const rs=fl(),A=PL.w*PL.d,sum=rs.reduce((a,r)=>a+r.sf,0),pct=sum/A;
  $('pfloors').innerHTML=PL.floors.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===pFloor}">Floor ${i+1}</button>`).join('');setSeg('pmode',pMode);
- $('ptitle').textContent=`Floor ${pFloor+1}`;$('psumk').textContent=`${fmt(sum)} sf of rooms in a ${fmt(A)} sf floor (${Math.round(pct*100)}%)`+(pct>1?(()=>{const lotA=S.parcel?S.parcel.area:S.W*S.D,cap=Math.min(S.far*lotA,0.4*lotA*PL.floors.length);return A*PL.floors.length>=cap*0.95?`. Over: the zoning limit (floor area ratio ${S.far}) holds the whole house to about ${fmt(cap)} sf, so rooms will come out smaller than asked. Use fewer or smaller rooms, or a larger lot.`:'. Over: Generate will deepen the house.'})():'');
- $('psumb').style.width=Math.min(100,pct*100)+'%';if(PL.d<24||PL.w<16)$('psumk').textContent+=` The setbacks leave a house only ${Math.round(PL.w)} × ${Math.round(PL.d)} ft on this lot; go back and loosen the zoning or pick a deeper lot.`;$('psumb').parentElement.parentElement.classList.toggle('bad',pct>1);
+ $('ptitle').textContent=`Floor ${pFloor+1}`;$('psumk').textContent=`${fmt(sum)} sf of rooms in a ${fmt(A)} sf floor (${Math.round(pct*100)}%)`+(pct>1?(()=>{const lotA=S.parcel?S.parcel.area:S.W*S.D,cap=Math.min(S.far*lotA,0.4*lotA*PL.floors.length);return A*PL.floors.length>=cap*0.95?`. Over: the ${zw()} limit (floor area ratio ${S.far}) holds the whole house to about ${fmt(cap)} sf, so rooms will come out smaller than asked. Use fewer or smaller rooms, or a larger lot.`:'. Over: Generate will deepen the house.'})():'');
+ $('psumb').style.width=Math.min(100,pct*100)+'%';if(PL.d<24||PL.w<16)$('psumk').textContent+=` The setbacks leave a house only ${Math.round(PL.w)} × ${Math.round(PL.d)} ft on this lot; go back and loosen the ${zw()} or pick a deeper lot.`;$('psumb').parentElement.parentElement.classList.toggle('bad',pct>1);
  $('prooms').innerHTML=rs.map(r=>`<div class="prow${r.id===pSel?' sel':''}" data-id="${r.id}"><input value="${esc(r.name)}" aria-label="Room name" data-n="${r.id}"><button class="ib" data-d="-10" data-id="${r.id}" aria-label="Smaller">−</button><output>${fmt(r.sf)} sf</output><button class="ib" data-d="10" data-id="${r.id}" aria-label="Larger">+</button><button class="ib" data-x="${r.id}" aria-label="Remove">×</button></div>`).join('');
  $('pfdel').disabled=PL.floors.length<=1;$('pfadd').disabled=PL.floors.length>=3;$('pgen').textContent=PL.gen&&PL.gen[0]&&PL.gen[0].rooms&&pMode==='p'?'Generate mass':'Generate plan';pReport();if(typeof drawSteps==='function')drawSteps()};
 const findR=id=>{for(const f of PL.floors)for(const r of f)if(r.id===+id)return r;return null};
@@ -4480,7 +4547,7 @@ const chDo1=raw=>{
   if(/\b(house|home|it|footprint|building|plan)\b|\bwider|narrower|deeper|shallower/.test(t)&&(wm&&/\b(make|set|change|want|need|house|footprint)\b/.test(t)||/\b(wider|narrower|deeper|shallower)\b/.test(t))&&!kinds(t).length){
    const dim=wm?(/wide|width/.test(wm[0])?'w':'d'):/wider|narrower/.test(t)?'w':'d',cur=dim==='w'?PL.w:PL.d,val=wm?+(wm[1].length===2&&/^\d/.test(wm[1])?wm[1]:wm[2]):cur+(/wider|deeper/.test(t)?2:-2);
    chHist.push(chSnap());if(dim==='w')S.uw=Math.max(14,val);else S.ud=Math.max(16,val);chRegen();chReport('The house is now about '+Math.round(PL.w)+' ft wide and '+Math.round(PL.d)+' ft deep'+((dim==='w'?Math.abs(PL.w-val)>1.5:Math.abs(PL.d-val)>1.5)?' (the lot and setbacks stopped it short of '+Math.round(val)+')':'')+'.');return}
-  if(/\b(whole|full|entire|maximum|max)\b.*\b(buildable|lot|area|envelope)\b|\buse (all|the whole)\b/.test(t)){chHist.push(chSnap());S.fill=true;$('pfill').checked=true;S.uw=0;S.ud=0;chRegen();chReport('Using as much of the buildable area as the zoning allows.');return}
+  if(/\b(whole|full|entire|maximum|max)\b.*\b(buildable|lot|area|envelope)\b|\buse (all|the whole)\b/.test(t)){chHist.push(chSnap());S.fill=true;$('pfill').checked=true;S.uw=0;S.ud=0;chRegen();chReport('Using as much of the buildable area as the '+zw()+' allows.');return}
  }
  let did=null;
  if(/start over|reset|from scratch|suggest/.test(t)){chHist.push(snap);PL.pin=null;PL.ops=[];PL.mv=[];PL.mir=false;PL.wing=PL.balc=PL.balr=PL.yd=PL.vol=null;PL.bsm=PL.rdk=PL.gst=0;PL.glz=0;PL.fd=null;PL.nf=0;PL.kp=null;PL.cd=0;S.so=null;S.uw=0;S.ud=0;$('preset').click();chReport('Back to the suggested layout.');return}
@@ -4625,7 +4692,7 @@ const chTalk=t=>{const sf=PL.gen&&PL.gen[0]&&PL.gen[0].rooms?Math.round(PL.w*PL.
  if(/\b(photo|picture|image|inspo|inspiration|pinterest)\b/.test(t))return say(document.body.classList.contains('massview')?'Use the Photo button beside the message box, or drag a picture onto this chat. I read its style, floors, width, materials and colors, put them on the house and redraw the plan to fit. The picture stays on your device.':'You can add photos on the mass screen. Generate the mass, then use the Photo button beside the message box.');
  if(/^(hi|hello|hey|yo|good (morning|afternoon|evening))\b/.test(t)&&t.split(' ').length<=4)return say('Hello. Tell me what to change, for example "add a bedroom upstairs", "paint the house white" or "make the kitchen bigger".');
  if(/\b(cost|price|budget|expensive|cheap(er)?|afford(able)?)\b/.test(t))return say('I can\'t price a house. What drives the cost is floor area, and this one is about '+sf.toLocaleString()+' sf. To bring it down, try "make the house smaller", "remove the office" or "hip roof" in place of dormers and extra gables.');
- if(/\b(legal|code|permit|zoning ok|allowed|comply|compliant)\b/.test(t)&&!/\b(add|make|remove)\b/.test(t)){const is=chIssues();return say((is.length?'ARLO\'s own checks find '+is.length+' open problem'+(is.length>1?'s':'')+':\n• '+is.slice(0,4).join('\n• '):'It passes ARLO\'s own checks, which follow the 2021 IRC for room sizes, stairs, halls and bedroom windows, plus the setbacks and height you set.')+'\nThat is not a permit review. An architect or your building department has to confirm it, and Chicago uses its own code.')}
+ if(/\b(legal|code|permit|zoning ok|allowed|comply|compliant)\b/.test(t)&&!/\b(add|make|remove)\b/.test(t)){const is=chIssues();return say((is.length?'ARLO\'s own checks find '+is.length+' open problem'+(is.length>1?'s':'')+':\n• '+is.slice(0,4).join('\n• '):'It passes ARLO\'s own checks, which follow the 2021 IRC for room sizes, stairs, halls and bedroom windows, plus the setbacks and height you set.')+'\nThat is not a permit review. An architect or your building department has to confirm it, and '+(away()?'the town may amend that code. The zoning here is assumed: check it with the town.':'Chicago uses its own code.'))}
  if(/\b(what|which) (style|kind of house)\b|\bstyle is (this|it)\b/.test(t))return say('It is drawn as a '+curSty().n+'. Say "make it a craftsman" to switch, or "list the styles" to see them all.');
  if(/\b(how many|total|what) (sf|area)\b|\bhow (big|large) is (it|this|the house|the home)\b|\bfloor area\b/.test(t)&&!chKind(t))return say('About '+sf.toLocaleString()+' sf: '+Math.round(PL.w)+' × '+Math.round(PL.d)+' ft on '+PL.gen.length+' floor'+(PL.gen.length>1?'s':'')+', measured to the outside of the walls. Say "list the rooms" for each one.');
  const no=[[/\b(bush(es)?|shrubs?|plants?|planting|flowers?|flower ?beds?|hedges?|trees?|landscap\w*|swimming pool|pool)\b/,'plants or landscaping','"add a picket fence", "add a deck" or "add a patio"'],[/\b(french doors?)\b/,'that','"double front door" or "add a back door"'],[/\b(island|cabinets?|counter ?tops?|sink|appliances|furniture|bathtub|shower|fireplace)\b/,'fixtures and furniture one by one','"hide the furniture", or a bigger kitchen or bath'],[/\b(pool|garden|trees?|landscap\w*|driveway gate)\b/,'the yard','the garage, porch or steps'],[/\b(basement|cellar)\b/,'rooms in the basement','"raise the foundation", or a room on the floors above'],[/\bfinish(ed)? (the )?attic\b/,'attic rooms','"add a floor" or "add dormers"'],[/\b(elevator|solar|hvac|plumbing|electrical)\b/,'that','rooms, windows, doors, roof, porch, colors and materials']];
@@ -4675,7 +4742,7 @@ const chWhole=t=>{let m;const kinds=CH_TYPES.map(([re,ty])=>[re.exec(t),ty]).fil
 const roomsKeep=(c0,ok)=>{const L=()=>{const c=e3Count();return Object.keys(c0).reduce((n,k)=>n+Math.max(0,c0[k]-(c[k]||0)),0)},B=()=>planBad().length;let k=L();if(!k||!PL.gen||!PL.gen[0].rooms)return;const s0=massSnap(),b0=B(),w=Math.round(PL.w),d=Math.round(PL.d),q=QUIET;let hit=s0;QUIET=true;try{for(const [i,j] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[2,0],[0,2],[-2,0],[0,-2],[2,1],[-1,2],...(ok?[]:[[2,3],[1,3],[0,3],[0,-3],[0,-4],[0,-5]])]){massPut(s0);S.uw=w+i;S.ud=d+j;try{chRegen()}catch(e){continue}if(!PL.gen||!PL.gen[0].rooms||B()>b0||ok&&!ok(PL.w*PL.d*PL.gen.length))continue;const n=L();if(n<k){k=n;hit=massSnap();if(!n)break}}}finally{QUIET=q}massPut(hit)};
 const chArea=(T,w)=>{const c0=e3Count(),n=PL.gen.length,A=PL.w*PL.d*n,k=Math.sqrt(T/A);chHist.push(chSnap());S.uw=Math.max(14,Math.round(PL.w*k));S.ud=Math.max(16,Math.round(T/n/S.uw));const w0=PL.w,d0=PL.d,i0=chIssues().length;chRegen();/* a size the planner can't lay out well is brought back toward the one that worked */for(const f of [.75,.5,.25]){if(chIssues().length<=i0)break;S.uw=Math.round(w0+(w0*k-w0)*f);S.ud=Math.round(d0+(d0*k-d0)*f);chRegen()}roomsKeep(c0,a=>T>A?a>A*1.03:a<A*.97);const B=PL.w*PL.d*PL.gen.length;chReport((w||'')+'The house is now about '+Math.round(PL.w)+' × '+Math.round(PL.d)+' ft, '+fmt(Math.round(B))+' sf on '+PL.gen.length+' floor'+(PL.gen.length>1?'s':'')+(Math.abs(B-T)>T*.07?', as close to '+fmt(Math.round(T))+' sf as the rooms and the lot allow':'')+'.')};
 const chPlace=by=>{const b=last&&last.b&&last.b.find(q=>q.main);if(!b)return chSay('ai','Generate the floor plans first.');const lo=Math.min(S.fs,zon(city(S.city),S.prog).fs),g=last.b.some(q=>q.g&&!q.att&&!q.bz&&q.y<b.y),room=Math.max(0,b.y-(g?34:S.rs)),v=Math.max(lo,Math.min(S.fs+room,S.fs+by)),d=Math.round((v-S.fs)*2)/2;
- if(Math.abs(d)<.5)return chSay('ai',by<0?'The front of the house is on the front setback already, '+S.fs+' ft from the lot line. Zoning does not let it come closer.':'There is no room to move it back: '+(g?'the garage needs a yard between it and the house.':'the rear of the house is on the rear setback.'));
+ if(Math.abs(d)<.5)return chSay('ai',by<0?'The front of the house is on the front setback already, '+S.fs+' ft from the lot line. '+(away()?'The assumed zoning':'Zoning')+' does not let it come closer.':'There is no room to move it back: '+(g?'the garage needs a yard between it and the house.':'the rear of the house is on the rear setback.'));
  chHist.push(chSnap());S.fs+=d;if($('i-fs')){$('i-fs').value=S.fs;show('fs')}lookDone();chSay('ai','Moved the house '+Math.abs(d)+' ft '+(d>0?'back from':'closer to')+' the street'+(Math.abs(d-by)>.5?', as far as the lot allows':'')+'. The front is now '+S.fs+' ft from the lot line. The rooms stay as they are.')};
 let chLogs=[];
 const winOf=(f,r,V)=>(PL.gen[f].wins||[]).filter(w=>{const D=PL.d,W=PL.w,x=(w.x1+w.x2)/2,y=(w.y1+w.y2)/2;return(!V||(V==='front'?!w.vert&&Math.abs(w.y1-D)<.4:V==='rear'?!w.vert&&w.y1<.4:V==='left'?w.vert&&w.x1<.4:w.vert&&Math.abs(w.x1-W)<.4))&&(!r||r.parts.some(p=>x>p.x-.5&&x<p.x+p.w+.5&&y>p.y-.5&&y<p.y+p.h+.5))});
@@ -4770,7 +4837,7 @@ const chMean=t=>{const pp=chPartOf(t);if(pp)return pp;const x0=chPlus(t);if(x0)r
  if(/\bwork (from|at) home\b/.test(t))return has('Office')?{say:'The plan has a room for that: '+PL.gen.flatMap((g,i)=>g.rooms.filter(r=>r.type==='Office').map(r=>r.name+' on floor '+(i+1))).join(' and ')+'. I can make it bigger or move it.'}:'add an office';
  if(/\b(natural light|sunlight|sunny|brighter|more light|daylight|airy)\b/.test(t)&&!chKind(t)&&!/\b(roof|walls?|color|siding|trim)\b/.test(t))return 'bigger windows';
  if((m=/\b(?:house|home|it)\b.*?\b(\d{2,3})\s*(?:x|by|×)\s*(\d{2,3})\b/.exec(t))&&!chKind(t.replace(/\bhouse\b/,'')))return ['make the house '+m[1]+' feet wide','make the house '+m[2]+' feet deep'];
- if(/\bsetbacks?\b/.test(t)&&!/\d/.test(t))return {say:'The setbacks are '+S.fs+' ft at the front, '+S.rs+' ft at the rear and '+S.ss+' ft on each side. You can change them on the site screen. Check them against your zoning code before relying on them.'};
+ if(/\bsetbacks?\b/.test(t)&&!/\d/.test(t))return {say:'The setbacks are '+S.fs+' ft at the front, '+S.rs+' ft at the rear and '+S.ss+' ft on each side. You can change them on the site screen. '+(away()?'These are assumed, not the town\'s rules: check them with the town.':'Check them against your zoning code before relying on them.')};
  if(/\bgarage\b/.test(t)){if(/\b(front|street)\b/.test(t)&&!/\bdoors?\b|\bpaint|\bcolor/.test(t))return 'attached garage';if(/\b(into|convert|become)\b/.test(t))return {say:'I can\'t make a room out of the garage. I can take the garage away with "no garage", or add the room to the house, for example "add an office".'}}
  if(/\brailings?\b/.test(t)&&/\b(no|remove|without|delete|take off)\b/.test(t))return {say:'The railing stays where the porch floor is more than 30 in above the ground, because the building code asks for a guard there. "Lower the foundation" brings the porch closer to the ground.'};
  if(/\b(don ?'?t|do not|didn'?t) (like|want|love|need)\b|\b(hate|dislike)\b|\bugly\b/.test(t)){if(/\bcolou?rs?\b/.test(t))return {say:'What color would you like? For example "paint the house white", "navy house with white trim" or "sage green walls".'};
@@ -7848,7 +7915,7 @@ const brDlo=()=>(PL.ops||[]).some(o=>o.k==='open'&&!o.shut&&/^(?:Dining|Living r
 const brIsl=()=>PL.gen.some((g,i)=>{try{return furnOf(g,i).o.some(q=>q.k==='island')}catch(e){return false}});
 const brOpen=()=>{const ops=(PL.ops||[]).filter(o=>o.k==='open'&&!o.shut&&(o.a==='Kitchen'||o.b==='Kitchen'));return ops.length?ops[0]:null};
 /* what the finished house has of the brief. Only the plan, the model and the style are looked at, never what was tried */
-const briefCheck=B=>{const c=briefCount(),n=PL.gen.length,b=briefBath(c),bd=(c.Bedroom||0)+(c['Primary bedroom']||0),o=calc(S),R=[],pl=(k,w)=>k+' '+(k===1?w:/[^aeiou]y$/.test(w)?w.replace(/y$/,'ies'):w+'s'),lotA=S.parcel?S.parcel.area:S.W*S.D,max=Math.round(Math.min(S.far*lotA,massPlate(n)*n)/10)*10,sz=(n<2&&B.fl==null?'on one floor, ':'')+'zoning and setbacks leave room for about '+max.toLocaleString()+' sf here',nop=w=>'no plan with '+w+' kept every room to the rules on this lot',row=(k,name,ok,why,miss)=>R.push({k,name,ok:!!ok,why:why||'',miss:miss||name});
+const briefCheck=B=>{const c=briefCount(),n=PL.gen.length,b=briefBath(c),bd=(c.Bedroom||0)+(c['Primary bedroom']||0),o=calc(S),R=[],pl=(k,w)=>k+' '+(k===1?w:/[^aeiou]y$/.test(w)?w.replace(/y$/,'ies'):w+'s'),lotA=S.parcel?S.parcel.area:S.W*S.D,max=Math.round(Math.min(S.far*lotA,massPlate(n)*n)/10)*10,sz=(n<2&&B.fl==null?'on one floor, ':'')+zw()+' and setbacks leave room for about '+max.toLocaleString()+' sf here',nop=w=>'no plan with '+w+' kept every room to the rules on this lot',row=(k,name,ok,why,miss)=>R.push({k,name,ok:!!ok,why:why||'',miss:miss||name});
  if(B.fl)row('fl',n===1?'one floor':pl(n,'floor'),n===B.fl,B.fl>3?'ARLO draws up to three':B.fl>2&&massAvail(S.gt||'auto')<24?'stairs and halls would take over a third of a house this narrow':nop(pl(B.fl,'floor')),pl(B.fl,'floor'));
  if(B.bed!=null&&!B.bedG)row('bed',pl(bd,'bedroom'),bd===B.bed||bd===B.bedMax||bd===B.bedIf,bd<B.bed?nop(pl(B.bed,'bedroom')):'the plan came out with '+bd,pl(B.bed,'bedroom'));
  if(B.bedIf&&bd===B.bedIf)row('bedIf','',false,'no plan with '+B.bed+' kept every room to the rules on this lot','a bedroom more');if(B.bath!=null&&!B.bathG){const f=Math.floor(B.bath),half=B.bath%1>0,ok=half?b.full===f&&b.half>0:b.full===f||b.full+b.half===f;row('bath',half?B.bath+' baths':b.full===f?pl(f,'bathroom')+(b.half?' plus a powder room':''):pl(f,'bathroom')+', one of them a powder room',ok,b.full<f?nop(half?B.bath+' baths':pl(f,'bathroom')):half&&b.full===f&&n<2?'a one-story house needs no separate powder room':'every house here has a bath of its own for the primary bedroom',half?B.bath+' baths':pl(f,'bathroom'))}

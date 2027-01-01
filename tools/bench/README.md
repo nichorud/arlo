@@ -9,3 +9,10 @@ Generates 36 houses (20 across 18 places, 12 lot sizes from the Cook County parc
     node mkreport.js       # report/index.html (needs report/m/*.jpg crops)
 
 Run it after every change to the planner. It uses the page's `#arlotest` hook (window.__A).
+
+## Lots anywhere in the US
+
+    node bench/lots.js     # from tools/: address and town search, lots with no lot lines, assumed zoning
+
+No live service is called; every request is answered by the script. It needs a local Leaflet (`npm i leaflet@1.9.4`, or `LEAFLET=<its dist folder>`).
+`BASE=<an older index.html>` also checks that a Cook County parcel gives the same lot, mass and plan as there. `SHOT=<prefix>` writes screenshots.

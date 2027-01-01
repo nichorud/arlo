@@ -536,3 +536,11 @@ Three testers: rooms in the chat (`ear11`), the outside in the chat (`ear12`), t
 - **Speed:** the same plans as before in about half the time or less (checked plan by plan). Three floors down to two, and very large houses, are still the slowest.
 - **Not in every house:** a loft or an elevator needs a place that breaks no rule; otherwise ARLO says what to try.
 - **Not done:** the box window and stone door frame of Transitional, the dogtrot's passage, the bay beside a three-decker's porches, a wing on a chosen side from the description.
+
+### Photos know the new styles and parts (1 January 2027)
+Asked for by the owner. The eye was trained further (`tools/photo/README.md`): it names all 54 styles and 16 parts, the card says which parts it sees, and ten of them go on the house by themselves.
+- Held-out photos: first style right on 73% (was 69%), among the three offered on 94% (was 86%); roof on the finished house 64% (was 59%); floors, garage and gables within one or two photos of before.
+- A part brings what it stands on (brackets a deeper eave, a wraparound porch a full front porch); before, these were dropped without a word.
+- The A-frame style and its roof always go together.
+- New checks: `bench/elements.js` (every style and part reaches the house), `bench/names.sh` (names that do not exist; found two crashes in the chat and the primary suite search). `bench/parts.js` now measures the real window glass.
+- Still weak: barn roofs, tall modern gables read as A-frames, walls in shade read too dark. Glass gables, round windows, square towers, courtyards, low decks and slats are not read from photos.

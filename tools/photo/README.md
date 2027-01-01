@@ -4,12 +4,13 @@ Reads the style, floors, front width, front garage, walls, roof, porch and color
 
 ## Two networks
 - **The first look** (`net.js`, `model.json`, `form.json`): small, inside `index.html`. Finds the house, its style, parts and colors. Works from `file://` and without a connection.
-- **The eye** (`eye.js`, weights in `/photo-eye.js`, 30 MB, about 23 MB compressed): a vision transformer (ViT-S/16, 256 px, 8-bit weights) in WebAssembly. The page loads it only when a photo is uploaded, and the browser keeps it. It answers roof shape, street gables, floors, garage, wall color and whether a whole house is in view. About half a second a photo on the test computer. Without the file, or when it takes over 45 seconds, the first look answers alone.
+- **The eye** (`eye.js`, weights in `/photo-eye.js`, 30 MB, about 23 MB compressed): a vision transformer (ViT-S/16, 256 px, 8-bit weights) in WebAssembly. The page loads it only when a photo is uploaded, and the browser keeps it. It answers roof shape, street gables, floors, garage, wall color, whether a whole house is in view, which of ARLO's 54 styles it is, and which of 16 parts it has (tower, log walls, half-timbering, brackets, arched windows, arcade, porch round the corner, porch on two floors, giant columns, tile or metal roof, shutters, bay, solar panels, much glass, long balcony). About half a second a photo on the test computer. Without the file, or when it takes over 45 seconds, the first look answers alone.
 
 ### How the eye was made (`train/eye/`)
 1. A large network (SigLIP 2 so400m, Apache 2.0) with one linear layer per question learned from the labels in `truth.json` (tuning photos only), `train/form_labels.json` and `train/eye/labels.json` (about 1,300 more Open Images photos, read by eye: Claude's, not an architect's).
 2. The small one (ViT-S/16 AugReg, Apache 2.0) learned to give the large one's answers on 6,900 photos: `crops.py`, `targets.py`, `dist.py`, then `dist2.py` with garages added.
 3. `eyeheads.py` fits the last layers and writes `photo-eye.js` from the files of `exp.py`. `mkwasm.js` builds the WebAssembly part.
+4. Styles and parts (1 January 2027): the large network's text side names the styles and parts from short descriptions (`pr.py`, `txt.py`), corrected with photos labeled by eye (`stylelabels.json`, and the styles of the tuning photos in `truth.json`). Rare styles were looked for in 50,000 Open Images house photos with the small network (`mine.py`), and the finds that the large one or a look by eye confirmed were added (`boxes.js`, `emb3.py`, `tg4.py`; about 2,200 photos). `dist5.py` then trained the small network further on everything at once, rare roofs shown more often, and `eyeheads4.py` (with `h5.py`) writes `photo-eye.js`. A part's answer is shifted so that one half means right about three times in four.
 The scripts were run by hand in one scratch folder and expect their files beside them; the photos are not in the repo.
 
 ### Two ways to score
@@ -30,6 +31,12 @@ The scripts were run by hand in one scratch folder and expect their files beside
 Only the held-out columns say how well it does on a new photo. The fixes for garages, gables and one-story houses were found by looking at misses on held-out photos too, so those numbers are a little kind; the network never saw them. On another 101 fresh Open Images photos the eye alone reads the roof right on 91% and the gables on 94%. On 63 hard garage photos (most with rooms above the garage) it is right on 71%.
 
 Hip against side-gabled roofs, A-frames and single slopes next to flat roofs are still read wrong most often. The photos left out of tuning have 9 A-frames, single slopes, barn and mansard roofs and 10 hips among 59; the tuning photos have 4 and 7 among 127.
+
+**Styles and parts** (1 January 2027). On 71 held-out photos of `truth.json` the first style is right on 73% (69% with the version before the extra training) and one of the three offered on 94% (86%). When the card says "This looks like" (the eye is at least 40% sure) it is right on 35 of 41. The labels are Claude's and allow more than one style per house. Floors, garage and gables stayed within one or two photos of the table above, roofs went from 59% to 64%.
+
+The style and the roof are checked against each other (`esRoof`). An A-frame also needs the outline: `steep` in `photoForm` follows both roof edges down from the peak. Its limits were set on eight held-out photos, so they are a little kind. Still weak: barn roofs (both held-out ones are missed), tall modern gables that look like A-frames, and parts too rare in the photos to learn (glass gables are left out; round windows, square towers, courtyards, low decks and slats stay buttons or come with the style).
+
+What the eye sees reaches the house through `seenLook`. A part brings what it stands on: brackets a deeper eave, a porch round the corner a full front porch. `node bench/elements.js` puts each of the 54 styles and ten parts in by hand and checks that the card names the style, that the house shows it and that the plan stays clean.
 
 # The first look, and how it got here
 - `net.js` runs the network in plain JavaScript. `model.json` holds its weights (about 0.9 MB as 8-bit numbers, 1.2 MB as text).

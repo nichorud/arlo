@@ -8032,10 +8032,10 @@ const vKeep=name=>{if(!hasGen())return null;planBig(null);const L=vList(),v={id:
 /* ---- links ---- */
 const vScrub=t=>t.replace(/"/g,'”').replace(/</g,'‹').replace(/>/g,'›').replace(/`/g,'’');
 /* the planner keeps a few records of a plan as JSON in a string (never shown): they are cleaned and checked from the inside */
-const vIsSig=(k,up)=>k==='sg'||k==='sig'||k==='all'&&up==='fk',vJson=t=>{if(!/^[\[{]/.test(t))return undefined;try{return JSON.parse(t)}catch(e){return undefined}};
+const vIsSig=(k,up)=>k==='sg'||k==='sig'||k==='all'&&up==='fk'||k==='was'&&up==='vol',vJson=t=>{if(!/^[\[{]/.test(t))return undefined;try{return JSON.parse(t)}catch(e){return undefined}};
 const vClean=(v,k,up)=>{if(typeof v==='string'){const j=vIsSig(k,up)?vJson(v):undefined;return j===undefined?vScrub(v):JSON.stringify(vClean(j))}return Array.isArray(v)?v.map(q=>vClean(q,k,up)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(q=>q[1]!==undefined).map(([n,q])=>[vScrub(n),vClean(q,n,k)])):v};
 const vCanLink=()=>typeof CompressionStream==='function'&&typeof DecompressionStream==='function';
-const vLink=async s=>{const o=vClean(JSON.parse(JSON.stringify(s)));VDROP.forEach(k=>delete o[k]);const z=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';for(let i=0;i<z.length;i+=8192)b+=String.fromCharCode.apply(null,z.subarray(i,i+8192));
+const vLink=async s=>{const o=vClean(JSON.parse(JSON.stringify(s)));VDROP.forEach(k=>delete o[k]);/* the neighbors' outlines are only drawn around the house: to a tenth of a foot is plenty, and the link stays short */if(o.parcel&&o.parcel.nb)o.parcel.nb=o.parcel.nb.map(r=>r.map(q=>q.map(c=>Math.round(c*10)/10)));const z=new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());let b='';for(let i=0;i<z.length;i+=8192)b+=String.fromCharCode.apply(null,z.subarray(i,i+8192));
  const own=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);return(own?location.href.split('#')[0]:VLIVE)+'#h=1.'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const vInflate=async z=>{const rd=new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),out=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>VMAX_OUT){rd.cancel();throw new Error('big')}out.push(value)}return new Blob(out).text()};
 const vFail=()=>{throw new Error('bad')},vNum=(v,a,b)=>{if(typeof v!=='number'||!(v>=a&&v<=b))vFail()},vObj=v=>{if(!v||typeof v!=='object'||Array.isArray(v))vFail();return v},vArr=(v,a,b)=>{if(!Array.isArray(v)||v.length<a||v.length>b)vFail();return v},vStr=(v,n)=>{if(typeof v!=='string'||v.length>n)vFail()};
@@ -8047,15 +8047,30 @@ const vWalk=(v,k,so,d,n,up)=>{if(++n.n>150000||d>20)vFail();if(v===null||typeof 
  if(Array.isArray(v)){if(v.length>3000)vFail();v.forEach(q=>vWalk(q,k,so,d+1,n,up));return}
  if(typeof v!=='object')vFail();const K=Object.keys(v);if(K.length>300)vFail();K.forEach(q=>{if(q.length>80||VBADK.test(q)||/[<>"`]/.test(q))vFail();vWalk(v[q],q,so||q==='so',d+1,n,k)})};
 const VKEYS='prog mode city style styleAuto gt gar W D lat lon br off fx fs ss sss rs far ht pr rsU ssU sfst hd hw hh uw ud fill auto typ pk us eff mfst ftf len ex lotsf addr dw _pb _ov _gt _igw uwA so plan parcel'.split(' ');
+/* the type each value must have, by name: n number, s text, b yes or no, o record, a list. Nothing at all (null) is always allowed */
+const vType=(v,T)=>{if(v==null)return;const t=Array.isArray(v)?'a':typeof v==='object'?'o':typeof v[Symbol.iterator]==='function'?'s':(typeof v)[0];if(!T.includes(t))vFail()};
+/* a record or list of a known kind, and the numbers in it */
+const vEach=(L,max,f)=>{if(L==null)return;vArr(L,0,max).forEach(q=>f(vObj(q)))},vHas=(q,keys,a,b)=>keys.split(' ').forEach(k=>vNum(q[k],a,b));
+const VRANGE={ftf:[7,24],pitch:[0,4],pd:[0,30],over:[0,8],raise:[0,12],par:[0,10],slab:[0,8],dn:[0,8],gd:[0,3],deckW:[0,100],deckD:[0,100],stories:[0,6],ww:[0,20],wh:[0,20],sill:[0,12],bays:[0,12],run:[0,80],wmax:[0,300],ped:[0,40]};
+const vLook=so=>{if(so==null)return;const T={};Object.values(STY).forEach(s=>{for(const k in s){const v=s[k];if(v!=null)T[k]=(T[k]||'')+(Array.isArray(v)?'a':(typeof v)[0])}});
+ /* set only by the chat or a photo, or in more ways than a style note uses */Object.assign(T,{gbs:'a',fr:'a',xt:'o',ask:'o',loB:'o',fb:'o',chr:'o',gp:'ns',chim:'bs',tur:'bns',chx:'snb',gf:'n',pd:'n',dn:'n',gd:'n'});
+ for(const k in so){const v=so[k],t=T[k];if(t)vType(v,/[nbs]/.test(t)?t+'b':t);else if(v&&typeof v==='object')vFail();if(VRANGE[k]&&typeof v==='number')vNum(v,...VRANGE[k]);if(/^(ftf|pitch|pd|over|raise|par|slab|dn|deckW|deckD)$/.test(k))vType(v,'nb')}
+ vEach(so.gbs,12,g=>vHas(g,'u w',-3,300));vEach(so.fr,60,f=>vHas(f,'u0 u1 v0 v1',-3,4));
+ for(const k in so.xt||{}){const v=so.xt[k];if(v&&typeof v==='object'&&Array.isArray(v))vFail()}};
+const vPlanCheck=p=>{for(const [t,keys] of [['nb','bsm cd gst gup nup hs nf rdk glz spine sd fb'],['s','fd prec seed pin wingNo balrNo balcNo fdNo'],['b','gd mg mir mw kpOn'],['o','balc balr fin fk kp lock precInfo wing wx'],['a','floors gen ops mv vol vx yd opMsg opNote']])keys.split(' ').forEach(k=>{if(k==='fd'||k==='pin')vType(p[k],'sb');else if(k==='fb')vType(p[k],'nbo');else vType(p[k],t==='b'?'bn':t)});
+ vEach(p.ops,300,o=>vStr(o.k,20));vEach(p.mv,100,()=>{});vEach(p.vol,6,v=>{if(v.k!=='side'&&v.k!=='front')vFail();for(const k of ['w','d'])if(v[k]!=null)vNum(v[k],0,200)});
+ vEach(p.vx,6,v=>{if(v.k!=='side'&&v.k!=='front')vFail();vHas(v,'x0 x1 y0 y1',-300,600);vNum(v.n,1,6)});if(p.wx){vHas(p.wx,'w m j',-300,300)}if(p.lock){vType(p.lock.gt,'s');vType(p.lock.sel,'s')}
+ if(p.fin)for(const k of ['types','names','fl'])vType(p.fin[k],'o');for(const k of ['opMsg','opNote'])(p[k]||[]).forEach(t=>vStr(t,600))};
 const vCheck=raw=>{vWalk(raw,'',false,0,{n:0});const s=vObj(raw),o={};VKEYS.forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});
  if(o.prog!=='sf'||!['live','sample','flat'].includes(o.mode)||!C.some(c=>c.id===o.city)||!Object.prototype.hasOwnProperty.call(STY,o.style))vFail();
  if(o.gt!=null&&!['auto','attached','detached','driveway','integral','breezeway','none'].includes(o.gt))vFail();
  vNum(o.W,10,2000);vNum(o.D,20,3000);[['br',-360,720],['fs',0,200],['ss',0,200],['sss',0,200],['rs',0,300],['far',0,30],['ht',0,600],['uw',0,300],['ud',0,300],['sfst',1,4],['hw',0,300],['hd',0,300]].forEach(([k,a,b])=>{if(o[k]!=null)vNum(o[k],a,b)});
  if(o.mode==='live'){vNum(o.lat,-90,90);vNum(o.lon,-180,180)}else{if(o.lat!=null)vNum(o.lat,-90,90);if(o.lon!=null)vNum(o.lon,-180,180)}
- if(o.off!=null)vArr(o.off,2,2).forEach(q=>vNum(q,-1e5,1e5));if(o.so!=null)vObj(o.so);
+ if(o.off!=null)vArr(o.off,2,2).forEach(q=>vNum(q,-1e5,1e5));if(o.so!=null)vObj(o.so);vLook(o.so);
+ for(const k in o)if(!/^(so|plan|parcel|off)$/.test(k))vType(o[k],/^(prog|mode|city|style|gt|typ|pk|addr|_gt)$/.test(k)?'s':k==='_pb'?'a':k==='dw'?'nbsoa':'nb');
  const pts=(L,max)=>vArr(L,3,max).forEach(q=>vArr(q,2,2).forEach(c=>vNum(c,-1e6,1e6)));
  if(o.parcel!=null){const P=vObj(o.parcel);pts(P.ring,3000);pts(P.ll,3000);vStr(P.pin,40);vStr(P.src,120);vObj(P.g);['front','rear','left','right'].forEach(k=>vNum(P.g[k],0,1000));if(P.nb!=null)vArr(P.nb,0,600).forEach(r=>pts(r,3000))}
- const p=vObj(o.plan);delete p.held;vNum(p.w,8,300);vNum(p.d,8,300);
+ const p=vObj(o.plan);delete p.held;vNum(p.w,8,300);vNum(p.d,8,300);vPlanCheck(p);
  const room=r=>{vObj(r);vStr(r.type,30);vStr(r.name,80);if(!/^[A-Za-z][A-Za-z -]*$/.test(r.type))vFail()};
  vArr(p.floors,1,6).forEach(f=>vArr(f,0,120).forEach(r=>{room(r);vNum(r.id,0,1e7);vNum(r.sf,0,1e5);vNum(r.x,-1000,1000);vNum(r.y,-1000,1000)}));
  vArr(p.gen,1,6).forEach(g=>{vObj(g);vArr(g.rooms,1,150).forEach(r=>{room(r);vArr(r.parts,1,40).forEach(q=>{vObj(q);['x','y','w','h'].forEach(k=>vNum(q[k],-1000,1000))})});['doors','wins'].forEach(k=>{if(g[k]!=null)vArr(g[k],0,400).forEach(q=>{vObj(q);['x1','y1','x2','y2'].forEach(c=>vNum(q[c],-1000,1000))})})});
@@ -8088,11 +8103,11 @@ const vAsk=(title,fromLink)=>new Promise(done=>{const own=hasGen(),mine=own||!!S
  const p=vEl('p','',!own?'It replaces the lot on your screen':saved?'Your house on screen is saved in Versions':'Your house on screen is not saved yet');p.style.marginBottom='16px';
  d.append(vEl('h2','',title),p,row,note);d.addEventListener('close',()=>done(ok));d.showModal()});
 const vCopyLink=async(s,say,box)=>{if(!vCanLink()){say.textContent='This browser cannot make links. Try a current Chrome, Safari or Firefox';return}
- const u=await vLink(s);box.hidden=true;try{await navigator.clipboard.writeText(u);say.textContent='Link copied. It includes your lot’s location, not your photos'}catch(e){box.hidden=false;box.firstChild.value=u;box.firstChild.focus();box.firstChild.select();say.textContent='Copy this link. It includes your lot’s location, not your photos'}};
+ const u=await vLink(s);box.hidden=true;try{await vRead(u.split('#h=')[1])}catch(e){console.warn(e);say.textContent=e.message==='big'?'This house is too large for a link':'ARLO could not make a link for this house';return}try{await navigator.clipboard.writeText(u);say.textContent='Link copied. It includes your lot’s location, not your photos'}catch(e){box.hidden=false;box.firstChild.value=u;box.firstChild.focus();box.firstChild.select();say.textContent='Copy this link. It includes your lot’s location, not your photos'}};
 /* ---- the list ---- */
 const vFacts=s=>{const p=s.plan,R=p.gen.flatMap(g=>g.rooms).filter(r=>!r.dead),n=re=>R.filter(r=>re.test(r.type)).length,full=n(/^(Bathroom|Primary bath)$/),half=n(/^Powder room$/),
  sf=R.filter(r=>!/^(Garage|Open to below)$/i.test(r.type)&&!/open to below/i.test(r.name)).reduce((t,r)=>t+r.parts.reduce((a,q)=>a+q.w*q.h,0),0),gt=(p.lock&&p.lock.gt)||s.gt;
- return[['Style',(STY[s.style]||{}).n||s.style],['Stories',p.gen.length],['Bedrooms',n(/edroom$/)],['Baths',full+(half?' and '+half+' half':'')],['Floor area',fmt(sf)+' sf'],['House',Math.round(p.w)+' × '+Math.round(p.d)+' ft'],['Garage',{attached:'Beside the house',detached:'Detached',driveway:'Behind, off a drive',integral:'Under the house',breezeway:'On a breezeway',none:'None'}[gt]||'Automatic'],['Lot',Math.round(s.W)+' × '+Math.round(s.D)+' ft']]};
+ return[['Style',(STY[s.style]||{}).n||s.style],['Stories',p.gen.length],['Bedrooms',n(/edroom$/)],['Baths',full+(half?' and '+half+' half':'')],['Floor area',fmt(sf)+' sf'],['House',Math.round(p.w)+' × '+Math.round(p.d)+' ft'],['Basement',p.bsm?'Yes':'No'],['Garage',{attached:'Beside the house',detached:'Detached',driveway:'Behind, off a drive',integral:'Under the house',breezeway:'On a breezeway',none:'None'}[gt]||'Automatic'],['Lot',Math.round(s.W)+' × '+Math.round(s.D)+' ft']]};
 const vPlan=(g,s,box)=>{const NS='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e},[x0,y0,w,h]=box,svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,'aria-hidden':'true'});
  g.rooms.filter(r=>!r.dead).forEach(r=>{const Q=r.parts.map(q=>s.fx?Object.assign({},q,{x:s.plan.w-q.x-q.w}):q);Q.forEach(q=>svg.append(el('rect',{x:q.x,y:q.y,width:q.w,height:q.h})));const b=Q.slice().sort((a,c)=>c.w*c.h-a.w*a.h)[0];const t=el('text',{x:b.x+b.w/2,y:b.y+b.h/2});t.textContent=r.name;t.fit=[b.w,b.h];svg.append(t)});return svg};
 /* room names at 11 px whatever the width of the column, and only where they fit */
@@ -8131,6 +8146,7 @@ const vHash=async()=>{const m=/(?:^#|&)h=([^&]*)/.exec(location.hash);if(!m||vBu
  try{let s;try{s=await vRead(m[1])}catch(e){vTell(vSay[e.message]||vSay.bad);return}
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(await vAsk('Open the shared house?',true)&&!vOpen(s,'This house came from a link. Change it here, and save it in Versions to keep it'))vTell(vSay.bad)}
  finally{vBusy=false}};
+if(window.__A)Object.assign(window.__A,{vLink,vRead,vOpen,styles:()=>Object.values(STY).map(s=>[s.id,s.n])});
 function versBoot(){vFront();new MutationObserver(vFront).observe($('start'),{attributes:true,attributeFilter:['hidden']});addEventListener('hashchange',vHash);vHash()}
 /*VERS:END*/
 

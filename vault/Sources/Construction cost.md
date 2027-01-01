@@ -20,13 +20,13 @@ Median contract price per sf, contractor-built ("custom") single-family houses s
 |---|---|---|---|
 | United States | 166 | [1] | search result |
 | New England | 190 | [1] | search result |
-| Middle Atlantic | 188 | [1][2] | search result |
-| East North Central | 186 | [1][2] | search result |
-| South Atlantic | 155 | [1][2] | search result |
+| Middle Atlantic | 188 | [2] | search result |
+| East North Central | 186 | [2] | search result |
+| South Atlantic | 155 | [1] or [2], the search summary does not say which | search result |
 | East South Central | 129 | [1] | search result |
 | West South Central | 138 | [1] | search result |
-| Mountain | 169 | [1] | search result, wording less clear than the others |
-| Pacific | 167 | [1] | search result |
+| Mountain | 169 | [1] or [2], the search summary does not say which | search result, wording less clear than the others |
+| Pacific | 167 | [1] or [2], the search summary does not say which | search result |
 | West North Central | none found, ARLO uses 166 | | |
 
 1. NAHB, Eye on Housing, "Square Foot Prices Moderate in 2024", October 2025: https://eyeonhousing.org/2025/10/square-foot-prices-moderate-in-2024/ (article text; table number not known).
@@ -43,6 +43,7 @@ Division medians rest on much smaller samples than the national one (NAHB, as su
 - Range: 0.85 to 1.6 times the median, rounded to $5,000. Typical, not from a source. Half of houses cost more than a median, and one-off houses on city lots tend to run high.
 - A finished basement room and a guest house are added to the floor area at the same rate (typical).
 - No separate price for a garage, porch or deck. A contract price covers the whole house while the floor area leaves these out, so the rate already carries what is usual; anything beyond that is inside the range or outside it.
+- The note says houses in large, expensive cities can cost more than the high figure (typical). A division median mixes rural, suburban and city houses.
 - No adjustment for stories, and no inflation from 2024.
 
 ## Region

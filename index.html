@@ -392,6 +392,15 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 @media(max-width:600px){.mbar .logo{order:-2;margin-right:auto}.mbar #dwg2{order:-1}.mbar .steps{flex:1 0 100%}}
 @media(max-width:900px) and (max-height:620px){body.massview .fig{height:calc(100vh - 292px)!important;min-height:200px}}
 @media(max-width:900px) and (max-height:480px){body.massview .fig{height:calc(100vh - 184px)!important;min-height:140px}body.massview #mchips{display:none!important}body.massview #mlast:not([hidden]){bottom:calc(64px + env(safe-area-inset-bottom));padding:12px 16px!important}body.massview #mchat .chat{padding-bottom:120px}}
+/*RENDER:BEGIN*/
+.rnds{max-width:1200px;margin:32px auto;padding:0 16px}
+.rnds .rhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rnds h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.rfig{margin:0 0 24px}
+.rfig canvas{display:block;width:100%;aspect-ratio:3/2;background:var(--pan);border:1px solid var(--line);border-radius:12px}
+.rfig figcaption{display:flex;align-items:center;gap:12px;padding-top:8px;font-size:13px;line-height:20px}
+.rfig .rstate{color:var(--mute);margin-right:auto}
+/*RENDER:END*/
 /*SUM:BEGIN*/
 #sum{position:fixed;top:var(--sumtop,64px);right:33.333vw;bottom:0;left:0;z-index:16;overflow:auto;background:var(--pan);padding:16px}
 #sum[hidden]{display:none}#sum2{white-space:nowrap}
@@ -557,7 +566,7 @@ body.sumopen #sum{position:static;overflow:visible;padding:0;background:#fff;pag
 <div class="fig"><svg id="svg" role="img" aria-label="Axonometric massing of the lot on its terrain"></svg><canvas id="orb" hidden aria-label="Orbit view of the house on its lot: drag to turn, scroll to zoom"></canvas><div class="vbar" id="vbar"><span class="vseg"><button type="button" data-m="fixed" class="on">Fixed</button><button type="button" data-m="orbit">Orbit</button></span><span class="vseg vz" hidden><button type="button" id="vzo" aria-label="Zoom out">−</button><button type="button" id="vzi" aria-label="Zoom in">+</button><button type="button" id="vrs">Reset</button></span></div></div>
 <div class="pboard"><svg id="psvg" role="img" aria-label="Floor plan on the lot. Drag to move, scroll to zoom"></svg><div class="vbar" id="pbar2"><span class="vseg pshut"><button type="button" id="pshut">Close</button></span><span class="vseg" id="pview"><button type="button" data-v="house">House</button><button type="button" data-v="lot">Whole lot</button></span><span class="vseg vz"><button type="button" id="pzo" aria-label="Zoom out">−</button><button type="button" id="pzi" aria-label="Zoom in">+</button></span><span class="vseg" id="pairw" hidden><button type="button" id="pair" aria-pressed="false">Aerial photo</button></span></div><p class="pcov" id="pcov"></p></div>
 <nav id="mplans" aria-label="Floor plans"></nav>
-<section class="dwg" id="dwg" aria-label="Drawings"><div class="dwbar"><div class="vbar"><span class="vseg" id="dwsh" role="group" aria-label="Shading"><button type="button" data-v="line">Lines</button><button type="button" data-v="shadow">Shadows</button><button type="button" data-v="color">Color</button></span><span class="vseg" id="dwz" role="group" aria-label="Zoom"><button type="button" data-z="-" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button><button type="button" data-z="+" aria-label="Zoom in">+</button></span></div><span class="pgrow"></span><div class="vbar"><span class="vseg"><button type="button" data-dl="svg" title="The sheet in view">SVG</button><button type="button" data-dl="dxf" title="All sheets, for Rhino and AutoCAD">DXF</button></span></div></div><div class="dwmain" id="dwmain" tabindex="0"></div></section>
+<section class="dwg" id="dwg" aria-label="Drawings"><div class="dwbar"><div class="vbar"><span class="vseg" id="dwsh" role="group" aria-label="Shading"><button type="button" data-v="line">Lines</button><button type="button" data-v="shadow">Shadows</button><button type="button" data-v="color">Color</button></span><button class="btn" type="button" id="dwren">Renderings</button><span class="vseg" id="dwz" role="group" aria-label="Zoom"><button type="button" data-z="-" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button><button type="button" data-z="+" aria-label="Zoom in">+</button></span></div><span class="pgrow"></span><div class="vbar"><span class="vseg"><button type="button" data-dl="svg" title="The sheet in view">SVG</button><button type="button" data-dl="dxf" title="All sheets, for Rhino and AutoCAD">DXF</button></span></div></div><div class="dwmain" id="dwmain" tabindex="0"></div></section>
 <aside class="pside" id="mchat" aria-label="Chat with ARLO"><div class="chat"><h3>Tell ARLO what to change</h3><div class="clog" id="mlog" role="log" aria-live="polite"></div><button type="button" id="mlast" hidden></button><div class="cchips" id="mchips"></div><form id="mform" autocomplete="off"><button class="btn" type="button" id="mphoto" title="Add a photo of a house you like">Photo</button><input id="mfile" type="file" accept="image/*" multiple hidden><input id="min" type="text" placeholder="e.g. add a porch" aria-label="Message to ARLO"><button class="btn dark" type="submit">Send</button></form></div></aside>
 <div class="cap" id="figcap"><span><i style="background:var(--lot)"></i>Lot</span><span><i style="border:1.5px dashed var(--red)"></i>Setback envelope</span><span><i style="background:var(--ff);outline:1px solid var(--ink)"></i>Proposed</span><span><i style="background:var(--nf);outline:1px solid var(--mute)"></i>Neighbors</span><span><i style="background:light-dark(#fbfbfb,#3a3a3e);outline:1px solid var(--mute)"></i>Sidewalk</span><span><i style="background:light-dark(#e3e8df,#1f2420)"></i>Parkway</span><span><i style="border-top:1.5px solid var(--con);height:0"></i><span id="ctl">Contours</span></span></div>
 </div>
@@ -2052,7 +2061,7 @@ window.ORB={on:false,cut:null,gl:false,az:145,el:20,zoom:1,px:0,py:0,tris:null,V
  let gl=null;try{gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){}
  const ctx=gl?null:cv.getContext('2d');
  /* material numbers used by the shader */
- const M={paint:0,brick:1,siding:2,stucco:3,stone:4,panel:5,shingle:6,concrete:7,boards:8,ground:9,glass:10,context:11,membrane:12,inside:13,tile:14,croof:15,darkglass:16,metal:17,batten:18};
+ const M={paint:0,brick:1,siding:2,stucco:3,stone:4,panel:5,shingle:6,concrete:7,boards:8,ground:9,glass:10,context:11,membrane:12,inside:13,tile:14,croof:15,darkglass:16,metal:17,batten:18};if(window.RENDER)RENDER.M=M;else window.RENDER_M=M;
  const matFor=(st,fc)=>{const wall=side=>{const k=wallKind(side?st.wallS||st.wall:st.wall),own=wallKind((STY[st.id]||st).wall)===wallKind(st.wall);/* a finish chosen in the chat takes its own usual colour */
    const c=side&&/common/.test(st.wallS||'')&&!st.cW?'#a8775c':side&&st.cSd?st.cSd:own&&(!side||wallKind(st.wallS||st.wall)===wallKind(st.wall))?fc.b:st.cW&&!side?st.cW:st.cW&&wallKind(st.wallS||st.wall)===wallKind(st.wall)?st.cW:({brick:'#9d5a47',stucco:'#e4d9c2',stone:'#c4beaf',panel:'#9aa0a5',siding:'#d9d2bf'})[k];return [st.bb&&k==='siding'?st.bb===3?M.metal:st.bb===2?M.shingle:M.batten:M[k],hex(c)]},F=wall(0),Sd=wall(1),t=[M.paint,hex(fc.t)],rm0=st.rm||(st.id==='spanish'?'tile':'shingle'),pk=st.rf==='shed'?.1:st.pitch||1,rm=pk<.167||rm0==='tile'&&pk<.208?'metal':rm0/* shingles need a slope of 2 in 12, tile 2.5 (IBC p. 15-7, 15-8); standing seam metal covers less */,rf=[M[rm],hex(fc.r)],PA=st.mod||st.id==='contemporary'?[[M.panel,hex(hexMix(fc.t,'#ffffff',.08))],[M.paint,hex(hexMix(fc.t,'#000000',.4))]]:st.id==='midcentury'?[[M.boards,hex('#7a5638')],[M.paint,hex('#5b3f28')]]:st.id==='prairie'?[[M.boards,hex('#6d4c36')],[M.paint,hex('#4c3423')]]:[[M.boards,hex('#7a5a42')],[M.paint,hex('#4c3a2c')]],prf=st.prm?[M[st.prm],hex(st.prm===rm?fc.r:{metal:'#6d7378',tile:'#b0613f',shingle:'#5a5a5c'}[st.prm])]:rf,conc=[M.concrete,hex(wallKind(st.wall)==='stone'?'#b5afa1':'#a9a59c')];
   const fpan={front_panel_91:F};{const q=st.xt&&st.xt.up;if(q&&q.c)fpan.front_panel_91=[M[{wood:'siding',brick:'brick',stone:'stone',stucco:'stucco',panel:'panel',shingle:'shingle',batten:'batten',metal:'metal'}[q.m]]??M.stucco,hex(q.c)]}(st.gbs||[]).forEach((q,i)=>{fpan['front_panel_'+((st.fr||[]).length+i+1)]=F});(st.fr||[]).forEach((q,i)=>{fpan['front_panel_'+(i+1)]=[M[{wood:'siding',brick:'brick',stone:'stone',stucco:'stucco',panel:'panel',shingle:'shingle',batten:'batten',metal:'metal'}[q.m]]??M.stucco,hex(q.c)]});
@@ -2075,11 +2084,11 @@ window.ORB={on:false,cut:null,gl:false,az:145,el:20,zoom:1,px:0,py:0,tris:null,V
  const orbBuild=window.orbBuild=()=>{if(!last)return;parseModel();if(gl)upload();orbDraw(true)};
 
  /* ---- the ground as one picture laid on the terrain: grass, roads, walks, drive and lot line can never flicker against each other ---- */
- const groundTex=()=>{const {X0,Y0,cs,nx,ny}=T,Wt=nx*cs,Ht=ny*cs,big=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),(window.innerWidth||1000)<700?2048:3072),k=big/Math.max(Wt,Ht),c=document.createElement('canvas');c.width=Math.round(Wt*k);c.height=Math.round(Ht*k);const g=c.getContext('2d');g.setTransform(k,0,0,k,-X0*k,-Y0*k);const W=S.W,D=S.D,X1=X0+Wt,Y1=Y0+Ht;
+ const groundTex=ORB.ground=plain=>{const {X0,Y0,cs,nx,ny}=T,Wt=nx*cs,Ht=ny*cs,big=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),(window.innerWidth||1000)<700?2048:3072),k=big/Math.max(Wt,Ht),c=document.createElement('canvas');c.width=Math.round(Wt*k);c.height=Math.round(Ht*k);const g=c.getContext('2d');g.setTransform(k,0,0,k,-X0*k,-Y0*k);const W=S.W,D=S.D,X1=X0+Wt,Y1=Y0+Ht;
   const poly=(P,f)=>{g.fillStyle=f;g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},line=(P,w,col,dash)=>{g.strokeStyle=col;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.setLineDash(dash||[]);g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();g.setLineDash([])};
   const GR='#b7bfa6',LT='#a2b088',RD='#96989b',AL='#aeaca6',SW='#d8d5cc',CU='#c6c3ba',lot=S.parcel?S.parcel.ring.map(q=>toLocal(...q)):[[0,0],[W,0],[W,D],[0,D]];g.fillStyle=GR;g.fillRect(X0,Y0,Wt,Ht);
   const real=site&&site.rdOk&&site.rd&&site.rd.length,realSw=site&&site.sw&&site.sw.length,band=(side,a,b,col)=>{const q=side==='front'?[X0,D+a,X1-X0,b-a]:side==='right'?[W+a,Y0,b-a,Y1-Y0]:side==='left'?[-b,Y0,b-a,Y1-Y0]:[X0,-b,X1-X0,b-a];g.fillStyle=col;g.fillRect(...q)};
-  if(S.parcel&&S.parcel.nb)S.parcel.nb.forEach(r=>{const L=r.map(q=>toLocal(...q));line(L.concat([L[0]]),.3,'rgba(255,255,255,.55)')});
+  if(!plain&&S.parcel&&S.parcel.nb)S.parcel.nb.forEach(r=>{const L=r.map(q=>toLocal(...q));line(L.concat([L[0]]),.3,'rgba(255,255,255,.55)')});
   poly(lot,LT);const sts=['front','left','right'].filter(q=>q==='front'?(FR.front||!real):FR[q]);
   if(!real)sts.forEach(q=>{const cd=FR[q]?FR[q].d:27,curb=Math.max(8,cd-15);band(q,curb-.5,curb+30.5,CU);band(q,curb,curb+30,RD)});
   if(!real&&FR.rear&&S.parcel)band('rear',1,FR.rear.d*2-1,AL);
@@ -2090,7 +2099,7 @@ window.ORB={on:false,cut:null,gl:false,az:145,el:20,zoom:1,px:0,py:0,tris:null,V
   if(o.park){poly([[1,1],[W-1,1],[W-1,o.park.zd],[1,o.park.zd]],RD);o.park.rows.forEach(([a,b])=>{for(let i=0;i<=o.park.per;i++)line([[2+i*9,a],[2+i*9,b]],.3,'#eeeeea')})}
   const b=o.b.find(q=>q.main),gn=S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].doors?S.plan.gen[0]:null;if(b&&gn){const fd=gn.doors.find(d=>d.kind==='front'&&!d.vert);if(fd){const x=b.x+(fd.x1+fd.x2)/2;g.fillStyle=SW;g.fillRect(x-2,b.y+b.d,4,D+1.5-b.y-b.d);g.fillStyle='rgba(120,116,105,.3)';for(let y=b.y+b.d;y<D;y+=4)g.fillRect(x-2,y,4,.1)}
    if(b.igar){const xm=b.x+b.w-b.igar/2;poly([[xm-b.igar/2+.6,b.y+b.d],[xm+b.igar/2-.6,b.y+b.d],[xm+b.igar/2-.6,streetY],[xm-b.igar/2+.6,streetY]],pave)}}
-  line(lot.concat([lot[0]]),.55,'#ff6a1a',[3,1.6]);return c};
+  if(!plain)line(lot.concat([lot[0]]),.55,'#ff6a1a',[3,1.6]);return c};ORB.ctx=()=>ctxB;
 
  const VS=`#version 300 es
  in vec3 p;in vec3 n;in vec4 c;uniform mat4 uVP,uL,uL2;uniform vec4 uC;out vec3 P;out vec3 N;flat out vec4 C;out vec3 Q;out vec3 Q2;
@@ -2190,6 +2199,184 @@ window.ORB={on:false,cut:null,gl:false,az:145,el:20,zoom:1,px:0,py:0,tris:null,V
  const up=e=>{ptr.delete(e.pointerId)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
  cv.tabIndex=0;cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>ORB.az+=6,ArrowRight:()=>ORB.az-=6,ArrowUp:()=>ORB.el=Math.min(88,ORB.el+4),ArrowDown:()=>ORB.el=Math.max(4,ORB.el-4),'+':()=>zoom(1.15),'-':()=>zoom(1/1.15)}[e.key];if(k){e.preventDefault();k();orbDraw()}});
  new ResizeObserver(()=>{if(ORB.on)orbDraw(true)}).observe(box)}
+/*RENDER:BEGIN*/
+/* ---------- renderings: a path tracer over the exported model (WebGL2). Sun and sky light, bounced light, glass that reflects and lets light in, and color, roughness and relief for each material, made in the shader. The skies are photographed HDRIs (hdri.js, loaded when first needed; without it a sky is made here). The pictures stand on the drawings page. Planting is for the picture only and is in no drawing or export ---------- */
+{const RN={view:'street',light:'day',spp:0,max:300,M:window.RENDER_M};window.RENDER=RN;
+const W3=2048,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a)||1;return a.map(q=>q/l)};
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const LIGHT={day:{sun:[-.45,.55,.68],sc:[3.3,3.05,2.75],zen:[.16,.34,.72],hor:[.72,.80,.90],k:1,ex:.68,dusk:0},
+ gold:{sun:[-.72,.55,.26],sc:[3.6,2.25,1.15],zen:[.17,.30,.58],hor:[1.0,.70,.46],k:.85,ex:.85,dusk:0},
+ dusk:{sun:[-.8,.4,.08],sc:[.35,.18,.10],zen:[.035,.065,.17],hor:[.50,.30,.27],k:.9,ex:1.7,dusk:1}};
+/* ---- the scene: the model's triangles and some planting ---- */
+const scene=()=>{ORB.parse();{const b=last.b.find(q=>q.main),g0=S.plan&&S.plan.gen&&S.plan.gen[0],fd=g0&&(g0.doors||[]).find(d=>d.kind==='front'&&!d.vert);ORB.doorX=b&&fd?outX(b.x+(fd.x1+fd.x2)/2):1e9}const M_=RN.M,V=ORB.V,tri=[],MATS=[];const push=(a,b,c,m,col)=>{tri.push([a,b,c,m,col])};
+ let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];const front=[];
+ ORB.tris.forEach(t=>{if(t.dead)return;const m=t.g==='terrain'?[M_.ground,[150,165,115]]:t.m;if(!m)return;const P=[V[t.a],V[t.b],V[t.c]];push(P[0],P[1],P[2],m[0],m[1]);
+  if(t.bi<0&&t.g!=='terrain'){P.forEach(p=>{front.push(p);for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}})}});
+ const R=rnd(7),cx=(lo[0]+hi[0])/2,gz=(x,y)=>T.z(outX(x),y),ctx=ORB.ctx();
+ const clear=(x,y,r)=>!ctx.some(b=>Math.hypot(b.x-x,b.y-y)<b.r+r)&&!(x>lo[0]-r&&x<hi[0]+r&&y>lo[1]-r&&y<hi[1]+r);
+ const leaf=(p,s,m,col)=>{const u=nz([R()-.5,R()-.5,R()-.5]),v=nz(cr(u,[R()-.5,R()-.5,R()+.2]));push(add(p,u,s),add(p,v,s*.55),add(p,u,-s),m,col);push(add(p,u,-s),add(p,v,-s*.55),add(p,u,s),m,col)};
+ const ball=(c,rx,rz,n,s,col)=>{for(let i=0;i<n;i++){let q;do q=[R()*2-1,R()*2-1,R()*2-1];while(dot(q,q)>1);const k=.35+.65*Math.cbrt(R());leaf([c[0]+q[0]*rx*k,c[1]+q[1]*rx*k,c[2]+q[2]*rz*k],s*(.7+R()*.6),20,col.map(v=>Math.round(v*(.75+R()*.5))))}};
+ const stem=(x,y,z0,z1,r0,r1)=>{for(let i=0;i<7;i++){const a=i/7*6.2832,b=(i+1)/7*6.2832,p=(a,r,z)=>[x+Math.cos(a)*r,y+Math.sin(a)*r,z];push(p(a,r0,z0),p(b,r0,z0),p(b,r1,z1),22,[88,70,54]);push(p(a,r0,z0),p(b,r1,z1),p(a,r1,z1),22,[88,70,54])}};
+ const tree=(x,y,h)=>{const z=gz(x,y),r=h*.27;stem(x,y,z-.3,z+h*.55,h*.022,h*.01);for(let i=0;i<5;i++){const a=i*1.26+R(),d=i?r*.62:0;ball([x+Math.cos(a)*d,y+Math.sin(a)*d,z+h*(.66+.12*R()+(i?0:.1))],r*.72,r*.6,850,h*.016,[74,104,46])}};
+ const lx=[Math.min(outX(0),outX(S.W)),Math.max(outX(0),outX(S.W))];
+ [[lx[0]+4,8,27],[lx[1]-5,16,22],[lx[0]-14,-18,34],[cx+6,-34,38],[lx[1]+18,-10,30],[lx[0]-24,S.D*.45,28],[lx[1]+26,S.D*.5,32],[cx-(hi[0]-lo[0])/2-22,S.D+9,24],[cx+(hi[0]-lo[0])/2+26,S.D+9,21]].forEach(([x,y,h])=>{if(clear(x,y,h*.2))tree(x,y,h)});
+ /* the ground runs on past the terrain, and a line of trees closes the horizon */
+ {let z=1e9;tri.forEach(t=>{if(t[3]===M_.ground)z=Math.min(z,t[0][2],t[1][2],t[2][2])});if(z>=1e9)z=gz(cx,0);z-=.05;const k=6000,a=[cx-k,-k,z],b=[cx+k,-k,z],c=[cx+k,k,z],d=[cx-k,k,z];push(a,b,c,M_.ground,[150,165,115]);push(a,c,d,M_.ground,[150,165,115])}
+ for(let i=0;i<170;i++){const a=i/170*6.2832+R()*.03,d=270+R()*170,x=cx+Math.cos(a)*d,y=S.D/2+Math.sin(a)*d;ball([x,y,gz(x,y)+9+R()*9],10+R()*7,10+R()*8,110,2.1,[60,84,46])}
+ /* shrubs along the front wall, where nothing else stands */
+ const fy=hi[1],near=(x,y)=>front.some(p=>Math.abs(p[0]-x)<1.6&&p[1]>y-1.4&&p[2]<ORB.zF+3);
+ for(let x=lo[0]+1.5;x<hi[0]-1;x+=2.6){let y=null;for(let q=fy+1.4;q>lo[1];q-=.5)if(near(x,q)){y=q+1.5;break}if(y==null||Math.abs(x-ORB.doorX)<4.5||!RN.green(x,y))continue;ball([x+(R()-.5)*.6,y,gz(x,y)+.75],1.15+R()*.45,.9+R()*.35,420,.17,[66,98,50])}
+ /* grass blades in the front yard, where the ground is grass */
+ for(let i=0,n=0;i<90000&&n<34000;i++){const x=cx+(R()-.5)*(hi[0]-lo[0]+44),y=lo[1]+(hi[1]-lo[1])*.6+R()*(S.D+5-lo[1]-(hi[1]-lo[1])*.6);if(!RN.green(x,y)||(x>lo[0]&&x<hi[0]&&y<hi[1]&&near(x,y)))continue;n++;const z=gz(x,y),a=R()*6.28,w=.035,h=.14+R()*.2,c=[74+R()*44,98+R()*40,42+R()*22].map(Math.round);push([x-Math.cos(a)*w,y-Math.sin(a)*w,z],[x+Math.cos(a)*w,y+Math.sin(a)*w,z],[x+(R()-.5)*.14,y+(R()-.5)*.14,z+h],21,c)}
+ return {tri,lo,hi}};
+/* ---- a tree of boxes over the triangles, so a ray looks at few of them ---- */
+const bvh=tri=>{const n=tri.length,mn=new Float32Array(n*3),mx=new Float32Array(n*3),ct=new Float32Array(n*3),ix=new Int32Array(n);tri.forEach((t,i)=>{ix[i]=i;for(let k=0;k<3;k++){const a=t[0][k],b=t[1][k],c=t[2][k];mn[i*3+k]=Math.min(a,b,c);mx[i*3+k]=Math.max(a,b,c);ct[i*3+k]=(a+b+c)/3}});
+ const N=[],B=12,make=(at,s,e,dep)=>{const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],cl=[1e9,1e9,1e9],ch=[-1e9,-1e9,-1e9];for(let i=s;i<e;i++){const j=ix[i]*3;for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],mn[j+k]);hi[k]=Math.max(hi[k],mx[j+k]);cl[k]=Math.min(cl[k],ct[j+k]);ch[k]=Math.max(ch[k],ct[j+k])}}
+  const node=N[at]={lo,hi,a:s,n:e-s};if(e-s<=4||dep>30)return;let k=0;for(let q=1;q<3;q++)if(ch[q]-cl[q]>ch[k]-cl[k])k=q;const ext=ch[k]-cl[k];if(ext<1e-5)return;
+  const bin=i=>Math.min(B-1,((ct[ix[i]*3+k]-cl[k])/ext*B)|0),C=new Array(B).fill(0),L=[],H=[];for(let b=0;b<B;b++){L.push([1e9,1e9,1e9]);H.push([-1e9,-1e9,-1e9])}for(let i=s;i<e;i++){const b=bin(i),j=ix[i]*3;C[b]++;for(let q=0;q<3;q++){L[b][q]=Math.min(L[b][q],mn[j+q]);H[b][q]=Math.max(H[b][q],mx[j+q])}}
+  const area=(l,h)=>{const x=h[0]-l[0],y=h[1]-l[1],z=h[2]-l[2];return x*y+y*z+z*x},side=order=>{const out=[];let l=[1e9,1e9,1e9],h=[-1e9,-1e9,-1e9],c=0;for(const b of order){c+=C[b];if(C[b])for(let q=0;q<3;q++){l[q]=Math.min(l[q],L[b][q]);h[q]=Math.max(h[q],H[b][q])}out.push([c,c?area(l,h):0])}return out},O=[...Array(B).keys()],a=side(O),z=side(O.slice().reverse());let best=-1,bc=1e18;for(let b=0;b<B-1;b++){const [c1,s1]=a[b],[c2,s2]=z[B-2-b];if(c1&&c2&&c1*s1+c2*s2<bc){bc=c1*s1+c2*s2;best=b}}if(best<0)return;
+  let m=s;for(let i=s;i<e;i++)if(bin(i)<=best){const t=ix[i];ix[i]=ix[m];ix[m]=t;m++}const kid=N.length;N.push(null,null);node.a=kid;node.n=0;make(kid,s,m,dep+1);make(kid+1,m,e,dep+1)};
+ N.push(null);make(0,0,n,0);return {N,ix}};
+/* ---- the sky: an HDR picture, longitude across and latitude down, without the sun itself ---- */
+const skyMap=L=>{const w=512,h=256,d=new Float32Array(w*h*4),hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},ns=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (hsh(i,j)*(1-u)+hsh(i+1,j)*u)*(1-v)+(hsh(i,j+1)*(1-u)+hsh(i+1,j+1)*u)*v},fbm=(x,y)=>ns(x,y)*.5+ns(x*2.1,y*2.1)*.25+ns(x*4.3,y*4.3)*.125+ns(x*8.7,y*8.7)*.0625+ns(x*17,y*17)*.03,mix=(a,b,t)=>a+(b-a)*t,sun=nz(L.sun);
+ for(let j=0;j<h;j++){const th=(j+.5)/h*Math.PI,z=Math.cos(th);for(let i=0;i<w;i++){const ph=((i+.5)/w-.5)*2*Math.PI,x=Math.sin(th)*Math.cos(ph),y=Math.sin(th)*Math.sin(ph);let c;
+   if(z<0){const t=Math.min(1,-z*6);c=L.hor.map((v,k)=>mix(v*.7,[.17,.18,.14][k]*(L.dusk?.25:1),t))}else{const t=Math.pow(z,.45);c=L.hor.map((v,k)=>mix(v,L.zen[k],t));const s=Math.max(0,x*sun[0]+y*sun[1]+z*sun[2]),g=Math.pow(s,8)*.22+Math.pow(s,120)*.5;c=c.map((v,k)=>v+g*L.sc[k]*.35);
+    const q=.35/(z+.09),cl=Math.max(0,fbm(x*q*5+3,y*q*5+11)-.47)*2.6*Math.min(1,z*7);if(cl>0){const a=Math.min(.85,cl),lit=L.dusk?[.26,.19,.24]:L.sc.map((v,k)=>mix(.62,v*.34,.7)+s*.25*v*.2);c=c.map((v,k)=>mix(v,lit[k],a))}}
+   const o=(j*w+i)*4;d[o]=c[0]*L.k;d[o+1]=c[1]*L.k;d[o+2]=c[2]*L.k;d[o+3]=1}}return {w,h,d}};
+/* the photographed skies of hdri.js: four bytes a pixel, red, green, blue and a shared exponent */
+const photoSky=k=>{const q=window.ARLO_HDRI&&window.ARLO_HDRI[k];if(!q)return null;const raw=atob(q.b64),n=q.w*q.h,d=new Float32Array(n*4);for(let i=0;i<n;i++){const e=raw.charCodeAt(i*4+3),f=e?Math.pow(2,e-136):0;for(let c=0;c<3;c++)d[i*4+c]=raw.charCodeAt(i*4+c)*f;d[i*4+3]=1}return {w:q.w,h:q.h,d,sun:q.sun,sc:q.sc}};
+let asked=null;const skies=()=>asked||(asked=new Promise(done=>{const t=document.createElement('script');t.src='hdri.js';t.onload=done;t.onerror=done;document.head.appendChild(t)}));
+/* ---- shaders ---- */
+const VS=`#version 300 es
+void main(){vec2 q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(q,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2D;
+uniform sampler2D uBvh,uTri,uEnv,uG;uniform vec3 uE,uR,uU,uF,uSun,uSunC;uniform vec2 uRes,uShift;uniform float uTan,uZ,uW,uDusk,uTurn;uniform vec4 uT;uniform uint uSeed;out vec4 o;
+uint rs;float rnd(){rs=rs*747796405u+2891336453u;uint w=((rs>>((rs>>28u)+4u))^rs)*277803737u;return float((w>>22u)^w)/4294967295.;}
+vec4 tx(sampler2D s,int i){return texelFetch(s,ivec2(i%2048,i/2048),0);}
+float h1(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
+float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 q){return ns(q)*.5+ns(q*2.03)*.25+ns(q*4.07)*.15+ns(q*8.11)*.1;}
+float ln(float x,float per,float w){float d=abs(fract(x/per+.5)-.5)*per;return 1.-smoothstep(w*.5,w*.5+.012,d);}
+float box(vec3 ro,vec3 inv,vec3 lo,vec3 hi,float far){vec3 a=(lo-ro)*inv,b=(hi-ro)*inv,mn=min(a,b),mx=max(a,b);float t0=max(max(mn.x,mn.y),max(mn.z,0.)),t1=min(min(mx.x,mx.y),min(mx.z,far));return t0<=t1?t0:1e9;}
+int trace(vec3 ro,vec3 rd,inout float far){vec3 inv=1./(rd+vec3(1e-9));int st[32];int sp=0,node=0,hit=-1;
+ for(int it=0;it<600;it++){vec4 a=tx(uBvh,node*2),b=tx(uBvh,node*2+1);int first=int(a.w),cnt=int(b.w);
+  if(cnt>0){for(int k=0;k<cnt;k++){int i=first+k;vec3 v0=tx(uTri,i*3).xyz,e1=tx(uTri,i*3+1).xyz,e2=tx(uTri,i*3+2).xyz,p=cross(rd,e2);float det=dot(e1,p);if(abs(det)<1e-9)continue;float id=1./det;vec3 s=ro-v0;float u=dot(s,p)*id;if(u<0.||u>1.)continue;vec3 q=cross(s,e1);float v=dot(rd,q)*id;if(v<0.||u+v>1.)continue;float t=dot(e2,q)*id;if(t>.002&&t<far){far=t;hit=i;}}
+   if(sp==0)break;node=st[--sp];}
+  else{float d0=box(ro,inv,tx(uBvh,first*2).xyz,tx(uBvh,first*2+1).xyz,far),d1=box(ro,inv,tx(uBvh,first*2+2).xyz,tx(uBvh,first*2+3).xyz,far);
+   if(d0>=1e9&&d1>=1e9){if(sp==0)break;node=st[--sp];}else{bool swap=d1<d0;node=first+(swap?1:0);if(max(d0,d1)<1e9&&sp<31)st[sp++]=first+(swap?0:1);}}}
+ return hit;}
+vec3 env(vec3 d){float c=cos(uTurn),s=sin(uTurn);d.xy=mat2(c,s,-s,c)*d.xy;return textureLod(uEnv,vec2(atan(d.y,d.x)/6.2831853+.5,acos(clamp(d.z,-1.,1.))/3.14159265),0.).rgb;}
+/* color, roughness and height of a material at a place on its surface, in feet */
+void mat(int m,vec2 q,vec3 P,vec3 base,bool flatf,out vec3 a,out float ro,out float h){float u=q.x,v=q.y;a=base;ro=.85;h=0.;
+ if(m==1){float ch=.2222,r=floor(v/ch),x=u+mod(r,2.)*.3333;vec2 id=vec2(floor(x/.6667),r);float j=max(ln(v,ch,.032),ln(x,.6667,.032)),b=h1(id);a*=.72+.5*b;a*=.9+.2*ns(q*14.);a=mix(a,a*vec3(.6,.55,.6),step(.92,h1(id+7.)));a=mix(a,vec3(.42,.38,.33),j);h=(1.-j)*.028+ns(q*30.)*.006;ro=.9;}
+ else if(m==2){float e=.4167,f=fract(v/e);a*=(.97+.05*h1(vec2(floor(v/e),floor(u/11.+h1(vec2(floor(v/e),3.))*7.))))*(1.-.25*smoothstep(.93,1.,f))*(.96+.06*fb(vec2(u*.6,v*4.)));h=(1.-f)*.055+ns(vec2(u*3.,v*60.))*.003;ro=.55;}
+ else if(m==3){a*=.9+.16*fb(q*1.3)+.06*ns(q*22.);h=ns(q*26.)*.014+ns(q*9.)*.012;ro=.92;}
+ else if(m==4){float ch=.9,r=floor(v/ch),x=u+mod(r,2.)*1.1+h1(vec2(r,1.))*.4,j=max(ln(v,ch,.05),ln(x,2.2,.05));a*=.75+.45*h1(vec2(floor(x/2.2),r))+.1*fb(q*5.);a=mix(a,vec3(.36,.33,.29),j);h=(1.-j)*(.08+.07*fb(q*2.5))+ns(q*18.)*.012;ro=.9;}
+ else if(m==5){float j=max(ln(u,4.,.04),ln(v,5.25,.04));a*=(.96+.07*h1(vec2(floor(u/4.),floor(v/5.25))))*(1.-.5*j);h=(1.-j)*.02;ro=.35;}
+ else if(m==6){float e=.4167,r=floor(v/e),f=fract(v/e),x=u+h1(vec2(r,2.)),t=h1(vec2(floor(x/.55),r));a*=(.72+.52*t)*(1.-.3*smoothstep(.85,1.,f))*(.85+.3*ns(q*24.));h=(1.-f)*.04+t*.012+ns(q*40.)*.006-.012*ln(x,.55,.025);ro=.9;}
+ else if(m==7){a*=.86+.2*fb(q*.8)+.08*ns(q*16.);h=ns(q*14.)*.006;ro=.85;}
+ else if(m==8){float w=.42,s=flatf?P.x:v,j=ln(s,w,.022);a*=(.82+.3*h1(vec2(floor(s/w),4.)))*(.85+.3*fb(vec2(flatf?P.y:u,s*14.)*vec2(.7,1.)))*(1.-.4*j);h=(1.-j)*.018+ns(vec2(u*2.,v*40.))*.003;ro=.6;}
+ else if(m==14){float w=.75,r=.9,f=fract(u/w)-.5;a*=(.75+.45*h1(vec2(floor(u/w),floor(v/r))))*(.9+.2*fb(q*6.))*(1.-.35*ln(v,r,.07));h=sqrt(max(0.,1.-4.*f*f))*.16+(1.-fract(v/r))*.05;ro=.6;}
+ else if(m==17){a*=.95+.08*fb(q*vec2(.8,.15));h=ln(u,1.333,.07)*.11;ro=.28;}
+ else if(m==18){float f=fract(u/1.333);a*=.96+.06*fb(q*vec2(.8,6.));h=ln(u,1.333,.16)*.06+ns(q*40.)*.002;ro=.6;}
+ else if(m==22){a*=.6+.8*fb(vec2(u*9.,v*1.5));h=fb(vec2(u*9.,v*1.5))*.07;ro=.95;}
+ else{a*=.97+.05*ns(q*6.);ro=m==0?.5:.9;h=m==0?ns(q*50.)*.002:0.;}}
+void ground(vec3 P,out vec3 a,out float ro,out float h){vec2 g=vec2(((uW>0.?uW-P.x:P.x)-uT.x)/uT.z,(P.y-uT.y)/uT.w);vec3 c=textureLod(uG,g,0.).rgb;vec2 q=P.xy;float out_=step(1.,max(abs(g.x-.5),abs(g.y-.5))*2.);
+ if(c.g>c.r*1.03||out_>.5){float k=fb(q*.16),f=fb(q*1.7);a=mix(vec3(.032,.060,.018),vec3(.090,.122,.038),k)*(.65+.75*f)*(.7+.6*ns(q*14.));a=mix(a,vec3(.18,.15,.075),smoothstep(.72,.95,fb(q*.07+9.))*.5);h=ns(q*9.)*.09;ro=1.;}
+ else if(dot(c,vec3(.33))<.64){a=vec3(.062,.064,.068)*(.75+.5*fb(q*.5))*(.7+.6*ns(q*25.));h=ns(q*25.)*.012;ro=.7;}
+ else{float j=max(ln(q.x,5.,.06),ln(q.y,5.,.06));a=vec3(.36,.345,.315)*(.82+.28*fb(q*.4))*(.9+.2*ns(q*20.))*(1.-.4*j);h=(1.-j)*.02+ns(q*30.)*.004;ro=.8;}}
+vec3 hemi(vec3 n){float r=sqrt(rnd()),p=6.2831853*rnd();vec3 t=normalize(cross(abs(n.z)<.9?vec3(0,0,1):vec3(1,0,0),n)),b=cross(n,t);return normalize(t*r*cos(p)+b*r*sin(p)+n*sqrt(max(0.,1.-r*r)));}
+float sunlit(vec3 p){vec3 d=normalize(uSun+(vec3(rnd(),rnd(),rnd())-.5)*.012);float tr=1.;for(int i=0;i<4;i++){float far=1e5;int h=trace(p,d,far);if(h<0)return tr;int m=int(tx(uTri,h*3).w);if(m!=10&&m!=16)return 0.;tr*=.82;p+=d*(far+.01);}return 0.;}
+void main(){rs=uint(gl_FragCoord.x)*1973u+uint(gl_FragCoord.y)*9277u+uSeed*26699u;rnd();
+ vec2 s=(gl_FragCoord.xy+vec2(rnd(),rnd()))/uRes*2.-1.;s.x*=uRes.x/uRes.y;vec3 rd=normalize(uF+uR*(s.x*uTan+uShift.x)+uU*(s.y*uTan+uShift.y)),ro=uE;vec3 L=vec3(0),th=vec3(1);int bounce=0;bool sharp=true,lit=false;
+ for(int step_=0;step_<12&&bounce<4;step_++){float far=1e5;int hit=trace(ro,rd,far);
+  if(hit<0){vec3 c=env(rd);/* the photograph is small for a backdrop, so its clouds are given a finer grain where the camera sees them */if(bounce==0&&rd.z>0.){vec2 q=rd.xy/(rd.z+.12)*9.;float cl=clamp((min(c.r,c.g)/max(c.b,1e-3)-.5)*2.5,0.,1.);c*=1.+(fb(q)+.5*fb(q*4.)-.75)*.55*cl*smoothstep(0.,.08,rd.z);}if(sharp)c+=uSunC*smoothstep(.99975,.99990,dot(rd,uSun))*8.;L+=th*c;break;}
+  vec4 t0=tx(uTri,hit*3),t1=tx(uTri,hit*3+1),t2=tx(uTri,hit*3+2);int m=int(t0.w);vec3 P=ro+rd*far,ng=normalize(cross(t1.xyz,t2.xyz));if(dot(ng,rd)>0.)ng=-ng;
+  float cc=t1.w;vec3 base=pow(vec3(floor(cc/65536.),mod(floor(cc/256.),256.),mod(cc,256.))/255.,vec3(2.2));
+  if(m==10||m==16){float f=.07+.93*pow(1.-max(0.,dot(-rd,ng)),5.);if(rnd()<f+.07){ro=P+ng*.01;rd=normalize(reflect(rd,ng)+(vec3(ns(P.xz*.6),ns(P.yz*.6+3.),ns(P.xy*.6+7.))-.5)*.012);sharp=true;bounce++;continue;}
+   th*=m==16?vec3(.35,.38,.4):vec3(.74,.80,.80);if(uDusk>0.&&!lit){lit=true;float k=h1(floor(P.xy/9.)+floor(P.z/9.));/* a room seen through the pane: brightest by the ceiling, with the dark shapes of furniture and curtains */float z=fract((P.z-uZ)/9.5),across=P.x+P.y,fur=step(.45+.25*ns(vec2(across*.9,floor((P.z-uZ)/9.5))),z);L+=th*vec3(1.05,.62,.28)*(k>.18?.5+k*.6:.04)*mix(.3,1.,fur)*(.55+.6*z)*(.75+.5*fb(vec2(across*1.3,P.z*1.3)));}ro=P+rd*.01;continue;}
+  vec3 a;float rough,h;vec3 n=ng;
+  if(m==9){ground(P,a,rough,h);vec3 a2;float r2,hx,hy;ground(P+vec3(.03,0,0),a2,r2,hx);ground(P+vec3(0,.03,0),a2,r2,hy);n=normalize(ng-vec3((hx-h)/.03,(hy-h)/.03,0.)*.6);}
+  else if(m==11){a=base*(.9+.15*fb(P.xz*1.5));rough=.9;if(abs(ng.z)<.3){vec2 tt=normalize(vec2(-ng.y,ng.x));float u=dot(P.xy,tt),z=P.z-uZ;vec2 w=vec2(fract(u/9.)*9.-4.5,fract((z+1.5)/9.5)*9.5-4.9);if(abs(w.x)<1.4&&abs(w.y)<2.3&&z>-1.){a=vec3(.02,.025,.03);rough=.06;}else a*=1.-.12*ln(z,.5,.05);}}
+  else if(m==20||m==21){a=base;rough=.8;}
+  else{bool fl=abs(ng.z)>.93;vec3 t=fl?vec3(1,0,0):normalize(vec3(-ng.y,ng.x,0)),bt=fl?vec3(0,1,0):normalize(vec3(0,0,1)-ng*ng.z);vec2 q=vec2(dot(P,t),fl?P.y:(P.z-uZ)/max(.05,sqrt(1.-ng.z*ng.z)));float e=.012,hx,hy,r2;vec3 a2;
+   mat(m,q,P,base,fl,a,rough,h);mat(m,q+vec2(e,0),P+t*e,base,fl,a2,r2,hx);mat(m,q+vec2(0,e),P+bt*e,base,fl,a2,r2,hy);n=normalize(ng-(t*(hx-h)/e+bt*(hy-h)/e)*.75);}
+  if(m!=20&&m!=21&&dot(n,-rd)<.02)n=ng;
+  vec3 po=P+ng*.012;float ndl=dot(n,uSun);bool thin=m==20||m==21;
+  if(thin){float w=abs(ndl)*(dot(ng,uSun)>0.?1.:.55);if(w>0.)L+=th*a*uSunC*w*sunlit(P+(dot(ng,uSun)>0.?ng:-ng)*.012);}
+  else if(ndl>0.&&dot(ng,uSun)>0.){float sh=sunlit(po);vec3 H=normalize(uSun-rd);float sp=pow(max(0.,dot(n,H)),2./max(.02,rough*rough*rough*rough))*(1.-rough)*.6;L+=th*(a*ndl+vec3(sp))*uSunC*sh;}
+  float F=(1.-rough)*(1.-rough)*(.04+.96*pow(1.-max(0.,dot(n,-rd)),5.))+.015*(1.-rough);if(m==17)F=.3;
+  if(rnd()<F){vec3 r=normalize(reflect(rd,n)+(vec3(rnd(),rnd(),rnd())-.5)*rough*rough*1.6);if(dot(r,ng)<=0.)r=reflect(rd,ng);rd=r;th*=m==17?a*2.6:vec3(1.);sharp=rough<.3;}
+  else{vec3 nn=thin&&rnd()<.35?-ng:n;rd=hemi(nn);if(!thin&&dot(rd,ng)<=0.)rd=hemi(ng);th*=a/max(.2,1.-F);sharp=false;po=P+(dot(rd,ng)>0.?ng:-ng)*.012;}
+  ro=po;bounce++;if(bounce>2){float p=clamp(max(th.r,max(th.g,th.b)),.08,.95);if(rnd()>p)break;th/=p;}}
+ o=vec4(min(L,vec3(14.)),1.);}`;
+const DS=`#version 300 es
+precision highp float;uniform sampler2D uA;uniform float uEx;out vec4 o;
+void main(){ivec2 p=ivec2(gl_FragCoord.xy),sz=textureSize(uA,0);vec4 c=texelFetch(uA,p,0);vec3 x=c.rgb/max(c.a,1.);
+ /* while there are few samples the picture is smoothed a little where neighbors are alike */
+ float k=clamp((48.-c.a)/48.,0.,1.);if(k>0.){vec3 s=x;float w=1.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){if(i==0&&j==0)continue;vec4 q=texelFetch(uA,clamp(p+ivec2(i,j),ivec2(0),sz-1),0);vec3 y=q.rgb/max(q.a,1.);float e=exp(-dot(y-x,y-x)/(.08+.25*dot(x,x)))*k;s+=y*e;w+=e;}x=s/w;}
+ x*=uEx;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);vec2 uv=gl_FragCoord.xy/vec2(sz)-.5;x*=1.-.18*dot(uv,uv);o=vec4(pow(x,vec3(1./2.2))+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);}`;
+/* ---- the camera: eye level with upright walls from the street and the corner, a true tilt from above ---- */
+const camera=(sc,aspect,view)=>{const {lo,hi}=sc,c=[(lo[0]+hi[0])/2,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2],size=Math.max(hi[0]-lo[0],(hi[2]-lo[2])*1.5,24),gy=T.z(outX(c[0]),hi[1]+20),side=LIGHT[RN.light].sun[0]<0?-1:1;let F,eye,U=[0,0,1];
+ const dist=size*1.35+30;
+ if(view==='street'||view==='corner'){const a=view==='street'?.07*side:.52*side;F=[-Math.sin(a),-Math.cos(a),0];eye=[c[0]-F[0]*dist,hi[1]-F[1]*dist,gy+5.4]}
+ else{const az=(view==='above'?180+28*side:ORB.az)*Math.PI/180,el=Math.max(4,view==='above'?32:ORB.el)*Math.PI/180,b=[-Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];F=b.map(v=>-v);eye=add(c,b,dist*1.15);eye[2]=Math.max(eye[2],T.z(outX(eye[0]),eye[1])+5);F=nz(sub(c,eye));U=null}
+ const R=nz(cr(F,[0,0,1]));U=U||cr(R,F);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const x of [lo[0],hi[0]])for(const y of [lo[1],hi[1]])for(const z of [Math.max(lo[2],T.z(outX(c[0]),c[1])),hi[2]]){const d=sub([x,y,z],eye),f=Math.max(1,dot(d,F)),u=dot(d,R)/f,v=dot(d,U)/f;x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)}
+ const tan=Math.max((x1-x0)/2/aspect*1.28,(y1-y0)/2*1.5,.12);return {eye,R,U,F,tan,shift:[(x0+x1)/2,(y0+y1)/2+tan*(view==='street'||view==='corner'?.04:0)]}};
+/* ---- drawing it, a tile at a time, so the page stays alive ---- */
+const cv=document.createElement('canvas');let gl=null,P1,P2,raf=0,job=null,made=null;
+const prog=f=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)){console.error('render shader',gl.getShaderInfoLog(h));throw new Error('shader')}gl.attachShader(p,h)});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error('render link',gl.getProgramInfoLog(p));throw new Error('link')}const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return {p,u}};
+const tex=(w,h,ifmt,fmt,type,data,filter)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,fmt,type,data);[[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,...q));return t};
+const data=(texels,f)=>{const h=Math.max(1,Math.ceil(texels/W3)),d=new Float32Array(W3*h*4);f(d);return tex(W3,h,gl.RGBA32F,gl.RGBA,gl.FLOAT,d,gl.NEAREST)};
+const open=()=>{if(gl)return;gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});if(!gl||!gl.getExtension('EXT_color_buffer_float')){gl=null;throw new Error('no float')}gl.getExtension('EXT_float_blend');P1=prog(FS);P2=prog(DS);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;made=null;job=null},{once:true})};
+/* the house as the card holds it: built once, used by every view of it in the same light */
+const build=key=>{if(made&&made.key===key)return made;if(made)made.T.forEach(t=>gl.deleteTexture(t));made=null;
+ const L=LIGHT[RN.light],g=ORB.ground(true),gp=g.getContext('2d').getImageData(0,0,g.width,g.height).data,gk=[g.width/(T.nx*T.cs),g.height/(T.ny*T.cs)];
+ RN.green=(x,y)=>{const i=Math.floor((outX(x)-T.X0)*gk[0]),j=Math.floor((y-T.Y0)*gk[1]);if(i<0||j<0||i>=g.width||j>=g.height)return false;const o=(j*g.width+i)*4;return gp[o+1]>gp[o]*1.03};
+ const sc=scene(),B=bvh(sc.tri),photo=photoSky(RN.light),sky=photo||skyMap(L);
+ const bt=data(B.N.length*2,d=>B.N.forEach((n,i)=>d.set([...n.lo.map(v=>v-.001),n.a,...n.hi.map(v=>v+.001),n.n],i*8)));
+ const tt=data(B.ix.length*3,d=>B.ix.forEach((k,i)=>{const [a,b,c,m,col]=sc.tri[k];d.set([...a,m,...sub(b,a),col[0]*65536+col[1]*256+col[2],...sub(c,a),0],i*12)}));
+ const env=tex(sky.w,sky.h,gl.RGBA16F,gl.RGBA,gl.FLOAT,sky.d,gl.LINEAR),gt=tex(g.width,g.height,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,g,gl.LINEAR);
+ /* a photographed sky is turned until its sun stands over the street, at the height it was photographed at */
+ let sun=nz(L.sun),turn=0;if(photo){const a=Math.atan2(L.sun[1],L.sun[0]),r=Math.hypot(photo.sun[0],photo.sun[1]);turn=Math.atan2(photo.sun[1],photo.sun[0])-a;sun=nz([Math.cos(a)*r,Math.sin(a)*r,photo.sun[2]])}
+ RN.tris=sc.tri.length;return made={key,sc,T:[bt,tt,env,gt],sun,turn,col:photo?photo.sc:L.sc,L,photo:!!photo}};
+const start=(view,W,H,key)=>{open();const m=build(key),cam=camera(m.sc,W/H,view);cv.width=W;cv.height=H;if(job)end();
+ const acc=tex(W,H,gl.RGBA32F,gl.RGBA,gl.FLOAT,null,gl.NEAREST),fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,acc,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('fbo');gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.useProgram(P1.p);const U=P1.u;[...m.T].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});['uBvh','uTri','uEnv','uG'].forEach((n,i)=>gl.uniform1i(U[n],i));
+ gl.uniform3f(U.uE,...cam.eye);gl.uniform3f(U.uR,...cam.R);gl.uniform3f(U.uU,...cam.U);gl.uniform3f(U.uF,...cam.F);gl.uniform1f(U.uTan,cam.tan);gl.uniform2f(U.uShift,...cam.shift);gl.uniform2f(U.uRes,W,H);gl.uniform3f(U.uSun,...m.sun);gl.uniform3f(U.uSunC,...m.col);gl.uniform1f(U.uZ,ORB.zF);gl.uniform1f(U.uW,S.fx?0:S.W);gl.uniform1f(U.uDusk,m.L.dusk);gl.uniform1f(U.uTurn,m.turn);gl.uniform4f(U.uT,T.X0,T.Y0,T.nx*T.cs,T.ny*T.cs);
+ RN.spp=0;job={fbo,acc,W,H,ex:m.L.ex,tile:96,at:0}};
+const end=()=>{if(job&&gl){gl.deleteFramebuffer(job.fbo);gl.deleteTexture(job.acc)}job=null};
+const show=()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.viewport(0,0,job.W,job.H);gl.useProgram(P2.p);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,job.acc);gl.uniform1i(P2.u.uA,4);gl.uniform1f(P2.u.uEx,job.ex);gl.drawArrays(gl.TRIANGLES,0,3)};
+/* tiles until about 40 ms have gone by, or one whole sample is done */
+const work=()=>{const J=job,t=performance.now(),nx=Math.ceil(J.W/J.tile),ny=Math.ceil(J.H/J.tile),px=new Uint8Array(4);
+ while(performance.now()-t<40){gl.bindFramebuffer(gl.FRAMEBUFFER,J.fbo);gl.viewport(0,0,J.W,J.H);gl.useProgram(P1.p);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.enable(gl.SCISSOR_TEST);gl.scissor((J.at%nx)*J.tile,Math.floor(J.at/nx)*J.tile,J.tile,J.tile);gl.uniform1ui(P1.u.uSeed,RN.spp+1);gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);/* waits for the card, so the time above is the real time */J.at++;if(J.at>=nx*ny){J.at=0;RN.spp++;return true}}return false};
+/* ---- on the drawings page ---- */
+const VIEWS=[['street','From the street'],['corner','From the corner'],['above','From above']];
+let root=null,sig='',state={},seen=false,failed=false,eye=null;
+const q=(v,s)=>root.querySelector('[data-view="'+v+'"] '+s);
+const make=()=>{root=document.createElement('section');root.className='rnds';root.setAttribute('aria-label','Renderings');
+ root.innerHTML='<div class="rhead"><h2>Renderings</h2><span class="vseg" role="group" aria-label="Light">'+[['day','Day'],['gold','Golden hour'],['dusk','Dusk']].map(([k,n])=>`<button type="button" data-l="${k}">${n}</button>`).join('')+'</span></div>'+VIEWS.map(([k,n])=>`<figure class="rfig" data-view="${k}"><canvas width="1500" height="1000" role="img" aria-label="Rendering of the house ${n.toLowerCase()}"></canvas><figcaption><span>${n}</span><span class="rstate" aria-live="polite">Not drawn yet</span><button class="btn" type="button" disabled>Download image</button></figcaption></figure>`).join('');
+ root.addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){RN.light=l.dataset.l;clear();next();return}const b=e.target.closest('figcaption button');if(b)save(b.closest('figure').dataset.view)});
+ if(window.IntersectionObserver){eye=new IntersectionObserver(a=>{seen=a.some(z=>z.isIntersecting);if(seen)next()},{threshold:.02});eye.observe(root)}else seen=true};
+let gen=0;const clear=()=>{gen++;clearTimeout(raf);raf=0;if(gl)end();job=null;state={};if(!root)return;root.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===RN.light));VIEWS.forEach(([v])=>{const c=q(v,'canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);q(v,'.rstate').textContent='Not drawn yet';q(v,'button').disabled=true})};
+const save=v=>{const c=q(v,'canvas'),say=t=>q(v,'.rstate').textContent=t;c.toBlob(async b=>{if(!b)return;const name='arlo-rendering-'+v+'.png';try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(!dl){say('Downloads are not available in this view');return}await dl.save({filename:name,data:b});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(x){say('The download was declined or blocked')}},'image/png')};
+/* one picture at a time, in order, and only while the renderings are on the screen */
+const showing=()=>seen&&root&&root.isConnected&&document.body.classList.contains('drawview')&&!document.hidden;
+const next=()=>{if(raf||failed||!showing())return;raf=setTimeout(step,30)};
+const step=async()=>{const g=gen;if(!showing()){raf=0;return}await skies();if(g!==gen)return;if(!showing()){raf=0;return}
+ try{if(!job||!gl){const v=VIEWS.map(a=>a[0]).find(v=>!(state[v]>=RN.max));if(!v){raf=0;return}q(v,'.rstate').textContent='Setting the scene';await new Promise(r=>setTimeout(r,30));if(g!==gen)return;const c=q(v,'canvas'),W=RN.size?RN.size[0]:Math.min(1800,Math.max(900,Math.round((c.clientWidth||900)*Math.min(2,devicePixelRatio||1)))),H=RN.size?RN.size[1]:Math.round(W/1.5);start(v,W,H,sig+RN.light);job.v=v;state[v]=0}
+  const v=job.v,whole=work();state[v]=RN.spp;
+  if(whole&&(RN.spp<=4||RN.spp%4===0||RN.spp>=RN.max)){show();const c=q(v,'canvas');if(c.width!==job.W){c.width=job.W;c.height=job.H}c.getContext('2d').drawImage(cv,0,0);q(v,'button').disabled=false;q(v,'.rstate').textContent=RN.spp>=RN.max?'Done':`Refining, ${Math.round(RN.spp/RN.max*100)}%`}
+  if(RN.spp>=RN.max){state[v]=RN.max;end()}}
+ catch(e){console.error(e);failed=true;root.querySelectorAll('.rstate').forEach(n=>n.textContent='This browser could not draw the rendering');raf=0;return}
+ raf=setTimeout(step,0)};
+document.addEventListener('visibilitychange',()=>next());
+/* the drawings page puts the renderings under its sheets; a changed house draws them again */
+RN.mount=(main,key)=>{if(!ORB.gl)return;if(!root)make();if(root.parentNode!==main)main.appendChild(root);if(key!==sig){sig=key;failed=false;clear()}next()};
+RN.jump=()=>{if(root&&root.isConnected)root.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};}
+/*RENDER:END*/
 $('obj').addEventListener('click',async()=>{const txt=buildOBJ(),name='arlo-'+(S.prog==='sf'?'single-family':'multifamily')+'.obj',done=t=>{$('cst').textContent=t;setTimeout(()=>$('cst').textContent='',4000)};
  try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(!dl){done('Downloads are not available in this view.');return}await dl.save({filename:name,data:new Blob([txt],{type:'text/plain'})});done('Saved. In Rhino, use Import and choose feet.');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();done('Downloaded. In Rhino, use Import and choose feet.')}catch(e){done('The download was declined or blocked.')}});
@@ -7541,7 +7728,7 @@ $('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
  const go=()=>{if(!document.body.classList.contains('drawview'))return;if(!hasGen()||!last||!last.b.some(b=>b.main)){tok++;M=null;sig='';set={};wait('Generate floor plans for a single-family house first');el.dataset.done=1;return}/* nothing is redrawn unless the house or a drawing setting changed */const s=lookSig()+JSON.stringify(S.dw||0)+S.style;if(s===sig&&M)return;sig=s;const my=++tok;M=model();set={};const N=names().map(n=>n[0]);if(!N.includes(cur))cur='site';
   /* a change keeps the place on the page: the old sheets stay until the new ones are drawn */
   if([...main.querySelectorAll('.dws')].map(b=>b.dataset.d).join()!==N.join())main.innerHTML='<div class="dwset">'+N.map(n=>`<figure class="dws" data-d="${n}"></figure>`).join('')+'</div>';setZ(z);
-  document.querySelectorAll('#dwsh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.dw&&S.dw.sh||'shadow')));el.dataset.done='';
+  if(window.RENDER)RENDER.mount(main,s);document.querySelectorAll('#dwsh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.dw&&S.dw.sh||'shadow')));el.dataset.done='';
   const i0=N.indexOf(cur),q=N.slice(i0).concat(N.slice(0,i0).reverse()),step=()=>{if(my!==tok)return;const id=q.shift();if(!id){el.dataset.done=1;return}if(!set[id])try{set[id]=build(M,id)}catch(x){console.error(x);set[id]=null}put(id);setTimeout(step,0)};step()};
  let deb=0;window.dwgRefresh=()=>{clearTimeout(deb);deb=setTimeout(go,20)};
  const small=()=>getComputedStyle(main).flexGrow==='0';/* on a phone the page itself scrolls */
@@ -7549,11 +7736,11 @@ $('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
  /* the sheet nearest the middle of the view is the one "this sheet" means */
  main.addEventListener('scroll',()=>{if(Date.now()<hold)return;const r=main.getBoundingClientRect(),y=r.top+main.clientHeight/2;let b=null;main.querySelectorAll('.dws').forEach(f=>{const q=f.getBoundingClientRect(),d=Math.abs((q.top+q.bottom)/2-y);if(!b||d<b.d)b={d,id:f.dataset.d}});if(b)cur=b.id},{passive:true});
  const all=()=>{go();if(!M)M=model();return names().map(([id])=>set[id]||(set[id]=build(M,id)))};
- $('dwsh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)opt({sh:b.dataset.v})});
+ $('dwren').addEventListener('click',()=>window.RENDER&&RENDER.jump());$('dwsh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)opt({sh:b.dataset.v})});
  const opt=o=>{S.dw=Object.assign({},S.dw||{},o);Object.keys(S.dw).forEach(k=>S.dw[k]===undefined&&delete S.dw[k]);save();go()};
  /* zoom widens the sheets; the point under the pointer stays where it is */
  const setZ=v=>{z=v;const s=main.firstElementChild;if(s)s.style.setProperty('--z',z);main.classList.toggle('zoomed',z>1)},zoom=(f,cx,cy)=>{const b=box(cur);if(!b)return;const v=Math.max(1,Math.min(8,z/f)),r=main.getBoundingClientRect();cx=cx===undefined?r.left+main.clientWidth/2:cx;cy=cy===undefined?r.top+main.clientHeight/2:cy;let t=b;main.querySelectorAll('.dws').forEach(q=>{const k=q.getBoundingClientRect();if(cy>=k.top&&cy<=k.bottom)t=q});const a=t.getBoundingClientRect(),u=(cx-a.left)/a.width,w=(cy-a.top)/a.height;setZ(v);const c=t.getBoundingClientRect();main.scrollLeft+=c.left+u*c.width-cx;main.scrollTop+=c.top+w*c.height-cy};
- main.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.006),e.clientX,e.clientY)},{passive:false});main.addEventListener('dblclick',e=>zoom(z>1?z:.4,e.clientX,e.clientY));
+ main.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.006),e.clientX,e.clientY)},{passive:false});main.addEventListener('dblclick',e=>!e.target.closest('.rnds')&&zoom(z>1?z:.4,e.clientX,e.clientY));
  {let g=null;main.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&z>1&&e.target!==main){g=[e.clientX,e.clientY];try{main.setPointerCapture(e.pointerId)}catch(x){}}});main.addEventListener('pointermove',e=>{if(!g)return;main.scrollLeft-=e.clientX-g[0];main.scrollTop-=e.clientY-g[1];g=[e.clientX,e.clientY]});['pointerup','pointercancel'].forEach(n=>main.addEventListener(n,()=>{g=null}))}
  $('dwz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z==='0'?z:b.dataset.z==='+'?.7:1.43)});
  const turn=d=>{const N=names().map(n=>n[0]);pick(N[Math.max(0,Math.min(N.length-1,N.indexOf(cur)+d))])};

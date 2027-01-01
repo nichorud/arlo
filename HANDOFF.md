@@ -553,3 +553,11 @@ Asked for by the owner, built by four agents and merged. Replaces "Nominatim and
 - Cost: single family shows a range without land (`vault/Sources/Construction cost.md`; figures read from search results only, the source pages need a look). Multifamily still uses unsourced city rates with land.
 - A front bay or gable no longer stands past the front setback.
 - Open: a 60 ft Naperville lot gets a one-car garage where the preset asks two (owner to decide); a roof deck's stair house passes the Chicago height; height reads low on slopes; the chat's coverage answer counts the main box only.
+
+## Renderings (1 January 2027)
+The user asked for photorealistic renderings of the home on the site, in the Drawings tab, with a good HDRI chosen for them.
+- `RENDER` markers in `index.html`: path tracer over the `buildOBJ()` model, mounted under the drawing sheets. Views: street, corner, above. Light: day, golden hour, dusk.
+- `hdri.js` from CC0 Poly Haven HDRIs (512 × 256, the only size reachable from this environment). The sky is therefore soft as a backdrop; a 2k or 4k HDRI would sharpen it.
+- Materials are made in the shader, not photographed texture maps. Trees and grass are the weakest part.
+- Neighbors appear only when the live site has loaded their footprints, as plain blocks.
+- To do: run `node bench/render.js`; try it on a real graphics card and set `RN.max` (300 samples) from how long that takes; check the claude.ai artifact preview (no `hdri.js` there, so the sky is made in the shader).

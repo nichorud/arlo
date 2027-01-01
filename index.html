@@ -385,6 +385,38 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 @media(max-width:600px){.mbar .logo{order:-2;margin-right:auto}.mbar #dwg2{order:-1}.mbar .steps{flex:1 0 100%}}
 @media(max-width:900px) and (max-height:620px){body.massview .fig{height:calc(100vh - 292px)!important;min-height:200px}}
 @media(max-width:900px) and (max-height:480px){body.massview .fig{height:calc(100vh - 184px)!important;min-height:140px}body.massview #mchips{display:none!important}body.massview #mlast:not([hidden]){bottom:calc(64px + env(safe-area-inset-bottom));padding:12px 16px!important}body.massview #mchat .chat{padding-bottom:120px}}
+/*SUM:BEGIN*/
+#sum{position:fixed;top:var(--sumtop,64px);right:33.333vw;bottom:0;left:0;z-index:16;overflow:auto;background:var(--pan);padding:16px}
+#sum[hidden]{display:none}#sum2{white-space:nowrap}
+#sum .sumbar{display:flex;justify-content:flex-end;gap:8px;max-width:816px;margin:0 auto 12px}
+#sum .sheet{box-sizing:border-box;max-width:816px;margin:0 auto;padding:48px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums}
+#sum h2{margin:0;font-size:24px;line-height:32px;font-weight:500}
+#sum h3{margin:24px 0 8px;font-size:14px;line-height:20px;font-weight:600}
+#sum p{margin:0}#sum .sm{color:var(--mute);font-size:12px;line-height:16px}
+#sum table{width:100%;border-collapse:collapse}
+#sum th,#sum td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+#sum th:last-child,#sum td:last-child{padding-right:0}
+#sum thead th{color:var(--mute);font-size:12px}
+#sum td.n,#sum th.n{text-align:right;white-space:nowrap}
+#sum .sumtwo{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+#sum th{font:400 12px/16px inherit;font-family:inherit;border:0;border-bottom:1px solid var(--line);color:var(--mute)}#sum td{border-top:0}
+#sum .res{white-space:nowrap;color:var(--mute)}#sum .res.fail{color:var(--ink);font-weight:600}
+#sum .res.fail::before{content:'';display:inline-block;width:8px;height:8px;margin-right:4px;background:var(--red);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sum ul{margin:0;padding-left:16px}#sum li{margin:0 0 4px}
+#sum .under{display:none}
+@media screen and (max-width:900px){#sum{right:0;z-index:25;padding:8px}#sum .sheet{padding:20px 16px}}
+@media screen and (max-width:600px){body.massview .mbar .steps{flex:1 1 calc(100% - 116px);min-width:0;overflow:hidden}body.massview .mbar .pgrow{display:none}.mbar #sum2{padding:0 12px;margin-left:auto}}
+@media screen and (max-width:600px){#sum .sheet{padding:16px 12px}#sum .sumtwo{grid-template-columns:1fr}#sum .lim th:nth-child(4),#sum .lim td:nth-child(4){display:none}#sum .under{display:block}#sum th,#sum td{padding-right:8px}#sum .lim td.n{white-space:normal}}
+@page sumpg{size:letter;margin:.5in}
+@media print{
+:root{color-scheme:light}
+html:has(body.sumopen),body.sumopen{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important}
+body.sumopen>*:not(#sum){display:none!important}
+body.sumopen #sum{position:static;overflow:visible;padding:0;background:#fff;page:sumpg}
+#sum .sumbar{display:none}
+#sum .sheet{width:720px;max-width:none;margin:0;padding:0;border:0;border-radius:0;zoom:var(--sumk,1)}
+}
+/*SUM:END*/
 </style>
 </head>
 <body>
@@ -431,7 +463,8 @@ body.massview.planbig:not(.drawview) .figw>.pboard{position:fixed;inset:0 0 0 0;
 </form>
 </section>
 <dialog class="ask" id="askredo" aria-labelledby="askr"><h2 id="askr">Make a new house?</h2><p>It replaces this one and the changes you made to it.</p><form method="dialog"><button class="btn" value="">Keep this house</button><button class="btn dark" value="go">Make a new one</button></form></dialog>
-<div class="pbar mbar"><button class="logo" type="button" data-home title="Home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#0b0b0c" fill-rule="evenodd"/><path d="M42.5 16H57.5L84 84H69L61.6 61H38.4L31 84H16ZM50 31L43 50H57Z" fill="#fff" fill-rule="evenodd"/><path d="M39.6 64.5H48.4V84H39.6Z" fill="#ff6a1a"/><path d="M40.9 66H43.4V72.6H40.9ZM44.6 66H47.1V72.6H44.6ZM40.9 76H43.4V82.5H40.9ZM44.6 76H47.1V82.5H44.6Z" fill="#ff8a4a" stroke="#c84a0c" stroke-width=".45"/><circle cx="47.2" cy="74.3" r=".75" fill="#0b0b0c"/></svg>ARLO</button><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="pill go mo" id="dwg2" type="button">Generate drawings</button><button class="btn dwo" id="mass2" type="button">Back to the house</button><button class="btn dwo" id="obj2" type="button">Download OBJ for Rhino</button><button class="pill go dwo" type="button" data-dl="pdf">Download PDF</button><button class="btn" id="newsearch" type="button">New search</button></div>
+<!--SUM:BEGIN--><section id="sum" aria-label="Summary of the house and its lot" hidden><div class="sumbar"><button class="btn" type="button" id="sumx">Back to the house</button><button class="btn dark" type="button" id="sumpr">Print</button></div><div class="sheet" id="sumsheet"></div></section><!--SUM:END-->
+<div class="pbar mbar"><button class="logo" type="button" data-home title="Home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M4 4H96V96H4Z" fill="#0b0b0c" fill-rule="evenodd"/><path d="M42.5 16H57.5L84 84H69L61.6 61H38.4L31 84H16ZM50 31L43 50H57Z" fill="#fff" fill-rule="evenodd"/><path d="M39.6 64.5H48.4V84H39.6Z" fill="#ff6a1a"/><path d="M40.9 66H43.4V72.6H40.9ZM44.6 66H47.1V72.6H44.6ZM40.9 76H43.4V82.5H40.9ZM44.6 76H47.1V82.5H44.6Z" fill="#ff8a4a" stroke="#c84a0c" stroke-width=".45"/><circle cx="47.2" cy="74.3" r=".75" fill="#0b0b0c"/></svg>ARLO</button><nav class="steps" id="stepsM" aria-label="Steps" hidden></nav><span class="pgrow"></span><button class="btn mo" id="sum2" type="button">Summary</button><button class="pill go mo" id="dwg2" type="button">Generate drawings</button><button class="btn dwo" id="mass2" type="button">Back to the house</button><button class="btn dwo" id="obj2" type="button">Download OBJ for Rhino</button><button class="pill go dwo" type="button" data-dl="pdf">Download PDF</button><button class="btn" id="newsearch" type="button">New search</button></div>
 <section class="band">
 <div class="wrap">
 <div class="top">
@@ -574,7 +607,7 @@ const city=id=>C.find(c=>c.id===id)||C[0];
 /* a rear yard set as a share of the lot depth (Chicago: 28%, at most 50 ft; see vault/Code), else a fixed depth */
 const rearYd=(c,D)=>c.rp?Math.min(50,Math.round(D*c.rp)):c.sb[2],sideYd=(c,W)=>c.sp?Math.max(2,Math.ceil(W*c.sp*10-1e-6)/10):c.sb[1]||(W>=24?3:0)/* no side yard asked for: a row house on a narrow lot, else 3 ft, so the sides may have windows *//* Chicago: the two sides together 20% of the lot width, at least 2 ft each */,setRear=()=>{const c=city(S.city);if(!S.rsU)S.rs=rearYd(c,S.D);if(!S.ssU)S.ss=sideYd(c,S.W)};
 const zon=(c,prog)=>({fs:c.sb[0],ss:c.sb[1],sss:Math.max(5,Math.round(c.sb[0]*0.6)),rs:c.sb[2],far:c[prog][0],ht:c[prog][1],pr:c.pk});
-const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&keep.parcel?keep.D:c.lot[1]},zon(c,prog),{rsU:0,ssU:0,rs:rearYd(c,keep&&keep.parcel?keep.D:c.lot[1]),ss:sideYd(c,keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0])})};
+const defs=(id,prog,keep)=>{const c=city(id);return Object.assign({sfst:2,hd:50,gar:true,mfst:3,ftf:10.5,len:55,us:850,eff:0.82,typ:'bar',pk:'surf',br:0,ex:1.5,mode:'sample',off:[0,0],auto:true},keep||{},{city:id,prog,W:keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0],D:keep&&keep.parcel?keep.D:c.lot[1]},zon(c,prog),{fsU:null,rsU:0,ssU:0,rs:rearYd(c,keep&&keep.parcel?keep.D:c.lot[1]),ss:sideYd(c,keep&&keep.parcel?keep.W:prog==='mf'?c.lot[0]*2:c.lot[0])})};
 let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=null}
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
@@ -635,7 +668,7 @@ const nearest=(lat,lon)=>C.reduce((b,c)=>{const d=Math.hypot(c.ll[0]-lat,(c.ll[1
 const msg=t=>{$('s-msg').textContent=t};
 const loadLive=async(keepOff)=>{if(S.lat==null)return;const id=++reqId,lat=S.lat,lon=S.lon,cl=Math.cos(lat*R),Rm=(Math.max(S.W,S.D)/2+220)/FT;
  if(!keepOff)S.off=[0,0];site={kind:'live',lat,lon,elevW:null,bl:[],rd:[],flood:'Loading…',addr:lat.toFixed(5)+', '+lon.toFixed(5),fails:0};S.mode='live';
- const nr=nearest(lat,lon);if(nr&&nr.c.id!==S.city){S.city=nr.c.id;Object.assign(S,zon(nr.c,S.prog));S.rsU=S.ssU=0;setRear()}
+ const nr=nearest(lat,lon);if(nr&&nr.c.id!==S.city){S.city=nr.c.id;Object.assign(S,zon(nr.c,S.prog));S.rsU=S.ssU=0;S.fsU=null;setRear()}
  msg(`Loading terrain, buildings and flood data… Zoning preset set to the nearest preset city, ${city(S.city).n} (${Math.round(nr.d)} mi).`);sync();rebuild();
  const fail=()=>{if(id!==reqId)return;site.fails++;if(site.fails>=3)msg('Live data could not load here. Claude\'s preview blocks outside data; open the HTML file from your computer or GitHub Pages to fetch real terrain, buildings and flood zones.')};
  loadTerrain(lat,lon,Rm).then(f=>{if(id!==reqId)return;site.elevW=f;rebuild()}).catch(()=>{fail();if(id===reqId){site.terrFail=1;rebuild()}});
@@ -1583,7 +1616,7 @@ const render=()=>{const o=calc(S),s=S,c=o.c,pl=place(o,1);
  $('rows').innerHTML=RW.map(([k,v,b,bad])=>`<div class="mrow${bad?' bad':''}"><div class="k">${k}</div><div class="v">${v}</div>${b!=null?`<div class="bar"><b style="width:${b.toFixed(1)}%"></b></div>`:''}</div>`).join('');
  $('warn').innerHTML=o.warn.length?o.warn.map(w=>`<li>${esc(w)}</li>`).join(''):'<li style="color:var(--mute);list-style:none;margin-left:-14px">Meets the zoning entered above.</li>';
  const iv=[1,2,5,10,20,50].find(v=>T&&T.range/v<=14)||100;$('ctl').textContent=T&&T.ok&&T.range>0.5?`Contours every ${iv} ft`:'Contours (none on a flat site)';
- last=o;o.pl=pl;draw(o);if(window.ORB&&ORB.on&&window.orbBuild)orbBuild();renderSite();$('openplan').hidden=S.prog!=='sf';if(typeof drawSteps==='function')drawSteps();save();if(window.dwgRefresh&&!QUIET)dwgRefresh()};
+ last=o;o.pl=pl;draw(o);if(window.ORB&&ORB.on&&window.orbBuild)orbBuild();renderSite();$('openplan').hidden=S.prog!=='sf';if(typeof drawSteps==='function')drawSteps();save();if(window.dwgRefresh&&!QUIET)dwgRefresh();if(window.sumRefresh&&!QUIET)sumRefresh()};
 let QUIET=false;/* while several plans are tried, nothing is drawn */
 const rebuild=()=>{if(QUIET){frontage();return}if(site&&site.kind==='sample')sampleSite();frontage();buildT();render();mapLot()};
 const ro=new ResizeObserver(()=>last&&draw(last));ro.observe(svg);
@@ -1610,7 +1643,7 @@ $('srch').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.
   const la=+j[0].lat,lo=+j[0].lon;if(map)map.setView([la,lo],19);tryParcel(la,lo).then(ok=>{if(ok)return;S.parcel=null;S.auto=true;S.lat=+la.toFixed(6);S.lon=+lo.toFixed(6);sync();loadLive();afterSite()})}).catch(()=>msg('Search could not reach the geocoder. In Claude\'s preview outside data is blocked; open the page from a file or GitHub Pages.'))});
 
 /* ---------- controls ---------- */
-allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(k==='rs')S.rsU=1;if(k==='ss')S.ssU=1;if(k==='D'||k==='W'){setRear();show('rs');show('ss')}if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
+allF.concat([['br'],['ex']]).forEach(([k])=>$('i-'+k).addEventListener('input',e=>{S[k]=+e.target.value;show(k);if(k==='fs')S.fsU=S.fs;if(k==='rs')S.rsU=1;if(k==='ss')S.ssU=1;if(k==='D'||k==='W'){setRear();show('rs');show('ss')}if(['W','D','fs','ss','sss','rs'].includes(k)&&S.prog==='sf'&&planLock(S)){clearTimeout(allF.t);allF.t=setTimeout(()=>{regenPlan();rebuild()},250)}if(['W','D','br'].includes(k))rebuild();else render()}));
 $('city').addEventListener('change',e=>{const keep=Object.assign({},S);S=defs(e.target.value,S.prog,keep);sync();rebuild()});
 $('garT').addEventListener('change',e=>{S.gt=e.target.value;if(S.plan&&S.plan.prec&&S.fill&&precById(S.plan.prec)){fromPrec(precById(S.plan.prec));if(PBIG){PL=S.plan;pDraw();pSide()}}render();save()});
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;if(S.auto&&site&&site.kind==='live'&&autoAlign())rebuild();else save()});
@@ -7997,6 +8030,85 @@ $('newsearch').addEventListener('click',()=>{$('desc').hidden=true;autoStyle();$
 /* the logo leads home, after a warning */
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{const d=$('askhome');d.returnValue='';d.showModal()}));$('askhome').addEventListener('close',()=>{if($('askhome').returnValue==='go')goHome()});
 
+/*SUM:BEGIN*/
+/* ---- the house against its lot, on one letter page. Yards and height are measured on the model (buildOBJ), floor area follows calc() floor by floor; a limit is the zoning preset's or the person's own ---- */
+/* global costRange */
+/* the model, group by group: the box round each one */
+const sumBoxes=()=>{const V=[],G={};let g=null;for(const l of String(buildOBJ()).split('\n')){if(l[0]==='v'&&l[1]===' ')V.push(l.slice(2).split(' ').map(Number));else if(l[0]==='g')g=l.slice(2);else if(l[0]==='f'&&g){const q=G[g]||(G[g]={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z1:-1e9});for(const i of l.slice(2).split(' ')){const v=V[parseInt(i,10)-1];q.x0=Math.min(q.x0,v[0]);q.x1=Math.max(q.x1,v[0]);q.y0=Math.min(q.y0,v[1]);q.y1=Math.max(q.y1,v[1]);q.z1=Math.max(q.z1,v[2])}}}return G};
+const sumUnion=(G,re)=>Object.keys(G).filter(k=>re.test(k)).reduce((a,k)=>{const q=G[k];return a?{x0:Math.min(a.x0,q.x0),x1:Math.max(a.x1,q.x1),y0:Math.min(a.y0,q.y0),y1:Math.max(a.y1,q.y1),z1:Math.max(a.z1,q.z1)}:Object.assign({},q)},null);
+/* yards of a box in the model, whose x runs right to left as seen from the street */
+const sumYards=q=>({front:S.D-q.y1,rear:q.y0,left:S.W-q.x1,right:q.x0});
+const sumFt=n=>(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'').replace(/^-0$/,'0')+' ft';
+const sumData=()=>{const o=last,s=S,p=S.plan,main=o&&o.b.find(b=>b.main);if(s.prog!=='sf'||!hasGen()||!main)return null;
+ const c=o.c,z=zon(c,'sf'),town=c.n.split(',')[0],preset=town+' preset',own='Your setting',G=sumBoxes(),attached=o.gt!=='detached'&&o.gt!=='driveway';
+ const walls=sumUnion(G,new RegExp('^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls'+(attached?'|garage_walls':'')+')$')),skin=sumUnion(G,/^front_panel_/);
+ /* a front in another material lies on the wall, an inch or two proud; only a part that stands out as a wall of its own moves the yard line */
+ if(skin){for(const k of ['x0','y0'])if(skin[k]<walls[k]-.25)walls[k]=skin[k];for(const k of ['x1','y1'])if(skin[k]>walls[k]+.25)walls[k]=skin[k]}
+ const guest=(q=>q&&!q.no?q:null)(ghOf(o)),lotA=o.lotA;
+ /* floor area, floor by floor, term for term as calc() adds it up */
+ const lk=planLock(s),wx=lk&&p.wx,VX=lk&&p.vx||[],area=(g,t)=>(g&&g.rooms||[]).filter(r=>r.type===t).reduce((a,r)=>a+r.parts.reduce((b,q)=>b+q.w*q.h,0),0),nF=Math.max(s.sfst,...VX.map(v=>v.n)),floors=[];
+ for(let i=0;i<nF;i++){let a=0;if(i<s.sfst){a=main.w*main.d;if(wx&&i>0)a-=wx.w*(main.d-(wx.j||0));if(lk&&!wx)a-=area(p.gen[i],'Open to below');if(!i&&lk&&o.gt==='integral')a-=area(p.gen[0],'Garage')}VX.forEach(v=>{if(v.n>i)a+=(v.x1-v.x0)*(v.y1-v.y0)});floors.push([(FLN[i]||'Floor '+(i+1))+' floor',a])}
+ const cnt=briefCount(),bath=briefBath(cnt),beds=(cnt.Bedroom||0)+(cnt['Primary bedroom']||0);
+ /* limits */
+ const T=[],row=(k,val,lim,from,bad,note)=>T.push({k,val,lim,from,bad,note});
+ const farOwn=Math.abs(s.far-z.far)>1e-6;
+ row('Floor area ratio',o.farU.toFixed(2),(+s.far).toFixed(2)+' ('+fmt(o.maxG)+' sf)',farOwn?own:preset,o.gfa>o.maxG+1);
+ /* height: the highest point of the walls and roof above the average grade, brought to the town's way of measuring. A stair house on a roof deck (its roof is filed with the eaves) gets a row of its own */
+ const hut=G.stair_house?sumUnion(G,/^(stair_house|eaves)$/):null,top=sumUnion(G,hut?/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|parapet|dormers|wall_tops|front_panel_.*)$/:/^(exterior_walls|gable_walls|half_gables|up_walls|tower_walls|tower_roof|roof|roof_slab|roof_boards|roof_tiles|parapet|dormers|wall_tops|eaves|front_panel_.*)$/),zb=place(o,1).zb,peak=top.z1-zb,h=peak-(o.top-o.h),mid=o.top-o.h>.05,hFrom=s.ht!==z.ht?own:preset;
+ row('Height',sumFt(h),sumFt(s.ht),hFrom,h>s.ht+.1,mid?'to the middle of the roof':'to the highest point');
+ if(hut)row('Stair house on the roof',sumFt(hut.z1-zb),sumFt(s.ht),hFrom,hut.z1-zb>s.ht+.1,'many towns let it stand higher');
+ const Y=sumYards(walls),corner={left:s.fx?FR.right:FR.left,right:s.fx?FR.left:FR.right},yard=(k,nm,lim,from)=>row(nm,sumFt(Y[k]),lim==null?null:sumFt(lim),from,lim!=null&&Y[k]<lim-.05),lims={};
+ /* the front: a chat request that moves the house back changes S.fs, not the limit */
+ const fOwn=s.fsU!=null?s.fsU:s.fs<z.fs?s.fs:null;lims.front=fOwn!=null?fOwn:z.fs;yard('front','Front setback',lims.front,fOwn!=null&&fOwn!==z.fs?own:preset);
+ const rPre=rearYd(c,s.D);lims.rear=s.rsU?s.rs:rPre;
+ /* Chicago's side yards: 20% of the width together, each at least 2 ft or 8% */
+ const split=!!c.sp&&!s.ssU,each=split?Math.max(2,Math.ceil(s.W*.8)/10):s.ssU?s.ss:sideYd(c,s.W),sFrom=s.ssU?own:!c.sp&&!c.sb[1]&&each>0?'ARLO default, preset asks for none':preset,sssOwn=s.sss!==Math.max(5,Math.round(z.fs*.6));
+ ['left','right'].forEach(k=>{const street=!!corner[k],lim=street?Math.max(each,s.sss):each;lims[k]=lim;yard(k,(k==='left'?'Left':'Right')+(street?' setback, side street':' side setback'),lim,street&&s.sss>each?(sssOwn?own:'ARLO default for corner lots'):sFrom)});
+ if(split&&!corner.left&&!corner.right){const both=2*sideYd(c,s.W);row('Both sides together',sumFt(Y.left+Y.right),sumFt(both),preset,Y.left+Y.right<both-.05)}
+ yard('rear','Rear setback',lims.rear,s.rsU&&s.rs!==rPre?own:preset);
+ if(s.pr>0||o.sp>0)row('Parking spaces',String(o.sp),s.pr>0?o.req+' or more':null,s.pr>0?(s.pr!==z.pr?own:preset):'',s.pr>0&&o.sp<o.req);
+ const cover=o.fp+(guest?guest.w*guest.d:0);
+ /* what stands apart from the house, and what reaches into a setback */
+ const acc=[];if(!attached){const q=sumUnion(G,/^garage_walls$/);if(q)acc.push(['Detached garage',sumYards(q)])}if(guest){const q=sumUnion(G,/^guest_walls$/);if(q)acc.push(['Guest house',sumYards(q)])}
+ const proj=[];[['The porch',/^porch/],['A run of steps',/^(steps|step_carriages|wood_steps)$/],['The deck',/^(front_)?deck/],['A bay window',/^bay_walls$/],['The chimney',/^chimney/],['The carport',/^carport/],['The frame around the front',/^(front_frame|portal_wood)$/],['The balcony',/^balcony/],['The courtyard wall',/^court_/]].forEach(([nm,re])=>{const q=sumUnion(G,re);if(!q)return;const y=sumYards(q),at=['front','rear','left','right'].filter(k=>y[k]<lims[k]-.05);if(at.length)proj.push(nm+' reaches '+at.map(k=>sumFt(Math.max(0,y[k]))+' from the '+(k==='left'||k==='right'?k+' side':k)+' lot line').join(' and '))});
+ /* what to ask the town */
+ const ask=['The zoning district of this lot and its limits: ARLO uses typical values for '+town+(site&&site.kind==='live'?', the nearest preset':'')+', not a lookup of the parcel'];
+ const bad=T.filter(r=>r.bad).map(r=>r.k.toLowerCase());if(bad.length)ask.push('Over or under the limit: '+bad.join(', ')+'. Change the house or ask about a variance');
+ if(hut)ask.push('Whether the stair house to the roof deck counts toward height');
+ if(c.id==='chi'&&fOwn==null)ask.push('Front setback: Chicago uses 20 ft or the average of the block, whichever is less');
+ ask.push('How height is measured: this page measures from the average grade '+(mid?'to the middle between eaves and ridge':'to the highest point'));
+ if(proj.length)ask.push('What may project into a setback. '+proj.join('. '));
+ if(acc.length)ask.push('Rules for a '+acc.map(a=>a[0].toLowerCase()).join(' and a ')+', which are not checked here');
+ if(guest)ask.push('Whether the guest house counts as floor area; with it the ratio is '+((o.gfa+guest.w*guest.d)/lotA).toFixed(2));
+ ask.push('Any lot coverage limit, and whether porches, the basement and the garage count in coverage or floor area');
+ o.warn.filter(w=>/lot line and has windows|of the .* wall|corner lot/i.test(w)).forEach(w=>ask.push(w.replace(/\.$/,'')));
+ if(site&&site.sfha)ask.push('The flood elevation: the lot is in the 100-year floodplain');
+ if(s.parcel&&s.parcel.area/(s.W*s.D)<.95)ask.push('Setbacks on this irregular lot: they are measured here from a '+s.W+' × '+s.D+' ft rectangle');
+ if(p.rdk)ask.push('Whether the roof deck and its railing are allowed and count toward height');
+ ask.push('Lot lines, easements and grade, from a survey');
+ const gar=lk&&o.gt==='integral'?area(p.gen[0],'Garage'):0;
+ return{o,town,floors,total:o.gfa,beds,bath,rows:T,lotA,cover,guest,acc,ask,gar,peak,walls,Y,bsm:!!p.bsm,style:main.sty&&main.sty.n||'House'}};
+const sumHTML=d=>{const sf=n=>fmt(n)+' sf',tr=(k,v)=>'<tr><td>'+esc(k)+'</td><td class="n">'+esc(v)+'</td></tr>',baths=d.bath.full+(d.bath.half?' full, '+d.bath.half+' half':'');
+ let h='<h2>'+esc(d.style)+' on a '+S.W+' × '+S.D+' ft lot</h2><p class="sm">'+esc([site&&site.addr,d.town+' zoning preset',new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})].filter(Boolean).join(' · '))+'</p>';
+ h+='<div class="sumtwo"><div><h3>Floor area</h3><table><tbody>'+d.floors.map(f=>tr(f[0],sf(f[1]))).join('')+tr('Total',sf(d.total))+(d.guest?tr('Guest house, not in the total',sf(d.guest.w*d.guest.d)):'')+'</tbody></table><p class="sm">'+esc('To the outside of the walls'+([d.o.gt!=='none'&&'garage',d.bsm&&'basement'].filter(Boolean).length?'. Not counted: '+[d.o.gt!=='none'&&'garage',d.bsm&&'basement'].filter(Boolean).join(' and '):''))+'</p></div>';
+ h+='<div><h3>House and lot</h3><table><tbody>'+tr('Bedrooms',String(d.beds))+tr('Bathrooms',String(baths))+tr('Lot size',S.W+' × '+S.D+' ft, '+sf(d.lotA))+tr('Lot coverage',Math.round(d.cover/d.lotA*100)+'% ('+sf(d.cover)+')')+'</tbody></table><p class="sm">The preset has no coverage limit</p></div></div>';
+ h+='<h3>Limits</h3><table class="lim"><thead><tr><th>Item</th><th class="n">This house</th><th class="n">Limit</th><th>Limit from</th><th>Result</th></tr></thead><tbody>'+d.rows.map(r=>'<tr data-k="'+esc(r.k)+'"><td>'+esc(r.k)+(r.note?'<br><span class="sm">'+esc(r.note)+'</span>':'')+(r.from?'<span class="sm under">'+esc(r.from)+'</span>':'')+'</td><td class="n">'+esc(r.val)+'</td><td class="n">'+(r.lim==null?'None':esc(r.lim))+'</td><td>'+esc(r.from)+'</td><td class="res'+(r.bad?' fail':'')+'">'+(r.lim==null?'':r.bad?'Fail':'Pass')+'</td></tr>').join('')+'</tbody></table>';
+ if(d.acc.length)h+='<h3>Separate buildings</h3><table><thead><tr><th>Building</th><th class="n">Front</th><th class="n">Left</th><th class="n">Right</th><th class="n">Rear</th></tr></thead><tbody>'+d.acc.map(([k,y])=>'<tr><td>'+k+'</td>'+['front','left','right','rear'].map(q=>'<td class="n">'+sumFt(y[q])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ h+='<h3>Confirm with the town</h3><ul>'+d.ask.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>';
+ let cost=null;try{cost=typeof costRange==='function'?costRange():null}catch(e){console.error(e)}
+ if(cost)h+='<h3>Rough cost</h3><p><b>$'+fmt(cost.low)+' to $'+fmt(cost.high)+'</b>'+(cost.sf?' for '+sf(cost.sf):'')+'</p>'+(cost.lines||[]).map(l=>'<p>'+esc(l)+'</p>').join('')+(cost.note?'<p class="sm">'+esc(cost.note)+'</p>':'');
+ return h+'<p class="sm" style="margin-top:24px">Drawn by ARLO from its model of the house. Not a survey or a permit review</p>'};
+/* one page: when it runs long it is printed smaller. A letter page with half-inch margins holds 720 × 960 px */
+const sumFit=()=>{const e=$('sumsheet'),st=e.style.cssText;e.style.cssText='width:720px;max-width:none;padding:0;border:0;zoom:1';const h=e.offsetHeight;e.style.cssText=st;$('sum').style.setProperty('--sumk',h>940?(940/h).toFixed(3):'1')};
+const sumShut=()=>{if($('sum').hidden)return;$('sum').hidden=true;document.body.classList.remove('sumopen')};
+const sumDraw=()=>{if($('sum').hidden)return;let d=null;try{d=sumData()}catch(e){console.error(e)}if(!d){sumShut();return}$('sumsheet').innerHTML=sumHTML(d);sumFit()};
+let sumT=0;window.sumRefresh=()=>{if($('sum').hidden)return;clearTimeout(sumT);sumT=setTimeout(sumDraw,30)};
+$('sum2').addEventListener('click',()=>{if(!hasGen())return;planBig(null);const bar=$('sum2').closest('.mbar').getBoundingClientRect();$('sum').style.setProperty('--sumtop',Math.max(0,bar.bottom)+'px');$('sum').hidden=false;document.body.classList.add('sumopen');sumDraw();$('sum').scrollTop=0;$('sumx').focus({preventScroll:true})});
+$('sumx').addEventListener('click',()=>{sumShut();$('sum2').focus({preventScroll:true})});$('sumpr').addEventListener('click',()=>window.print());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))sumShut()});
+/* leaving the House screen puts it away */
+new MutationObserver(()=>{const c=document.body.classList;if(!c.contains('massview')||c.contains('drawview')||c.contains('planbig')||!$('desc').hidden||!$('start').hidden)sumShut()}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+/*SUM:END*/
 /* ---------- start ---------- */
 sync();
 if(S.mode==='live'&&S.lat!=null){mapLot();loadLive(true)}else{if(S.mode==='sample')site={kind:'sample'};rebuild()}

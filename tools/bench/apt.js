@@ -5,8 +5,8 @@ const FILE = 'file://' + path.resolve(__dirname, '../../index.html'), SHOT = pro
 const WIDTHS = [25, 30, 37.5, 40, 45, 50, 60, 75, 100, 125, 150], DEPTHS = [90, 100, 125, 150, 200];
 const ASKS = [{ shop: 1 }, { shop: 0 }, { shop: 1, zone: 'B3-3' }, { shop: 0, zone: 'RM5' }, { shop: 1, zone: 'B3-5', beds: 0 }, { shop: 1, mix: [0, 1, 2], units: 12 }, { shop: 1, zone: 'B3-3', beds: 2, baths: 2 }, { shop: 1, zone: 'B3-3', elev: 1 }];
 // city, width, depth, words, is a building expected
-const CASES = [['chi', 100, 125, 'brick apartment building with shops on the ground floor, studios, 1 and 2 bedroom apartments', 1], ['chi', 30, 125, 'brick building with a shop and apartments above', 1], ['chi', 100, 150, 'greystone six-flat apartment building, no shops, 2 bedrooms', 1], ['npv', 75, 125, 'mixed use building, 8 apartments over shops', 1], ['chi', 25, 125, 'apartment building', 0]];
-const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code === 'B3-3' && m.units === 20 && m.n[0] >= 0], ['add studios', m => m.n[0] > 0], ['no shops', m => !m.shop], ['undo', m => m.shop === 1], ['white trim', m => m.units >= 15], ['add a porch', m => !m.porch], ['parking under the building', m => m.units >= 15], ['make it a two-flat', m => m.units === 2 && m.type === 'two'], ['undo', m => m.units >= 15 && m.type === 'apt']];
+const CASES = [['chi', 100, 125, 'brick apartment building with shops on the ground floor, studios, 1 and 2 bedroom apartments', 1], ['chi', 30, 125, 'brick building with a shop and apartments above', 1], ['chi', 100, 150, 'greystone six-flat apartment building, no shops, 2 bedrooms', 1], ['npv', 75, 125, 'mixed use building, 8 apartments over shops', 1], ['chi', 75, 125, 'brick apartment building with shops, studios and 1 bedrooms', 1, n => n[0] > 0 && n[1] > 0], ['chi', 25, 125, 'apartment building', 0]];
+const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code === 'B3-3' && m.units === 20], ['add studios', m => m.n[0] > 0], ['no shops', m => !m.shop], ['undo', m => m.shop === 1], ['white trim', (m, g, was) => g === was], ['add a porch', (m, g, was) => g === was], ['parking under the building', (m, g, was) => g === was], ['make it a two-flat', m => m.units === 2 && m.type === 'two'], ['undo', m => m.units >= 15 && m.type === 'apt']];
 (async () => {
   const b = await chromium.launch(), er = [], bad = []; let n = 0;
   const ok = (v, m) => { n++; if (!v) { bad.push(m); console.log('  ' + m) } };
@@ -25,6 +25,21 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
     return { out, made, no, checks };
   }, [WIDTHS, DEPTHS, ASKS]);
   grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
+  // corner lots: a street on the side as well, left and right
+  const corner = await p.evaluate(() => {
+    const out = []; let made = 0;
+    for (const city of ['chi', 'npv']) for (const W of [30, 50, 75, 125]) for (const shop of [0, 1]) for (const side of [0, 1]) {
+      __A.reset(city, 'mf'); Object.assign(__A.S, { W, D: 125 }); __A.rear();
+      const t = __A.tw, x = side ? W + 25 : -25, road = (p, q) => ({ p: [t(...p), t(...q)], name: 'T', cls: 'residential', w: 30 });
+      __A.setSite({ kind: 'flat', rd: [road([-200, 150], [W + 200, 150]), road([x, -200], [x, 300])], rdOk: 1 });
+      const id = `corner ${city} ${W} shop ${shop} ${side ? 'right' : 'left'}`, q = __A.apt({ shop });
+      if (q.no) continue; made++; q.bad.forEach(e => out.push(id + ': ' + e));
+      const o = __A.calc(), m = o.b.find(b => b.main); if (m.x < -.05 || m.x + m.w > W + .05) out.push(id + ': over the lot line');
+      if (m.x < o.xl - .05 || W - m.x - m.w < o.xr - .05) out.push(id + ': stands in a side yard, ' + [m.x, o.xl, W - m.x - m.w, o.xr]);
+    }
+    return { out, made };
+  });
+  corner.out.slice(0, 12).forEach(x => ok(false, x)); ok(corner.made > 8, 'corner lots: only ' + corner.made + ' buildings'); console.log(`corners: ${corner.made} buildings, ${corner.out.length} problems`);
   // 2. the screens
   const make = async ([city, W, D, text]) => {
     await p.evaluate(([c, W, D]) => { localStorage.clear(); __A.reset(c, 'mf'); Object.assign(__A.S, { W, D }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 }); document.getElementById('start').hidden = true; __A.describe() }, [city, W, D]);
@@ -33,7 +48,7 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
   };
   let i = 0;
   for (const c of CASES) {
-    const [city, W, D, text, want] = c, at = `${city} ${W}x${D} "${text}"`; i++;
+    const [city, W, D, text, want, mix] = c, at = `${city} ${W}x${D} "${text}"`; i++;
     const r = await make(c); if (!want) { ok(!r.shown && r.said.length > 20, at + ': should say why not'); continue }
     ok(r.shown, at + ': nothing shown, ' + r.said); if (!r.shown) continue;
     const q = await p.evaluate(() => {
@@ -47,12 +62,13 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
       return out;
     });
     q.forEach(x => ok(false, at + ': ' + x)); n++;
+    if (mix) { const N = await p.evaluate(() => __A.S.plan.mf.n); ok(mix(N), at + ': the mix asked for is not there, ' + N) }
     if (SHOT) await p.screenshot({ path: SHOT + 'apt' + i + '.png' });
   }
   // 3. the chat, a reload and a share link
   const state = () => p.evaluate(() => ({ m: __A.S.plan.mf, g: JSON.stringify(__A.S.plan.gen), s: __A.S.style, bad: __A.bad() }));
-  await make(CASES[0]);
-  for (const [t, test] of CHAT) { await p.fill('#min', t); await p.click('#mform [type=submit]'); await p.waitForTimeout(500); const s = await state(), a = await p.evaluate(() => [...document.querySelectorAll('#mlog .ai')].pop().textContent); ok(test(s.m), `chat "${t}": ${a}`); ok(!s.bad.length, `chat "${t}": ${s.bad.join('; ')}`) }
+  await make(CASES[0]); let before = '';
+  for (const [t, test] of CHAT) { const was = (await state()).g; if (t === 'make it a two-flat') before = was; await p.fill('#min', t); await p.click('#mform [type=submit]'); await p.waitForTimeout(500); const s = await state(), a = await p.evaluate(() => [...document.querySelectorAll('#mlog .ai')].pop().textContent); ok(test(s.m, s.g, was), `chat "${t}": ${a}`); ok(!s.bad.length, `chat "${t}": ${s.bad.join('; ')}`); if (t === 'undo' && was && before) { ok(s.g === before, 'undo does not bring the building back'); before = '' } }
   const C = await state(); await p.reload(); await p.waitForTimeout(600); ok(await p.isVisible('#resume'), 'no way back after a reload'); await p.click('#resume'); await p.waitForTimeout(800); const R = await state(); ok(R.g === C.g && R.s === C.s, 'the building changed over a reload');
   await p.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   await p.click('#vbtn'); await p.click('dialog.vers .vrow button:has-text("Copy link")'); await p.waitForTimeout(2000);

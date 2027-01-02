@@ -58,7 +58,9 @@ const CHAT = [['make it a three-flat', m => m.units === 3], ['3 bedrooms each', 
       if (/^e-/.test(id)) { const v = id.slice(2);
         pl.gen.forEach((g, f) => (g.wins || []).forEach(w => { const on = v === 'front' ? !w.vert && Math.abs(w.y1 - pl.d) < .3 : v === 'rear' ? !w.vert && w.y1 < .3 : v === 'left' ? w.vert && w.x1 < .3 : w.vert && Math.abs(w.x1 - pl.w) < .3; if (!on || v === 'rear') return; /* the back porch stands before the rear wall */
           let hit = 0; for (let i = 1; i < 12; i++) for (let j = 1; j < 24; j++) { const t = i / 12, q = d.vw.s([hb.x + w.x1 + (w.x2 - w.x1) * t, hb.y + w.y1 + (w.y2 - w.y1) * t, M.zF + f * M.fl + j * M.fl / 25]); if (/^(windows|frosted_glass)$/.test(d.at(q[0], q[1]))) hit++ }
-          if (!hit && v !== 'front') out.push(id + ': a window of floor ' + (f + 1) + ' does not show') })) }
+          if (!hit) out.push(id + ': a window of floor ' + (f + 1) + ' at ' + w.x1.toFixed(1) + ' does not show') }));
+        /* every front door is on the front elevation */
+        if (v === 'front') pl.gen[0].doors.filter(o => o.kind === 'front').forEach(w => { let hit = 0; for (let i = 1; i < 12; i++) for (let j = 1; j < 24; j++) { const q = d.vw.s([hb.x + w.x1 + (w.x2 - w.x1) * i / 12, hb.y + pl.d, M.zF + j * 6.6 / 24]); if (/^(front_door|doors|windows|porch.*|trim|railing.*)$/.test(d.at(q[0], q[1]))) hit++ } if (!hit) out.push(id + ': the front door at ' + w.x1.toFixed(1) + ' does not show') }) }
       if (/^s-/.test(id) && !d.room.length) out.push(id + ': no room is named');
     }
     if (M.nF > 1) { const s = DWG.stairCut(M); if (s) { if (s.rise * 12 > (m.units > 2 ? 7.02 : 7.76)) out.push('risers of ' + (s.rise * 12).toFixed(2) + ' in'); if (s.td * 12 < (m.units > 2 ? 10.95 : 9.99)) out.push('treads of ' + (s.td * 12).toFixed(2) + ' in'); if (s.head < 6.66) out.push('headroom ' + s.head.toFixed(2) + ' ft') } else out.push('no stair to cut') }
@@ -94,7 +96,7 @@ const CHAT = [['make it a three-flat', m => m.units === 3], ['3 bedrooms each', 
     ok(/#h=1\./.test(link), 'no share link'); await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
     if (/#h=1\./.test(link)) { await p.context().close();/* one browser page at a time */ const q = await open(); await q.evaluate(c => { location.hash = 'arlotest&' + c }, link.split('#')[1]); await q.waitForTimeout(1500); const g = await q.evaluate(() => __A.S.plan && __A.S.plan.mf ? JSON.stringify(__A.S.plan.gen) : ''); ok(g === C.g, 'a share link does not open the same building'); await q.context().close(); p = await open() }
     /* larger buildings keep the massing they had */
-    for (const t of ['six-flat', 'a row of townhouses', 'courtyard apartment building']) { const r = await make(['chi', 100, 125, t]); const s = await p.evaluate(() => ({ plan: !!(__A.S.plan && __A.S.plan.mf), units: __A.calc().units, warn: __A.calc().warn.join(' | ') })); ok(r.shown && !s.plan && s.units > 2 && /Larger buildings stay a massing/.test(s.warn), `"${t}": ${JSON.stringify([r, s])}`) }
+    for (const [t, asked] of [['six-flat', 6], ['a row of townhouses', 0], ['courtyard apartment building', 0]]) { const r = await make(['chi', 100, 125, t]); const s = await p.evaluate(() => ({ plan: !!(__A.S.plan && __A.S.plan.mf), units: __A.calc().units, cap: __A.mfZone().cap, warn: __A.calc().warn.join(' | ') })); ok(r.shown && !s.plan && s.units > 2 && s.units <= s.cap && (!asked || s.units === Math.min(asked, s.cap)) && /Larger buildings stay a massing/.test(s.warn), `"${t}": ${JSON.stringify([r, s])}`) }
     /* and a house afterwards is a house */
     await p.evaluate(() => { localStorage.clear(); __A.reset('chi', 'sf'); Object.assign(__A.S, { W: 40, D: 125 }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 }); __A.fromBrief('craftsman bungalow, 3 bedrooms') });
     ok(await p.evaluate(() => !__A.S.plan.mf && __A.calc().units === 1), 'a house after a building is not a single house');

@@ -1078,10 +1078,10 @@ const mfRead=raw=>{const t=mfWords(raw),r={left:[],said:[]},set=(k,v)=>{r[k]=v;r
  const noPart=t.replace(/\bzoned for \d+ ?(?:units?)?/g,' ');
  if(m=/\bzoned for (\d+)/.exec(t))set('zoned',+m[1]);
  let units=null;if(m=/\b(\d+)[ -]?(?:unit|flat|family|families|famil|plex|apartment)s?\b/.exec(noPart))units=+m[1];
- if(/\btri-?plex\b/.test(t))units=3;if(/\bfour-?plex\b|\bquad(?:plex)?\b/.test(t))units=4;if(/\bdu-?plex\b|\btwin home\b|\bsemi-?detached\b/.test(t))units=units||2;
+ if(units==null&&/\btwo homes\b|\b2 homes\b|\btwin homes?\b|\brent(?:ing)?(?: out)? the other(?: one| half| unit)?\b(?!s)|\b(?:apartment|unit|flat) for (?:my |our )?(?:grand\w*|mom|dad|mother|father|parents?|in[- ]?laws?)\b|\bin[- ]law (?:apartment|unit|flat)\b|\bowner(?:'s)? unit\b.*\brent/.test(t))units=2;if(/\btri-?plex\b/.test(t))units=3;if(/\bfour-?plex\b|\bquad(?:plex)?\b/.test(t))units=4;if(/\bdu-?plex\b|\btwin homes?\b|\bsemi-?detached\b/.test(t))units=units||2;
  const decker=/\b(?:3|three|triple)[ -]?decker/.test(t);if(decker)units=3;
  if(units!=null)set('units',units);
- const side=/\bside[ -]by[ -]side\b|\bsemi-?detached\b|\btwin home\b/.test(t),stacked=/\bstacked\b|\bup[ -]?(?:and[ -])?down\b|\bover[ -]under\b|\bupstairs[ -]downstairs\b|\bone (?:flat |unit )?(?:over|above) (?:the other|another)\b/.test(t),dup=/\bdu-?plex\b|\btwin home\b|\bsemi-?detached\b/.test(t);
+ const side=/\bside[ -]by[ -]side\b|\bsemi-?detached\b|\btwin homes?\b/.test(t),stacked=/\bstacked\b|\bup[ -]?(?:and[ -])?down\b|\bover[ -]under\b|\bupstairs[ -]downstairs\b|\bone (?:flat |unit )?(?:over|above) (?:the other|another)\b/.test(t),dup=/\bdu-?plex\b|\btwin homes?\b|\bsemi-?detached\b/.test(t);
  r.big=/\btown ?(?:house|home)s?\b|\brow ?houses\b|\bcourtyard (?:apartment|building)|\bcottage court\b|\b(?:apartment )?tower\b|\bhigh-?rise\b/.test(t);
  /* an apartment building: asked for by name, by shops under homes, or by more than three homes */
  const noShop=/\b(?:no|without|remove|drop)(?: an?y?| the)? (?:shops?|stores?|retail|storefronts?|commercial)\b/.test(t),shop=!noShop&&/\b(?:shops?|stores?(?![ -]?y)|storefronts?|retail|commercial|caf[eé]|mixed[ -]use)\b/.test(t);
@@ -1159,6 +1159,8 @@ const mfRun=v=>{const raw=String(v).trim(),t=mfWords(raw);if(!t)return;chFresh()
  if(document.body.classList.contains('drawview')&&/\b(?:section|elevation|plan|view|sheet|cut through|axon|perspective|drawing|pdf|dxf|svg|download)\b/.test(t)){const was=S.prog;S.prog='sf';try{chDo(raw)}finally{S.prog=was;save()}return}
  chSay('me',raw);S.edited=1;
  if(/^(?:please )?(?:undo|revert|go back)\b/.test(t)){const k=mfHist.pop();if(!k){say('Nothing to undo.');return}mfPut(k);say('Undone. '+mfSum());return}
+ if(/\b(?:roof ?(?:top )?(?:deck|terrace)|(?:deck|terrace) on (?:the |top of the )?roof)\b/.test(t)&&!/\b(?:no|remove|without)\b/.test(t)){say('I can\'t put a deck on the roof of a building with several units yet. Nothing was changed.');return}
+ if(/^(?:please )?(?:add|build|put|give (?:it|me|us)|i (?:want|need))\b.*\b(?:deck|patio)\b/.test(t)&&PL.mf.porch){say('The back porch and its stair already take the space behind the building, so I have not added a '+(/patio/.test(t)?'patio':'deck')+' there. Nothing was changed.');return}
  if(/^help\b/.test(t)){if(PL.mf.arr==='apt'){say('Say the number of homes, studios or bedrooms, floors, shops or no shops, the zoning district, a style, a color or a material. "undo" takes the last change back.');return}say('Say the number of units (two or three), stacked or side by side, bedrooms and baths per unit, a style, a color or a material. "undo" takes the last change back.');return}
  {const r0=mfRead(raw),isA=PL.mf.arr==='apt';if(isA&&!(r0.type&&!r0.apt&&r0.shop==null&&!r0.units||r0.units&&r0.units<=3&&r0.type&&!r0.shop)){aptRun(raw,t,r0,say);return}
   if(!isA&&r0.apt){const k=mfKeep(),z=mfMake({type:'apt',zoned:r0.zoned,ask:{shop:r0.shop||0,units:r0.units,beds:r0.mix&&r0.mix.length===1?r0.mix[0]:undefined,mix:r0.mix,floors:r0.floors,baths:r0.baths,elev:r0.elev,zone:r0.zone}},{style:'twoflat'});if(z.no){say(z.no+'.');return}mfHist.push(k);mChips(false);say(aptAnswer(r0,'Now it is'));return}

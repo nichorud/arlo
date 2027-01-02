@@ -2,10 +2,14 @@
 // usage: node bench/render.js   (software graphics, so the pictures are tiny)
 const {chromium}=require('playwright'),path=require('path');
 const URL_='file://'+path.resolve(__dirname,'../../index.html')+'#arlotest';
-const CASES=[['3 bedroom craftsman with a garage','day',false],['modern flat roof house with 2 bedrooms','dusk',false],['brick colonial, 4 bedrooms','gold',true]];
+const CASES=[['3 bedroom craftsman with a garage','day',false],['modern flat roof house with 2 bedrooms','dusk',false],['brick colonial, 4 bedrooms','gold',true],['3 bedroom craftsman with a garage','day',false,true]];
+// a card that cannot blend into 32-bit float pictures (many phones): such a draw is refused and adds nothing
+const PHONE=()=>{const G=WebGL2RenderingContext.prototype,E=G.enable,D=G.disable,A=G.drawArrays,X=G.getExtension,F=G.bindFramebuffer,on=new WeakMap(),fb=new WeakMap();
+ G.getExtension=function(n){return n==='EXT_float_blend'?null:X.call(this,n)};G.enable=function(c){if(c===this.BLEND)on.set(this,true);E.call(this,c)};G.disable=function(c){if(c===this.BLEND)on.set(this,false);D.call(this,c)};
+ G.bindFramebuffer=function(t,f){fb.set(this,f);F.call(this,t,f)};G.drawArrays=function(...a){if(on.get(this)&&fb.get(this))return;A.apply(this,a)}};
 (async()=>{const b=await chromium.launch();let bad=0;const fail=(c,m)=>{bad++;console.log(c,m)};
-for(const [text,light,noSky] of CASES){const p=await b.newPage({viewport:{width:1440,height:900}}),E=[];p.on('pageerror',e=>E.push(e.message));p.on('console',m=>m.type()==='error'&&!/Failed to load resource/.test(m.text())&&E.push(m.text()));
- await p.route(/^https?:/,r=>r.abort());if(noSky)await p.route(/hdri\.js$/,r=>r.abort());
+for(const [text,light,noSky,phone] of CASES){const p=await b.newPage({viewport:{width:1440,height:900}}),E=[];p.on('pageerror',e=>E.push(e.message));p.on('console',m=>m.type()==='error'&&!/Failed to load resource/.test(m.text())&&E.push(m.text()));
+ if(phone)await p.addInitScript(PHONE);await p.route(/^https?:/,r=>r.abort());if(noSky)await p.route(/hdri\.js$/,r=>r.abort());
  await p.goto(URL_);await p.evaluate(()=>{__A.reset('npv','sf');Object.assign(__A.S,{W:60,D:140});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))});await p.reload();
  await p.waitForTimeout(300);await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();document.getElementById('openplan').click()});
  await p.waitForSelector('#dtext',{state:'visible',timeout:60000});await p.fill('#dtext',text);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:300000});await p.waitForTimeout(1000);

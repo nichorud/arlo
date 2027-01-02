@@ -561,3 +561,13 @@ The user asked for photorealistic renderings of the home on the site, in the Dra
 - Materials are made in the shader, not photographed texture maps. Trees and grass are the weakest part.
 - Neighbors appear only when the live site has loaded their footprints, as plain blocks.
 - To do: run `node bench/render.js`; try it on a real graphics card and set `RN.max` (300 samples) from how long that takes; check the claude.ai artifact preview (no `hdri.js` there, so the sky is made in the shader).
+
+## Multifamily, phase 1 (2 January 2027)
+Picking Multifamily now gives the same walk as a house: site, describe, the building with its plans and chat, drawings. `MF` markers in `index.html`; `node bench/multi.js` from `tools/`.
+Drawn: two-flat, three-flat, three-decker, duplex stacked or side by side; 0 to 3 bedrooms and 1 or 2 baths a home.
+Open, in order:
+1. Larger buildings (four or more homes, townhouse rows, courtyard, podium) have no plans; they keep the massing.
+2. Not drawn: garden or basement homes, parking under the building, elevators, shops, roof decks, balconies.
+3. The chat cannot change single rooms of a building.
+4. To check against the code: Chicago two exits for three homes (14B-10-1006), the zoning district (RT4 assumed), porches in the rear yard, 2,000 sf of lot a home elsewhere (typical, no source).
+5. Photo input for a building gives the look only, and has had no test with real photos.

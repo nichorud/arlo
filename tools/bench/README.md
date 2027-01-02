@@ -16,3 +16,6 @@ Run it after every change to the planner. It uses the page's `#arlotest` hook (w
 
 No live service is called; every request is answered by the script. It needs a local Leaflet (`npm i leaflet@1.9.4`, or `LEAFLET=<its dist folder>`).
 `BASE=<an older index.html>` also checks that a Cook County parcel gives the same lot, mass and plan as there. `SHOT=<prefix>` writes screenshots.
+
+## Buildings of two and three homes
+`node bench/multi.js [part 0-2]` describes buildings on many lots and checks the plans, code rules, every sheet and the OBJ model, then chat changes and undo, a reload, a share link and the larger buildings that stay a massing. One browser page at a time.

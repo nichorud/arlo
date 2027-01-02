@@ -1979,7 +1979,7 @@ const render=()=>{const o=calc(S),s=S,c=o.c,pl=place(o,1);
  $('rows').innerHTML=RW.map(([k,v,b,bad])=>`<div class="mrow${bad?' bad':''}"><div class="k">${k}</div><div class="v">${v}</div>${b!=null?`<div class="bar"><b style="width:${b.toFixed(1)}%"></b></div>`:''}</div>`).join('');
  $('warn').innerHTML=o.warn.length?o.warn.map(w=>`<li>${esc(w)}</li>`).join(''):'<li style="color:var(--mute);list-style:none;margin-left:-14px">'+(away()?'Meets the assumed zoning above. Check it with the town':'Meets the zoning entered above.')+'</li>';
  const iv=[1,2,5,10,20,50].find(v=>T&&T.range/v<=14)||100;$('ctl').textContent=T&&T.ok&&T.range>0.5?`Contours every ${iv} ft`:'Contours (none on a flat site)';
- last=o;o.pl=pl;draw(o);if(window.ORB&&ORB.on&&window.orbBuild)orbBuild();renderSite();if(typeof drawSteps==='function')drawSteps();save();if(window.dwgRefresh&&!QUIET)dwgRefresh();if(window.sumRefresh&&!QUIET)sumRefresh()};
+ last=o;o.pl=pl;draw(o);if(window.ORB&&ORB.on&&window.orbBuild)orbBuild();renderSite();if(typeof drawSteps==='function')drawSteps();save();if(window.dwgRefresh&&!QUIET)dwgRefresh();if(window.RENDER&&RENDER.ahead&&!QUIET)RENDER.ahead();if(window.sumRefresh&&!QUIET)sumRefresh()};
 let QUIET=false;/* while several plans are tried, nothing is drawn */
 const rebuild=()=>{if(QUIET){frontage();return}if(site&&site.kind==='sample')sampleSite();frontage();buildT();render();mapLot()};
 const ro=new ResizeObserver(()=>last&&draw(last));ro.observe(svg);
@@ -2474,7 +2474,7 @@ window.ORB={on:false,cut:null,gl:false,az:145,el:20,zoom:1,px:0,py:0,tris:null,V
  new ResizeObserver(()=>{if(ORB.on)orbDraw(true)}).observe(box)}
 /*RENDER:BEGIN*/
 /* ---------- renderings: a path tracer over the exported model (WebGL2). Sun and sky light, bounced light, glass that reflects and lets light in, and color, roughness and relief for each material, made in the shader. The skies are photographed HDRIs (hdri.js, loaded when first needed; without it a sky is made here). The pictures stand on the drawings page. Planting is for the picture only and is in no drawing or export ---------- */
-{const RN={view:'street',light:'day',spp:0,max:300,M:window.RENDER_M};window.RENDER=RN;
+{const phone=matchMedia('(pointer:coarse)').matches,RN={view:'street',light:'day',spp:0,max:phone?500:900,M:window.RENDER_M};window.RENDER=RN;
 const W3=2048,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a)||1;return a.map(q=>q/l)};
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const LIGHT={day:{sun:[-.45,.55,.68],sc:[3.3,3.05,2.75],zen:[.16,.34,.72],hor:[.72,.80,.90],k:1,ex:.68,dusk:0},
@@ -2623,8 +2623,8 @@ const start=(view,W,H,key)=>{open();const m=build(key),cam=camera(m.sc,W/H,view)
 const end=()=>{if(job&&gl){job.fbo.forEach(f=>gl.deleteFramebuffer(f));job.acc.forEach(t=>gl.deleteTexture(t))}job=null};
 const show=()=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND);gl.viewport(0,0,job.W,job.H);gl.useProgram(P2.p);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,job.acc[job.cur]);gl.uniform1i(P2.u.uA,4);gl.uniform1f(P2.u.uEx,job.ex);gl.drawArrays(gl.TRIANGLES,0,3)};
 /* tiles until about 40 ms have gone by, or one whole sample is done */
-const work=()=>{const J=job,t=performance.now(),nx=Math.ceil(J.W/J.tile),ny=Math.ceil(J.H/J.tile),px=new Uint8Array(4);
- while(performance.now()-t<40){gl.bindFramebuffer(gl.FRAMEBUFFER,J.fbo[1-J.cur]);gl.viewport(0,0,J.W,J.H);gl.useProgram(P1.p);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,J.acc[J.cur]);gl.disable(gl.BLEND);gl.enable(gl.SCISSOR_TEST);gl.scissor((J.at%nx)*J.tile,Math.floor(J.at/nx)*J.tile,J.tile,J.tile);gl.uniform1ui(P1.u.uSeed,RN.spp+1);gl.drawArrays(gl.TRIANGLES,0,3);
+const work=ms=>{const J=job,t=performance.now(),nx=Math.ceil(J.W/J.tile),ny=Math.ceil(J.H/J.tile),px=new Uint8Array(4);
+ while(performance.now()-t<ms){gl.bindFramebuffer(gl.FRAMEBUFFER,J.fbo[1-J.cur]);gl.viewport(0,0,J.W,J.H);gl.useProgram(P1.p);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,J.acc[J.cur]);gl.disable(gl.BLEND);gl.enable(gl.SCISSOR_TEST);gl.scissor((J.at%nx)*J.tile,Math.floor(J.at/nx)*J.tile,J.tile,J.tile);gl.uniform1ui(P1.u.uSeed,RN.spp+1);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);/* waits for the card, so the time above is the real time */J.at++;if(J.at>=nx*ny){J.at=0;J.cur=1-J.cur;RN.spp++;return true}}return false};
 /* ---- on the drawings page ---- */
 const VIEWS=[['street','From the street'],['corner','From the corner'],['above','From above']];
@@ -2636,16 +2636,29 @@ const make=()=>{root=document.createElement('section');root.className='rnds';roo
  if(window.IntersectionObserver){eye=new IntersectionObserver(a=>{seen=a.some(z=>z.isIntersecting);if(seen)next()},{threshold:.02});eye.observe(root)}else seen=true};
 let gen=0;const clear=()=>{gen++;clearTimeout(raf);raf=0;if(gl)end();job=null;state={};if(!root)return;root.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===RN.light));VIEWS.forEach(([v])=>{const c=q(v,'canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);q(v,'.rstate').textContent='Not drawn yet';q(v,'button').disabled=true})};
 const save=v=>{const c=q(v,'canvas'),say=t=>q(v,'.rstate').textContent=t;c.toBlob(async b=>{if(!b)return;const name='arlo-rendering-'+v+'.png';try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(!dl){say('Downloads are not available in this view');return}await dl.save({filename:name,data:b});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(x){say('The download was declined or blocked')}},'image/png')};
-/* one picture at a time, in order, and only while the renderings are on the screen */
-const showing=()=>seen&&root&&root.isConnected&&document.body.classList.contains('drawview')&&!document.hidden;
-const next=()=>{if(raf||failed||!showing())return;raf=setTimeout(step,30)};
-const step=async()=>{const g=gen;if(!showing()){raf=0;return}await skies();if(g!==gen)return;if(!showing()){raf=0;return}
- try{if(!job||!gl){const v=VIEWS.map(a=>a[0]).find(v=>!(state[v]>=RN.max));if(!v){raf=0;return}q(v,'.rstate').textContent='Setting the scene';await new Promise(r=>setTimeout(r,30));if(g!==gen)return;const c=q(v,'canvas'),W=RN.size?RN.size[0]:Math.min(1800,Math.max(900,Math.round((c.clientWidth||900)*Math.min(2,devicePixelRatio||1)))),H=RN.size?RN.size[1]:Math.round(W/1.5);start(v,W,H,sig+RN.light);job.v=v;state[v]=0}
-  const v=job.v,whole=work();state[v]=RN.spp;
-  if(whole&&(RN.spp<=4||RN.spp%4===0||RN.spp>=RN.max)){show();const c=q(v,'canvas');if(c.width!==job.W){c.width=job.W;c.height=job.H}c.getContext('2d').drawImage(cv,0,0);/* the top row is sky: all black means the card drew nothing, and the page says so */if(RN.spp===1&&!c.getContext('2d').getImageData(0,0,c.width,1).data.some((x,i)=>i%4<3&&x>3))throw new Error('the picture came out black');q(v,'button').disabled=false;q(v,'.rstate').textContent=RN.spp>=RN.max?'Done':`Refining, ${Math.round(RN.spp/RN.max*100)}%`}
-  if(RN.spp>=RN.max){state[v]=RN.max;end()}}
+/* one picture at a time. The pictures start as soon as the house stands, so they are there when the drawings page is opened:
+   at full speed while they are looked at, otherwise in short turns that stop while somebody is using the page.
+   Every view first gets a short pass, then each is drawn again to the full number of samples. state[v]: samples in the picture shown */
+const FIRST=48;let busy=0;const hush=ms=>{busy=Math.max(busy,Date.now()+ms)};
+['pointerdown','wheel','keydown','touchstart','touchmove'].forEach(n=>addEventListener(n,()=>hush(1200),{capture:true,passive:true}));
+addEventListener('pointermove',e=>{if(e.buttons)hush(1200)},{capture:true,passive:true});
+const looking=()=>seen&&root&&root.isConnected&&document.body.classList.contains('drawview');
+const onHouse=()=>document.body.classList.contains('massview')&&$('desc').hidden&&$('start').hidden&&(!/arlotest/.test(location.hash)||!!window.__RA);/* the checks draw them only when they say so */
+const may=()=>!!root&&!!sig&&!document.hidden&&(looking()||onHouse());
+const next=()=>{if(raf||failed||!may())return;raf=setTimeout(step,30)};
+const step=async()=>{const g=gen;if(!may()){raf=0;return}
+ const front=looking(),held=busy-Date.now();if(!front&&(held>0||ORB.cut!=null)){raf=setTimeout(step,Math.max(300,held));return}
+ await skies();if(g!==gen)return;if(!may()){raf=0;return}
+ try{if(!job||!gl){const ids=VIEWS.map(a=>a[0]),first=Math.min(FIRST,RN.max);let v=ids.find(v=>!(state[v]>=first)),goal=first;if(!v){v=ids.find(v=>!(state[v]>=RN.max));goal=RN.max}if(!v){raf=0;return}
+   if(!state[v]){q(v,'.rstate').textContent='Setting the scene';await new Promise(r=>setTimeout(r,30));if(g!==gen)return}
+   const W=RN.size?RN.size[0]:Math.round(Math.min(1800,Math.max(phone?900:1200,innerWidth*.66*Math.min(2,devicePixelRatio||1)))),H=RN.size?RN.size[1]:Math.round(W/1.5);start(v,W,H,sig+RN.light);job.v=v;job.goal=goal}
+  const v=job.v,whole=work(front?40:12);
+  if(whole&&RN.spp>(state[v]||0)&&(RN.spp<=4||RN.spp%4===0||RN.spp>=job.goal)){show();const c=q(v,'canvas');if(c.width!==job.W){c.width=job.W;c.height=job.H}c.getContext('2d').drawImage(cv,0,0);/* the top row is sky: all black means the card drew nothing, and the page says so */if(RN.spp===1&&!c.getContext('2d').getImageData(0,0,c.width,1).data.some((x,i)=>i%4<3&&x>3))throw new Error('the picture came out black');state[v]=RN.spp;q(v,'button').disabled=false;q(v,'.rstate').textContent=RN.spp>=RN.max?'Done':`Refining, ${Math.round(RN.spp/RN.max*100)}%`}
+  if(RN.spp>=job.goal)end()}
  catch(e){console.error(e);failed=true;root.querySelectorAll('.rstate').forEach(n=>n.textContent='This browser could not draw the rendering');raf=0;return}
- raf=setTimeout(step,0)};
+ raf=setTimeout(step,looking()?0:30)};
+/* the house screen asks for the pictures a moment after the house last changed */
+let due=0;RN.ahead=()=>{clearTimeout(due);hush(2600);due=setTimeout(()=>{if(!ORB.gl||!onHouse()||!hasGen()||!last||!last.b.some(b=>b.main))return;if(ORB.cut!=null){RN.ahead();return}if(!root)make();const key=lookSig()+S.style;if(key!==sig){sig=key;failed=false;clear()}next()},2500)};
 document.addEventListener('visibilitychange',()=>next());
 /* the drawings page puts the renderings under its sheets; a changed house draws them again */
 RN.mount=(main,key)=>{if(!ORB.gl)return;if(!root)make();if(root.parentNode!==main)main.appendChild(root);if(key!==sig){sig=key;failed=false;clear()}next()};
@@ -8003,7 +8016,7 @@ $('mchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b
  const go=()=>{if(!document.body.classList.contains('drawview'))return;if(!hasGen()||!last||!last.b.some(b=>b.main)){tok++;M=null;sig='';set={};wait('Generate floor plans for a single-family house first');el.dataset.done=1;return}/* nothing is redrawn unless the house or a drawing setting changed */const s=lookSig()+JSON.stringify(S.dw||0)+S.style;if(s===sig&&M)return;sig=s;const my=++tok;M=model();set={};const N=names().map(n=>n[0]);if(!N.includes(cur))cur='site';
   /* a change keeps the place on the page: the old sheets stay until the new ones are drawn */
   if([...main.querySelectorAll('.dws')].map(b=>b.dataset.d).join()!==N.join())main.innerHTML='<div class="dwset">'+N.map(n=>`<figure class="dws" data-d="${n}"></figure>`).join('')+'</div>';setZ(z);
-  if(window.RENDER)RENDER.mount(main,s);document.querySelectorAll('#dwsh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.dw&&S.dw.sh||'shadow')));el.dataset.done='';
+  if(window.RENDER)RENDER.mount(main,lookSig()+S.style);document.querySelectorAll('#dwsh button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.dw&&S.dw.sh||'shadow')));el.dataset.done='';
   const i0=N.indexOf(cur),q=N.slice(i0).concat(N.slice(0,i0).reverse()),step=()=>{if(my!==tok)return;const id=q.shift();if(!id){el.dataset.done=1;return}if(!set[id])try{set[id]=build(M,id)}catch(x){console.error(x);set[id]=null}put(id);setTimeout(step,0)};step()};
  let deb=0;window.dwgRefresh=()=>{clearTimeout(deb);deb=setTimeout(go,20)};
  const small=()=>getComputedStyle(main).flexGrow==='0';/* on a phone the page itself scrolls */

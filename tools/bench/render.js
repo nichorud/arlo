@@ -24,4 +24,15 @@ for(const [text,light,noSky,phone] of CASES){const p=await b.newPage({viewport:{
  const got=await p.evaluate(()=>!!window.ARLO_HDRI);if(got===noSky)fail(text,'hdri.js loaded: '+got);
  const after=await p.evaluate(()=>JSON.stringify(__A.S));if(after!==before)fail(text,'the house changed');
  E.slice(0,4).forEach(e=>fail(text,e));await p.close()}
-console.log(CASES.length*3+' renderings, '+bad+' problems');await b.close();process.exit(bad?1:0)})();
+/* the pictures are drawn behind the house screen, so they are there when the drawings page opens */
+{const p=await b.newPage({viewport:{width:1440,height:900}}),E=[];p.on('pageerror',e=>E.push(e.message));await p.route(/^https?:/,r=>r.abort());
+ await p.goto(URL_);await p.evaluate(()=>{__A.reset('npv','sf');Object.assign(__A.S,{W:60,D:140});__A.rear();localStorage.setItem('siteTest3',JSON.stringify(__A.S))});await p.reload();
+ await p.waitForTimeout(300);await p.evaluate(()=>{document.getElementById('start').hidden=true;document.getElementById('bFlat').click();RENDER.size=[150,100];RENDER.max=2;window.__RA=1;document.getElementById('openplan').click()});
+ await p.waitForSelector('#dtext',{state:'visible',timeout:60000});await p.fill('#dtext',CASES[0][0]);await p.click('#dgo');await p.waitForSelector('#desc',{state:'hidden',timeout:300000});
+ const done=()=>p.evaluate(()=>[...document.querySelectorAll('.rnds')].length?-1:0);
+ await p.waitForTimeout(90000);
+ const early=await done();if(early!==0)fail('ahead','the renderings are on a page already');
+ await p.click('#dwg2');await p.waitForSelector('.rnds',{timeout:120000});
+ const got=await p.evaluate(()=>[...document.querySelectorAll('.rnds .rstate')].map(n=>n.textContent));if(got.join()!=='Done,Done,Done')fail('ahead','not ready when the drawings page opens: '+got);
+ E.slice(0,4).forEach(e=>fail('ahead',e));await p.close()}
+console.log((CASES.length+1)*3+' renderings, '+bad+' problems');await b.close();process.exit(bad?1:0)})();

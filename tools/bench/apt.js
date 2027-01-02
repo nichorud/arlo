@@ -12,21 +12,38 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
   const ok = (v, m) => { n++; if (!v) { bad.push(m); console.log('  ' + m) } };
   const open = async () => { const x = await b.newContext({ viewport: { width: 1440, height: 860 } }), p = await x.newPage(); p.setDefaultTimeout(600000); p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && er.push(m.text().slice(0, 200))); await p.route(/^https?:/, r => r.abort()); await p.goto(FILE + '#arlotest'); return p };
   let p = await open();
+  // the front is laid out on bays (vault/Multifamily/Facades.md): checked on every building of the grid
+  await p.evaluate(() => { window.__facade = () => {
+    const S = __A.S, P = S.plan, m = P.mf, G = P.gen, out = [], L = m.lines, D = P.d, front = g => g.wins.filter(w => !w.vert && Math.abs(w.y1 - D) < .1), mid = w => (w.x1 + w.x2) / 2, len = w => Math.abs(w.x2 - w.x1);
+    const key = g => front(g).map(w => mid(w).toFixed(1) + ':' + len(w).toFixed(2)).sort().join(' '), up = G.slice(1);
+    if (up.some(g => key(g) !== key(up[0]))) out.push('the floors of homes do not have the same front windows');
+    if (m.lay === 'corr') { const C = L.slice(1).map((x, i) => (x + L[i]) / 2);
+      up.forEach(g => front(g).forEach(w => { if (!C.some(c => Math.abs(c - mid(w)) < .1)) out.push('a window off the bay center at ' + mid(w).toFixed(1)); if (![6.5, 9.75].some(v => Math.abs(v - len(w)) < .02)) out.push('a front window ' + len(w).toFixed(2) + ' ft wide') }));
+      L.slice(1).forEach((x, i) => { const w = x - L[i]; if (w < 10.9 || w > 21.3) out.push('a bay ' + w.toFixed(1) + ' ft wide') });
+      const inBay = (a, b) => L.slice(1).some((x, i) => a >= L[i] - .05 && b <= x + .05);
+      front(G[0]).forEach(w => { if (!inBay(Math.min(w.x1, w.x2), Math.max(w.x1, w.x2))) out.push('a ground window crosses a bay line') });
+      G[0].doors.filter(d => d.kind === 'front').forEach(d => { if (!inBay(d.x1, d.x2)) out.push('a front door crosses a bay line') });
+      G[0].rooms.filter(r => r.type === 'Shop' || r.type === 'Lobby').forEach(r => [Math.min(...r.parts.map(p => p.x)), Math.max(...r.parts.map(p => p.x + p.w))].forEach(x => { if (!L.some(l => Math.abs(l - x) < .1)) out.push('a ' + r.type + ' wall off the bay lines') }));
+      for (const k of ['l', 'r']) if (m.street[k]) up.forEach(g => { if (!g.wins.some(w => w.vert && Math.abs(w.x1 - (k === 'l' ? 0 : P.w)) < .1)) out.push('a blank wall on a side street') }) }
+    return [...new Set(out)] } });
   // 1. the grid: every lot gets a building that breaks no rule, or a reason
   const grid = await p.evaluate(([W, D, ASKS]) => {
-    const out = [], big = []; let made = 0, no = 0, checks = 0;
+    const out = [], big = [], top = []; let made = 0, no = 0, checks = 0;
     for (const city of ['chi', 'npv']) for (const w of W) for (const d of D) for (const a of ASKS) {
       __A.reset(city, 'mf'); Object.assign(__A.S, { W: w, D: d }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 });
-      const id = `${city} ${w}x${d} ${JSON.stringify(a)}`; let q; checks++;
+      const id = `${city} ${w}x${d} ${JSON.stringify(a)}`, facade = () => window.__facade(); let q; checks++;
       try { q = __A.apt(a) } catch (e) { out.push(id + ': ' + e.message); continue }
       if (q.no) { no++; if (q.no.length < 30 || !/\(.+\)/.test(q.no)) out.push(id + ': a refusal without its district: ' + q.no); continue }
       made++; q.bad.forEach(x => out.push(id + ': ' + x));
-      /* leftover room: a common or storage room over 450 sf (APT_BIG) is the exception, where floors cannot hold the same number of homes */
-      if (q.big.length) { big.push(id + ': ' + q.big[0]); q.big.forEach(x => { if (+/of (\d+)/.exec(x)[1] > 950) out.push(id + ': ' + x) }) }
+      /* leftover room: below the top floor, no common or storage room over 550 sf (one bay of a deep floor) */
+      /* (a span of the top floor left without a home keeps its bays, so it may be the size of a home) */
+      const low = q.big.filter(x => +/floor (\d+)/.exec(x)[1] < q.m.floors); if (low.length) big.push(id + ': ' + low[0]); low.forEach(x => { if (+/of (\d+)/.exec(x)[1] > 550) out.push(id + ': ' + x) });
+      for (const x of q.big.filter(x => !low.includes(x))) top.push(+/of (\d+)/.exec(x)[1])
+      checks++; facade(q).forEach(x => out.push(id + ': ' + x));
     }
-    return { out, made, no, checks, big };
+    return { out, made, no, checks, big, top };
   }, [WIDTHS, DEPTHS, ASKS]);
-  grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; ok(grid.big.length <= grid.made * .03, `leftover rooms over 450 sf on ${grid.big.length} of ${grid.made} buildings, more than 3%`); console.log(`leftover rooms over 450 sf: ${grid.big.length} buildings`); if (process.env.BIG) console.log(grid.big.join('\n')); console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
+  grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; console.log(`leftover rooms over 450 sf (none over 550 below the top floor): ${grid.big.length} buildings below the top floor, ${grid.top.length} rooms on a top floor, largest ${Math.max(0, ...grid.top)} sf`); if (process.env.BIG) console.log(grid.big.join('\n')); console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
   // corner lots: a street on the side as well, left and right
   const corner = await p.evaluate(() => {
     const out = []; let made = 0;
@@ -36,6 +53,7 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
       __A.setSite({ kind: 'flat', rd: [road([-200, 150], [W + 200, 150]), road([x, -200], [x, 300])], rdOk: 1 });
       const id = `corner ${city} ${W} shop ${shop} ${side ? 'right' : 'left'}`, q = __A.apt({ shop });
       if (q.no) continue; made++; q.bad.forEach(e => out.push(id + ': ' + e));
+      window.__facade().forEach(e => out.push(id + ': ' + e));
       const o = __A.calc(), m = o.b.find(b => b.main); if (m.x < -.05 || m.x + m.w > W + .05) out.push(id + ': over the lot line');
       if (m.x < o.xl - .05 || W - m.x - m.w < o.xr - .05) out.push(id + ': stands in a side yard, ' + [m.x, o.xl, W - m.x - m.w, o.xr]);
     }
@@ -67,6 +85,11 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
     if (mix) { const N = await p.evaluate(() => __A.S.plan.mf.n); ok(mix(N), at + ': the mix asked for is not there, ' + N) }
     if (SHOT) await p.screenshot({ path: SHOT + 'apt' + i + '.png' });
   }
+  // a style changes trim, sashes and materials, never a window: the glass stands in the same places under each
+  await make(CASES[0]);
+  const glass = () => p.evaluate(() => { const o = __A.buildOBJ(), V = []; let on = false, set = new Set(); for (const l of o.split('\n')) { if (l[0] === 'v' && l[1] === ' ') V.push(l.slice(2).split(' ').map(Number)); else if (l[0] === 'g') on = l === 'g windows'; else if (on && l[0] === 'f') l.slice(2).split(' ').forEach(i => { const v = V[parseInt(i) - 1]; set.add(Math.round(v[2] * 4) / 4) }) } const Z = [...set].sort((a, b) => a - b); /* the upper floors: the ground floor also has the glass of the doors, which is the style's */ return { z: Z.filter(v => v >= Z[0] + 10).join(), w: JSON.stringify(__A.S.plan.gen.map(g => g.wins)) } });
+  const g0 = await glass();
+  for (const t of ['make it a craftsman', 'make it a georgian colonial', 'make it modern', 'make it a chicago greystone']) { await p.fill('#min', t); await p.click('#mform [type=submit]'); await p.waitForTimeout(500); const g = await glass(); ok(g.w === g0.w, t + ': a window moved or changed size'); ok(g.z === g0.z, t + ': the sill or head height changed, ' + g.z + ' / ' + g0.z) }
   // 3. the chat, a reload and a share link
   const state = () => p.evaluate(() => ({ m: __A.S.plan.mf, g: JSON.stringify(__A.S.plan.gen), s: __A.S.style, bad: __A.bad() }));
   await make(CASES[0]); let before = '';

@@ -644,7 +644,7 @@ let S;try{S=JSON.parse(localStorage.getItem('siteTest3')||'null')}catch(e){S=nul
 if(!S||!S.city)S=defs('chi','mf');
 if(!S.off)S.off=[0,0];if(S.auto==null)S.auto=true;if(S.sss==null)S.sss=Math.max(5,Math.round(S.fs*0.6));
 const save=()=>{try{localStorage.setItem('siteTest3',JSON.stringify(S))}catch(e){}};
-if(/arlotest/.test(location.hash))window.__A={describe:()=>openDescribe(),mfShow:t=>mfShow({text:t}),mfRun:t=>mfRun(t),mfRead:t=>mfRead(t),mfZone:z=>mfZone(S,z),step:i=>goStep(i),render:()=>dwgRefresh(),hear:B=>briefHear(B),eyeStyles:()=>Object.keys(PHE),calc:()=>calc(S),house:()=>houseNow(),kept:h=>houseKept(h),buildOBJ:()=>buildOBJ(),furn:()=>PL.gen.map((g,i)=>furnOf(g,i)),offer:()=>voidOffer(),form:(d,w,h,s)=>photoForm(d,w,h,s),trim:(f,s,w,h)=>photoTrim(f,s,w,h),rear:()=>setRear(),brief:t=>readBrief(t),fromBrief:t=>{const o=fromBrief(t),C=o.C,c=calc(S),s=curSty();return{B:o.B,say:o.say,has:C.filter(r=>r.ok).map(r=>r.k.replace(/^x-/,'')),miss:C.filter(r=>!r.ok).map(r=>r.k.replace(/^x-/,'')),count:briefCount(),fl:PL.gen.length,w:PL.w,d:PL.d,sf:Math.round(c.gfa),gt:brGar(),br:!!o.B.brOk,open:!!brOpen(),dbl:voidOn(PL)||!!PL.wing,style:S.style,roof:roofCls(s),cW:brCol(s.cW||s.bb),wall:s.wall,porch:s.porch,balc:!!PL.balc||s.porch==='stacked',solar:!!(s.xt&&s.xt.solar),bad:planBad()}},bad:()=>planBad(),pick:i=>pickStyle(i),look:i=>{pickStyle(i);S.so=null;rebuild()},stys:()=>Object.keys(STY),mass:c=>{const s=photoSee(c);return Object.assign(photoMassing(s,c.width,c.height),{not:s.not,fl1:s.fl[0]})},massTo:t=>massTo(t),wing:q=>wingFind(q),vol:(q,ms)=>volFind(q,ms),split:(q,ms)=>splitFind(q,ms),up:r=>roomUp(r),suite:(q,ms)=>suiteFind(q,ms),outX:x=>outX(x),vols:()=>volsOf(calc(S).b.find(b=>b.main),curSty()),door:(q,ms)=>doorFind(q,ms),see:c=>photoSee(c),cls:()=>[roofCls(curSty()),frontGables()],zoom:(c,s,f)=>[photoLook(c,s,f),photoGeo(f,s,c.width,c.height)],card:(i,w,h)=>photoCard(i,w,h,''),el:()=>typeof exOn!=='undefined'?exOn():{},phs:()=>[PHS,PHC],resync:()=>resync(),fits:g=>lotFits(g),sty:()=>curSty(),get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
+if(/arlotest/.test(location.hash))window.__A={describe:()=>openDescribe(),mfShow:t=>mfShow({text:t}),mfRun:t=>mfRun(t),mfRead:t=>mfRead(t),mfZone:z=>mfZone(S,z),apt:(ask,zoned)=>{const q=mfMake({type:'apt',ask,zoned},{style:'twoflat'});return q.no?{no:q.no}:{m:PL.mf,w:PL.w,d:PL.d,bad:planBad()}},step:i=>goStep(i),render:()=>dwgRefresh(),hear:B=>briefHear(B),eyeStyles:()=>Object.keys(PHE),calc:()=>calc(S),house:()=>houseNow(),kept:h=>houseKept(h),buildOBJ:()=>buildOBJ(),furn:()=>PL.gen.map((g,i)=>furnOf(g,i)),offer:()=>voidOffer(),form:(d,w,h,s)=>photoForm(d,w,h,s),trim:(f,s,w,h)=>photoTrim(f,s,w,h),rear:()=>setRear(),brief:t=>readBrief(t),fromBrief:t=>{const o=fromBrief(t),C=o.C,c=calc(S),s=curSty();return{B:o.B,say:o.say,has:C.filter(r=>r.ok).map(r=>r.k.replace(/^x-/,'')),miss:C.filter(r=>!r.ok).map(r=>r.k.replace(/^x-/,'')),count:briefCount(),fl:PL.gen.length,w:PL.w,d:PL.d,sf:Math.round(c.gfa),gt:brGar(),br:!!o.B.brOk,open:!!brOpen(),dbl:voidOn(PL)||!!PL.wing,style:S.style,roof:roofCls(s),cW:brCol(s.cW||s.bb),wall:s.wall,porch:s.porch,balc:!!PL.balc||s.porch==='stacked',solar:!!(s.xt&&s.xt.solar),bad:planBad()}},bad:()=>planBad(),pick:i=>pickStyle(i),look:i=>{pickStyle(i);S.so=null;rebuild()},stys:()=>Object.keys(STY),mass:c=>{const s=photoSee(c);return Object.assign(photoMassing(s,c.width,c.height),{not:s.not,fl1:s.fl[0]})},massTo:t=>massTo(t),wing:q=>wingFind(q),vol:(q,ms)=>volFind(q,ms),split:(q,ms)=>splitFind(q,ms),up:r=>roomUp(r),suite:(q,ms)=>suiteFind(q,ms),outX:x=>outX(x),vols:()=>volsOf(calc(S).b.find(b=>b.main),curSty()),door:(q,ms)=>doorFind(q,ms),see:c=>photoSee(c),cls:()=>[roofCls(curSty()),frontGables()],zoom:(c,s,f)=>[photoLook(c,s,f),photoGeo(f,s,c.width,c.height)],card:(i,w,h)=>photoCard(i,w,h,''),el:()=>typeof exOn!=='undefined'?exOn():{},phs:()=>[PHS,PHC],resync:()=>resync(),fits:g=>lotFits(g),sty:()=>curSty(),get S(){return S},reset:(id,prog)=>{S=defs(id,prog||'sf');S.mode='flat';S.parcel=null;save()},get PL(){return typeof PL!=='undefined'?PL:null},tw:(x,y)=>toWorld(x,y),setSite:o=>{site=Object.assign(site||{},o);rebuild()},calc:()=>calc(S),ng:()=>nbrGarages()};
 const U={};
 Object.entries(F).forEach(([g,arr])=>{$('g-'+g).innerHTML=arr.map(([k,l,mn,mx,st,u])=>{U[k]=u;return `<label class="f" for="i-${k}">${l}<output id="o-${k}"></output><input type="range" id="i-${k}" min="${mn}" max="${mx}" step="${st}"></label>`}).join('')});
 const allF=Object.values(F).flat();
@@ -749,7 +749,7 @@ const selectParcel=async(f,src)=>{const ring=ringOf(f.geometry);if(!ring)return 
  S.auto=false;S.lotU=0;reqId++;msg('');sync();loadLive(true);afterSite();return true};
 /* a new lot starts from the typical house for its place: a style picked for an earlier lot (saved in the browser) must not carry over */
 const autoStyle=()=>{S.styleAuto=true;try{const ps=$('pstyle');if(ps)ps.value='auto'}catch(e){}};
-const afterSite=()=>{chLotNo++;setFx(0);S.hw=0;S.so=null;S.uw=0;S.ud=0;autoStyle();if(S.prog==='sf'||S.plan&&S.plan.mf)S.plan=null;S.mfBig=0;S.mfN=0;S.mfZoned=0;if(PL&&PL.mf)PL=null;openSiteC()};
+const afterSite=()=>{chLotNo++;setFx(0);S.hw=0;S.so=null;S.uw=0;S.ud=0;autoStyle();if(S.plan&&S.plan.mf&&S.plan.mf.arr==='apt')Object.assign(S,mfYards(S));if(S.prog==='sf'||S.plan&&S.plan.mf)S.plan=null;S.mfBig=0;S.mfN=0;S.mfZoned=0;if(PL&&PL.mf)PL=null;openSiteC()};
 let cmap=null,cLay=null,fromStart=false;
 const lotLL=()=>{if(S.parcel&&S.parcel.ll)return S.parcel.ll.map(q=>[q[1],q[0]]);if(S.lat==null)return null;const k=364000,c=Math.cos(S.lat*R);return [[0,0],[S.W,0],[S.W,S.D],[0,S.D]].map(([x,y])=>{const w=toWorld(x,y);return [S.lat+w[1]/k,S.lon+w[0]/(k*c)]})};
 const scText=()=>{const a=S.parcel?Math.round(S.parcel.area):S.W*S.D;$('sct').textContent=site&&site.kind==='live'&&site.addr?site.addr:(S.parcel?'Lot '+S.parcel.pin:'Selected lot');$('scs').textContent=`${S.W} × ${S.D} ft · ${a.toLocaleString()} sf${S.parcel&&S.parcel.cls&&typeof CLS!=='undefined'&&CLS[S.parcel.cls]?' · '+CLS[S.parcel.cls]:''}`};
@@ -878,7 +878,7 @@ const styChar=(o,s)=>{const so=s.so||{},p=s.plan;if(so.plain){if(so.fc===undefin
  const G=p&&p.gen&&p.gen[0]&&p.gen[0].rooms?p.gen:null,d=G&&(G[0].doors||[]).find(q=>q.kind==='front'&&!q.vert),W=G?p.w:0,c=d?(d.x1+d.x2)/2/W:.3,L=c<.5;
  if(o.pnl&&G&&so.fr===undefined&&!so.wall&&!so.rf&&!p.wing){const n=G.length;o.fr=o.pnl.flatMap(q=>{const [w,m,k]=q.split('|'),z={m,c:k,p:0};if(w==='door')/* a tall field with the front door in it */return d?[{...z,u0:Math.max(0,c-2.9/W),u1:Math.min(1,c+2.9/W),v0:0,v1:1}]:[];if(w==='entry')return d?[{...z,u0:Math.max(0,c-3.2/W),u1:Math.min(1,c+3.2/W),v0:0,v1:1/n}]:[];if(w==='upper')return n>1?[{...z,u0:0,u1:1,v0:1/n,v1:1}]:[];if(w==='lower')return n>1?[{...z,u0:0,u1:1,v0:0,v1:1/n}]:[];if(w==='box')/* the upper floor on the side away from the door stands out a little */return n>1?[{...z,p:1.5,u0:L?.42:0,u1:L?1:.58,v0:1/n,v1:1}]:[];return[]})}
  if(o.gst&&G&&so.gbs===undefined&&!so.roof&&!so.rf&&o.ridge!=='front'&&o.roof!=='flat'&&!(o.xt&&(o.xt.half||o.xt.giant)))o.gbs=o.gst.map(q=>{const [w,k,m]=q.split('|');return{u:w==='away'?(L?1-k/2-.02:k/2+.02):w==='near'/* the corner on the side of the door: with away it makes two gables */?(L?k/2+.02:1-k/2-.02):w==='door'?Math.max(+k/2+.02,Math.min(1-k/2-.02,c)):.5,w:+k,m:+m||undefined}})};
-const stOf=(s,all)=>{const o=Object.assign({},STY[s.style]||STY.bungalow||Object.values(STY)[0],s.so||{});{const own=(STY[s.style]||{}).xt;if(own&&s.so&&s.so.xt)o.xt=Object.assign({},own,s.so.xt)/* the parts of the style, and what was asked for over them */}styChar(o,s);if(o.ridge==='side'&&o.roof==='gable'&&o.pitch>1.2)/* the low edge of a very steep roof would hang in front of the top windows */o.over=Math.min(o.over||0,.8/o.pitch);if(o.xt&&o.xt.giant&&o.ridge==='front'&&o.roof==='gable'&&s._gt==='integral'&&s._igw&&!(s.so&&s.so.ridge))/* with a garage door in the front the columns stand round the entry only, and the long side of the roof faces the street above them */o.ridge='side';if(o.xt&&o.xt.giant&&!(s.so&&s.so.xt&&s.so.xt.giant)){/* a style with a tall portico keeps its porch where there is no room for one */const p=s.plan,G=p&&p.gen,d=G&&G.length>1&&!p.wing&&(G[0].doors||[]).find(q=>q.kind==='front'&&!q.vert),c=d?(d.x1+d.x2)/2:0,ig=s._gt==='integral'?s._igw||0:0;if((s.so&&s.so.porch)||!d||Math.min(c,p.w-ig-c)<4.8||(s.fs||0)<9)o.xt=Object.assign({},o.xt,{giant:0})}/* the side chimney of the style itself makes way for a wraparound porch someone asked for, and stands on the roof instead */if(s.so&&s.so.xt&&s.so.xt.wrap&&o.chx&&s.so.chx===undefined)Object.assign(o,{chx:0,chim:s.so.chim===undefined?undefined:s.so.chim});if(o.xt&&o.xt.giant)Object.assign(o,{porch:'none',pd:0,terr:0});/* a barn roof on a house of two floors or more holds the top floor: its steep part comes down over it, as on real Dutch Colonials, with one long dormer over the windows (st.bq) */if(!all&&o.rf==='gambrel'&&o.roof==='gable'&&!o.party&&s.plan&&s.plan.gen&&s.plan.gen.length>1&&s.plan.gen[0].rooms&&!s.plan.wing&&!s.plan.wx)o.bq=1;if((o.xt&&o.xt.half&&o.roof!=='flat'&&o.rf!=='gambrel'&&(all||!s.plan||!s.plan.gen||s.plan.gen.length>1))||o.bq)Object.assign(o,{over:Math.min(.7,o.over||0),dormer:'none',...(o.bq&&!(s.so&&s.so.pitch!=null)?{pitch:Math.min(o.pitch||.5,.5)/* the flat upper part of a barn roof (typical) */}:{})});if(!all&&s._ov!=null&&planned(s)&&!o.party&&(o.over||0)>s._ov)o.over=s._ov;if(!all&&o.party&&s._pb&&planned(s)&&!(s._pb[0]&&s._pb[1]))o.party=false/* a row house that stands clear of the lot line has sides like any other */;return o};/* S.so: changes the user asked for in chat (porch, roof, dormers, bay), laid over the chosen style */
+const stOf=(s,all)=>{const o=Object.assign({},STY[s.style]||STY.bungalow||Object.values(STY)[0],s.so||{});{const own=(STY[s.style]||{}).xt;if(own&&s.so&&s.so.xt)o.xt=Object.assign({},own,s.so.xt)/* the parts of the style, and what was asked for over them */}styChar(o,s);if(o.ridge==='side'&&o.roof==='gable'&&o.pitch>1.2)/* the low edge of a very steep roof would hang in front of the top windows */o.over=Math.min(o.over||0,.8/o.pitch);if(o.xt&&o.xt.giant&&o.ridge==='front'&&o.roof==='gable'&&s._gt==='integral'&&s._igw&&!(s.so&&s.so.ridge))/* with a garage door in the front the columns stand round the entry only, and the long side of the roof faces the street above them */o.ridge='side';if(o.xt&&o.xt.giant&&!(s.so&&s.so.xt&&s.so.xt.giant)){/* a style with a tall portico keeps its porch where there is no room for one */const p=s.plan,G=p&&p.gen,d=G&&G.length>1&&!p.wing&&(G[0].doors||[]).find(q=>q.kind==='front'&&!q.vert),c=d?(d.x1+d.x2)/2:0,ig=s._gt==='integral'?s._igw||0:0;if((s.so&&s.so.porch)||!d||Math.min(c,p.w-ig-c)<4.8||(s.fs||0)<9)o.xt=Object.assign({},o.xt,{giant:0})}/* the side chimney of the style itself makes way for a wraparound porch someone asked for, and stands on the roof instead */if(s.so&&s.so.xt&&s.so.xt.wrap&&o.chx&&s.so.chx===undefined)Object.assign(o,{chx:0,chim:s.so.chim===undefined?undefined:s.so.chim});if(o.xt&&o.xt.giant)Object.assign(o,{porch:'none',pd:0,terr:0});/* a barn roof on a house of two floors or more holds the top floor: its steep part comes down over it, as on real Dutch Colonials, with one long dormer over the windows (st.bq) */if(!all&&o.rf==='gambrel'&&o.roof==='gable'&&!o.party&&s.plan&&s.plan.gen&&s.plan.gen.length>1&&s.plan.gen[0].rooms&&!s.plan.wing&&!s.plan.wx)o.bq=1;if((o.xt&&o.xt.half&&o.roof!=='flat'&&o.rf!=='gambrel'&&(all||!s.plan||!s.plan.gen||s.plan.gen.length>1))||o.bq)Object.assign(o,{over:Math.min(.7,o.over||0),dormer:'none',...(o.bq&&!(s.so&&s.so.pitch!=null)?{pitch:Math.min(o.pitch||.5,.5)/* the flat upper part of a barn roof (typical) */}:{})});if(!all&&s._ov!=null&&planned(s)&&!o.party&&(o.over||0)>s._ov)o.over=s._ov;if(!all&&o.party&&s._pb&&planned(s)&&!(s._pb[0]&&s._pb[1]))o.party=false/* a row house that stands clear of the lot line has sides like any other */;if(isApt(s))aptStyle(o);return o};/* S.so: changes the user asked for in chat (porch, roof, dormers, bay), laid over the chosen style */
 const curSty=()=>stOf(S);
 /*MF:BEGIN*/
 /* Multifamily on the same screens as a house: two-flats, three-flats, three-deckers and duplexes get real unit plans (S.plan.mf holds what was asked for; the plan is made from it alone, so the same words give the same building).
@@ -891,7 +891,7 @@ const mfZone=(s,zoned)=>{const A=Math.round(s.parcel?s.parcel.area:s.W*s.D),chi=
  front:s.fs,rear:chi?Math.max(s.rsU?s.rs:0,Math.min(50,Math.round(s.D*.3))):s.rs,side:s.ssU?s.ss:chi?Math.max(2,Math.min(5,s.W*.1),s.W*.08):s.ss,
  far:s.far,ht:s.ht,district:zoned?`your zoning for ${zoned} units`:chi?'district RT4 assumed, check the zoning map':'assumed, check with the town'}};
 /* the types ARLO plans */
-const MF_T={two:{n:'two-flat',units:2,arr:'stack',style:'twoflat'},three:{n:'three-flat',units:3,arr:'stack',style:'twoflat'},decker:{n:'three-decker',units:3,arr:'stack',style:'tripledecker'},dup:{n:'duplex',units:2,arr:'side',style:'craftsman'},dups:{n:'stacked duplex',units:2,arr:'stack',style:'craftsman'}};
+const MF_T={apt:{n:'apartment building',units:0,arr:'apt',style:'twoflat'},two:{n:'two-flat',units:2,arr:'stack',style:'twoflat'},three:{n:'three-flat',units:3,arr:'stack',style:'twoflat'},decker:{n:'three-decker',units:3,arr:'stack',style:'tripledecker'},dup:{n:'duplex',units:2,arr:'side',style:'craftsman'},dups:{n:'stacked duplex',units:2,arr:'stack',style:'craftsman'}};
 const mfName=m=>MF_T[m.type].n;
 const mfRoom=(unit,name,type,parts,o)=>Object.assign({name,type,spine:false,win:(RULE[type]||{}).win||null,auto:false,unit,parts:parts.map(q=>({x:q[0],y:q[1],w:q[2]-q[0],h:q[3]-q[1]}))},o||{});
 const mfR2=v=>Math.round(v*100)/100;
@@ -964,7 +964,7 @@ const mfTown=(g,o)=>{const {u,D,fl,unit,mir,x0,beds,baths,side}=o,X=x=>mfR2(x0+(
   else{rm('Flex room','Flex room',[[0,0,u,yb]]);door(1,yb,hx+.4,2.67,'door',-1);win(1,0,u*.3,3.5,'std');win(1,0,u*.7,3.5,'std')}}};
 /* ---- openings toward a lot line, per story (Table 705.8 for three units and more, sprinklered to NFPA 13; IRC R302.1 for two): under 3 ft none; 3 to 5 ft 15% (two units 25%); 5 to 10 ft 25% (two units: free) ---- */
 const mfPct=(yd,units)=>yd<2.99?0:units>=3?(yd<4.99?.15:yd<9.99?.25:yd<14.99?.45:1):(yd<4.99?.25:1);
-const mfWinH=t=>({high:2,full:6,egress:4.5,std:4.5})[t]||4.5;
+const mfWinH=t=>({shop:8,high:2,full:6,egress:4.5,std:4.5})[t]||4.5;
 const mfOpenA=(g,x)=>g.wins.filter(w=>w.vert&&Math.abs(w.x1-x)<.3).reduce((t,w)=>t+Math.abs(w.y2-w.y1)*mfWinH(w.type),0);
 const mfTrim=(g,W,D,m)=>{[[0,m.yl],[W,m.yr]].forEach(([x,yd])=>{const max=D*m.ftf*mfPct(yd,m.units);let L=g.wins.filter(w=>w.vert&&Math.abs(w.x1-x)<.3);
   if(!max){g.wins=g.wins.filter(w=>!L.includes(w));return}
@@ -972,10 +972,10 @@ const mfTrim=(g,W,D,m)=>{[[0,m.yl],[W,m.yr]].forEach(([x,yd])=>{const max=D*m.ft
   const bedr=w=>w.type==='egress';while(mfOpenA(g,x)>max){const q=L.find(w=>w.type==='std')||L.find(w=>w.type==='high');if(!q)break;g.wins=g.wins.filter(w=>w!==q);L=L.filter(w=>w!==q)}
   const a=mfOpenA(g,x);if(a>max){const k=max/a;L.forEach(w=>{const c=(w.y1+w.y2)/2,l=Math.max(bedr(w)?2:1.5,Math.floor(Math.abs(w.y2-w.y1)*k*4)/4);w.y1=mfR2(c-l/2);w.y2=mfR2(c+l/2)})}})};
 /* ---- the whole building for one request on this lot ---- */
-const mfSpec=o=>{const type=o.type||'two',T=MF_T[type];return{type,arr:T.arr,units:T.units,beds:Math.max(0,Math.min(3,o.beds==null?(T.arr==='side'?3:2):o.beds)),baths:Math.max(1,Math.min(2,o.baths||1)),zoned:o.zoned||0,porch:o.porch===0?0:1,floors:T.arr==='side'?2:T.units}};
-const mfTypeOf=m=>({type:m.type,beds:m.beds,baths:m.baths,zoned:m.zoned,porch:m.porch});
+const mfSpec=o=>{const type=o.type||'two',T=MF_T[type];if(type==='apt')return{type,arr:'apt',units:0,floors:0,beds:0,baths:1,zoned:o.zoned||0,porch:0,ask:Object.assign({},o.ask)};return{type,arr:T.arr,units:T.units,beds:Math.max(0,Math.min(3,o.beds==null?(T.arr==='side'?3:2):o.beds)),baths:Math.max(1,Math.min(2,o.baths||1)),zoned:o.zoned||0,porch:o.porch===0?0:1,floors:T.arr==='side'?2:T.units}};
+const mfTypeOf=m=>m.arr==='apt'?{type:'apt',zoned:m.zoned,ask:Object.assign({},m.ask)}:({type:m.type,beds:m.beds,baths:m.baths,zoned:m.zoned,porch:m.porch});
 /* does it fit: {W,D,yl,yr,beds,compact,ftf} or {no: why} */
-const mfFit=(s,m,ftf0)=>{const z=mfZone(s,m.zoned),T=MF_T[m.type],notes=[];
+const mfFit=(s,m,ftf0)=>{if(m.arr==='apt')return aptFit(s,{ask:Object.assign({},m.ask,{zoned:m.zoned})});const z=mfZone(s,m.zoned),T=MF_T[m.type],notes=[];
  if(m.units>z.cap)return{no:`This lot allows ${z.cap===1?'one home':z.cap+' units'}: ${fmt(z.A)} sf at ${fmt(z.per)} sf of lot a unit (${z.district}). If it is zoned for ${m.units}, say "zoned for ${m.units} units"`,zone:1,z};
  if(!m.porch&&mfExits(Object.assign({},m,{chi:z.chi}))>1){m.porch=1;notes.push('The back porch stays: it is the second way out')}
  const stack=m.arr==='stack',side=Math.max(3,z.side)/* 3 ft so the sides may have windows */,ew=mfR2(s.W-2*side),W=stack?Math.min(28,ew):Math.min(46,ew),ftf=Math.max(9,Math.min(10.5,ftf0||10));
@@ -986,7 +986,7 @@ const mfFit=(s,m,ftf0)=>{const z=mfZone(s,m.zoned),T=MF_T[m.type],notes=[];
    return{no:`A ${mfName(m)} does not fit: ${mfR2(Math.max(0,Dmax))} ft of depth are left by the ${byFar<byYard?'floor area ratio':'setbacks'} (${z.district})`,z}}
  const u=W/2,q=mfTownSize(u,m.beds);if(q.D>Dmax)return{no:`A side-by-side duplex does not fit: it needs ${q.D} ft of depth and the ${byFar<byYard?'floor area ratio':'setbacks'} leave ${mfR2(Math.max(0,Dmax))} ft`,narrow:1,z};
  return{W,D:q.D,yl:side,yr:mfR2(s.W-side-W),beds:Math.max(1,m.beds),baths:m.baths,ftf,z,side,notes,Dmax,by:byFar<byYard?'floor area ratio':'setbacks'}};
-const mfBuild=(m,f)=>{const gen=[],W=f.W,D=f.D;
+const mfBuild=(m,f)=>{if(m.arr==='apt')return aptBuild(m,f);const gen=[],W=f.W,D=f.D;
  if(m.arr==='stack'){for(let i=0;i<m.floors;i++){const g=mfFloor();
    g.rooms.push(mfRoom(0,'Stair','Stair',[[0,D-16,MF_SW,D]],{u:true,dir:'y',com:m.units>2?1:0,win:null}));g.rooms[0].parts[0].u=true;
    mfFlat(g,{W,D,unit:i+1,SW:MF_SW,floor:i,beds:f.beds,baths:f.baths,compact:f.compact,rear:m.porch,side:{l:mfPct(f.yl,m.units)>0,r:mfPct(f.yr,m.units)>0}});
@@ -996,14 +996,17 @@ const mfBuild=(m,f)=>{const gen=[],W=f.W,D=f.D;
  gen.forEach(g=>mfTrim(g,W,D,{yl:f.yl,yr:f.yr,ftf:f.ftf,units:m.units}));return gen};
 const mfBubbles=gen=>{let id=1;return gen.map(g=>g.rooms.filter(r=>r.type!=='Hall').map(r=>{const p=r.parts[0],a=r.parts.reduce((t,q)=>t+q.w*q.h,0);return{id:id++,name:r.name,type:r.type,sf:Math.round(a),x:mfR2(p.x+p.w/2),y:mfR2(p.y+p.h/2)}}))};
 /* makes the plan for a request and puts it on the lot. Returns {ok} or {no} and leaves everything as it was */
-const mfMake=(req,opt={})=>{const m=mfSpec(req),st=opt.style||S.style,ftf=(STY[st]||{}).ftf,f=mfFit(S,m,ftf);if(f.no)return f;
+const mfMake=(req,opt={})=>{const m=mfSpec(req),st=opt.style||S.style,ftf=(STY[st]||{}).ftf,was=PL&&PL.mf&&PL.mf.arr==='apt',f=mfFit(was&&m.arr!=='apt'?Object.assign({},S,mfYards(S)):S,m,ftf);if(f.no)return f;
+ if(m.arr==='apt'){Object.assign(m,aptFields(f));Object.assign(S,aptYards(m),{mfBig:0,hw:0,uw:0,ud:0,sfst:m.floors,gt:'none'});setFx(0);$('garT').value=S.gt;const gen=mfBuild(m,f);if(opt.style){S.style=opt.style;S.styleAuto=false}
+  PL=S.plan={w:f.W,d:f.D,floors:mfBubbles(gen),gen,mf:m,lock:{gt:S.gt,sel:S.gt},ops:[],mv:[],vx:[],nf:m.floors,hs:0};const p=$('pstyle');if(p)p.value=S.style;pFloor=0;sync();rebuild();return{ok:1,f}}
+ if(was)Object.assign(S,mfYards(S));
  const z=f.z;S.fs=z.front;S.rs=z.rear;S.rsU=1;S.ss=f.side;S.ssU=1;S.mfBig=0;S.hw=0;S.uw=0;S.ud=0;S.sfst=m.floors;S.gt=opt.gt!=null?opt.gt:(hasAlley(S)&&S.pr>0&&S.D-z.front-f.D-8>=34?'detached':'none');setFx(0);$('garT').value=S.gt;
  const gen=mfBuild(m,f),mf=Object.assign(m,{beds:f.beds,baths:f.baths||m.baths,asked:{beds:m.beds,baths:m.baths},compact:f.compact||0,yl:f.yl,yr:f.yr,chi:z.chi?1:0,district:z.district,per:z.per,lot:z.A,by:f.by,notes:f.notes});
  if(opt.style){S.style=opt.style;S.styleAuto=false}
  PL=S.plan={w:f.W,d:f.D,floors:mfBubbles(gen),gen,mf,lock:{gt:S.gt,sel:S.gt},ops:[],mv:[],vx:[],nf:m.floors,hs:0};
  const p=$('pstyle');if(p)p.value=S.style;pFloor=0;sync();rebuild();return{ok:1,f}};
 /* the plan made again from what it was made from, for whatever asks the planner for a new one (a style, a saved version) */
-const mfAgain=()=>{const m=PL.mf,f=mfFit(S,m,(STY[S.style]||{}).ftf);if(f.no)return PL.gen;const gen=mfBuild(m,f);PL.w=f.W;PL.d=f.D;PL.gen=gen;PL.floors=mfBubbles(gen);return gen};
+const mfAgain=()=>{const m=PL.mf,f=mfFit(S,m,(STY[S.style]||{}).ftf);if(f.no)return PL.gen;const gen=mfBuild(m,f);if(m.arr==='apt'){Object.assign(m,aptFields(f),{notes:[]});Object.assign(S,aptYards(m),{sfst:m.floors})}PL.w=f.W;PL.d=f.D;PL.gen=gen;PL.floors=mfBubbles(gen);return gen};
 /* ---- the checks of the planned building (vault/Multifamily/Building code.md, "must enforce") ---- */
 const mfBad=()=>{{const m0=PL.mf;if(m0&&PL.gen){const gap=PL.gen.map((g,i)=>[i,PL.w*PL.d-g.rooms.reduce((t,r)=>t+r.parts.reduce((a,q)=>a+q.w*q.h,0),0)]).filter(q=>q[1]>8);if(gap.length)return gap.map(([i,a])=>'Floor '+(i+1)+': '+Math.round(a)+' sf belong to no room')}}
  const m=PL.mf,out=[],W=PL.w,D=PL.d,G=PL.gen,A=r=>r.parts.reduce((t,q)=>t+q.w*q.h,0),say=(i,t)=>out.push('Floor '+(i+1)+': '+t);if(!G||!G.length)return['no plan'];
@@ -1015,7 +1018,7 @@ const mfBad=()=>{{const m0=PL.mf;if(m0&&PL.gen){const gap=PL.gen.map((g,i)=>[i,P
   const link=new Map(R.map(r=>[r,[]])),exits=new Set();g.doors.forEach(d=>{const on=R.filter(r=>edge(r,d));if(d.kind==='front'||d.kind==='rear'){on.forEach(r=>exits.add(r))}else on.forEach(a=>on.forEach(b=>{if(a!==b&&(a.unit===b.unit||!a.unit||!b.unit))link.get(a).push(b)}));if(on.length<(d.kind==='front'||d.kind==='rear'?1:2))say(i,'a door leads nowhere')});
   R.filter(r=>r.type==='Stair'&&(!r.unit||i>0)).forEach(r=>{if(!r.unit)exits.add(r)});if(m.arr==='side'&&i>0)R.filter(r=>r.type==='Stair').forEach(r=>{exits.add(r);R.filter(h=>h.type==='Hall'&&h.unit===r.unit).forEach(h=>{link.get(h).push(r);link.get(r).push(h)})});
   const NOPASS=/edroom$|^Bathroom$|^Primary bath$|Powder|Closet|Pantry/;
-  R.forEach(r=>{if(r.type==='Stair'||r.type==='Closet')return;const seen=new Set([r]),q=[r];let ok=false;while(q.length){const a=q.shift();if(exits.has(a)&&(a===r||!NOPASS.test(a.type))){ok=true;break}(link.get(a)||[]).forEach(b=>{if(!seen.has(b)&&!NOPASS.test(b.type)){seen.add(b);q.push(b)}})}if(!ok)say(i,(m.arr==='side'?'unit '+r.unit+', ':'')+'no way out from '+r.name+' that avoids bedrooms and baths')});
+  R.forEach(r=>{if(r.type==='Stair'||r.type==='Closet'||m.arr==='apt'&&r.type==='Primary bath')return/* it opens off its own bedroom */;const seen=new Set([r]),q=[r];let ok=false;while(q.length){const a=q.shift();if(exits.has(a)&&(a===r||!NOPASS.test(a.type))){ok=true;break}(link.get(a)||[]).forEach(b=>{if(!seen.has(b)&&!NOPASS.test(b.type)){seen.add(b);q.push(b)}})}if(!ok)say(i,(m.arr==='side'?'unit '+r.unit+', ':'')+'no way out from '+r.name+' that avoids bedrooms and baths')});
   (m.arr==='side'?[1,2]:units).forEach(u=>{const mine=G.flatMap(q=>q.rooms).filter(r=>r.unit===u);if(!mine.length)return;if(!mine.some(r=>r.type==='Kitchen'))say(i,'unit '+u+' has no kitchen');if(!mine.some(r=>/^(Bathroom|Primary bath)$/.test(r.type)))say(i,'unit '+u+' has no bathroom')});
   R.forEach(r=>{const hab=/edroom$|^(Living room|Dining|Family room|Flex room|Kitchen)$/.test(r.type);if(!hab)return;const p=r.parts.reduce((a,q)=>q.w*q.h>a.w*a.h?q:a,r.parts[0]),sf=A(r);
    if(r.type!=='Kitchen'&&(sf<70||Math.min(p.w,p.h)<7))say(i,r.name+' is under 70 sf or 7 ft wide');
@@ -1029,11 +1032,26 @@ const mfBad=()=>{{const m0=PL.mf;if(m0&&PL.gen){const gap=PL.gen.map((g,i)=>[i,P
  /* stairs stack, and the common one meets 7 in risers and 11 in treads */
  const sts=G.map(g=>g.rooms.filter(r=>r.type==='Stair').map(r=>JSON.stringify(r.parts.map(q=>[q.x,q.y,q.w,q.h]))).join());if(new Set(sts).size>1)out.push('The stairs do not stand over each other');
  const r0=G[0].rooms.find(r=>r.type==='Stair');if(r0){const FL=planFL(),q=stairGeo(r0,r0.parts[0],FL),com=m.arr==='stack'&&m.units>2;if(q.rise>(com?7:7.75)/12+.001)out.push('The stair risers are too high');if(q.td<(com?11:10)/12-.001)out.push('The stair treads are too short');if(q.u&&(r0.parts[0].h-q.Ld-(q.m1-1)*q.td)<3.6)out.push('The stair landing at the door is too short')}
- const nf=G[0].doors.filter(d=>d.kind==='front').length;if(nf!==(m.arr==='side'?2:1))out.push('The front doors are wrong');
+ const nf=G[0].doors.filter(d=>d.kind==='front'&&!d.sh).length;if(nf!==(m.arr==='side'?2:1))out.push('The front doors are wrong');
  if(m.arr==='stack'&&!m.porch&&mfExits(m)>1)out.push('A second way out is needed and there is none');
- const lotA=mfZone(S).A;if(m.units>(m.zoned||mfZone(S).byLot))out.push('More units than the lot allows');
- if(W*D*m.floors>S.far*lotA+1)out.push('More floor area than the floor area ratio allows');
- const b=last&&last.b.find(q=>q.main);if(b){if(b.y<(mfChi(S)?Math.min(50,S.D*.3):S.rs)-1)out.push('The building stands in the rear yard');if(S.D-b.y-b.d<S.fs-.05)out.push('The building stands in the front yard');if(b.x<2.95&&m.yl>=3||S.W-b.x-b.w<2.95&&m.yr>=3)out.push('A side yard is under 3 ft')}
+ const apt=m.arr==='apt',lotA=mfZone(S).A;if(!apt&&m.units>(m.zoned||mfZone(S).byLot))out.push('More units than the lot allows');if(apt)out.push(...aptBad());
+ if(W*D*m.floors>(apt?m.far:S.far)*lotA+1)out.push('More floor area than the floor area ratio allows');
+ const b=last&&last.b.find(q=>q.main);if(b){if(b.y<(apt?m.rear:mfChi(S)?Math.min(50,S.D*.3):S.rs)-1)out.push('The building stands in the rear yard');if(S.D-b.y-b.d<S.fs-.05)out.push('The building stands in the front yard');if(b.x<2.95&&m.yl>=3||S.W-b.x-b.w<2.95&&m.yr>=3)out.push('A side yard is under 3 ft')}
+ return out};
+/* what only an apartment building has to meet: two ways out far enough apart, the walk to them, shops with their own doors, an elevator where one is needed (Building code.md) */
+const aptBad=()=>{const m=PL.mf,out=[],G=PL.gen,W=PL.w,D=PL.d,on=(r,d)=>r.parts.some(q=>{const hz=!d.vert,at=hz?d.y1:d.x1,c=hz?(d.x1+d.x2)/2:(d.y1+d.y2)/2;return hz?(Math.abs(q.y-at)<.25||Math.abs(q.y+q.h-at)<.25)&&c>q.x&&c<q.x+q.w:(Math.abs(q.x-at)<.25||Math.abs(q.x+q.w-at)<.25)&&c>q.y&&c<q.y+q.h});
+ const homes=new Set();G.forEach((g,i)=>{const say=t=>out.push('Floor '+(i+1)+': '+t);g.rooms.forEach(r=>{if(r.unit)homes.add(r.unit)});
+  if(m.lay==='corr'){const stairs=g.rooms.filter(r=>r.type==='Stair'),cor=g.rooms.find(r=>r.name==='Corridor');if(stairs.length<2||!cor){say('two stairs and a corridor are needed');return}
+   const sd=stairs.map(s=>g.doors.find(d=>on(s,d)&&on(cor,d)));if(sd.some(d=>!d)){say('a stair does not open on the corridor');return}
+   const P=sd.map(d=>[(d.x1+d.x2)/2,(d.y1+d.y2)/2]);if(Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1])<Math.hypot(W,D)/3)say('the two stairs are too close together');
+   if(cor.parts[0].h<44/12)say('the corridor is under 44 in');
+   const xs=P.map(p=>p[0]);if(Math.max(Math.min(...xs),W-Math.max(...xs))>50)say('a dead end over 50 ft');
+   [...new Set(g.rooms.map(r=>r.unit).filter(Boolean))].forEach(u=>{const R=g.rooms.filter(r=>r.unit===u),e=g.doors.filter(d=>on(cor,d)&&R.some(r=>on(r,d)));if(e.length!==1){say('home '+u+' needs one door on the corridor');return}const ex=(e[0].x1+e[0].x2)/2,ey=(e[0].y1+e[0].y2)/2,inside=Math.max(...R.flatMap(r=>r.parts.flatMap(q=>[[q.x,q.y],[q.x+q.w,q.y],[q.x,q.y+q.h],[q.x+q.w,q.y+q.h]])).map(([x,y])=>Math.abs(x-ex)+Math.abs(y-ey)));if(inside>125)say('more than 125 ft inside home '+u+' to its door');if(inside+Math.min(...P.map(p=>Math.abs(p[0]-ex)+APT_CW))>250)say('more than 250 ft from home '+u+' to a stair')});
+   g.rooms.filter(r=>r.type==='Shop').forEach(r=>{if(!g.doors.some(d=>d.sh&&on(r,d)))say('a shop has no street door')})}});
+ if(homes.size!==m.units)out.push(homes.size+' homes are drawn, not '+m.units);
+ if(!m.ask.zoned&&!m.zoned){const z=aptZone(S,m.shop,m.ask.zone),lot=m.n.reduce((t,n,k)=>t+n*z.lapu[k?0:1],0);if(!z.no&&lot>z.A+.5)out.push('More homes than the lot area allows')}
+ if(m.floors*m.ftf>m.ht+.5)out.push('Higher than the district allows');if(W*D*(m.floors-m.shop)<500*m.units-1)out.push('The homes average under 500 sf');
+ const el=G.map(g=>g.rooms.filter(r=>r.type==='Elevator').map(r=>JSON.stringify(r.parts)).join());if((m.floors>=5||m.shop&&m.units>=4||m.elev)&&el.some(e=>!e))out.push('An elevator is needed and there is none');if(new Set(el).size>1)out.push('The elevator does not stack');
  return out};
 /* exits a floor needs. Chicago: two stairs for three units at three floors or more (a cautious reading, check 14B-10-1006); elsewhere one stair serves up to three floors of four units */
 const mfExits=m=>m.arr!=='stack'||m.units<3?1:m.chi?2:1;
@@ -1094,7 +1112,7 @@ const mfSay=(r,before)=>{const m=PL.mf,o=[(before||'Here is')+' '+mfSum().replac
  return o.join(' ')+(no.length?'\n• '+no.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('\n• '):'')};
 /* ---- colors, materials and style, through the same commands a house takes: kept only if the plan comes out as it was ---- */
 const mfKeep=()=>({st:S.style,sa:S.styleAuto,so:JSON.stringify(S.so||null),mf:JSON.stringify(PL.mf),gt:S.gt,fx:S.fx||0});
-const mfPut=k=>{const m=JSON.parse(k.mf);S.style=k.st;S.styleAuto=k.sa;S.so=JSON.parse(k.so);const f=mfFit(S,m,(STY[k.st]||{}).ftf);S.gt=k.gt;setFx(k.fx);if(!f.no){PL.mf=m;mfAgain();PL.lock={gt:S.gt,sel:S.gt};S.sfst=m.floors}lookDone()};
+const mfPut=k=>{const m=JSON.parse(k.mf);if(PL&&PL.mf&&PL.mf.arr==='apt'&&m.arr!=='apt')Object.assign(S,mfYards(S));S.style=k.st;S.styleAuto=k.sa;S.so=JSON.parse(k.so);const f=mfFit(S,m,(STY[k.st]||{}).ftf);S.gt=k.gt;setFx(k.fx);if(!f.no){PL.mf=m;mfAgain();PL.lock={gt:S.gt,sel:S.gt};S.sfst=m.floors}lookDone()};
 const mfQuiet=c=>{const gen=JSON.stringify(PL.gen),pl=PL,was=S.prog,k=mfKeep();let a='';S.prog='sf';try{a=chQuiet(c)}finally{S.prog=was}
  if(PL!==pl||S.plan!==pl||JSON.stringify(PL.gen)!==gen||!PL.mf){PL=S.plan=pl;PL.gen=JSON.parse(gen);mfPut(k);return null}return a};
 const mfLooks=(t,B)=>{const st=B&&B.look.style&&(BR_ID[B.look.style]||B.look.style);if(st&&STY[st]&&st!==S.style){const f=mfFit(S,PL.mf,STY[st].ftf);if(!f.no){pickStyle(st);S.so=null;mfAgain();S.sfst=PL.mf.floors;lookDone()}}
@@ -1149,6 +1167,193 @@ const mfRun=v=>{const raw=String(v).trim(),t=mfWords(raw);if(!t)return;chFresh()
  const was=$('mlog').children.length,a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
  if(B&&briefLook(B).length){mfLooks(raw,B);if(JSON.stringify(S.so||null)!==so){mfHist.push(k);say('Done.');return}}
  say(/\b(?:paint|color|colour|brick|stucco|siding|stone|roof|porch|trim|window|door|dormer|chimney)\b/.test(t)&&a?a:'I can\'t change single rooms or add parts to a building with several units yet. Say the number of units, bedrooms or baths, or a style, color or material.')};
+/* ---- apartment buildings: homes on a corridor with two stairs (a narrow lot: one flat a floor over the shop), shops on the ground floor or homes there too. Same data as every other plan: rooms, doors and windows per floor (vault/Multifamily) ---- */
+const APT_MIN=[17,23,34],APT_MAX=[22,30,44],APT_N=['studio','one-bedroom','two-bedroom'],APT_CW=5.5,APT_SW=9,APT_ELW=8,APT_ELD=8.5,APT_STD=17;
+/* districts. Chicago values: vault/Multifamily/Zoning and laws.md (an old copy of the ordinance, check the current text). lapu = sf of lot a home [dwelling, efficiency] */
+const APT_R={RS1:{no:1},RS2:{no:1},RS3:{no:1},'RT3.5':{lapu:[1250,1250],far:1.05,ht:35,min:2500},RT4:{lapu:[1000,1000],far:1.2,ht:38,min:1650,eff:.2},'RM4.5':{lapu:[700,700],far:1.7,ht:45,ht2:47,htW:32,min:1650,eff:.2},RM5:{lapu:[400,400],far:2,ht:45,ht2:47,htW:32,min:1650,eff:.2},'RM5.5':{lapu:[400,400],far:2.5,ht:47,ht2:60,htW:75.01,min:1650,eff:.25},RM6:{lapu:[300,135],far:4.4,ht:75,min:1650,eff:.3},'RM6.5':{lapu:[300,135],far:6.6,ht:75,min:1650}};
+const APT_B={'1':{lapu:[2500,2500],far:1.2,htC:[38,38,38,38],ht:[38,38,38,38],eff:.1},'1.5':{lapu:[1350,1350],far:1.5,htC:[38,38,38,38],ht:[38,38,38,38],eff:.15},'2':{lapu:[1000,700],far:2.2,htC:[47,50,50,50],ht:[45,45,45,45],eff:.2},'3':{lapu:[400,300],far:3,htC:[50,55,65,65],ht:[50,50,60,60],eff:.2},'5':{lapu:[200,135],far:5,htC:[50,55,70,80],ht:[50,50,65,75],eff:.3}};
+const aptDist=t=>{const m=/\b(rs-?[123]|rt-?3\.5|rt-?4a?|rm-?4\.5|rm-?5\.5|rm-?5|rm-?6\.5|rm-?6|[bc][123]-?(?:1\.5|[1235]))(?![\w.])/i.exec(String(t));if(!m)return null;const u=m[1].toUpperCase().replace(/A$/,'');if(/^[BC]/.test(u))return u.slice(0,2)+'-'+u.slice(2).replace(/^-/,'');const k=u.replace('-','');return k};
+const aptZone=(s,shop,zone)=>{const W=s.W,D=s.D,A=Math.round(s.parcel?s.parcel.area:W*D),chi=mfChi(s),r1=v=>Math.round(v*10)/10;
+ if(!chi){const c=city(s.city);return shop?{chi,A,code:'',name:'a mixed-use district, assumed, check with the town',lapu:[1000,1000],far:Math.max(2,c.mf[0]),ht:Math.max(45,c.mf[1]),front:0,side:0,rear:20,min:0}:{chi,A,code:'',name:'an apartment district, assumed, check with the town',lapu:[2000,2000],far:c.mf[0],ht:c.mf[1],front:c.sb[0],side:Math.max(3,sideYd(c,W)),rear:rearYd(c,D),min:0}}
+ const code=zone||(shop?'B3-2':'RT4'),name=(zone?'your district ':'district ')+code+(zone?'':' assumed, check the zoning map');
+ if(/^[BC]/.test(code)){const q=APT_B[code.split('-')[1]]||APT_B['2'],k=W<=25?0:W<50?1:W<100?2:3;return{chi,A,code,name,bc:1,lapu:q.lapu,eff:q.eff,far:q.far,ht:(shop?q.htC:q.ht)[k],front:0,side:0,rear:30,min:0,no:code[0]==='C'&&code[1]==='3'?code+' does not allow homes':''}}
+ const q=APT_R[code]||APT_R.RT4;if(q.no)return{chi,A,code,name,no:code+' does not allow an apartment building (three homes or more)'};
+ return{chi,A,code,name,lapu:q.lapu,eff:q.eff,far:q.far,ht:q.htW&&W>=q.htW?q.ht2:q.ht,front:Math.round(Math.min(15,D*.12)),side:r1(Math.max(3,Math.min(5,Math.max(W*.08,W*.1)))),rear:Math.round(Math.min(50,D*.3)),min:q.min,no:shop?code+' does not allow shops; a business district does (say "zoned B3-2")':''}};
+/* ---- one home: w along its window wall, du deep from the corridor. u runs along the wall, v from the corridor to the windows ---- */
+const aptHome=(g,o)=>{const {x0,w,du,yc,dir,unit,type,baths,mir}=o,K=10,X=u=>mfR2(x0+(mir?w-u:u)),Y=v=>mfR2(yc+dir*v),
+ rm=(name,ty,a,b,c,d)=>{const p=X(a),q=X(c),r=Y(b),e=Y(d),m=mfRoom(unit,name,ty,[[Math.min(p,q),Math.min(r,e),Math.max(p,q),Math.max(r,e)]]);g.rooms.push(m);return m},
+ hdoor=(v,a,wd,kind,into)=>{const p=X(a),q=X(a+wd);g.doors.push(mfDoor(1,Y(v),Math.min(p,q),wd,kind,into*dir))},
+ vdoor=(u,v,wd,kind,into)=>{const p=Y(v),q=Y(v+wd);g.doors.push(mfDoor(0,X(u),Math.min(p,q),wd,kind,mir?-into:into))},
+ win=(u,wd,ty)=>g.wins.push(mfWin(1,Y(du),X(u),wd,ty,unit));
+ const living=(a,c)=>{rm('Living room','Living room',a,K,c,du);const L=c-a;win((a+c)/2,Math.min(8,mfR2(L-3.5)),'full')},
+  bed=(a,c,name,ty)=>{rm(name,ty,a,K,c,du);if(c-a>=12){win(a+(c-a)*.3,3,'egress');win(a+(c-a)*.72,3,'egress')}else win((a+c)/2,4,'egress')};
+ if(type===0){const bw=5.5,ew=4.5;living(0,w);rm('Bathroom','Bathroom',0,0,bw,K);rm('Entry','Entry',bw,0,bw+ew,K);rm('Kitchen','Kitchen',bw+ew,0,w,K);
+  hdoor(0,bw+.75,3,'door',1);hdoor(K,bw+.75,3,'open',1);vdoor(bw,1,2.67,'door',-1);vdoor(bw+ew,1,3.5,'open',1);hdoor(K,bw+ew+.5,Math.max(5,mfR2(w-bw-ew-1.5)),'open',1)}
+ else if(type===1){const wb=mfR2(Math.max(10.5,Math.min(13,w*.46))),wl=mfR2(w-wb),kw=mfR2(wl-4.5),bw=6;living(0,wl);bed(wl,w,'Bedroom','Bedroom');
+  rm('Kitchen','Kitchen',0,0,kw,K);rm('Entry','Entry',kw,0,wl,K);rm('Bathroom','Bathroom',wl,0,wl+bw,K);if(w-wl-bw>=2)rm('Closet','Closet',wl+bw,0,w,K);
+  hdoor(0,kw+.75,3,'door',1);hdoor(K,kw+.75,3,'open',1);vdoor(kw,1,3.5,'open',-1);hdoor(K,.75,Math.max(5,Math.min(8,mfR2(kw-1.5))),'open',-1);vdoor(wl,1,2.67,'door',1);vdoor(wl,K+.3,2.67,'door',1);
+  if(w-wl-bw>=2)hdoor(K,wl+bw+.25,Math.min(5,mfR2(w-wl-bw-.5)),'slide',-1)}
+ else{const wb1=mfR2(Math.max(10.5,Math.min(13,w*.3))),wb2=mfR2(Math.max(11,Math.min(13.5,w*.31))),wl=mfR2(w-wb1-wb2),x2=mfR2(wb1+wl),ew=4.5,bw=6;
+  bed(0,wb1,'Primary bedroom','Primary bedroom');living(wb1,x2);bed(x2,w,'Bedroom 2','Bedroom');
+  rm('Kitchen','Kitchen',wb1,0,x2-ew,K);rm('Entry','Entry',x2-ew,0,x2,K);rm('Bathroom','Bathroom',x2,0,x2+bw,K);
+  if(w-x2-bw>=2){rm('Closet','Closet',x2+bw,0,w,K);hdoor(K,x2+bw+.25,Math.min(5,mfR2(w-x2-bw-.5)),'slide',-1)}else{g.rooms[g.rooms.length-1].parts[0]={x:Math.min(X(x2),X(w)),y:Math.min(Y(0),Y(K)),w:mfR2(w-x2),h:K}}
+  const two=baths>1,cw=two?mfR2(wb1-5.5):wb1;rm('Closet','Closet',0,0,cw,K);hdoor(K,.75,Math.min(3.5,mfR2(cw-1.5)),'slide',1);
+  if(two){rm('Primary bath','Primary bath',cw,0,wb1,K);hdoor(K,cw+1,2.5,'door',-1)}
+  hdoor(0,x2-ew+.75,3,'door',1);hdoor(K,x2-ew+.75,3,'open',1);vdoor(x2-ew,1,3.5,'open',-1);hdoor(K,wb1+.75,Math.max(5,Math.min(8,mfR2(wl-ew-1.5))),'open',-1);vdoor(x2,1,2.67,'door',1);vdoor(wb1,K+.3,2.67,'door',-1);vdoor(x2,K+.3,2.67,'door',1)}};
+/* ---- which homes stand in the free stretches of one floor. segs: widths; want: homes to place; mix: kinds allowed, in the order they are taken; room(t): whether the lot area takes one more of that kind ---- */
+const aptPack=(segs,want,mix,st)=>{const L=segs.map(w=>({w,left:w,u:[]}));let n=0;
+ while(n<want){let t=mix[st.i%mix.length];const order=[t,...mix.filter(k=>k<t).sort((a,b)=>b-a)];let placed=0;
+  for(const k of order){if(!st.ok(k))continue;const s=L.filter(q=>q.left>=APT_MIN[k]-.01).sort((a,b)=>b.left-a.left)[0];if(!s)continue;s.u.push({t:k,w:APT_MIN[k]});s.left-=APT_MIN[k];st.add(k);n++;placed=1;break}
+  st.i++;if(!placed)break}
+ /* width that is left: first a bigger kind where it is among those asked, then wider homes, then a room of its own */
+ L.forEach(s=>{for(let more=1;more;){more=0;for(const u of s.u.slice().sort((a,b)=>a.t-b.t)){const up=mix.filter(k=>k>u.t).sort((a,b)=>a-b)[0];if(up!=null&&s.left>=APT_MIN[up]-u.w&&s.left>APT_MAX[u.t]-u.w&&st.swap(u.t,up)){s.left-=APT_MIN[up]-u.w;u.t=up;u.w=APT_MIN[up];more=1;break}}}
+  for(let k=0;k<3&&s.left>.01;k++){const open=s.u.filter(u=>u.w<APT_MAX[u.t]-.01);if(!open.length)break;const add=s.left/open.length;open.forEach(u=>{const a=Math.min(add,APT_MAX[u.t]-u.w);u.w+=a;s.left-=a})}
+  if(s.left>.01&&s.left<7&&s.u.length){const add=s.left/s.u.length;s.u.forEach(u=>u.w+=add);s.left=0}s.u.forEach(u=>u.w=mfR2(u.w))});
+ return L};
+/* ---- a corridor floor. c: {W,du,dr,dr... ,elev,ground,shop}. Returns the rear and front free stretches, and draws the floor when given the homes ---- */
+const aptSegs=c=>{const {W,elev,ground,shop,dr}=c,lw=APT_SW+(elev?APT_ELW:0),rear=[],front=[];let rx0=lw,rx1=W-APT_SW,services=0;
+ if(ground){services=Math.min(rx1-rx0,W>=90?34:24);if(!shop&&rx1-rx0-services<APT_MIN[0])services=rx1-rx0;if(shop)services=rx1-rx0}
+ if(dr>=24&&rx1-rx0-services>=APT_MIN[0])rear.push([rx0,rx1-services]);
+ const lob=ground?(W>=60?14:10):0,lx=lob?mfR2((W-lob)/2):0;
+ if(!ground)front.push([0,W]);else if(!shop){if(lx>=APT_MIN[0])front.push([0,lx]);if(W-lx-lob>=APT_MIN[0])front.push([mfR2(lx+lob),W])}
+ return{rear,front,rx0,rx1,services,lob,lx,lw}};
+const aptFloor=(c,next)=>{const {W,D,du,dr,elev,ground,shop,baths}=c,q=aptSegs(c),g=mfFloor(),yc=mfR2(dr+APT_CW),H=(a,b,x,y,kind,wd,into)=>g.doors.push(mfDoor(1,y,mfR2((a+b)/2-(wd||3)/2),wd||3,kind||'door',into||1)),
+  add=(name,type,parts,o)=>{const r=mfRoom(0,name,type,parts,o);g.rooms.push(r);return r},wn=(x,y,w,t)=>g.wins.push(mfWin(1,y,x,w,t||'std',0));
+ /* the two stairs at the ends, their doors on the corridor */
+ const st=(x,nm)=>{const r=add(nm,'Stair',[[x,dr-APT_STD,x+APT_SW,dr]],{u:true,dir:'y',com:1,win:null});r.parts[0].u=true;H(x,x+APT_SW,0,dr,'door',3,-1)};st(0,'Stair');st(W-APT_SW,'Stair');
+ if(elev){add('Elevator','Elevator',[[APT_SW,dr-APT_ELD,APT_SW+APT_ELW,dr]]);H(APT_SW,APT_SW+APT_ELW,0,dr,'door',3.5,-1)}
+ add('Corridor','Hall',[[0,dr,W,yc]]);
+ /* what lies behind the stairs and the elevator */
+ const behind={l:elev?[[0,0,APT_SW,dr-APT_STD],[APT_SW,0,APT_SW+APT_ELW,dr-APT_ELD]]:[[0,0,APT_SW,dr-APT_STD]],r:[[W-APT_SW,0,W,dr-APT_STD]]};
+ const rear=next.rear.slice(),front=next.front.slice();
+ if(ground){/* a way from each stair straight outside at the rear */
+  ['l','r'].forEach(k=>{const P=behind[k].filter(p=>p[3]-p[1]>.5);add('Exit passage','Hall',P);const x=k==='l'?APT_SW/2:W-APT_SW/2;H(x-1.5,x+1.5,0,dr-APT_STD,'door',3,-1);g.doors.push(mfDoor(1,0,x-1.5,3,'rear',1))})}
+ /* the rear band, left to right */
+ const run=[];{let x=q.rx0;rear.forEach(u=>{run.push({x,w:u.w,u});x=mfR2(x+u.w)});if(q.rx1-x>.05){const left=mfR2(q.rx1-x);if(ground&&q.services){const names=(left>=40?[['Trash room',.2],['Bike room',.35],['Laundry',.25],['Utility room',.2]]:left>=22?[['Trash room',.3],['Bike room',.4],['Utility room',.3]]:left>=11?[['Trash room',.5],['Utility room',.5]]:[['Utility room',1]]);let a=x;names.forEach(([n,k],i)=>{const b=i===names.length-1?q.rx1:mfR2(a+left*k);run.push({x:a,w:mfR2(b-a),svc:n});a=b})}else run.push({x,w:left,svc:left>=14&&dr>=24?'Common room':'Storage'})}}
+ if(!run.length)run.push({x:q.rx0,w:0,svc:null});
+ run.forEach((s,i)=>{if(!s.w)return;const y0=0;
+  if(s.u){aptHome(g,{x0:s.x,w:s.w,du:dr,yc:dr,dir:-1,unit:s.u.unit,type:s.u.t,baths,mir:i===run.length-1&&run.length>1});return}
+  const r=add(s.svc,s.svc==='Common room'?'Common room':s.svc,[[s.x,y0,s.x+s.w,dr]]);H(s.x,s.x+s.w,0,dr,'door',Math.min(3,s.w-1),-1);if(s.svc==='Common room'){wn(s.x+s.w/2,0,Math.min(8,s.w-4),'full')}});
+ /* behind the core, on the floors above: a storeroom of the home or room beside it */
+ if(!ground)['l','r'].forEach(k=>{const P=behind[k].filter(p=>p[3]-p[1]>.5);if(!P.length)return;const edge=k==='l'?q.rx0:q.rx1,s=k==='l'?run[0]:run[run.length-1];
+  if(s&&s.u){const r=mfRoom(s.u.unit,'Storage','Closet',P);g.rooms.push(r);const t=g.rooms.find(o=>o!==r&&o.unit===s.u.unit&&o.parts.some(p=>Math.abs((k==='l'?p.x:p.x+p.w)-edge)<.05&&p.y<.05));
+    if(t){const p=t.parts[0],top=Math.min(p.y+p.h,...P.filter(b=>Math.abs((k==='l'?b[2]:b[0])-edge)<.05).map(b=>b[3]));g.doors.push(mfDoor(0,edge,mfR2(Math.max(.3,top-3.2)),2.67,'door',k==='l'?-1:1))}}
+  else if(s&&s.svc){const t=g.rooms.find(o=>o.name===s.svc&&o.parts.some(p=>Math.abs(p.x-s.x)<.05&&p.y<.05));if(t)t.parts.push(...mfRoom(0,'','',P).parts)}
+  else add('Storage','Storage',P)});
+ /* the front band */
+ if(!ground){let x=0;(front[0]||[]).forEach((u,i)=>{aptHome(g,{x0:x,w:u.w,du,yc,dir:1,unit:u.unit,type:u.t,baths,mir:i===front[0].length-1&&front[0].length>1});x=mfR2(x+u.w)});if(W-x>.05){add('Common room','Common room',[[x,yc,W,D]]);H(x,W,0,yc,'door',3,1);wn((x+W)/2,D,Math.min(8,W-x-4),'full')}}
+ else{const {lob,lx}=q;add('Lobby','Lobby',[[lx,yc,lx+lob,D]]);g.doors.unshift(mfDoor(1,D,mfR2(lx+lob/2-1.75),3.5,'front',-1));H(lx,lx+lob,0,yc,'open',Math.min(6,lob-2),1);wn(lx+1.4,D,1.8,'shop');wn(lx+lob-1.4,D,1.8,'shop');
+  const segs=[[0,lx],[mfR2(lx+lob),W]];
+  if(shop){let k=0;const many=Math.max(1,Math.ceil((segs[0][1]-segs[0][0])*(D-yc)/2400));segs.forEach(([a,b])=>{if(b-a<.5)return;if(b-a<12){add('Storage','Storage',[[a,yc,b,D]]);H(a,b,0,yc,'door',3,1);return}const n=Math.max(1,Math.min(Math.ceil((b-a)*(D-yc)/2400),Math.floor((b-a)/14))),sw=(b-a)/n;for(let i=0;i<n;i++)aptShop(g,mfR2(a+i*sw),mfR2(i===n-1?b:a+(i+1)*sw),yc,D)})}
+  else{segs.forEach(([a,b],side)=>{if(b-a<.5)return;const mine=front[side]||[];let x=a;mine.forEach(u=>{aptHome(g,{x0:x,w:u.w,du,yc,dir:1,unit:u.unit,type:u.t,baths,mir:side===1});x=mfR2(x+u.w)});if(b-x>.05){add('Storage','Storage',[[x,yc,b,D]]);H(x,b,0,yc,'door',Math.min(3,b-x-1),1)}})}}
+ return g};
+/* a shop: one room with its own street door, glass along the rest of the front, a toilet in a rear corner */
+const aptShop=(g,a,b,y0,D)=>{const t=mfRoom(0,'Shop','Shop',[[a,y0+8,b,D],[a+7,y0,b,y0+8]]);g.rooms.push(t);g.rooms.push(mfRoom(0,'Toilet room','Powder room',[[a,y0,a+7,y0+8]]));g.doors.push(mfDoor(1,y0+8,a+2,3,'door',-1));
+ const dx=mfR2(a+1.2);const d=mfDoor(1,D,dx,3.5,'front',-1);d.sh=1;g.doors.push(d);const s=dx+3.5+.5,e=b-.9,n=Math.max(1,Math.ceil((e-s)/12)),w=(e-s)/n;for(let i=0;i<n;i++)g.wins.push(mfWin(1,D,s+w*(i+.5),mfR2(w-.5),'shop',0))};
+/* ---- what stands on this lot. ask: {shop, units, beds, mix, floors, baths, elev} ---- */
+const aptFit=(s,m)=>{const a=m.ask,shop=a.shop?1:0,z=aptZone(s,shop,a.zone);if(z.no)return{no:z.no,z};
+ const W0=s.W,D0=s.D,W=Math.min(160,mfR2(W0-2*z.side)),Dmax=mfR2(D0-z.front-z.rear),ftf=shop?11:10,mix=a.beds!=null?[Math.min(2,a.beds)]:a.mix&&a.mix.length?a.mix:[1,2,1,0],baths=a.baths>1?2:1,what='An apartment building'+(shop?' with shops':'');
+ const small=()=>shop?'Shops with one or two flats over them would need a wider lot':'A two-flat or three-flat fits a lot like this';
+ if(z.min&&z.A<z.min)return{no:`${what} needs a lot of ${fmt(z.min)} sf here and this one has ${fmt(z.A)} (${z.name})`,z};
+ const cap0=a.zoned||1e9,want=Math.min(a.units||1e9,cap0),maxRes=Math.min(shop?4:5,Math.floor((z.ht+.01)/ftf)-shop,a.floors?Math.max(1,a.floors-shop):9),FARsf=z.far*z.A;
+ if(maxRes<1)return{no:`The height limit of ${z.ht} ft does not take ${shop?'a shop with a floor of homes over it':'a floor of homes'} (${z.name})`,z};
+ let best=null,why='';const note=w=>{why=why||w};
+ /* the lot area a home takes, and the share of studios, as the district allows them */
+ const meter=()=>{const st={i:0,lot:0,n:[0,0,0],kind:k=>z.lapu[k?0:1],total:()=>st.n[0]+st.n[1]+st.n[2],ok:k=>(a.zoned||st.lot+st.kind(k)<=z.A+.5)&&(k!==0||!z.eff||mix.length===1||st.n[0]+1<=Math.max(1,Math.floor(z.eff*(st.total()+2)))),add:k=>{st.n[k]++;st.lot+=st.kind(k)},swap:(i,j)=>{const nl=st.lot-st.kind(i)+st.kind(j);if(!a.zoned&&nl>z.A+.5)return false;st.lot=nl;st.n[i]--;st.n[j]++;return true}};return st};
+ const consider=q=>{const asked=a.floors?Math.abs(q.floors-a.floors):0,score=[Math.min(q.units,want),-asked,-q.floors,-(q.waste),-Math.abs(q.du-28)];if(!best||score.some((v,i)=>v!==best.score[i]&&score.slice(0,i).every((x,j)=>x===best.score[j])&&v>best.score[i]))best=Object.assign(q,{score})};
+ if(W>=34){for(let nRes=1;nRes<=maxRes;nRes++){const floors=nRes+shop;if(floors<2||floors>5)continue;
+   for(const du of[30,28,26,24])for(const dbl of[1,0]){const dr=dbl?du:22,D=mfR2(dr+APT_CW+du);if(D>Dmax+.01){note(`only ${mfR2(Math.max(0,Dmax))} ft of depth are left by the setbacks`);continue}if(W*D*floors>FARsf+1){note('the floor area ratio is full');continue}
+    for(const elev of[0,1]){if(!elev&&(floors>=5||a.elev))continue;
+     const c={W,D,du,dr,elev,shop,baths},res=[];for(let f=shop;f<floors;f++)res.push(aptSegs(Object.assign({},c,{ground:f===0})));
+     const st=meter(),fl=[];let left=want;res.forEach((q,i)=>{const share=Math.ceil(left/(res.length-i)),segs=[...q.rear,...q.front].map(p=>p[1]-p[0]);const L=aptPack(segs,Math.min(share,99),mix,st),nr=q.rear.length,r={rear:L.slice(0,nr).flatMap(x=>x.u),front:L.slice(nr).map(x=>x.u),waste:L.reduce((t,x)=>t+x.left,0)};fl.push(r);left-=r.rear.length+r.front.reduce((t,x)=>t+x.length,0)});
+     const units=st.total();if(!units||units<(want<1e9?1:3)){continue}
+     /* three homes up to four without an elevator; shops under four or more homes need one (FHA: the lowest homes are above the ground) */
+     if(!elev&&shop&&units>=4)continue;if(elev&&!(floors>=5||a.elev||shop&&units>=4))continue;
+     if(units*500>W*D*nRes){note('the homes would average under 500 sf');continue}
+     consider({lay:'corr',W,D,du,dr,elev,floors,units,fl,n:st.n.slice(),waste:Math.round(fl.reduce((t,r)=>t+r.waste,0))})}}}}
+ /* a narrow lot: one flat a floor over the shop, a front stair and a back porch */
+ if(!best&&shop&&!a.elev){const side=Math.max(3,z.side),w=Math.min(28,mfR2(W0-2*side)),beds=mix.includes(2)?2:mix.includes(1)?1:0;
+  if(w>=18){for(let b=beds;b>=0;b--){for(const compact of[0,1]){const q=mfFlatSize(w,b,1,MF_SW,compact);if(q.D>Dmax-MF_PD||q.D<36)continue;
+       const nRes=Math.min(maxRes,3,Math.floor(Math.min(a.zoned||Math.floor(z.A/z.lapu[0]),want)),Math.floor((FARsf/(w*q.D))-1+.001));if(nRes<1){note(z.A/z.lapu[0]<1?'the lot is too small for a home here':'the floor area ratio leaves no room for a floor of homes over the shop');continue}
+       best={lay:'tier',W:w,D:q.D,side,floors:nRes+1,units:nRes,n:[0,0,0].map((_,i)=>i===b?nRes:0),beds:b,compact,elev:0};break}if(best)break}
+     if(!best)note(`${mfR2(Math.max(0,Dmax))} ft of depth are too little for a flat`)}}
+ if(!best){const narrow=W<34&&(!shop||W0-6<18);return{no:`${what} does not fit this lot: ${shop&&a.elev&&W<34?`an elevator needs 34 ft of building and ${mfR2(Math.max(0,W))} ft are left`:narrow?(shop?`it needs 24 ft of lot width`:`homes on a corridor need 34 ft of building and ${mfR2(Math.max(0,W))} ft are left. ${small()}`):why||'no legal floor plan'} (${z.name})`,z}}
+ /* parking: stalls 9 by 18 off the alley, behind the building; none is drawn under or inside it */
+ const by=D0-z.front-best.D-(best.lay==='tier'?MF_PD:0),per=Math.max(0,Math.floor((W0-2)/9)),pr=z.chi?1:city(s.city).pk,stalls=pr&&hasAlley(s)&&by>=18?Math.max(0,Math.min(per-(per>2?1:0),Math.ceil(best.units*pr))):0;
+ return Object.assign(best,{ftf,shop,z,baths:best.lay==='tier'?1:baths,mix,stalls,pr,front:z.front,rear:z.rear,side:best.lay==='tier'?best.side:z.side,ok:1})};
+const aptBuild=(m,f)=>{const gen=[];
+ if(f.lay==='corr'){const c={W:f.W,D:f.D,du:f.du,dr:f.dr,elev:f.elev,shop:f.shop,baths:f.baths};let unit=0;
+  for(let i=0;i<f.floors;i++){const ground=i===0,r=ground&&f.shop?{rear:[],front:[]}:f.fl[i-f.shop],num=u=>Object.assign({},u,{unit:++unit});
+   const rear=r.rear.map(num),front=r.front.map(q=>q.map(num));gen.push(aptFloor(Object.assign({},c,{ground}),{rear,front}))}}
+ else{const W=f.W,D=f.D,y1=D-16;
+  for(let i=0;i<f.floors;i++){const g=mfFloor();g.rooms.push(mfRoom(0,'Stair','Stair',[[0,D-16,MF_SW,D]],{u:true,dir:'y',com:1,win:null}));g.rooms[0].parts[0].u=true;
+   if(!i){g.doors.push(mfDoor(1,D,MF_SW/2-1.6,3.2,'front',-1));
+    const ys=mfR2(Math.max(16,D*.36)),bk=mfR2(ys);g.rooms.push(mfRoom(0,'Shop','Shop',[[MF_SW,ys,W,D]]));const d=mfDoor(1,D,MF_SW+1,3.5,'front',-1);d.sh=1;g.doors.push(d);const s=MF_SW+5,e=W-.9;if(e-s>2)g.wins.push(mfWin(1,D,(s+e)/2,mfR2(e-s),'shop',0));
+    if(y1-ys>.5)g.rooms[g.rooms.length-1].parts.push(...mfRoom(0,'','',[[0,ys,MF_SW,y1]]).parts);
+    const xm=mfR2(W-7);g.rooms.push(mfRoom(0,'Toilet room','Powder room',[[xm,bk-8,W,bk]]));g.rooms.push(mfRoom(0,'Passage','Hall',[[xm-4,0,xm,bk],[xm,0,W,bk-8]]));g.rooms.push(mfRoom(0,'Trash room','Trash room',[[0,0,xm-4,bk/2]]));g.rooms.push(mfRoom(0,'Utility room','Utility room',[[0,bk/2,xm-4,bk]]));
+    g.doors.push(mfDoor(1,bk,xm-3.6,3,'door',1),mfDoor(0,xm,bk-6,2.5,'door',1),mfDoor(0,xm-4,bk*.25-1.5,3,'door',-1),mfDoor(0,xm-4,bk*.75-1.5,3,'door',-1),mfDoor(1,0,xm-3.6,3,'rear',1))}
+   else{mfFlat(g,{W,D,unit:i,SW:MF_SW,floor:i,beds:f.beds,baths:1,compact:f.compact,rear:1,side:{l:true,r:true}});g.wins.push(mfWin(1,D,MF_SW/2,3,'std',0));g.wins.push(mfWin(0,0,D-8,2.5,'std',0))}
+   gen.push(g)}
+  gen.forEach(g=>mfTrim(g,W,D,{yl:f.side,yr:f.side,ftf:f.ftf,units:3}))}
+ return gen};
+/* the style of a house, made to fit a building on the sidewalk: no raised floor, porch, pitched roof or other parts of a house; its walls, colors and windows stay */
+function isApt(s){return !!(s&&s.plan&&s.plan.mf&&s.plan.mf.arr==='apt')}
+function aptStyle(o){return Object.assign(o,{roof:'flat',pitch:0,over:0,raise:0,par:2.5,slab:0,porch:'none',pd:0,stoop:false,door:'center',fb:null,tur:null,xt:null,rf:null,dorm:'none',gbs:null,gables:null,chx:null,cht:0,chim:0,ht:0,party:false,shut:false,fr:[],gf:0})}
+/* what the front carries besides the plan's own windows and doors: a band for the shop signs, piers between the shops, a canopy over the lobby, the tops of the stairs and elevator on the roof, and the parking stalls */
+const aptExtras=(b,st)=>{const m=S.plan&&S.plan.mf;if(!m||m.arr!=='apt'||!b.main)return[];const out=[],X=b.x,Y=b.y+b.d,fl=b.fl,H=b.h,g=S.plan.gen;
+ const B=(g9,w,x0,y0,x1,y1,z0,z1)=>{if(x1-x0>.01&&y1-y0>.01&&z1-z0>.01)out.push({k:'mfp',g:g9,w,P:[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]})};
+ const sx=b.w/S.plan.w,shops=g[0].rooms.filter(r=>r.type==='Shop');
+ if(shops.length){B('trim','w',X,Y,X+b.w,Y+.22,fl-1.9,fl-.35);const xs=[...new Set(shops.flatMap(r=>[Math.min(...r.parts.map(p=>p.x)),Math.max(...r.parts.map(p=>p.x+p.w))]).map(v=>+v.toFixed(2)))];xs.forEach(x=>{const a=Math.max(0,Math.min(b.w-.8,x*sx-.4));B('trim','w',X+a,Y,X+a+.8,Y+.3,0,fl-1.9)})}
+ const d=g[0].doors.find(q=>q.kind==='front'&&!q.sh);if(d)B('porch_roof','w',X+d.x1*sx-1,Y,X+d.x2*sx+1,Y+2.6,8.4,8.75);
+ const q=g[g.length-1].rooms.filter(r=>r.type==='Stair'||r.type==='Elevator');if(m.lay==='corr')q.forEach(r=>{const p=r.parts[0];B('stair_house','d',X+p.x*sx,b.y+p.y,X+(p.x+p.w)*sx,b.y+p.y+p.h,H,H+(r.type==='Elevator'?6:4.5))});
+ for(let i=0;i<(m.stalls||0);i++){const x0=1+i*9;B('paving','c',x0,1,x0+8.6,19,-.02,.05);B('trim','w',x0+8.7,1,x0+8.95,19,.05,.08)}
+ return out};
+/* what a fitted building puts into S.plan.mf, and the yards it stands in */
+const aptFields=f=>({units:f.units,floors:f.floors,beds:Math.max(0,f.n.reduce((m,n,i)=>n?i:m,0)),n:f.n.slice(),baths:f.baths,porch:f.lay==='tier'?1:0,lay:f.lay,elev:f.elev,shop:f.shop,ftf:f.ftf,yl:f.side>=2.99?f.side:0,yr:f.side>=2.99?f.side:0,chi:f.z.chi?1:0,district:f.z.name,code:f.z.code,per:f.z.lapu[0],lot:f.z.A,far:f.z.far,ht:f.z.ht,front:f.front,rear:f.rear,side:f.side,stalls:f.stalls,pr:f.pr,by:'lot',notes:[]});
+/* the yards of a building on the sidewalk are its district's; leaving it, the town's usual ones come back */
+const mfYards=s=>{const c=city(s.city);return{fs:c.sb[0],rs:rearYd(c,s.D),rsU:0,ss:sideYd(c,s.W),ssU:0,sss:Math.max(5,Math.round(c.sb[0]*.6))}};
+const aptYards=m=>({fs:m.front,rs:m.rear,rsU:1,ss:m.side,ssU:1,sss:m.side});
+const aptSay=a=>{const out=[];[0,1,2].forEach(k=>{if(a[k])out.push(a[k]+' '+APT_N[k]+(a[k]>1&&k===0?'s':''))});return mfList(out)};
+const aptSum=()=>{const m=PL.mf,res=m.floors-m.shop;return`An apartment building${m.shop?' with shops on the ground floor':''}: ${m.units} home${m.units>1?'s':''} (${aptSay(m.n)}) on ${res} floor${res>1?'s':''}${m.shop?' above':''}, ${Math.round(PL.w)} × ${Math.round(PL.d)} ft.`};
+const aptExitSay=()=>{const m=PL.mf;return m.lay==='corr'?`Two stairs at the ends of the corridor, each with its own door outside${m.elev?', and an elevator':''}.`:'One flat a floor: a front stair and a back porch with stairs, two ways out.'};
+const aptPark=()=>{const m=PL.mf,need=Math.ceil(m.units*m.pr);return m.stalls?`${m.stalls} parking space${m.stalls>1?'s':''} off the alley at the rear${need>m.stalls?`, ${need-m.stalls} short of the ${need} assumed`:''}.`:need?`No parking is drawn; ${need} space${need>1?'s':''} may be asked for, unless the lot is near transit (Illinois bars minimums there).`:'No parking is drawn.'};
+const aptRuleSay=()=>{const m=PL.mf;return`Zoning: ${m.district}. Sprinklers are assumed.${m.units>=4?' Federal accessibility rules apply to the '+(m.elev?'homes':'ground-floor homes')+'; check the bath and kitchen clearances.':''}`};
+/* what the district would carry: the lowest one that takes the homes asked for */
+const aptHigher=n=>{const m=PL.mf,list=m.shop?['B3-3','B3-5']:['RM4.5','RM5','RM6'];if(!m.chi)return null;for(const z of list){const f=aptFit(S,{ask:Object.assign({},m.ask,{zone:z,units:n})});if(f.ok&&f.units>Math.max(m.units,0))return{z,units:f.units}}return null};
+const aptAnswer=(r,before)=>{const m=PL.mf,a=m.ask,o=[(before||'Here is')+' '+aptSum().replace(/^An/,'an'),aptExitSay(),aptPark(),aptRuleSay()],no=[];
+ const want=a.units||0;if(want&&want>m.units){const h=aptHigher(want);no.push(`${want} homes do not fit: this lot takes ${m.units} here${h?`; ${h.z} would take ${h.units} (say "zoned ${h.z}")`:''}`)}else if(!want){const h=aptHigher();if(h&&h.units>=m.units*1.5)no.push(`${h.z} would take ${h.units} homes: say "zoned ${h.z}" if that is the district`)}
+ if(a.floors&&a.floors!==m.floors)no.push(`${a.floors} floors do not fit; ${m.floors} are drawn`);
+ if(a.mix&&a.mix.length>1){const miss=a.mix.filter(k=>k<3&&!m.n[k]);if(miss.length)no.push('no room for a '+miss.map(k=>APT_N[k]).join(' or ')+' in this mix')}
+ if(a.beds!=null&&a.beds<3&&m.beds!==a.beds)no.push(`${APT_N[a.beds]} homes do not fit`);
+ if(a.baths>1&&m.baths<2)no.push('two baths a home are not drawn in one flat a floor');if(a.baths>1&&m.baths>1&&!m.n[2])no.push('a second bath is drawn only in two-bedroom homes');
+ (r&&r.left||[]).forEach(w=>no.push(w+' is not drawn'));
+ const bad=planBad();bad.slice(0,3).forEach(w=>no.push('open problem: '+w.charAt(0).toLowerCase()+w.slice(1)));
+ return o.join(' ')+(no.length?'\n• '+no.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('\n• '):'')};
+const aptAsk=t=>{const m=PL.mf;
+ if(/\b(?:cost|price|budget|expensive)/.test(t))return'There is no sourced cost for an apartment building, so ARLO gives none.';
+ if(/\b(?:park|garage|cars?)\b/.test(t))return aptPark()+' Parking under or inside the building is not drawn.';
+ if(/\b(?:elevator|lift|accessib|wheelchair)/.test(t))return (m.elev?'There is an elevator.':'There is no elevator.')+(m.units>=4?' With four homes or more the Fair Housing Act applies'+(m.elev?' to every home.':' to the ground-floor homes.')+' Clearances are not checked beyond room sizes.':' Under four homes the federal accessibility rules do not apply.');
+ if(/\b(?:exits?|stairs?|way out|egress|fire|sprinkler|code)/.test(t))return aptExitSay()+' Sprinklers are assumed. Fire walls, travel distance and accessibility need a check by an architect.';
+ if(/\b(?:zon|allow|how many units|how many homes|more units|more homes|permit|height|far\b|floor area)/.test(t))return`This lot is ${fmt(m.lot)} sf. Zoning: ${m.district}: ${fmt(m.per)} sf of lot a home, floor area ratio ${m.far}, ${m.ht} ft high. ${m.units} homes are drawn${m.ask.zoned?', as you said it is zoned':''}.`;
+ if(/\b(?:shops?|stores?|retail)/.test(t))return m.shop?`${PL.gen[0].rooms.filter(r=>r.type==='Shop').length} shop space(s) on the ground floor, ${fmt(PL.gen[0].rooms.filter(r=>r.type==='Shop').reduce((s,r)=>s+r.parts.reduce((a,q)=>a+q.w*q.h,0),0))} sf in all.`:'No shops. Say "add shops" to put them on the ground floor.';
+ if(/\b(?:how (?:big|large)|size|square f|sq ?ft|\bsf\b|how many|mix|bed)/.test(t))return aptSum()+` Homes average about ${fmt(mfUnitSf())} sf.`;
+ return null};
+const aptRun=(raw,t,r,say)=>{const m=PL.mf,k=mfKeep(),ask=Object.assign({},m.ask);let plan=false,zoned=m.zoned;
+ const q=/\?\s*$|^(?:how|what|why|is|are|does|do|can|could|will|where)\b/.test(t);if(q&&!/^(?:can|could) (?:you|we|i) (?:make|add|change|have)\b/.test(t)){const a=aptAsk(t);if(a){say(a);return}}
+ const put=(key,v)=>{ask[key]=v;plan=true};
+ if(r.shop!=null)put('shop',r.shop);else if(/\b(?:no|remove|drop|without)\b.*\b(?:shops?|stores?|retail)\b/.test(t))put('shop',0);
+ if(r.units)put('units',r.units);if(r.zoned){zoned=r.zoned;plan=true}if(r.zone)put('zone',r.zone);if(r.floors)put('floors',r.floors);if(r.baths)put('baths',r.baths);if(r.elev!=null)put('elev',r.elev);
+ if(/\b(?:as many|maximi[sz]e|more (?:units|homes|apartments))\b/.test(t))put('units',0);
+ if(/\b(?:add|another|one more|extra)\b.*\b(?:floor|stor)/.test(t))put('floors',m.floors+1);else if(/\b(?:remove|drop|one less|fewer|lose|take off)\b.*\b(?:floor|stor)/.test(t))put('floors',m.floors-1);
+ if(r.mix&&r.mix.length){if(/\b(?:add|include|some|also)\b/.test(t)&&r.mix.length===1){const base=ask.beds!=null?[ask.beds]:ask.mix&&ask.mix.length?ask.mix:[1,2,1,0];ask.mix=[...r.mix,...base];delete ask.beds}else if(r.mix.length===1){ask.beds=r.mix[0];delete ask.mix}else{ask.mix=r.mix;delete ask.beds}plan=true}
+ let B=null;try{B=readBrief(raw)}catch(e){}const st=B&&B.look.style&&(BR_ID[B.look.style]||B.look.style),styled=st&&STY[st]&&st!==S.style;
+ if(plan){const z=mfMake({type:'apt',ask,zoned},{style:styled?st:S.style});if(z.no){say(z.no+'.');return}mfLooks(raw,B);mfHist.push(k);say(aptAnswer(r,'Now it is'));return}
+ if(/\b(?:porch|dormers?|gables?|hip(?:ped)? roof|pitched|chimney|balcon\w*|deck|courtyard|tower|pool|garage)\b/.test(t)&&!/\b(?:no|without|remove)\b/.test(t)){say('That is not drawn on an apartment building. It has a flat roof and stands at the sidewalk. A style, a color or a material can be changed.');return}
+ const so=JSON.stringify(S.so||null),s0=S.style;
+ if(styled){mfLooks(raw,B);mfHist.push(k);say(`Now with the walls and windows of the ${STY[S.style].n.toLowerCase()}. The rooms are as they were.`);return}
+ const a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
+ if(B&&briefLook(B).length){mfLooks(raw,B);if(JSON.stringify(S.so||null)!==so){mfHist.push(k);say('Done.');return}}
+ say('I can\'t change single rooms of an apartment building. Say the number of homes, studios or bedrooms, floors, shops or no shops, the zoning district, or a style, color or material.')};
 /*MF:END*/
 /* a style or a look (roof, porch, material, color) never changes the plan, the size of the house or its windows. Once a plan exists the number of floors is pinned too, so later edits and Undo keep it */
 /* a side gable both wide and deep turns into a hip in the drawing */
@@ -1249,10 +1454,10 @@ const partyWins=(p,on)=>{if(!p||!p.gen||!on)return;const at=q=>q.vert?Math.abs(q
 /* apartment buildings: construction, stairs, elevator and accessible parking by the 2021 IBC (vault/Code/Apartment building code basics) */
 const mfCode=(s,o)=>{const n=s.mfst,k=s.pk==='tuck'?n-1:n,f=Math.max(1,n-(s.pk==='tuck'?1:0)),up=Math.ceil(o.units/f),run=Math.min(s.len,s.D-s.fs-s.rs);return{wood:(k<=3?'Wood frame':k===4?'Wood frame, 1-hour':k===5?'Wood, treated walls':'Steel or concrete')+(k<n&&k<=5?' over concrete':''),st:n<=3&&up<=4&&run<=125?1:2,el:n>=5,ap:o.sp>0?Math.max(1,Math.ceil(o.sp*.02)):0,yd:n<=2?3:n+1}};
 const calc=s=>{
- const c=city(s.city),W=s.W,D=s.D,xl=FR.left?Math.max(s.ss,s.sss):s.ss,xr=FR.right?Math.max(s.ss,s.sss):s.ss,ew=+(W-xl-xr).toFixed(2),ed=D-s.fs-s.rs,lotA=s.parcel?s.parcel.area:W*D,o={xl,xr,b:[],park:null,warn:[],lotA,c,fp:0,gfa:0,units:0,h:0,sp:0,desc:''};
+ let lim=null;const c=city(s.city),W=s.W,D=s.D,xl=FR.left?Math.max(s.ss,s.sss):s.ss,xr=FR.right?Math.max(s.ss,s.sss):s.ss,ew=+(W-xl-xr).toFixed(2),ed=D-s.fs-s.rs,lotA=s.parcel?s.parcel.area:W*D,o={xl,xr,b:[],park:null,warn:[],lotA,c,fp:0,gfa:0,units:0,h:0,sp:0,desc:''};
  if(ew<12||ed<12){o.warn.push('Setbacks leave almost no buildable area. Reduce them or enlarge the lot.');o.req=0;o.farU=0;o.cov=0;o.dua=0;o.tot=0;o.land=0;o.build=0;o.maxG=0;return o}
- if(planned(s)){const MFm=s.prog==='mf'?s.plan.mf:null;
-  let st=stOf(s,1);const rowLot=s.ss<.01/* zoning lets the house stand on the lot line. The lot decides this, never the style: a new style must not touch the windows */,lk=planLock(s),gt=lk&&lk.gt||garType(s,ew),gw=gt==='attached'||gt==='breezeway'?(st.gc===1?12:st.gd===3&&ew-32>=(lk?lk.w:26)?32:ew-22>=26?22:12):0,bay3=gt==='integral'&&st.gd===3&&lk&&ew-lk.w>=12?12:0/* the third bay stands beside a house with its garage under it */,drv=gt==='driveway'?Math.max(0,11-xr):0,gAll=gt==='attached'?gw:gt==='breezeway'?gw+7:drv||bay3,VX=lk&&s.plan.vx||[],vL=VX.reduce((t,v)=>t+(v.k==='side'&&v.s==='left'?v.x1-v.x0:0),0),vR=VX.reduce((t,v)=>t+(v.k==='side'&&v.s==='right'?v.x1-v.x0:0),0),vF=VX.reduce((t,v)=>Math.max(t,v.k==='front'?v.y1-v.y0:0),0),avail=ew-gAll-(lk?vL+vR:volW(s.plan)),w=lk?lk.w:Math.max(12,Math.min(avail,s.hw?s.hw:(st.wmax||50))),d=lk?lk.d:Math.min(s.hd,ed),x=(()=>{const x0=gAll?xl+vL:xl+vL+(ew-w-vL-vR)/2,a=x0-vL,b=W-x0-w-vR;if(gAll||rowLot||a+b<5)return x0;const mn=c.sp&&!s.ssU?Math.max(2,Math.ceil(W*.8)/10):s.ss,ml=FR.left?xl:mn,mr=FR.right?xr:mn,q=lk?sideNeed(s.plan):[0,0],R=FR.left||!FR.right&&q[1]>=q[0];let na=a;if(R&&b<3)na=a-(3-b);else if(!R&&a<3)na=3;const t=na-a;if(na<ml-.01||b-t<mr-.01)return x0;o.xl=Math.min(xl,na);o.xr=Math.min(xr,b-t);return x0+t})(),y=(y0=>{/* a bay or front gable stands forward of the wall: the house moves back for it where the back yard has the room (35 ft is kept for a garage behind) */const pj=(st.fr||[]).some(q=>q.p)||st.gbs&&st.gbs.length?2:0;return pj&&ed-d-vF>=pj&&!((gt==='detached'||gt==='driveway')&&y0-pj<35)?y0-pj:y0})(s.rs+ed-d-vF)/* a wing toward the street stands on the setback line, the house behind it */,ftf0=lk?Math.min(st.ftf,climbOf(s.plan)):st.ftf,ftf=MFm?Math.max(9.5,Math.min(ftf0,Math.floor((s.ht-st.raise-(st.roof==='flat'?st.par||0:0))/s.sfst*4)/4)):ftf0/* a building with three floors keeps under the height limit where 9.5 ft floors let it */,wallH=s.sfst*ftf;/* every floor in the plan has full-height outside walls whatever the roof, so no window of the plan is ever cut off by the roof and a new roof never changes the walls */
+ if(planned(s)){const MFm=s.prog==='mf'?s.plan.mf:null,AP=MFm&&MFm.arr==='apt'?MFm:null;if(AP)lim=AP;
+  let st=stOf(s,1);const rowLot=s.ss<.01/* zoning lets the house stand on the lot line. The lot decides this, never the style: a new style must not touch the windows */,lk=planLock(s),gt=lk&&lk.gt||garType(s,ew),gw=gt==='attached'||gt==='breezeway'?(st.gc===1?12:st.gd===3&&ew-32>=(lk?lk.w:26)?32:ew-22>=26?22:12):0,bay3=gt==='integral'&&st.gd===3&&lk&&ew-lk.w>=12?12:0/* the third bay stands beside a house with its garage under it */,drv=gt==='driveway'?Math.max(0,11-xr):0,gAll=gt==='attached'?gw:gt==='breezeway'?gw+7:drv||bay3,VX=lk&&s.plan.vx||[],vL=VX.reduce((t,v)=>t+(v.k==='side'&&v.s==='left'?v.x1-v.x0:0),0),vR=VX.reduce((t,v)=>t+(v.k==='side'&&v.s==='right'?v.x1-v.x0:0),0),vF=VX.reduce((t,v)=>Math.max(t,v.k==='front'?v.y1-v.y0:0),0),avail=ew-gAll-(lk?vL+vR:volW(s.plan)),w=lk?lk.w:Math.max(12,Math.min(avail,s.hw?s.hw:(st.wmax||50))),d=lk?lk.d:Math.min(s.hd,ed),x=(()=>{const x0=gAll?xl+vL:xl+vL+(ew-w-vL-vR)/2,a=x0-vL,b=W-x0-w-vR;if(gAll||rowLot||a+b<5)return x0;const mn=c.sp&&!s.ssU?Math.max(2,Math.ceil(W*.8)/10):s.ss,ml=FR.left?xl:mn,mr=FR.right?xr:mn,q=lk?sideNeed(s.plan):[0,0],R=FR.left||!FR.right&&q[1]>=q[0];let na=a;if(R&&b<3)na=a-(3-b);else if(!R&&a<3)na=3;const t=na-a;if(na<ml-.01||b-t<mr-.01)return x0;o.xl=Math.min(xl,na);o.xr=Math.min(xr,b-t);return x0+t})(),y=(y0=>{/* a bay or front gable stands forward of the wall: the house moves back for it where the back yard has the room (35 ft is kept for a garage behind) */const pj=(st.fr||[]).some(q=>q.p)||st.gbs&&st.gbs.length?2:0;return pj&&ed-d-vF>=pj&&!((gt==='detached'||gt==='driveway')&&y0-pj<35)?y0-pj:y0})(s.rs+ed-d-vF)/* a wing toward the street stands on the setback line, the house behind it */,ftf0=lk?Math.min(st.ftf,climbOf(s.plan)):st.ftf,ftf=AP?AP.ftf:MFm?Math.max(9.5,Math.min(ftf0,Math.floor((s.ht-st.raise-(st.roof==='flat'?st.par||0:0))/s.sfst*4)/4)):ftf0/* a building with three floors keeps under the height limit where 9.5 ft floors let it */,wallH=s.sfst*ftf;/* every floor in the plan has full-height outside walls whatever the roof, so no window of the plan is ever cut off by the roof and a new roof never changes the walls */
   s._pb=[rowLot&&!FR.left&&x-vL<2.99,rowLot&&!FR.right&&W-x-w-vR-gAll<2.99];if(lk)partyWins(s.plan,s._pb);
   /* eaves stop 2 ft short of the lot line (IRC Table R302.1); the same all round, so the roof keeps one slope */s._ov=Math.round(Math.max(.2,Math.min(9,FR.left?9:x-vL-2,gt==='attached'||gt==='breezeway'||FR.right?9:W-x-w-vR-(bay3||0)-2))*100)/100;st=stOf(s);
   const ov=st.over,W2=w+2*ov,D2=d+2*ov,r=st.roof==='flat'?0:(st.roof==='hip'?Math.min(W2,D2)/2:st.ridge==='front'?W2/2:Math.min(runOf(st),D2/2))*st.pitch;
@@ -1270,7 +1475,8 @@ const calc=s=>{
   if(st.roof==='flat')o.b.forEach(q=>{if(q.g)q.roof=0});else if(st.gr==='s')o.b.forEach(q=>{if(q.att){q.rs=1;q.roof=q.d/2*.44}});/* the ridge of the garage runs along the street: no gable in front */
   else if(gt==='none'&&s.pr>0)o.warn.push('No garage fits: parking would be a driveway pad or on the street.');
   o.desc=`A ${st.n.toLowerCase()}${s.plan&&s.plan.prec&&precById(s.plan.prec)?' based on '+precById(s.plan.prec).name:''}, ${s.sfst} floor${s.sfst>1?'s':''}, ${fmt(w)} × ${fmt(d)} ft, with ${fmt(o.gfa)} sf of floor area${s.gar&&o.sp?' and a rear garage':''}.`;
-  if(MFm){o.units=MFm.units;o.desc=`A ${mfName(MFm)}, ${MFm.units} units on ${s.sfst} floors, ${fmt(w)} × ${fmt(d)} ft, ${fmt(o.gfa)} sf of floor area${o.sp?' and a rear garage':''}.`;o.warn.push(`Zoning: ${MFm.district}.`)}
+  if(AP){o.units=AP.units;o.sp=AP.stalls;o.h=o.top=wallH;o.desc=`An apartment building${AP.shop?' with shops':''}, ${AP.units} homes on ${s.sfst} floors, ${fmt(w)} × ${fmt(d)} ft, ${fmt(o.gfa)} sf of floor area.`;o.warn.push(`Zoning: ${AP.district}.`)}
+  else if(MFm){o.units=MFm.units;o.desc=`A ${mfName(MFm)}, ${MFm.units} units on ${s.sfst} floors, ${fmt(w)} × ${fmt(d)} ft, ${fmt(o.gfa)} sf of floor area${o.sp?' and a rear garage':''}.`;o.warn.push(`Zoning: ${MFm.district}.`)}
  }else{
   const L=Math.min(s.len,ed),t=s.typ==='U'?Math.min(40,ew/3):Math.min(45,ew/2);let r;
   if(s.typ==='bar'||L<=t+12||ew<50)r=[[0,ed-L,ew,L]];else if(s.typ==='L')r=[[0,ed-L,t,L-t],[0,ed-t,ew,t]];else r=[[0,ed-L,t,L-t],[ew-t,ed-L,t,L-t],[0,ed-t,ew,t]];
@@ -1290,9 +1496,9 @@ const calc=s=>{
  if(FR.left||FR.right)o.warn.push(`Corner lot: the ${FR.left?'left':'right'} side faces ${FR.left?FR.left.name||'a street':FR.right.name||'a street'}, so the side-street setback (${Math.max(s.ss,s.sss)} ft) applies there.`);
  if(site&&site.rdOk&&o.sp>0&&!FR.rear&&!FR.left&&!FR.right)o.warn.push('No alley at the rear: parking needs a driveway and curb cut from the street, which some codes restrict.');
  if(s.parcel&&s.parcel.area/(W*D)<0.9)o.warn.push(`Irregular lot (${Math.round(s.parcel.area/(W*D)*100)}% of its bounding rectangle): the buildable envelope is approximated as a rectangle, so check the corners.`);
- o.req=Math.ceil(o.units*s.pr);o.maxG=s.far*lotA;o.farU=o.gfa/lotA;o.cov=o.fp/lotA;o.dua=o.units/(lotA/43560);
+ o.req=Math.ceil(o.units*(lim?lim.pr:s.pr));o.maxG=(lim?lim.far:s.far)*lotA;o.farU=o.gfa/lotA;o.cov=o.fp/lotA;o.dua=o.units/(lotA/43560);
  if(o.gfa>o.maxG+1)o.warn.push(`Floor area is ${fmt(o.gfa-o.maxG)} sf over the FAR limit. Needs a variance, bonus or rezoning.${away()?' The limit is assumed, check it with the town.':''}`);
- if(o.h>s.ht+0.1)o.warn.push(`Height is ${(o.h-s.ht).toFixed(1).replace('.0','')} ft over the ${away()?'assumed ':''}limit.`);
+ if(o.h>(lim?lim.ht:s.ht)+0.1)o.warn.push(`Height is ${(o.h-(lim?lim.ht:s.ht)).toFixed(1).replace('.0','')} ft over the ${away()?'assumed ':''}limit.`);
  if(o.sp<o.req)o.warn.push(`Parking is short by ${o.req-o.sp} space${o.req-o.sp===1?'':'s'}.`);
  if(s.prog==='mf'&&!planned(s)&&o.units<2)o.warn.push('Fewer than two units fit. Try more stories, a longer building or smaller units.');
  o.land=s.price>0?s.price:lotA*c.land;o.build=o.gfa*c.cs[s.prog==='sf'?0:1]+(s.pk==='tuck'&&s.prog==='mf'?o.sp*30000:o.sp*5000);o.tot=o.land+o.build;
@@ -1318,7 +1524,7 @@ const nbrGarages=()=>{if(!site||!site.bl||!site.blOk)return null;const W=S.W,D=S
 /* sill and head of a window above its floor, shared by the drawings and the 3D model. All heads on a floor line up; the style sets how tall the windows are; the head always stays 1.25 ft below the next floor, so it fits under any roof */
 /* the lower wing of a stepped house: how high its walls go above the first floor. It is a room of about one and a half floors, so the roofs stand clearly at two heights */
 const wingH=(p,ftf)=>{const n=p&&p.gen?p.gen.length:2,q=(p.wing&&p.wing.r)||.74;return Math.max(ftf+3.6,Math.min(n*ftf-3.4,1.85*ftf,q*n*ftf))};
-const winZ=(t,st,ftf)=>{if(t==='tall'){if(!/full|stacked/.test(st.porch))return[.9,wingH(S.plan,ftf)-1.35];t='full'/* under a porch roof the tall window ends below it */}if(t==='slide')return[.06,st.fc?ftf-1.25:Math.min(ftf-1.25,Math.max(6.9,(st.sill||2.5)+(st.wh||5)))];const hd=st.fc?ftf-1.25:Math.min(ftf-1.25,Math.max(6.9,(st.sill||2.5)+(st.wh||5))),sl=Math.max(1.4,Math.min(3.3,hd-Math.max(4.5,st.wh||5)));return t==='high'?[Math.max(4.2,hd-2.6),hd]:t==='full'?[st.fc?.12:.6,hd]:[sl,hd]};
+const winZ=(t,st,ftf)=>{if(t==='shop')return[.7,ftf-2.1];if(t==='tall'){if(!/full|stacked/.test(st.porch))return[.9,wingH(S.plan,ftf)-1.35];t='full'/* under a porch roof the tall window ends below it */}if(t==='slide')return[.06,st.fc?ftf-1.25:Math.min(ftf-1.25,Math.max(6.9,(st.sill||2.5)+(st.wh||5)))];const hd=st.fc?ftf-1.25:Math.min(ftf-1.25,Math.max(6.9,(st.sill||2.5)+(st.wh||5))),sl=Math.max(1.4,Math.min(3.3,hd-Math.max(4.5,st.wh||5)));return t==='high'?[Math.max(4.2,hd-2.6),hd]:t==='full'?[st.fc?.12:.6,hd]:[sl,hd]};
 /* the front bay is built around a window the plan already has: the widest street window of the first floor with room for the bay's angled sides. It climbs only while the floor above has a window in the same place, and it never covers another window or the door */
 const bayOf=(b,st)=>{const q=bayOf0(b,st);if(q&&halfOf(b,st))q.top=Math.min(q.top,b.wallF-1);return q};
 const bayOf0=(b,st)=>{const gen=S.plan&&S.plan.gen;if(vxFront(S.plan)||!st.fb||!gen||!gen[0]||!gen[0].rooms||st.porch==='full'||st.porch==='stacked')return null;const D=S.plan.d,W=S.plan.w,F=g=>g&&g.wins?g.wins.filter(w=>!w.vert&&Math.abs(w.y1-D)<.3).map(w=>({c:(w.x1+w.x2)/2,L:Math.abs(w.x2-w.x1),t:w.type})):[],fd=(gen[0].doors||[]).find(d=>d.kind==='front'&&!d.vert),dc=fd?(fd.x1+fd.x2)/2:-99,F0=F(gen[0]);
@@ -1471,7 +1677,7 @@ const ghOf=o=>{const PL=S.plan;if(!PL||!PL.gst||!o||!o.b)return null;const b=o.b
  const x0=r[0]<S.W-r[1]?r[0]:r[1]-w;return{x0,x1:x0+w,y0,y1:y0+d,w,d}};
 const ghNow=o=>{const q=ghOf(o||last);if(!q||q.no)return q;const{w,d}=q,B=6.2,K=8,wins=[],W=(a,c,t,v,at)=>wins.push(v?{x1:at,y1:a,x2:at,y2:c,vert:1,type:t}:{x1:a,y1:at,x2:c,y2:at,vert:0,type:t}),m=w/2;W(m-1.7-3.6,m-2.1,'std',0,d);W(m+2.1,m+1.7+3.6,'std',0,d);W(2.2,4.2,'high',0,0);W(B+(w-B)/2-1.5,B+(w-B)/2+1.5,'std',0,0);if(q.x0>=5)W(K+(d-K)/2-1.5,K+(d-K)/2+1.5,'std',1,0);if(S.W-q.x1>=5)W(K+(d-K)/2-1.5,K+(d-K)/2+1.5,'std',1,w);
  return Object.assign(q,{rooms:[{type:'Bathroom',name:'Guest bath',win:'high',parts:[{x:0,y:0,w:B,h:K}]},{type:'Kitchen',name:'Guest kitchen',win:'std',parts:[{x:B,y:0,w:w-B,h:K}]},{type:'Bedroom',name:'Living and sleeping',win:'std',parts:[{x:0,y:K,w,h:d-K}]}],doors:[{x1:m-1.5,y1:d,x2:m+1.5,y2:d,vert:0,kind:'front',w:3,into:-1},{x1:B-3.3,y1:K,x2:B-.6,y2:K,vert:0,kind:'door',w:2.7,into:-1},{x1:B+.4,y1:K,x2:w-.9,y2:K,vert:0,kind:'open',w:w-B-1.3,into:1}],wins,fails:[],good:[],notes:[],circ:0,gst:1})};
-const xtOf=(b,st,gz,oo)=>{const L=xtOf0(b,st,gz,oo),P=mfPorch(b,st);if(P.length)L.push(...P);return L};/* the same list, which also carries the dormer windows */
+const xtOf=(b,st,gz,oo)=>{const L=xtOf0(b,st,gz,oo),P=mfPorch(b,st).concat(aptExtras(b,st));if(P.length)L.push(...P);return L};/* the same list, which also carries the dormer windows */
 const xtOf0=(b,st,gz,oo)=>{const xt=st.xt||(st.rf==='mansard'||S.plan&&(S.plan.balr||S.plan.rdk||S.plan.gst)?{}:null);if(!xt||!b.main)return[];const out=[],W=b.w,D=b.d,X=b.x,Y=b.y,Y1=Y+D,H=b.h,fl=b.fl||10,p=S.plan,G=p&&p.gen&&p.gen[0]&&p.gen[0].rooms?p.gen:null,n=b.wallF||1,kx=G&&p.w?W/p.w:1,pch=st.porch!=='none'&&st.pd>0?st.porch:'',full=/full|stacked/.test(pch),FRO=frontOf(b,st),frAt=(u,z)=>FRO.reduce((m,q)=>u>q.a0&&u<q.a1&&z>q.z0&&z<q.z1&&q.p?Math.max(m,q.d):m,0),bay=bayOf(b,st),BL=balcOf(b,st);
  const HX=(k,g,w,P)=>out.push({k,g,w,P}),B=(k,g,w,x0,y0,x1,y1,z0,z1)=>{if(x1-x0>.01&&y1-y0>.01&&z1-z0>.01)HX(k,g,w,[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]])};
  /* a board between two points of an upright plane y0..y1, h deep, measured square to its length */
@@ -1832,6 +2038,7 @@ const draw=o=>{const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp||!T)retu
    /* doors */
    const dc=planDc!=null?planDc:cx(db),dz=zF;if(st.door==='two'){g+=pg([[x+dc-3.3,y1+0.06,dz],[x+dc-0.2,y1+0.06,dz],[x+dc-0.2,y1+0.06,dz+7],[x+dc-3.3,y1+0.06,dz+7]],'dr')+pg([[x+dc+0.2,y1+0.06,dz],[x+dc+3.3,y1+0.06,dz],[x+dc+3.3,y1+0.06,dz+7],[x+dc+0.2,y1+0.06,dz+7]],'dr')}
    else{const dq=(a,c,z,k)=>pg([[x+dc+a,y1+0.06,z],[x+dc+c,y1+0.06,z],[x+dc+c,y1+0.06,dz+7],[x+dc+a,y1+0.06,dz+7]],k),lv=fd0&&fd0.lv;g+=lv==='double'?dq(-2.8,-.05,dz,'dr')+dq(.05,2.8,dz,'dr'):dq(-1.5,1.5,dz,'dr')+(lv==='side'?dq(-2.7,-1.65,dz+.9,glass)+dq(1.65,2.7,dz+.9,glass):'');(lv==='double'?[[-2.8,-.05],[.05,2.8]]:[[-1.5,1.5]]).forEach(([a,c])=>{const k=dsOf(st);if(k==='bar'){g+=dq(a+.35,a+.75,dz+.6,glass);return}doorLeaf(k,c-a,7).forEach(q=>{const u0=x+dc+a+q[1],u1=x+dc+a+q[2];g+=pg([[u0,y1+.09,dz+q[3]],[u1,y1+.09,dz+q[3]],[u1,y1+.09,dz+q[4]],[u0,y1+.09,dz+q[4]]],q[0]==='attic_glass'?glass:'',q[0]==='attic_glass'?'':'fill:'+(q[0]==='iron'?'#3a3c40':q[0]==='front_door'?'#d9d9dc':'#c4c4c9')+';stroke:#555;stroke-width:.3')})})}
+   if(gen0&&isApt(S))(gen0[0].doors||[]).filter(d=>d.sh).forEach(d=>{const a=x+d.x1*px,c=x+d.x2*px;g+=pg([[a,y1+0.07,dz],[c,y1+0.07,dz],[c,y1+0.07,dz+7],[a,y1+0.07,dz+7]],'dr')+pg([[a+.4,y1+0.09,dz+1],[c-.4,y1+0.09,dz+1],[c-.4,y1+0.09,dz+6.6],[a+.4,y1+0.09,dz+6.6]],glass)});
    /* basement windows in a raised foundation */
    if(!gen0&&(b.raise||0)>=2.5){const bh=Math.min(b.raise-1,2.2);for(let k=0;k<n;k++){if(k===db)continue;const c=cx(k);if(bay&&c>bay.a0&&c<bay.a1)continue;g+=winF(c-wwF/2,c+wwF/2,zF-0.5-bh,zF-0.5)}
     if(!st.party){const m=Math.max(1,Math.round(b.d/14));for(let k=0;k<m;k++){const c=(k+0.5)*b.d/m;g+=winR(c-1.4,c+1.4,zF-0.5-bh,zF-0.5)}}}
@@ -8552,7 +8759,7 @@ const curStep=()=>document.body.classList.contains('drawview')?3:!$('desc').hidd
 const hasGen=()=>!!(S.plan&&S.plan.gen&&S.plan.gen[0]&&S.plan.gen[0].rooms);
 const drawSteps=()=>{{const w=S.prog==='mf'?'building':'house';$('sumx').textContent=$('mass2').textContent='Back to the '+w;const v=document.querySelector('#pview [data-v="house"]');if(v)v.textContent=w==='house'?'House':'Building'}const c=curStep(),html=STEPS.map((n,i)=>i===2&&S.prog==='mf'?'Building':n).map((n,i)=>`<button type="button" data-st="${i}" class="${i<c?'done':''}${i===c?' cur':''}" ${i>=2&&!hasGen()&&i>c?'disabled':''}><i>${i+1}</i>${n}</button>`).join('');
  $('stepsP').innerHTML=html;$('stepsM').innerHTML=html;$('stepsM').hidden=!planned(S)};
-const FLN=['First','Second','Third','Fourth'];
+const FLN=['First','Second','Third','Fourth','Fifth','Sixth'];
 /* the house as it stands in the large view, small, in the place of the plan that is enlarged */
 const houseThumb=()=>{const c=document.querySelector('#mplans canvas');if(!c)return;const cw=Math.max(1,c.clientWidth),ch=Math.max(1,c.clientHeight),k=Math.min(2,window.devicePixelRatio||1);c.width=cw*k;c.height=ch*k;const g=c.getContext('2d'),put=(im,w,hh)=>{const s=Math.min(c.width/w,c.height/hh);g.clearRect(0,0,c.width,c.height);g.save();g.beginPath();g.roundRect(0,0,c.width,c.height,8*k);g.clip();g.drawImage(im,(c.width-w*s)/2,(c.height-hh*s)/2,w*s,hh*s);g.restore()};
  if(ORB.on){orbDraw(true);const o=$('orb');try{put(o,o.width,o.height)}catch(e){}return}

@@ -1122,8 +1122,11 @@ const mfSay=(r,before)=>{if(PL.mf.arr==='apt')return aptAnswer(r,before);const m
 /* ---- colors, materials and style, through the same commands a house takes: kept only if the plan comes out as it was ---- */
 const mfKeep=()=>({st:S.style,sa:S.styleAuto,so:JSON.stringify(S.so||null),mf:JSON.stringify(PL.mf),gt:S.gt,fx:S.fx||0});
 const mfPut=k=>{const m=JSON.parse(k.mf);if(PL&&PL.mf&&PL.mf.arr==='apt'&&m.arr!=='apt')Object.assign(S,mfYards(S));S.style=k.st;S.styleAuto=k.sa;S.so=JSON.parse(k.so);const f=mfFit(S,m,(STY[k.st]||{}).ftf);S.gt=k.gt;setFx(k.fx);if(!f.no){PL.mf=m;mfAgain();PL.lock={gt:S.gt,sel:S.gt};S.sfst=m.floors}lookDone()};
+/* the settings of the lot and the building; a message that ends in a refusal leaves every one of them as it was */
+const mfSet=()=>JSON.stringify(S,(k,v)=>k==='plan'||k==='edited'?undefined:v);
+const mfBack=s0=>{if(mfSet()===s0)return;const q=JSON.parse(s0);Object.keys(S).forEach(k=>{if(k!=='plan'&&k!=='edited'&&!(k in q))delete S[k]});Object.assign(S,q);setFx(S.fx||0);$('garT').value=S.gt;lookDone()};
 const mfQuiet=c=>{const gen=JSON.stringify(PL.gen),pl=PL,was=S.prog,k=mfKeep();let a='';S.prog='sf';try{a=chQuiet(c)}finally{S.prog=was}
- if(PL!==pl||S.plan!==pl||JSON.stringify(PL.gen)!==gen||!PL.mf){PL=S.plan=pl;PL.gen=JSON.parse(gen);mfPut(k);return null}return a};
+ if(PL!==pl||S.plan!==pl||JSON.stringify(PL.gen)!==gen||!PL.mf){PL=S.plan=pl;PL.gen=JSON.parse(gen);mfPut(k);return null}/* the house chat drew the building as one house; draw it as itself again */lookDone();return a};
 const mfLooks=(t,B)=>{const st=B&&B.look.style&&(BR_ID[B.look.style]||B.look.style);if(st&&STY[st]&&st!==S.style){const f=mfFit(S,PL.mf,STY[st].ftf);if(!f.no){pickStyle(st);S.so=null;mfAgain();S.sfst=PL.mf.floors;lookDone()}}
  if(B){let L=[];try{L=briefLook(B)}catch(e){console.error(e)}L.forEach(([k,n,c,test])=>{if(k==='style'||!c)return;let ok=false;try{ok=test()}catch(e){}if(!ok)mfQuiet(c)})}lookDone()};
 let mfHist=[];
@@ -1176,7 +1179,8 @@ const mfRun=v=>{const raw=String(v).trim(),t=mfWords(raw);if(!t)return;chFresh()
   mfLooks(raw,B);mfHist.push(k);say(mfSay(r,'Now it is'));return}
  const gen=JSON.stringify(PL.gen),so=JSON.stringify(S.so||null),s0=S.style;
  if(styled){mfLooks(raw,B);mfHist.push(k);say(`Now in the ${STY[S.style].n} style. The rooms are as they were.`);return}
- const was=$('mlog').children.length,a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
+ const was=$('mlog').children.length,S0=mfSet(),a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
+ mfBack(S0);
  if(B&&briefLook(B).length){mfLooks(raw,B);if(JSON.stringify(S.so||null)!==so){mfHist.push(k);say('Done.');return}}
  say(/\b(?:paint|color|colour|brick|stucco|siding|stone|roof|porch|trim|window|door|dormer|chimney)\b/.test(t)&&a?a:'I can\'t change single rooms or add parts to a building with several units yet. Say the number of units, bedrooms or baths, or a style, color or material.')};
 /* ---- apartment buildings: homes on a corridor with two stairs (a narrow lot: one flat a floor over the shop), shops on the ground floor or homes there too. Same data as every other plan: rooms, doors and windows per floor (vault/Multifamily) ---- */
@@ -1399,7 +1403,8 @@ const aptRun=(raw,t,r,say)=>{const m=PL.mf,k=mfKeep(),ask=Object.assign({},m.ask
  if(/\b(?:porch|dormers?|gables?|hip(?:ped)? roof|pitched|chimney|balcon\w*|deck|courtyard|tower|pool|garage)\b/.test(t)&&!/\b(?:no|without|remove)\b/.test(t)){say('That is not drawn on an apartment building. It has a flat roof and stands at the sidewalk. A style, a color or a material can be changed.');return}
  const so=JSON.stringify(S.so||null),s0=S.style;
  if(styled){mfLooks(raw,B);mfHist.push(k);say(`Now with the walls and windows of the ${STY[S.style].n.toLowerCase()}. The rooms are as they were.`);return}
- const a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
+ const S0=mfSet(),a=mfQuiet(raw);if(a!=null&&(JSON.stringify(S.so||null)!==so||S.style!==s0)){mfHist.push(k);lookDone();say(a||'Done.');return}
+ mfBack(S0);
  if(B&&briefLook(B).length){mfLooks(raw,B);if(JSON.stringify(S.so||null)!==so){mfHist.push(k);say('Done.');return}}
  say('I can\'t change single rooms of an apartment building. Say the number of homes, studios or bedrooms, floors, shops or no shops, the zoning district, or a style, color or material.')};
 /*MF:END*/

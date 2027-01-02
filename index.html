@@ -1198,7 +1198,7 @@ const aptHome=(g,o)=>{const {x0,w,du,yc,dir,unit,type,baths,mir}=o,K=10,X=u=>mfR
  vdoor=(u,v,wd,kind,into)=>{const p=Y(v),q=Y(v+wd);g.doors.push(mfDoor(0,X(u),Math.min(p,q),wd,kind,mir?-into:into))},
  win=(u,wd,ty)=>g.wins.push(mfWin(1,Y(du),X(u),wd,ty,unit));
  const living=(a,c)=>{rm('Living room','Living room',a,K,c,du);const L=c-a;win((a+c)/2,Math.min(8,mfR2(L-3.5)),'full')},
-  bed=(a,c,name,ty)=>{rm(name,ty,a,K,c,du);if(c-a>=12){win(a+(c-a)*.3,3,'egress');win(a+(c-a)*.72,3,'egress')}else win((a+c)/2,4,'egress')};
+  bed=(a,c,name,ty)=>{rm(name,ty,a,K,c,du);if(c-a>=12){win(a+(c-a)*.3,3,'egress');win(a+(c-a)*.72,3,'egress')}else win((a+c)/2,(c-a)*(du-K)>200?5:4,'egress')/* a deep narrow bedroom needs the wider window for its 8% of glass */};
  if(type===0){const bw=5.5,ew=4.5;living(0,w);rm('Bathroom','Bathroom',0,0,bw,K);rm('Entry','Entry',bw,0,bw+ew,K);rm('Kitchen','Kitchen',bw+ew,0,w,K);
   hdoor(0,bw+.75,3,'door',1);hdoor(K,bw+.75,3,'open',1);vdoor(bw,1,2.67,'door',-1);vdoor(bw+ew,1,3.5,'open',1);hdoor(K,bw+ew+.5,Math.max(5,mfR2(w-bw-ew-1.5)),'open',1)}
  else if(type===1){const wb=mfR2(Math.max(10.5,Math.min(13,w*.46))),wl=mfR2(w-wb),kw=mfR2(wl-4.5),bw=6;living(0,wl);bed(wl,w,'Bedroom','Bedroom');
@@ -1282,7 +1282,7 @@ const aptFit=(s,m)=>{const a=m.ask,shop=a.shop?1:0,z=aptZone(s,shop,a.zone);if(z
      /* three homes up to four without an elevator; shops under four or more homes need one (FHA: the lowest homes are above the ground) */
      if(!elev&&shop&&units>=4)continue;if(elev&&!(floors>=5||a.elev||shop&&units>=4))continue;
      if(units*500>W*D*nRes){note('the homes would average under 500 sf');continue}
-     consider({lay:'corr',W,D,du,dr,elev,floors,units,fl,n:st.n.slice(),waste:Math.round(fl.reduce((t,r)=>t+r.waste,0))})}}}}
+     consider({lay:'corr',W,D,du,dr,elev,floors,units,fl,n:st.n.slice(),waste:Math.round(fl.reduce((t,r)=>t+r.waste,0)+res.reduce((t,q)=>t+(q.rear.length?0:Math.max(0,q.rx1-q.rx0-q.services)*dr/du),0))/* a rear side too shallow for homes is floor nobody uses, too */})}}}}
  /* a narrow lot: one flat a floor over the shop, a front stair and a back porch */
  if(!best&&shop&&!a.elev){const side=Math.max(3,z.side),w=Math.min(28,mfR2(W0-2*side)),beds=mix.includes(2)?2:mix.includes(1)?1:0;
   if(w>=18){for(let b=beds;b>=0;b--){for(const compact of[0,1]){const q=mfFlatSize(w,b,1,MF_SW,compact);if(q.D>Dmax-MF_PD||q.D<36)continue;

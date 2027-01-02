@@ -571,3 +571,12 @@ Open, in order:
 3. The chat cannot change single rooms of a building.
 4. To check against the code: Chicago two exits for three homes (14B-10-1006), the zoning district (RT4 assumed), porches in the rear yard, 2,000 sf of lot a home elsewhere (typical, no source).
 5. Photo input for a building gives the look only, and has had no test with real photos.
+
+## Multifamily, phase 2: apartment buildings (2 January 2027)
+Shops on the ground floor and homes above, or the same building without shops, in the same walk as a house. `APT` block inside the `MF` markers; check with `node bench/apt.js` from `tools/` (and `bench/multi.js`).
+Drawn: corridor buildings with two end stairs (buildable width 34 ft or more), or on a narrow lot one flat a floor over a shop with a front stair and back porch; studios, 1 and 2 bedrooms; elevator; lobby, trash, bike and utility rooms; up to five floors; surface parking off an alley. Districts from the zoning note (B3-2 or RT4 assumed in Chicago, generic elsewhere); "zoned B3-3" changes it. This replaces item 1 of phase 1 for apartment buildings; rows and courtyards are still a massing.
+Open:
+1. Where the lot area cap holds the home count down, floors carry large common or storage rooms.
+2. Not drawn: parking under or inside the building, balconies, porches on corridor buildings, roof decks, three bedrooms, single-room changes in the chat, a separate mail room (mail is taken to be in the lobby).
+3. One floor-to-floor height (11 ft with shops, 10 without); unit walls are drawn like other walls; no windows on the side walls.
+4. To check: accessibility clearances (not verified), sprinklers assumed, all district numbers against the zoning map, parking ratios. The cost shown is not a sourced apartment cost.

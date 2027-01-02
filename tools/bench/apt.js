@@ -14,17 +14,19 @@ const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code 
   let p = await open();
   // 1. the grid: every lot gets a building that breaks no rule, or a reason
   const grid = await p.evaluate(([W, D, ASKS]) => {
-    const out = []; let made = 0, no = 0, checks = 0;
+    const out = [], big = []; let made = 0, no = 0, checks = 0;
     for (const city of ['chi', 'npv']) for (const w of W) for (const d of D) for (const a of ASKS) {
       __A.reset(city, 'mf'); Object.assign(__A.S, { W: w, D: d }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 });
       const id = `${city} ${w}x${d} ${JSON.stringify(a)}`; let q; checks++;
       try { q = __A.apt(a) } catch (e) { out.push(id + ': ' + e.message); continue }
       if (q.no) { no++; if (q.no.length < 30 || !/\(.+\)/.test(q.no)) out.push(id + ': a refusal without its district: ' + q.no); continue }
       made++; q.bad.forEach(x => out.push(id + ': ' + x));
+      /* leftover room: a common or storage room over 450 sf (APT_BIG) is the exception, where floors cannot hold the same number of homes */
+      if (q.big.length) { big.push(id + ': ' + q.big[0]); q.big.forEach(x => { if (+/of (\d+)/.exec(x)[1] > 950) out.push(id + ': ' + x) }) }
     }
-    return { out, made, no, checks };
+    return { out, made, no, checks, big };
   }, [WIDTHS, DEPTHS, ASKS]);
-  grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
+  grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; ok(grid.big.length <= grid.made * .03, `leftover rooms over 450 sf on ${grid.big.length} of ${grid.made} buildings, more than 3%`); console.log(`leftover rooms over 450 sf: ${grid.big.length} buildings`); if (process.env.BIG) console.log(grid.big.join('\n')); console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
   // corner lots: a street on the side as well, left and right
   const corner = await p.evaluate(() => {
     const out = []; let made = 0;

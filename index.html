@@ -1085,7 +1085,7 @@ const mfRead=raw=>{const t=mfWords(raw),r={left:[],said:[]},set=(k,v)=>{r[k]=v;r
  r.big=/\btown ?(?:house|home)s?\b|\brow ?houses\b|\bcourtyard (?:apartment|building)|\bcottage court\b|\b(?:apartment )?tower\b|\bhigh-?rise\b/.test(t);
  /* an apartment building: asked for by name, by shops under homes, or by more than three homes */
  const noShop=/\b(?:no|without|remove|drop)(?: an?y?| the)? (?:shops?|stores?|retail|storefronts?|commercial)\b/.test(t),shop=!noShop&&/\b(?:shops?|stores?(?![ -]?y)|storefronts?|retail|commercial|caf[eé]|mixed[ -]use)\b/.test(t);
- r.apt=!r.big&&(shop||units>3||/\bapartment (?:building|block|complex|house)\b|\b(?:5|five)[ -]over\b|\bpodium\b|\bmid-?rise\b|\bwalk[- ]?up\b|\b6[- ]flat\b|\bsix[- ]flat\b/.test(t)||/\bapartments\b/.test(t)&&units==null&&!/\bgarden apartments?\b/.test(t))?1:0;
+ r.apt=!r.big&&(shop||units>3||units==null&&(/\bapartment (?:building|block|complex|house)\b|\b(?:5|five)[ -]over\b|\bpodium\b|\bmid-?rise\b|\bwalk[- ]?up\b|\b6[- ]flat\b|\bsix[- ]flat\b/.test(t)||/\bapartments\b/.test(t)&&!/\bgarden apartments?\b/.test(t)))?1:0;
  if(shop)r.shop=1;else if(noShop)r.shop=0;
  {const z=aptDist(t);if(z)set('zone',z)}
  {const kinds=[];const add=k=>{if(!kinds.includes(k))kinds.push(k)};for(const q of t.matchAll(/\bstudios?\b|\b(\d)(?=\s*(?:,|and|&|or|to)\s*(?:\d\s*(?:,|and|&|or|to)\s*)?\d[ -]?(?:bed|br\b))|\b(\d)[ -]?(?:bed(?:room)?s?|br|bd)\b/g))add(q[0].startsWith('studio')?0:+(q[1]||q[2]));if(kinds.length)r.mix=kinds}
@@ -1272,7 +1272,7 @@ const aptFit=(s,m)=>{const a=m.ask,shop=a.shop?1:0,z=aptZone(s,shop,a.zone);if(z
  let best=null,why='';const note=w=>{why=why||w};
  /* the lot area a home takes, and the share of studios, as the district allows them */
  const meter=()=>{const st={i:0,lot:0,n:[0,0,0],kind:k=>z.lapu[k?0:1],total:()=>st.n[0]+st.n[1]+st.n[2],ok:k=>(a.zoned||st.lot+st.kind(k)<=z.A+.5)&&(k!==0||!z.eff||mix.length===1||st.n[0]+1<=Math.max(1,Math.floor(z.eff*(st.total()+2)))),add:k=>{st.n[k]++;st.lot+=st.kind(k)},swap:(i,j)=>{const nl=st.lot-st.kind(i)+st.kind(j);if(!a.zoned&&nl>z.A+.5)return false;st.lot=nl;st.n[i]--;st.n[j]++;return true}};return st};
- const consider=q=>{const asked=a.floors?Math.abs(q.floors-a.floors):0,miss=a.mix?a.mix.filter(k=>k<3&&!q.n[k]).length:0,score=[-asked,-miss,want<1e9?Math.min(q.units,want):q.units-q.waste/40/* a home more is not worth a floor of empty rooms */,-q.floors,-q.waste,-Math.abs(q.du-28)];if(!best||score.some((v,i)=>v!==best.score[i]&&score.slice(0,i).every((x,j)=>x===best.score[j])&&v>best.score[i]))best=Object.assign(q,{score})};
+ const consider=q=>{const asked=a.floors?Math.abs(q.floors-a.floors):0,miss=a.mix?a.mix.filter(k=>k<3&&!q.n[k]).length:0,score=[-asked,want<1e9?Math.min(q.units,want):0,-miss,want<1e9?0:q.units-q.waste/40/* a home more is not worth a floor of empty rooms */,-q.floors,-q.waste,-Math.abs(q.du-28)];if(!best||score.some((v,i)=>v!==best.score[i]&&score.slice(0,i).every((x,j)=>x===best.score[j])&&v>best.score[i]))best=Object.assign(q,{score})};
  if(W>=34){for(let nRes=1;nRes<=maxRes;nRes++){const floors=nRes+shop;if(floors<2||floors>5)continue;
    for(const du of[30,28,26,24])for(const dbl of[1,0]){const dr=dbl?du:22,D=mfR2(dr+APT_CW+du);if(D>Dmax+.01){note(`only ${mfR2(Math.max(0,Dmax))} ft of depth are left by the setbacks`);continue}if(W*D*floors>FARsf+1){note('the floor area ratio is full');continue}
     for(const elev of[0,1])for(let off=0;off<mix.length;off++){if(!elev&&(floors>=5||a.elev))continue;
@@ -1326,9 +1326,10 @@ const aptFields=f=>({units:f.units,floors:f.floors,beds:Math.max(0,f.n.reduce((m
 const mfYards=s=>{const c=city(s.city);return{fs:c.sb[0],rs:rearYd(c,s.D),rsU:0,ss:sideYd(c,s.W),ssU:0,sss:Math.max(5,Math.round(c.sb[0]*.6))}};
 const aptYards=m=>({fs:m.front,rs:m.rear,rsU:1,ss:m.side,ssU:1,sss:m.side});
 const aptSay=a=>{const out=[];[0,1,2].forEach(k=>{if(a[k])out.push(a[k]+' '+APT_N[k]+(a[k]>1&&k===0?'s':''))});return mfList(out)};
-const aptSum=()=>{const m=PL.mf,res=m.floors-m.shop;return`An apartment building${m.shop?' with shops on the ground floor':''}: ${m.units} home${m.units>1?'s':''} (${aptSay(m.n)}) on ${res} floor${res>1?'s':''}${m.shop?' above':''}, ${Math.round(PL.w)} × ${Math.round(PL.d)} ft.`};
+const aptSum=()=>{const m=PL.mf,res=m.floors-m.shop;return`An apartment building${m.shop?' with '+(aptShops()>1?'shops':'a shop')+' on the ground floor':''}: ${m.units} home${m.units>1?'s':''} (${aptSay(m.n)}) on ${res} floor${res>1?'s':''}${m.shop?' above':''}, ${Math.round(PL.w)} × ${Math.round(PL.d)} ft.`};
 const aptExitSay=()=>{const m=PL.mf;return m.lay==='corr'?`Two stairs at the ends of the corridor, each with its own door outside${m.elev?', and an elevator':''}.`:'One flat a floor: a front stair and a back porch with stairs, two ways out.'};
-const aptPark=()=>{const m=PL.mf,need=Math.ceil(m.units*m.pr);return m.stalls?`${m.stalls} parking space${m.stalls>1?'s':''} off the alley at the rear${need>m.stalls?`, ${need-m.stalls} short of the ${need} assumed`:''}.`:need?`No parking is drawn; ${need} space${need>1?'s':''} may be asked for, unless the lot is near transit (Illinois bars minimums there).`:'No parking is drawn.'};
+const aptPark=()=>{const m=PL.mf,need=Math.ceil(m.units*m.pr);return m.stalls?`${m.stalls} parking space${m.stalls>1?'s':''} off the alley at the rear${need>m.stalls?`, ${need-m.stalls} short of the ${need} assumed`:''}.`:need?`No parking is drawn${hasAlley(S)?'':' (there is no alley, so it would need a driveway)'}; ${need} space${need>1?'s':''} may be asked for, unless the town waives them near transit.`:'No parking is drawn.'};
+const aptShops=()=>PL.gen[0].rooms.filter(r=>r.type==='Shop').length;
 const aptRuleSay=()=>{const m=PL.mf;return`Zoning: ${m.district}. Sprinklers are assumed.${m.units>=4?' Federal accessibility rules apply to the '+(m.elev?'homes':'ground-floor homes')+'; check the bath and kitchen clearances.':''}`};
 /* what the district would carry: the lowest one that takes the homes asked for */
 const aptHigher=n=>{const m=PL.mf,list=m.shop?['B3-3','B3-5']:['RM4.5','RM5','RM6'];if(!m.chi)return null;for(const z of list){const f=aptFit(S,{ask:Object.assign({},m.ask,{zone:z,units:n})});if(f.ok&&f.units>Math.max(m.units,0))return{z,units:f.units}}return null};
@@ -1359,7 +1360,8 @@ const aptRun=(raw,t,r,say)=>{const m=PL.mf,k=mfKeep(),ask=Object.assign({},m.ask
  if(/\b(?:add|another|one more|extra)\b.*\b(?:floor|stor)/.test(t))put('floors',m.floors+1);else if(/\b(?:remove|drop|one less|fewer|lose|take off)\b.*\b(?:floor|stor)/.test(t))put('floors',m.floors-1);
  if(r.mix&&r.mix.length){if(/\b(?:add|include|some|also)\b/.test(t)&&r.mix.length===1){const base=ask.beds!=null?[ask.beds]:ask.mix&&ask.mix.length?ask.mix:[1,2,1,0];ask.mix=[...r.mix,...base];delete ask.beds}else if(r.mix.length===1){ask.beds=r.mix[0];delete ask.mix}else{ask.mix=r.mix;delete ask.beds}plan=true}
  let B=null;try{B=readBrief(raw)}catch(e){}const st=B&&B.look.style&&(BR_ID[B.look.style]||B.look.style),styled=st&&STY[st]&&st!==S.style;
- if(plan){const z=mfMake({type:'apt',ask,zoned},{style:styled?st:S.style});if(z.no){say(z.no+'.');return}mfLooks(raw,B);mfHist.push(k);say(aptAnswer(r,'Now it is'));return}
+ if(/\b(?:park\w*|garage)\b.*\b(?:under|underneath|below|inside|tuck)/.test(t)||/\btuck[- ]under\b/.test(t)){say('Parking under or inside the building is not drawn. '+aptPark());return}
+ if(plan){const gen=JSON.stringify(PL.gen),z=mfMake({type:'apt',ask,zoned},{style:styled?st:S.style});if(z.no){say(z.no+'.');return}mfLooks(raw,B);const same=JSON.stringify(PL.gen)===gen,a=aptAnswer(r,same?'It stays':'Now it is');/* floors that do not fit are not kept as a wish */if(PL.mf.ask.floors&&PL.mf.ask.floors!==PL.mf.floors)delete PL.mf.ask.floors;mfHist.push(k);say(a);return}
  if(/\b(?:porch|dormers?|gables?|hip(?:ped)? roof|pitched|chimney|balcon\w*|deck|courtyard|tower|pool|garage)\b/.test(t)&&!/\b(?:no|without|remove)\b/.test(t)){say('That is not drawn on an apartment building. It has a flat roof and stands at the sidewalk. A style, a color or a material can be changed.');return}
  const so=JSON.stringify(S.so||null),s0=S.style;
  if(styled){mfLooks(raw,B);mfHist.push(k);say(`Now with the walls and windows of the ${STY[S.style].n.toLowerCase()}. The rooms are as they were.`);return}
@@ -1494,7 +1496,7 @@ const calc=s=>{
   if(s.typ==='bar'||L<=t+12||ew<50)r=[[0,ed-L,ew,L]];else if(s.typ==='L')r=[[0,ed-L,t,L-t],[0,ed-t,ew,t]];else r=[[0,ed-L,t,L-t],[ew-t,ed-L,t,L-t],[0,ed-t,ew,t]];
   if(s.typ!=='bar'&&r.length===1)o.warn.push('Lot is too narrow or the building too short for that shape, so it is drawn as a bar.');
   const tuck=s.pk==='tuck',rf=tuck?s.mfst-1:s.mfst;
-  o.fp=r.reduce((a,q)=>a+q[2]*q[3],0);o.gfa=o.fp*rf;o.h=s.mfst*s.ftf;o.units=Math.max(0,Math.floor(o.fp*rf*s.eff/s.us));if(s.prog==='mf'){const z=mfZone(s,s.mfZoned),fit=o.units;o.units=Math.min(fit,z.cap,s.mfN||1e9);if(s.mfBig)o.mfSaid=`Floor plans come with two and three units. Larger buildings stay a massing, shown with ${o.units} units${s.mfN?(o.units<s.mfN?`, not the ${s.mfN} asked for: ${z.cap<s.mfN?'the lot allows '+z.cap+' ('+z.district+')':'that is what fits'}`:''):', the most the lot takes'}`;else if(fit>z.cap)o.warn.push(`The lot allows ${z.cap} units (${z.district}), so ${z.cap} are counted`)}
+  o.fp=r.reduce((a,q)=>a+q[2]*q[3],0);o.gfa=o.fp*rf;o.h=s.mfst*s.ftf;o.units=Math.max(0,Math.floor(o.fp*rf*s.eff/s.us));if(s.prog==='mf'){const z=mfZone(s,s.mfZoned),fit=o.units;o.units=Math.min(fit,z.cap,s.mfN||1e9);if(s.mfBig)o.mfSaid=`Rows, courtyards and towers have no floor plans yet. They are shown as a massing, with ${o.units} units${s.mfN?(o.units<s.mfN?`, not the ${s.mfN} asked for: ${z.cap<s.mfN?'the lot allows '+z.cap+' ('+z.district+')':'that is what fits'}`:''):', the most the lot takes'}`;else if(fit>z.cap)o.warn.push(`The lot allows ${z.cap} units (${z.district}), so ${z.cap} are counted`)}
   r.forEach(q=>o.b.push({x:xl+q[0],y:s.rs+q[1],w:q[2],d:q[3],h:o.h,fl:s.ftf,tuck,mf:1}));
   if(s.len>ed)o.warn.push(`Building length is capped at ${fmt(ed)} ft by the setbacks.`);
   if(s.pk==='surf'){const zd=s.rs+ed-L-6,per=Math.floor((W-4)/9),mods=Math.floor(Math.max(0,zd)/60),ex=zd-mods*60>=42?1:0,rows=[];
@@ -8974,7 +8976,7 @@ const vPlanCheck=p=>{for(const [t,keys] of [['nb','bsm cd gst gup nup hs nf rdk 
 const vCheck=raw=>{vWalk(raw,'',false,0,{n:0});const s=vObj(raw),o={};VKEYS.forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});
  if(o.prog!=='sf'&&!(o.prog==='mf'&&o.plan&&o.plan.mf)||!['live','sample','flat'].includes(o.mode)||!C.some(c=>c.id===o.city)||!Object.prototype.hasOwnProperty.call(STY,o.style))vFail();
  if(o.gt!=null&&!['auto','attached','detached','driveway','integral','breezeway','none'].includes(o.gt))vFail();
- vNum(o.W,10,2000);vNum(o.D,20,3000);[['br',-360,720],['fs',0,200],['ss',0,200],['sss',0,200],['rs',0,300],['far',0,30],['ht',0,600],['uw',0,300],['ud',0,300],['sfst',1,4],['hw',0,300],['hd',0,300]].forEach(([k,a,b])=>{if(o[k]!=null)vNum(o[k],a,b)});
+ vNum(o.W,10,2000);vNum(o.D,20,3000);[['br',-360,720],['fs',0,200],['ss',0,200],['sss',0,200],['rs',0,300],['far',0,30],['ht',0,600],['uw',0,300],['ud',0,300],['sfst',1,o.plan&&o.plan.mf&&o.plan.mf.type==='apt'?5:4],['hw',0,300],['hd',0,300]].forEach(([k,a,b])=>{if(o[k]!=null)vNum(o[k],a,b)});
  if(o.mode==='live'){vNum(o.lat,-90,90);vNum(o.lon,-180,180)}else{if(o.lat!=null)vNum(o.lat,-90,90);if(o.lon!=null)vNum(o.lon,-180,180)}
  if(o.off!=null)vArr(o.off,2,2).forEach(q=>vNum(q,-1e5,1e5));if(o.so!=null)vObj(o.so);vLook(o.so);
  for(const k in o)if(!/^(so|plan|parcel|off)$/.test(k))vType(o[k],/^(prog|mode|city|style|gt|typ|pk|addr|_gt)$/.test(k)?'s':k==='_pb'?'a':k==='dw'?'nbsoa':'nb');

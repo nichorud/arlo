@@ -1,0 +1,67 @@
+// Apartment buildings (shops below or not): fit and plan rules on many lots, then the screens, chat, drawings, OBJ and saved versions.
+//   node bench/apt.js          (from tools/, NODE_PATH = global node_modules; SHOT=dir/ saves pictures)
+const { chromium } = require('playwright'), path = require('path');
+const FILE = 'file://' + path.resolve(__dirname, '../../index.html'), SHOT = process.env.SHOT;
+const WIDTHS = [25, 30, 37.5, 40, 45, 50, 60, 75, 100, 125, 150], DEPTHS = [90, 100, 125, 150, 200];
+const ASKS = [{ shop: 1 }, { shop: 0 }, { shop: 1, zone: 'B3-3' }, { shop: 0, zone: 'RM5' }, { shop: 1, zone: 'B3-5', beds: 0 }, { shop: 1, mix: [0, 1, 2], units: 12 }, { shop: 1, zone: 'B3-3', beds: 2, baths: 2 }, { shop: 1, zone: 'B3-3', elev: 1 }];
+// city, width, depth, words, is a building expected
+const CASES = [['chi', 100, 125, 'brick apartment building with shops on the ground floor, studios, 1 and 2 bedroom apartments', 1], ['chi', 30, 125, 'brick building with a shop and apartments above', 1], ['chi', 100, 150, 'greystone six-flat apartment building, no shops, 2 bedrooms', 1], ['npv', 75, 125, 'mixed use building, 8 apartments over shops', 1], ['chi', 25, 125, 'apartment building', 0]];
+const CHAT = [['20 apartments', m => m.units >= 10], ['zoned B3-3', m => m.code === 'B3-3' && m.units === 20 && m.n[0] >= 0], ['add studios', m => m.n[0] > 0], ['no shops', m => !m.shop], ['undo', m => m.shop === 1], ['white trim', m => m.units >= 15], ['add a porch', m => !m.porch], ['parking under the building', m => m.units >= 15], ['make it a two-flat', m => m.units === 2 && m.type === 'two'], ['undo', m => m.units >= 15 && m.type === 'apt']];
+(async () => {
+  const b = await chromium.launch(), er = [], bad = []; let n = 0;
+  const ok = (v, m) => { n++; if (!v) { bad.push(m); console.log('  ' + m) } };
+  const open = async () => { const x = await b.newContext({ viewport: { width: 1440, height: 860 } }), p = await x.newPage(); p.setDefaultTimeout(600000); p.on('pageerror', e => er.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && er.push(m.text().slice(0, 200))); await p.route(/^https?:/, r => r.abort()); await p.goto(FILE + '#arlotest'); return p };
+  let p = await open();
+  // 1. the grid: every lot gets a building that breaks no rule, or a reason
+  const grid = await p.evaluate(([W, D, ASKS]) => {
+    const out = []; let made = 0, no = 0, checks = 0;
+    for (const city of ['chi', 'npv']) for (const w of W) for (const d of D) for (const a of ASKS) {
+      __A.reset(city, 'mf'); Object.assign(__A.S, { W: w, D: d }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 });
+      const id = `${city} ${w}x${d} ${JSON.stringify(a)}`; let q; checks++;
+      try { q = __A.apt(a) } catch (e) { out.push(id + ': ' + e.message); continue }
+      if (q.no) { no++; if (q.no.length < 30 || !/\(.+\)/.test(q.no)) out.push(id + ': a refusal without its district: ' + q.no); continue }
+      made++; q.bad.forEach(x => out.push(id + ': ' + x));
+    }
+    return { out, made, no, checks };
+  }, [WIDTHS, DEPTHS, ASKS]);
+  grid.out.slice(0, 40).forEach(x => ok(false, x)); n += grid.checks; console.log(`grid: ${grid.made} buildings, ${grid.no} refusals, ${grid.out.length} problems`);
+  // 2. the screens
+  const make = async ([city, W, D, text]) => {
+    await p.evaluate(([c, W, D]) => { localStorage.clear(); __A.reset(c, 'mf'); Object.assign(__A.S, { W, D }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 }); document.getElementById('start').hidden = true; __A.describe() }, [city, W, D]);
+    await p.fill('#dtext', text); await p.click('#dgo'); await p.waitForFunction(() => !document.getElementById('desc').classList.contains('busy')); await p.waitForTimeout(300);
+    return p.evaluate(() => ({ shown: document.getElementById('desc').hidden, said: document.getElementById('dmsg').textContent }));
+  };
+  let i = 0;
+  for (const c of CASES) {
+    const [city, W, D, text, want] = c, at = `${city} ${W}x${D} "${text}"`; i++;
+    const r = await make(c); if (!want) { ok(!r.shown && r.said.length > 20, at + ': should say why not'); continue }
+    ok(r.shown, at + ': nothing shown, ' + r.said); if (!r.shown) continue;
+    const q = await p.evaluate(() => {
+      const out = [...__A.bad()], pl = __A.S.plan, m = pl.mf, o = __A.calc(), main = o.b.find(x => x.main);
+      if (o.units !== m.units) out.push('summary counts ' + o.units + ', not ' + m.units);
+      if (o.gfa > o.maxG + 1) out.push('floor area ratio over'); if (o.h > m.ht + .5) out.push('too high');
+      if (__A.S.D - main.y - main.d < m.front - .05 || main.y < m.rear - .05) out.push('stands in a yard');
+      const obj = __A.buildOBJ(); if (/NaN|undefined|Infinity/.test(obj)) out.push('OBJ has a broken number'); for (const g of ['exterior_walls', 'windows', 'front_door']) if (!new RegExp('^g ' + g, 'm').test(obj)) out.push('OBJ has no ' + g);
+      const M = DWG.model(); if (M.nF !== m.floors) out.push('drawings show ' + M.nF + ' floors');
+      for (const [id] of DWG.NAMES(pl.gen.length)) { try { const s = DWG.svgOf(DWG.build(M, id)).replace(/base64,[^"]*/, ''); if (/NaN|undefined|Infinity/.test(s)) out.push(id + ': broken numbers'); if (s.length < 6000) out.push(id + ': nearly empty') } catch (x) { out.push(id + ': ' + x.message) } }
+      return out;
+    });
+    q.forEach(x => ok(false, at + ': ' + x)); n++;
+    if (SHOT) await p.screenshot({ path: SHOT + 'apt' + i + '.png' });
+  }
+  // 3. the chat, a reload and a share link
+  const state = () => p.evaluate(() => ({ m: __A.S.plan.mf, g: JSON.stringify(__A.S.plan.gen), s: __A.S.style, bad: __A.bad() }));
+  await make(CASES[0]);
+  for (const [t, test] of CHAT) { await p.fill('#min', t); await p.click('#mform [type=submit]'); await p.waitForTimeout(500); const s = await state(), a = await p.evaluate(() => [...document.querySelectorAll('#mlog .ai')].pop().textContent); ok(test(s.m), `chat "${t}": ${a}`); ok(!s.bad.length, `chat "${t}": ${s.bad.join('; ')}`) }
+  const C = await state(); await p.reload(); await p.waitForTimeout(600); ok(await p.isVisible('#resume'), 'no way back after a reload'); await p.click('#resume'); await p.waitForTimeout(800); const R = await state(); ok(R.g === C.g && R.s === C.s, 'the building changed over a reload');
+  await p.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  await p.click('#vbtn'); await p.click('dialog.vers .vrow button:has-text("Copy link")'); await p.waitForTimeout(2000);
+  let link = await p.evaluate(() => navigator.clipboard.readText()).catch(() => ''); if (!/#h=/.test(link)) link = await p.inputValue('#vurl input').catch(() => '');
+  ok(/#h=1\./.test(link), 'no share link');
+  if (/#h=1\./.test(link)) { await p.context().close(); const q = await open(); await q.evaluate(c => { location.hash = 'arlotest&' + c }, link.split('#')[1]); await q.waitForTimeout(2000); const g = await q.evaluate(() => __A.S.plan && __A.S.plan.mf ? JSON.stringify(__A.S.plan.gen) : ''); ok(g === C.g, 'a share link does not open the same building'); await q.context().close(); p = await open() }
+  // and a house afterwards is a house with the town's own yards
+  await p.evaluate(() => { localStorage.clear(); __A.reset('chi', 'sf'); Object.assign(__A.S, { W: 40, D: 125 }); __A.rear(); __A.setSite({ kind: 'flat', rd: [], rdOk: 0 }); __A.fromBrief('craftsman bungalow, 3 bedrooms') });
+  ok(await p.evaluate(() => !__A.S.plan.mf && __A.calc().units === 1 && __A.S.fs > 0), 'a house after a building is not a single house');
+  er.forEach(e => ok(false, 'script error: ' + e));
+  console.log(`apt: ${n} checks, ${bad.length} problems`); await b.close(); process.exit(bad.length ? 1 : 0)
+})();
